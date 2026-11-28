@@ -484,5 +484,48 @@
         "selectedVenues": []
       }
     }
+  },
+  "pachipj@gmail.com": {
+    "email": "pachipj@gmail.com",
+    "alias": "",
+    "avatar": "😎",
+    "avatarImage": "",
+    "hideAlias": false,
+    "hideEmail": false,
+    "politicalPhrase": "",
+    "politicalScale": null,
+    "religion": "",
+    "religionPractice": "",
+    "appearance": "",
+    "sexuality": "",
+    "seekingPerson": "",
+    "seekingRelation": "",
+    "photos": [
+      "",
+      "",
+      ""
+    ],
+    "socialLinks": {
+      "instagram": "",
+      "tiktok": "",
+      "x": "",
+      "facebook": "",
+      "youtube": "",
+      "linkedin": "",
+      "web": ""
+    },
+    "profileCalendar": [],
+    "selectedCity": "Zaragoza",
+    "preferences": {
+      "A": {
+        "showTypes": [
+          "Conciertos",
+          "Teatro",
+          "Cine",
+          "Exposiciones"
+        ],
+        "selectedVenues": []
+      }
+    }
   }
 }
