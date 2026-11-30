@@ -233,54 +233,6 @@
     },
     "profileCalendar": [
       {
-        "id": "cc-aHR0cHM6Ly9jb25jaWVy-2026-11-28",
-        "city": "Madrid",
-        "subType": "Conciertos",
-        "title": "Tributo a AdeleCandlelight",
-        "artistName": "Tributo a AdeleCandlelight",
-        "date": "2026-11-28",
-        "rangeStart": "",
-        "rangeEnd": "",
-        "time": "19:00",
-        "venue": "Círculo de Bellas Artes",
-        "venueTag": "CÍRCULO DE BELLAS",
-        "musicStyle": "",
-        "styleTag": "SIN ESPECIFICAR",
-        "styleColor": "#64748b",
-        "price": "Ver web",
-        "url": "https://conciertos.club/madrid/conciertos/118619-tributo-a-adele-candlelight",
-        "isTicketUrl": false,
-        "actionLabel": "Ir a Más info",
-        "color": "#f97316",
-        "shareConfig": {
-          "isPublic": true,
-          "alias": false,
-          "email": false,
-          "politicalPhrase": false,
-          "politicalScale": false,
-          "religion": false,
-          "religionPractice": false,
-          "appearance": false,
-          "sexuality": false,
-          "seekingPerson": false,
-          "seekingRelation": false,
-          "photos": [
-            true,
-            false,
-            false
-          ],
-          "socialLinks": {
-            "instagram": false,
-            "tiktok": false,
-            "x": false,
-            "facebook": false,
-            "youtube": false,
-            "linkedin": false,
-            "web": false
-          }
-        }
-      },
-      {
         "id": "vz-aHR0cHM6Ly92aXZlemFyYW-2026-11-23",
         "city": "Zaragoza",
         "subType": "Exposiciones",
@@ -410,54 +362,6 @@
           "photos": [
             false,
             true,
-            false
-          ],
-          "socialLinks": {
-            "instagram": false,
-            "tiktok": false,
-            "x": false,
-            "facebook": false,
-            "youtube": false,
-            "linkedin": false,
-            "web": false
-          }
-        }
-      },
-      {
-        "id": "ce_mwyuet4r_f7ziv",
-        "city": "Madrid",
-        "subType": "EVENTO",
-        "title": "Fieston en la piscina",
-        "artistName": "",
-        "date": "2026-11-29",
-        "rangeStart": "",
-        "rangeEnd": "",
-        "time": "08:00",
-        "venue": "Las ocas",
-        "venueTag": "POOL PARTY",
-        "musicStyle": "",
-        "styleTag": "",
-        "styleColor": "",
-        "price": "Gratis",
-        "url": "",
-        "isTicketUrl": false,
-        "actionLabel": "Ir a Más info",
-        "color": "#6366f1",
-        "shareConfig": {
-          "isPublic": true,
-          "alias": true,
-          "email": false,
-          "politicalPhrase": false,
-          "politicalScale": false,
-          "religion": false,
-          "religionPractice": false,
-          "appearance": false,
-          "sexuality": false,
-          "seekingPerson": false,
-          "seekingRelation": false,
-          "photos": [
-            false,
-            false,
             false
           ],
           "socialLinks": {
