@@ -1,5 +1,15 @@
 [
   {
+    "timestamp": "2026-11-30T12:27:36.781Z",
+    "madridTime": "2026-11-30 13:27:36",
+    "type": "profile_save",
+    "email": "gaudiramone@gmail.com",
+    "city": "Zaragoza",
+    "ip": "46.222.242.227",
+    "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E1",
+    "detail": "Perfil actualizado (2 apuntes)"
+  },
+  {
     "timestamp": "2026-11-30T10:33:21.128Z",
     "madridTime": "2026-11-30 11:33:21",
     "type": "admin_login",
