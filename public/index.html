@@ -78,6 +78,39 @@
     summary.no-marker::-webkit-details-marker {
       display: none;
     }
+    .fc .fc-toolbar-title {
+      font-size: 1rem !important;
+      font-weight: 800 !important;
+    }
+    .fc .fc-button {
+      padding: 0.25rem 0.5rem !important;
+      font-size: 0.75rem !important;
+    }
+    .fc .fc-prev-button,
+    .fc .fc-next-button {
+      padding: 0.2rem 0.4rem !important;
+      font-size: 0.72rem !important;
+    }
+    @media (max-width: 640px) {
+      .fc .fc-toolbar {
+        gap: 0.3rem;
+        margin-bottom: 0.6rem !important;
+      }
+      .fc .fc-toolbar-title {
+        font-size: 0.85rem !important;
+      }
+      .fc .fc-button {
+        padding: 0.16rem 0.38rem !important;
+        font-size: 0.66rem !important;
+      }
+      .fc .fc-prev-button,
+      .fc .fc-next-button {
+        padding: 0.14rem 0.32rem !important;
+      }
+      .fc .fc-icon {
+        font-size: 0.85em !important;
+      }
+    }
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -197,8 +230,8 @@
       </div>
 
       <!-- Calendario Visual (FullCalendar) -->
-      <div class="rounded-2xl bg-slate-900/90 border border-slate-800 p-5 shadow-xl">
-        <div class="flex flex-wrap items-center justify-between gap-2 mb-4 pb-3 border-b border-slate-800">
+      <div class="rounded-2xl bg-slate-900/90 border border-slate-800 p-2.5 sm:p-5 shadow-xl">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5 sm:mb-4 pb-2 sm:pb-3 border-b border-slate-800">
           <div class="flex flex-wrap items-center gap-3 text-xs font-semibold text-slate-300">
             <span>Coloreados según filtros · Ciudad de <strong id="calendarCityLabel" class="text-indigo-300">tu ciudad</strong></span>
           </div>
@@ -1459,13 +1492,12 @@
         headerToolbar: {
           left: 'prev,next today',
           center: 'title',
-          right: 'dayGridMonth,dayGridWeek,listYear'
+          right: 'dayGridMonth,dayGridWeek'
         },
         buttonText: {
           today: 'Hoy',
           month: 'Mes',
-          week: 'Semana',
-          list: 'Agenda Anual'
+          week: 'Semana'
         },
         eventClick: function(info) {
           info.jsEvent.preventDefault();
