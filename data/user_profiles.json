@@ -219,6 +219,54 @@
             "web": false
           }
         }
+      },
+      {
+        "id": "vz-aHR0cHM6Ly92aXZlemFyYW-2027-05-21",
+        "city": "Zaragoza",
+        "subType": "Conciertos",
+        "title": "Los Punsetes",
+        "artistName": "Los Punsetes",
+        "date": "2027-05-21",
+        "rangeStart": "",
+        "rangeEnd": "",
+        "time": "19:30",
+        "venue": "Sala Oasis",
+        "venueTag": "SALA OASIS",
+        "musicStyle": "Indie / Alternativo",
+        "styleTag": "INDIE / ALT",
+        "styleColor": "#10b981",
+        "price": "Ver web",
+        "url": "https://vivezaragoza.es/hoy/evento/los-punsetes",
+        "isTicketUrl": false,
+        "actionLabel": "Ir a Más info",
+        "color": "#ec4899",
+        "shareConfig": {
+          "isPublic": true,
+          "alias": true,
+          "email": false,
+          "politicalPhrase": false,
+          "politicalScale": false,
+          "religion": false,
+          "religionPractice": false,
+          "appearance": false,
+          "sexuality": false,
+          "seekingPerson": false,
+          "seekingRelation": false,
+          "photos": [
+            true,
+            true,
+            true
+          ],
+          "socialLinks": {
+            "instagram": false,
+            "tiktok": false,
+            "x": false,
+            "facebook": false,
+            "youtube": false,
+            "linkedin": false,
+            "web": false
+          }
+        }
       }
     ],
     "selectedCity": "Zaragoza",
