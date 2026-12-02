@@ -139,58 +139,60 @@
     <!-- PARTE 2: CALENDARIO Y CONTADORES                                      -->
     <section id="part2Container" class="space-y-6">
 
-      <!-- Contadores por tipo de espectáculo (compacto) -->
+      <!-- Contadores por tipo de espectáculo (compacto móvil) -->
       <div class="space-y-1">
-        <div class="grid grid-cols-5 gap-1 sm:gap-2">
-          <div class="rounded-lg bg-slate-900/90 border border-slate-800 px-1.5 py-1 sm:px-2.5 sm:py-1.5 flex items-center justify-between gap-1 min-w-0">
-            <span class="truncate text-[9px] sm:text-[11px] text-slate-400 font-semibold uppercase"><span class="sm:hidden">Total</span><span class="hidden sm:inline">Total</span></span>
-            <span data-stat="total" class="text-xs sm:text-sm font-extrabold text-white shrink-0">0</span>
+        <div class="flex items-center justify-between gap-2 text-[10px] sm:text-xs">
+          <div class="inline-flex items-center gap-1.5 rounded-md bg-slate-900/90 border border-slate-800 px-2 py-0.5">
+            <span class="text-slate-400 font-semibold uppercase">Total:</span>
+            <span data-stat="total" class="font-extrabold text-white">0</span>
           </div>
+          <div class="flex items-center gap-2 text-[10px]">
+            <button type="button" onclick="toggleAllShowTypes(true)" class="text-indigo-400 hover:underline font-semibold">Marcar todos</button>
+            <span class="text-slate-600">|</span>
+            <button type="button" onclick="toggleAllShowTypes(false)" class="text-slate-400 hover:underline font-semibold">Desmarcar todos</button>
+          </div>
+        </div>
+        <div class="grid grid-cols-4 gap-1 sm:gap-2">
           <label class="show-card-checkbox cursor-pointer select-none block min-w-0">
             <input type="checkbox" name="showTypes" value="Conciertos" onchange="onShowTypeCheckboxChange(this)" checked class="sr-only" />
-            <div class="rounded-lg bg-slate-900/90 border border-indigo-500/30 px-1.5 py-1 sm:px-2.5 sm:py-1.5 transition flex items-center justify-between gap-1 h-full hover:border-indigo-400/60 min-w-0">
+            <div class="rounded-lg bg-slate-900/90 border border-indigo-500/30 px-1 py-1 sm:px-2.5 sm:py-1.5 transition flex items-center justify-between gap-0.5 sm:gap-1 h-full hover:border-indigo-400/60 min-w-0">
               <div class="flex items-center gap-1 min-w-0">
-                <span class="check-indicator w-3 h-3 sm:w-3.5 sm:h-3.5 rounded border border-slate-600 bg-slate-950 flex items-center justify-center text-[8px] sm:text-[9px] font-bold text-transparent shrink-0 transition">✓</span>
-                <span class="truncate text-[9px] sm:text-[11px] text-indigo-300 font-semibold uppercase"><span class="sm:hidden">Mús</span><span class="hidden sm:inline">🎵 Conciertos</span></span>
+                <span class="check-indicator w-3 h-3 sm:w-3.5 sm:h-3.5 rounded border border-slate-600 bg-slate-950 flex items-center justify-center text-[7px] sm:text-[9px] font-bold text-transparent shrink-0 transition">✓</span>
+                <span class="truncate text-[8px] sm:text-[11px] text-indigo-300 font-semibold uppercase"><span class="sm:hidden">Conciert</span><span class="hidden sm:inline">🎵 Conciertos</span></span>
               </div>
-              <span data-stat="Conciertos" class="text-xs sm:text-sm font-extrabold text-indigo-400 shrink-0">0</span>
+              <span data-stat="Conciertos" class="text-[10px] sm:text-sm font-extrabold text-indigo-400 shrink-0">0</span>
             </div>
           </label>
           <label class="show-card-checkbox cursor-pointer select-none block min-w-0">
             <input type="checkbox" name="showTypes" value="Teatro" onchange="onShowTypeCheckboxChange(this)" checked class="sr-only" />
-            <div class="rounded-lg bg-slate-900/90 border border-rose-500/30 px-1.5 py-1 sm:px-2.5 sm:py-1.5 transition flex items-center justify-between gap-1 h-full hover:border-rose-400/60 min-w-0">
+            <div class="rounded-lg bg-slate-900/90 border border-rose-500/30 px-1 py-1 sm:px-2.5 sm:py-1.5 transition flex items-center justify-between gap-0.5 sm:gap-1 h-full hover:border-rose-400/60 min-w-0">
               <div class="flex items-center gap-1 min-w-0">
-                <span class="check-indicator w-3 h-3 sm:w-3.5 sm:h-3.5 rounded border border-slate-600 bg-slate-950 flex items-center justify-center text-[8px] sm:text-[9px] font-bold text-transparent shrink-0 transition">✓</span>
-                <span class="truncate text-[9px] sm:text-[11px] text-rose-300 font-semibold uppercase"><span class="sm:hidden">Tea</span><span class="hidden sm:inline">🎭 Teatro</span></span>
+                <span class="check-indicator w-3 h-3 sm:w-3.5 sm:h-3.5 rounded border border-slate-600 bg-slate-950 flex items-center justify-center text-[7px] sm:text-[9px] font-bold text-transparent shrink-0 transition">✓</span>
+                <span class="truncate text-[8px] sm:text-[11px] text-rose-300 font-semibold uppercase"><span class="sm:hidden">Teatro</span><span class="hidden sm:inline">🎭 Teatro</span></span>
               </div>
-              <span data-stat="Teatro" class="text-xs sm:text-sm font-extrabold text-rose-400 shrink-0">0</span>
+              <span data-stat="Teatro" class="text-[10px] sm:text-sm font-extrabold text-rose-400 shrink-0">0</span>
             </div>
           </label>
           <label class="show-card-checkbox cursor-pointer select-none block min-w-0">
             <input type="checkbox" name="showTypes" value="Cine" onchange="onShowTypeCheckboxChange(this)" checked class="sr-only" />
-            <div class="rounded-lg bg-slate-900/90 border border-amber-500/30 px-1.5 py-1 sm:px-2.5 sm:py-1.5 transition flex items-center justify-between gap-1 h-full hover:border-amber-400/60 min-w-0">
+            <div class="rounded-lg bg-slate-900/90 border border-amber-500/30 px-1 py-1 sm:px-2.5 sm:py-1.5 transition flex items-center justify-between gap-0.5 sm:gap-1 h-full hover:border-amber-400/60 min-w-0">
               <div class="flex items-center gap-1 min-w-0">
-                <span class="check-indicator w-3 h-3 sm:w-3.5 sm:h-3.5 rounded border border-slate-600 bg-slate-950 flex items-center justify-center text-[8px] sm:text-[9px] font-bold text-transparent shrink-0 transition">✓</span>
-                <span class="truncate text-[9px] sm:text-[11px] text-amber-300 font-semibold uppercase"><span class="sm:hidden">Cine</span><span class="hidden sm:inline">🎬 Cine</span></span>
+                <span class="check-indicator w-3 h-3 sm:w-3.5 sm:h-3.5 rounded border border-slate-600 bg-slate-950 flex items-center justify-center text-[7px] sm:text-[9px] font-bold text-transparent shrink-0 transition">✓</span>
+                <span class="truncate text-[8px] sm:text-[11px] text-amber-300 font-semibold uppercase"><span class="sm:hidden">Cine</span><span class="hidden sm:inline">🎬 Cine</span></span>
               </div>
-              <span data-stat="Cine" class="text-xs sm:text-sm font-extrabold text-amber-400 shrink-0">0</span>
+              <span data-stat="Cine" class="text-[10px] sm:text-sm font-extrabold text-amber-400 shrink-0">0</span>
             </div>
           </label>
           <label class="show-card-checkbox cursor-pointer select-none block min-w-0">
             <input type="checkbox" name="showTypes" value="Exposiciones" onchange="onShowTypeCheckboxChange(this)" checked class="sr-only" />
-            <div class="rounded-lg bg-slate-900/90 border border-emerald-500/30 px-1.5 py-1 sm:px-2.5 sm:py-1.5 transition flex items-center justify-between gap-1 h-full hover:border-emerald-400/60 min-w-0">
+            <div class="rounded-lg bg-slate-900/90 border border-emerald-500/30 px-1 py-1 sm:px-2.5 sm:py-1.5 transition flex items-center justify-between gap-0.5 sm:gap-1 h-full hover:border-emerald-400/60 min-w-0">
               <div class="flex items-center gap-1 min-w-0">
-                <span class="check-indicator w-3 h-3 sm:w-3.5 sm:h-3.5 rounded border border-slate-600 bg-slate-950 flex items-center justify-center text-[8px] sm:text-[9px] font-bold text-transparent shrink-0 transition">✓</span>
-                <span class="truncate text-[9px] sm:text-[11px] text-emerald-300 font-semibold uppercase"><span class="sm:hidden">Expo</span><span class="hidden sm:inline">🖼️ Exposiciones</span></span>
+                <span class="check-indicator w-3 h-3 sm:w-3.5 sm:h-3.5 rounded border border-slate-600 bg-slate-950 flex items-center justify-center text-[7px] sm:text-[9px] font-bold text-transparent shrink-0 transition">✓</span>
+                <span class="truncate text-[8px] sm:text-[11px] text-emerald-300 font-semibold uppercase"><span class="sm:hidden">Expo</span><span class="hidden sm:inline">🖼️ Exposiciones</span></span>
               </div>
-              <span data-stat="Exposiciones" class="text-xs sm:text-sm font-extrabold text-emerald-400 shrink-0">0</span>
+              <span data-stat="Exposiciones" class="text-[10px] sm:text-sm font-extrabold text-emerald-400 shrink-0">0</span>
             </div>
           </label>
-        </div>
-        <div class="flex items-center justify-end gap-2 text-[10px]">
-          <button type="button" onclick="toggleAllShowTypes(true)" class="text-indigo-400 hover:underline font-semibold">Marcar todos</button>
-          <span class="text-slate-600">|</span>
-          <button type="button" onclick="toggleAllShowTypes(false)" class="text-slate-400 hover:underline font-semibold">Desmarcar todos</button>
         </div>
       </div>
 
@@ -222,58 +224,60 @@
     <!-- PARTE 3: BÚSQUEDA DE EVENTOS                                          -->
     <!-- ===================================================================== -->
     <section id="part3Container" class="hidden space-y-6">
-      <!-- Contadores por tipo de espectáculo (compacto) -->
+      <!-- Contadores por tipo de espectáculo (compacto móvil) -->
       <div class="space-y-1">
-        <div class="grid grid-cols-5 gap-1 sm:gap-2">
-          <div class="rounded-lg bg-slate-900/90 border border-slate-800 px-1.5 py-1 sm:px-2.5 sm:py-1.5 flex items-center justify-between gap-1 min-w-0">
-            <span class="truncate text-[9px] sm:text-[11px] text-slate-400 font-semibold uppercase"><span class="sm:hidden">Total</span><span class="hidden sm:inline">Total</span></span>
-            <span data-stat="total" class="text-xs sm:text-sm font-extrabold text-white shrink-0">0</span>
+        <div class="flex items-center justify-between gap-2 text-[10px] sm:text-xs">
+          <div class="inline-flex items-center gap-1.5 rounded-md bg-slate-900/90 border border-slate-800 px-2 py-0.5">
+            <span class="text-slate-400 font-semibold uppercase">Total:</span>
+            <span data-stat="total" class="font-extrabold text-white">0</span>
           </div>
+          <div class="flex items-center gap-2 text-[10px]">
+            <button type="button" onclick="toggleAllShowTypes(true)" class="text-indigo-400 hover:underline font-semibold">Marcar todos</button>
+            <span class="text-slate-600">|</span>
+            <button type="button" onclick="toggleAllShowTypes(false)" class="text-slate-400 hover:underline font-semibold">Desmarcar todos</button>
+          </div>
+        </div>
+        <div class="grid grid-cols-4 gap-1 sm:gap-2">
           <label class="show-card-checkbox cursor-pointer select-none block min-w-0">
             <input type="checkbox" name="showTypes" value="Conciertos" onchange="onShowTypeCheckboxChange(this)" checked class="sr-only" />
-            <div class="rounded-lg bg-slate-900/90 border border-indigo-500/30 px-1.5 py-1 sm:px-2.5 sm:py-1.5 transition flex items-center justify-between gap-1 h-full hover:border-indigo-400/60 min-w-0">
+            <div class="rounded-lg bg-slate-900/90 border border-indigo-500/30 px-1 py-1 sm:px-2.5 sm:py-1.5 transition flex items-center justify-between gap-0.5 sm:gap-1 h-full hover:border-indigo-400/60 min-w-0">
               <div class="flex items-center gap-1 min-w-0">
-                <span class="check-indicator w-3 h-3 sm:w-3.5 sm:h-3.5 rounded border border-slate-600 bg-slate-950 flex items-center justify-center text-[8px] sm:text-[9px] font-bold text-transparent shrink-0 transition">✓</span>
-                <span class="truncate text-[9px] sm:text-[11px] text-indigo-300 font-semibold uppercase"><span class="sm:hidden">Mús</span><span class="hidden sm:inline">🎵 Conciertos</span></span>
+                <span class="check-indicator w-3 h-3 sm:w-3.5 sm:h-3.5 rounded border border-slate-600 bg-slate-950 flex items-center justify-center text-[7px] sm:text-[9px] font-bold text-transparent shrink-0 transition">✓</span>
+                <span class="truncate text-[8px] sm:text-[11px] text-indigo-300 font-semibold uppercase"><span class="sm:hidden">Conciert</span><span class="hidden sm:inline">🎵 Conciertos</span></span>
               </div>
-              <span data-stat="Conciertos" class="text-xs sm:text-sm font-extrabold text-indigo-400 shrink-0">0</span>
+              <span data-stat="Conciertos" class="text-[10px] sm:text-sm font-extrabold text-indigo-400 shrink-0">0</span>
             </div>
           </label>
           <label class="show-card-checkbox cursor-pointer select-none block min-w-0">
             <input type="checkbox" name="showTypes" value="Teatro" onchange="onShowTypeCheckboxChange(this)" checked class="sr-only" />
-            <div class="rounded-lg bg-slate-900/90 border border-rose-500/30 px-1.5 py-1 sm:px-2.5 sm:py-1.5 transition flex items-center justify-between gap-1 h-full hover:border-rose-400/60 min-w-0">
+            <div class="rounded-lg bg-slate-900/90 border border-rose-500/30 px-1 py-1 sm:px-2.5 sm:py-1.5 transition flex items-center justify-between gap-0.5 sm:gap-1 h-full hover:border-rose-400/60 min-w-0">
               <div class="flex items-center gap-1 min-w-0">
-                <span class="check-indicator w-3 h-3 sm:w-3.5 sm:h-3.5 rounded border border-slate-600 bg-slate-950 flex items-center justify-center text-[8px] sm:text-[9px] font-bold text-transparent shrink-0 transition">✓</span>
-                <span class="truncate text-[9px] sm:text-[11px] text-rose-300 font-semibold uppercase"><span class="sm:hidden">Tea</span><span class="hidden sm:inline">🎭 Teatro</span></span>
+                <span class="check-indicator w-3 h-3 sm:w-3.5 sm:h-3.5 rounded border border-slate-600 bg-slate-950 flex items-center justify-center text-[7px] sm:text-[9px] font-bold text-transparent shrink-0 transition">✓</span>
+                <span class="truncate text-[8px] sm:text-[11px] text-rose-300 font-semibold uppercase"><span class="sm:hidden">Teatro</span><span class="hidden sm:inline">🎭 Teatro</span></span>
               </div>
-              <span data-stat="Teatro" class="text-xs sm:text-sm font-extrabold text-rose-400 shrink-0">0</span>
+              <span data-stat="Teatro" class="text-[10px] sm:text-sm font-extrabold text-rose-400 shrink-0">0</span>
             </div>
           </label>
           <label class="show-card-checkbox cursor-pointer select-none block min-w-0">
             <input type="checkbox" name="showTypes" value="Cine" onchange="onShowTypeCheckboxChange(this)" checked class="sr-only" />
-            <div class="rounded-lg bg-slate-900/90 border border-amber-500/30 px-1.5 py-1 sm:px-2.5 sm:py-1.5 transition flex items-center justify-between gap-1 h-full hover:border-amber-400/60 min-w-0">
+            <div class="rounded-lg bg-slate-900/90 border border-amber-500/30 px-1 py-1 sm:px-2.5 sm:py-1.5 transition flex items-center justify-between gap-0.5 sm:gap-1 h-full hover:border-amber-400/60 min-w-0">
               <div class="flex items-center gap-1 min-w-0">
-                <span class="check-indicator w-3 h-3 sm:w-3.5 sm:h-3.5 rounded border border-slate-600 bg-slate-950 flex items-center justify-center text-[8px] sm:text-[9px] font-bold text-transparent shrink-0 transition">✓</span>
-                <span class="truncate text-[9px] sm:text-[11px] text-amber-300 font-semibold uppercase"><span class="sm:hidden">Cine</span><span class="hidden sm:inline">🎬 Cine</span></span>
+                <span class="check-indicator w-3 h-3 sm:w-3.5 sm:h-3.5 rounded border border-slate-600 bg-slate-950 flex items-center justify-center text-[7px] sm:text-[9px] font-bold text-transparent shrink-0 transition">✓</span>
+                <span class="truncate text-[8px] sm:text-[11px] text-amber-300 font-semibold uppercase"><span class="sm:hidden">Cine</span><span class="hidden sm:inline">🎬 Cine</span></span>
               </div>
-              <span data-stat="Cine" class="text-xs sm:text-sm font-extrabold text-amber-400 shrink-0">0</span>
+              <span data-stat="Cine" class="text-[10px] sm:text-sm font-extrabold text-amber-400 shrink-0">0</span>
             </div>
           </label>
           <label class="show-card-checkbox cursor-pointer select-none block min-w-0">
             <input type="checkbox" name="showTypes" value="Exposiciones" onchange="onShowTypeCheckboxChange(this)" checked class="sr-only" />
-            <div class="rounded-lg bg-slate-900/90 border border-emerald-500/30 px-1.5 py-1 sm:px-2.5 sm:py-1.5 transition flex items-center justify-between gap-1 h-full hover:border-emerald-400/60 min-w-0">
+            <div class="rounded-lg bg-slate-900/90 border border-emerald-500/30 px-1 py-1 sm:px-2.5 sm:py-1.5 transition flex items-center justify-between gap-0.5 sm:gap-1 h-full hover:border-emerald-400/60 min-w-0">
               <div class="flex items-center gap-1 min-w-0">
-                <span class="check-indicator w-3 h-3 sm:w-3.5 sm:h-3.5 rounded border border-slate-600 bg-slate-950 flex items-center justify-center text-[8px] sm:text-[9px] font-bold text-transparent shrink-0 transition">✓</span>
-                <span class="truncate text-[9px] sm:text-[11px] text-emerald-300 font-semibold uppercase"><span class="sm:hidden">Expo</span><span class="hidden sm:inline">🖼️ Exposiciones</span></span>
+                <span class="check-indicator w-3 h-3 sm:w-3.5 sm:h-3.5 rounded border border-slate-600 bg-slate-950 flex items-center justify-center text-[7px] sm:text-[9px] font-bold text-transparent shrink-0 transition">✓</span>
+                <span class="truncate text-[8px] sm:text-[11px] text-emerald-300 font-semibold uppercase"><span class="sm:hidden">Expo</span><span class="hidden sm:inline">🖼️ Exposiciones</span></span>
               </div>
-              <span data-stat="Exposiciones" class="text-xs sm:text-sm font-extrabold text-emerald-400 shrink-0">0</span>
+              <span data-stat="Exposiciones" class="text-[10px] sm:text-sm font-extrabold text-emerald-400 shrink-0">0</span>
             </div>
           </label>
-        </div>
-        <div class="flex items-center justify-end gap-2 text-[10px]">
-          <button type="button" onclick="toggleAllShowTypes(true)" class="text-indigo-400 hover:underline font-semibold">Marcar todos</button>
-          <span class="text-slate-600">|</span>
-          <button type="button" onclick="toggleAllShowTypes(false)" class="text-slate-400 hover:underline font-semibold">Desmarcar todos</button>
         </div>
       </div>
 
@@ -294,58 +298,60 @@
     <!-- PARTE 4: FILTROS (CIUDAD, ACTUALIZAR, ESPECTÁCULOS Y TAGS)            -->
     <!-- ===================================================================== -->
     <section id="part4Container" class="hidden space-y-6">
-      <!-- Contadores por tipo de espectáculo (compacto) -->
+      <!-- Contadores por tipo de espectáculo (compacto móvil) -->
       <div class="space-y-1">
-        <div class="grid grid-cols-5 gap-1 sm:gap-2">
-          <div class="rounded-lg bg-slate-900/90 border border-slate-800 px-1.5 py-1 sm:px-2.5 sm:py-1.5 flex items-center justify-between gap-1 min-w-0">
-            <span class="truncate text-[9px] sm:text-[11px] text-slate-400 font-semibold uppercase"><span class="sm:hidden">Total</span><span class="hidden sm:inline">Total</span></span>
-            <span data-stat="total" class="text-xs sm:text-sm font-extrabold text-white shrink-0">0</span>
+        <div class="flex items-center justify-between gap-2 text-[10px] sm:text-xs">
+          <div class="inline-flex items-center gap-1.5 rounded-md bg-slate-900/90 border border-slate-800 px-2 py-0.5">
+            <span class="text-slate-400 font-semibold uppercase">Total:</span>
+            <span data-stat="total" class="font-extrabold text-white">0</span>
           </div>
+          <div class="flex items-center gap-2 text-[10px]">
+            <button type="button" onclick="toggleAllShowTypes(true)" class="text-indigo-400 hover:underline font-semibold">Marcar todos</button>
+            <span class="text-slate-600">|</span>
+            <button type="button" onclick="toggleAllShowTypes(false)" class="text-slate-400 hover:underline font-semibold">Desmarcar todos</button>
+          </div>
+        </div>
+        <div class="grid grid-cols-4 gap-1 sm:gap-2">
           <label class="show-card-checkbox cursor-pointer select-none block min-w-0">
             <input type="checkbox" name="showTypes" value="Conciertos" onchange="onShowTypeCheckboxChange(this)" checked class="sr-only" />
-            <div class="rounded-lg bg-slate-900/90 border border-indigo-500/30 px-1.5 py-1 sm:px-2.5 sm:py-1.5 transition flex items-center justify-between gap-1 h-full hover:border-indigo-400/60 min-w-0">
+            <div class="rounded-lg bg-slate-900/90 border border-indigo-500/30 px-1 py-1 sm:px-2.5 sm:py-1.5 transition flex items-center justify-between gap-0.5 sm:gap-1 h-full hover:border-indigo-400/60 min-w-0">
               <div class="flex items-center gap-1 min-w-0">
-                <span class="check-indicator w-3 h-3 sm:w-3.5 sm:h-3.5 rounded border border-slate-600 bg-slate-950 flex items-center justify-center text-[8px] sm:text-[9px] font-bold text-transparent shrink-0 transition">✓</span>
-                <span class="truncate text-[9px] sm:text-[11px] text-indigo-300 font-semibold uppercase"><span class="sm:hidden">Mús</span><span class="hidden sm:inline">🎵 Conciertos</span></span>
+                <span class="check-indicator w-3 h-3 sm:w-3.5 sm:h-3.5 rounded border border-slate-600 bg-slate-950 flex items-center justify-center text-[7px] sm:text-[9px] font-bold text-transparent shrink-0 transition">✓</span>
+                <span class="truncate text-[8px] sm:text-[11px] text-indigo-300 font-semibold uppercase"><span class="sm:hidden">Conciert</span><span class="hidden sm:inline">🎵 Conciertos</span></span>
               </div>
-              <span data-stat="Conciertos" class="text-xs sm:text-sm font-extrabold text-indigo-400 shrink-0">0</span>
+              <span data-stat="Conciertos" class="text-[10px] sm:text-sm font-extrabold text-indigo-400 shrink-0">0</span>
             </div>
           </label>
           <label class="show-card-checkbox cursor-pointer select-none block min-w-0">
             <input type="checkbox" name="showTypes" value="Teatro" onchange="onShowTypeCheckboxChange(this)" checked class="sr-only" />
-            <div class="rounded-lg bg-slate-900/90 border border-rose-500/30 px-1.5 py-1 sm:px-2.5 sm:py-1.5 transition flex items-center justify-between gap-1 h-full hover:border-rose-400/60 min-w-0">
+            <div class="rounded-lg bg-slate-900/90 border border-rose-500/30 px-1 py-1 sm:px-2.5 sm:py-1.5 transition flex items-center justify-between gap-0.5 sm:gap-1 h-full hover:border-rose-400/60 min-w-0">
               <div class="flex items-center gap-1 min-w-0">
-                <span class="check-indicator w-3 h-3 sm:w-3.5 sm:h-3.5 rounded border border-slate-600 bg-slate-950 flex items-center justify-center text-[8px] sm:text-[9px] font-bold text-transparent shrink-0 transition">✓</span>
-                <span class="truncate text-[9px] sm:text-[11px] text-rose-300 font-semibold uppercase"><span class="sm:hidden">Tea</span><span class="hidden sm:inline">🎭 Teatro</span></span>
+                <span class="check-indicator w-3 h-3 sm:w-3.5 sm:h-3.5 rounded border border-slate-600 bg-slate-950 flex items-center justify-center text-[7px] sm:text-[9px] font-bold text-transparent shrink-0 transition">✓</span>
+                <span class="truncate text-[8px] sm:text-[11px] text-rose-300 font-semibold uppercase"><span class="sm:hidden">Teatro</span><span class="hidden sm:inline">🎭 Teatro</span></span>
               </div>
-              <span data-stat="Teatro" class="text-xs sm:text-sm font-extrabold text-rose-400 shrink-0">0</span>
+              <span data-stat="Teatro" class="text-[10px] sm:text-sm font-extrabold text-rose-400 shrink-0">0</span>
             </div>
           </label>
           <label class="show-card-checkbox cursor-pointer select-none block min-w-0">
             <input type="checkbox" name="showTypes" value="Cine" onchange="onShowTypeCheckboxChange(this)" checked class="sr-only" />
-            <div class="rounded-lg bg-slate-900/90 border border-amber-500/30 px-1.5 py-1 sm:px-2.5 sm:py-1.5 transition flex items-center justify-between gap-1 h-full hover:border-amber-400/60 min-w-0">
+            <div class="rounded-lg bg-slate-900/90 border border-amber-500/30 px-1 py-1 sm:px-2.5 sm:py-1.5 transition flex items-center justify-between gap-0.5 sm:gap-1 h-full hover:border-amber-400/60 min-w-0">
               <div class="flex items-center gap-1 min-w-0">
-                <span class="check-indicator w-3 h-3 sm:w-3.5 sm:h-3.5 rounded border border-slate-600 bg-slate-950 flex items-center justify-center text-[8px] sm:text-[9px] font-bold text-transparent shrink-0 transition">✓</span>
-                <span class="truncate text-[9px] sm:text-[11px] text-amber-300 font-semibold uppercase"><span class="sm:hidden">Cine</span><span class="hidden sm:inline">🎬 Cine</span></span>
+                <span class="check-indicator w-3 h-3 sm:w-3.5 sm:h-3.5 rounded border border-slate-600 bg-slate-950 flex items-center justify-center text-[7px] sm:text-[9px] font-bold text-transparent shrink-0 transition">✓</span>
+                <span class="truncate text-[8px] sm:text-[11px] text-amber-300 font-semibold uppercase"><span class="sm:hidden">Cine</span><span class="hidden sm:inline">🎬 Cine</span></span>
               </div>
-              <span data-stat="Cine" class="text-xs sm:text-sm font-extrabold text-amber-400 shrink-0">0</span>
+              <span data-stat="Cine" class="text-[10px] sm:text-sm font-extrabold text-amber-400 shrink-0">0</span>
             </div>
           </label>
           <label class="show-card-checkbox cursor-pointer select-none block min-w-0">
             <input type="checkbox" name="showTypes" value="Exposiciones" onchange="onShowTypeCheckboxChange(this)" checked class="sr-only" />
-            <div class="rounded-lg bg-slate-900/90 border border-emerald-500/30 px-1.5 py-1 sm:px-2.5 sm:py-1.5 transition flex items-center justify-between gap-1 h-full hover:border-emerald-400/60 min-w-0">
+            <div class="rounded-lg bg-slate-900/90 border border-emerald-500/30 px-1 py-1 sm:px-2.5 sm:py-1.5 transition flex items-center justify-between gap-0.5 sm:gap-1 h-full hover:border-emerald-400/60 min-w-0">
               <div class="flex items-center gap-1 min-w-0">
-                <span class="check-indicator w-3 h-3 sm:w-3.5 sm:h-3.5 rounded border border-slate-600 bg-slate-950 flex items-center justify-center text-[8px] sm:text-[9px] font-bold text-transparent shrink-0 transition">✓</span>
-                <span class="truncate text-[9px] sm:text-[11px] text-emerald-300 font-semibold uppercase"><span class="sm:hidden">Expo</span><span class="hidden sm:inline">🖼️ Exposiciones</span></span>
+                <span class="check-indicator w-3 h-3 sm:w-3.5 sm:h-3.5 rounded border border-slate-600 bg-slate-950 flex items-center justify-center text-[7px] sm:text-[9px] font-bold text-transparent shrink-0 transition">✓</span>
+                <span class="truncate text-[8px] sm:text-[11px] text-emerald-300 font-semibold uppercase"><span class="sm:hidden">Expo</span><span class="hidden sm:inline">🖼️ Exposiciones</span></span>
               </div>
-              <span data-stat="Exposiciones" class="text-xs sm:text-sm font-extrabold text-emerald-400 shrink-0">0</span>
+              <span data-stat="Exposiciones" class="text-[10px] sm:text-sm font-extrabold text-emerald-400 shrink-0">0</span>
             </div>
           </label>
-        </div>
-        <div class="flex items-center justify-end gap-2 text-[10px]">
-          <button type="button" onclick="toggleAllShowTypes(true)" class="text-indigo-400 hover:underline font-semibold">Marcar todos</button>
-          <span class="text-slate-600">|</span>
-          <button type="button" onclick="toggleAllShowTypes(false)" class="text-slate-400 hover:underline font-semibold">Desmarcar todos</button>
         </div>
       </div>
 
