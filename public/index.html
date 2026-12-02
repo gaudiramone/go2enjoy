@@ -93,22 +93,22 @@
     }
     @media (max-width: 640px) {
       .fc .fc-toolbar {
-        gap: 0.3rem;
-        margin-bottom: 0.6rem !important;
+        gap: 0.25rem;
+        margin-bottom: 0.5rem !important;
       }
       .fc .fc-toolbar-title {
-        font-size: 0.85rem !important;
+        font-size: 0.78rem !important;
       }
       .fc .fc-button {
-        padding: 0.16rem 0.38rem !important;
-        font-size: 0.66rem !important;
+        padding: 0.14rem 0.32rem !important;
+        font-size: 0.62rem !important;
       }
       .fc .fc-prev-button,
       .fc .fc-next-button {
-        padding: 0.14rem 0.32rem !important;
+        padding: 0.12rem 0.26rem !important;
       }
       .fc .fc-icon {
-        font-size: 0.85em !important;
+        font-size: 0.8em !important;
       }
     }
   </style>
@@ -1492,12 +1492,19 @@
         headerToolbar: {
           left: 'prev,next today',
           center: 'title',
-          right: 'dayGridMonth,dayGridWeek'
+          right: 'dayGridMonth,dayGridWeek,listDay'
         },
         buttonText: {
           today: 'Hoy',
           month: 'Mes',
-          week: 'Semana'
+          week: 'Semana',
+          listDay: 'Día'
+        },
+        datesSet: function() {
+          const titleEl = el.querySelector('.fc-toolbar-title');
+          if (titleEl) {
+            titleEl.textContent = titleEl.textContent.replace(/\s+de\s+/gi, ' ').trim();
+          }
         },
         eventClick: function(info) {
           info.jsEvent.preventDefault();
