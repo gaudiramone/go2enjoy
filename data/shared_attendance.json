@@ -287,6 +287,17 @@
           "avatarImage": ""
         }
       }
+    ],
+    "2026-12-04||21:00||Black Suits, Duro y Crudo||https://vivezaragoza.es/hoy/evento/black-suits-duro-y-crudo": [
+      {
+        "userId": "email:pilarcirezpueyo@gmail.com",
+        "chosenDate": "2026-12-04",
+        "updatedAt": "2026-12-02T20:37:04.554Z",
+        "profile": {
+          "avatar": "😎",
+          "avatarImage": ""
+        }
+      }
     ]
   }
 }
