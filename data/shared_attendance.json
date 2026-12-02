@@ -63,6 +63,15 @@
           "alias": "arturo.ordobas",
           "email": "arturo.ordobas@gmail.com"
         }
+      },
+      {
+        "userId": "anon_hia2922qmx5zzyfe",
+        "chosenDate": "2027-03-04",
+        "updatedAt": "2026-12-02T12:23:17.574Z",
+        "profile": {
+          "avatar": "😎",
+          "avatarImage": ""
+        }
       }
     ],
     "2026-11-26||20:00||JUeves de casino||": [
@@ -232,6 +241,15 @@
         "userId": "anon_zwq2cvqtmwwht9st",
         "chosenDate": "2026-12-04",
         "updatedAt": "2026-12-02T10:03:31.749Z",
+        "profile": {
+          "avatar": "😎",
+          "avatarImage": ""
+        }
+      },
+      {
+        "userId": "anon_hia2922qmx5zzyfe",
+        "chosenDate": "2026-12-04",
+        "updatedAt": "2026-12-02T12:23:17.557Z",
         "profile": {
           "avatar": "😎",
           "avatarImage": ""
