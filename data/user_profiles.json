@@ -267,6 +267,54 @@
             "web": false
           }
         }
+      },
+      {
+        "id": "cc-aHR0cHM6Ly9jb25jaWVy-2026-12-05",
+        "city": "Zaragoza",
+        "subType": "Conciertos",
+        "title": "Deltó! Tributo a Extremoduro",
+        "artistName": "Deltó! Tributo a Extremoduro",
+        "date": "2026-12-05",
+        "rangeStart": "",
+        "rangeEnd": "",
+        "time": "22:30",
+        "venue": "Sala Z",
+        "venueTag": "SALA Z",
+        "musicStyle": "Rock",
+        "styleTag": "ROCK",
+        "styleColor": "#ef4444",
+        "price": "Ver web",
+        "url": "https://conciertos.club/zaragoza/conciertos/125953-delto-tributo-a-extremoduro",
+        "isTicketUrl": false,
+        "actionLabel": "Ir a Más info",
+        "color": "#22c55e",
+        "shareConfig": {
+          "isPublic": true,
+          "alias": true,
+          "email": false,
+          "politicalPhrase": false,
+          "politicalScale": false,
+          "religion": false,
+          "religionPractice": false,
+          "appearance": false,
+          "sexuality": false,
+          "seekingPerson": false,
+          "seekingRelation": false,
+          "photos": [
+            false,
+            false,
+            false
+          ],
+          "socialLinks": {
+            "instagram": false,
+            "tiktok": false,
+            "x": false,
+            "facebook": false,
+            "youtube": false,
+            "linkedin": false,
+            "web": false
+          }
+        }
       }
     ],
     "selectedCity": "Zaragoza",
