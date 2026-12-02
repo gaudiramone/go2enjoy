@@ -100,7 +100,7 @@
   "concertVenues": [],
   "calendarEvents": [],
   "lastUpdateMeta": {
-    "updatedAt": "2026-12-02T07:48:28.490Z",
+    "updatedAt": "2026-12-02T08:33:18.373Z",
     "city": "Zaragoza",
     "referenceDate": "2026-12-02",
     "oneYearHorizon": "2027-12-02",
@@ -125,12 +125,12 @@
       "🎪 Escaneado Festival (https://inverfest.com/conciertos/) para Zaragoza: 0 eventos en esta ciudad",
       "🎪 Escaneado Festival (https://inverfest.com/zgz/) para Zaragoza: 0 eventos en esta ciudad",
       "🎪 Escaneado Festival (https://negufest.com/) para Zaragoza: 2 eventos en esta ciudad",
-      "🤖 IA Estilos Musicales: 198 conciertos catalogados (49 por IA, 246 sin especificar).",
+      "🤖 IA Estilos Musicales: 223 conciertos catalogados (87 por IA, 221 sin especificar).",
       "🎸 Salas con conciertos detectadas: [ROCK & BLUES: 53], [AUDITORIO ZGZ: 49], [SALA LÓPEZ: 30], [SALA OASIS: 29], [LOCO ZARAGOZA: 23], [LATA BOMBILLAS: 20], [CENTRO CÍVICO: 18], [PLAZA DEL PILAR: 12], [SALA CREEDENCE: 10], [IBERCAJA: 8], [PRÍNCIPE FELIPE: 8], [ACUARIO DE ZARAGOZ: 8], [GRAN HOTEL DE ZARA: 6], [SALA Z: 5], [OTROS ESCENARIOS: 4], [SALA UTOPÍA: 4], [CAIXAFORUM: 4], [LA AZUCARERA: 3], [BEMBÉ CLUB: 3], [EL TÚNEL: 3], [LA LEY SECA: 2], [MOLINER 7: 2], [EL CORAZÓN VERDE: 2], [PALACIO CONGRESOS: 2], [TEATRO ESQUINAS: 2], [ESPACIO LAS ARMAS: 1], [BIBLIOTECA PÚBLICA: 1], [AYUNTAMIENTO DE ZA: 1], [LIBRERÍA CÁLAMO: 1], [EDIFICIO GRUPO SAN: 1], [ETOPIA: 1], [LA PANTERA ROSSA: 1], [VER DESCRIPCIÓN: 1], [ZONA JOVEN MIGUEL: 1], [ROZE: 1], [REFUGIO CRÁPULA: 1], [ZONA JOVEN MOVERA: 1], [ZONA JOVEN MONTAÑA: 1], [PLAZA ESPAÑA: 1], [BASÍLICA DE SANTA: 1], [IGLESIA SAN PABLO: 1], [CENTRO SOCIOEDUCAT: 1], [GRAN CASA: 1], [VARIOS LUGARES: 1], [TODOS LOS DÍAS: 1], [HÏDE CLUB: 1]",
       "🎪 Festivales en Zaragoza: [NEGUFEST: 2]",
       "🎭 Teatros / Salas detectadas: [TEATRO ESQUINAS: 66], [TEATRO PRINCIPAL: 17], [TEATRO ARBOLÉ: 16], [T. DEL MERCADO: 9], [CENTRO CÍVICO: 8], [T. LA ESTACIÓN: 4], [PLAZA DEL PILAR: 3], [PARTE DE DUCK POND: 3], [TODOS LOS DÍAS: 2], [PARTE DE TEATRE DE: 2], [OTROS ESCENARIOS: 2], [ZONA JOVEN MIGUEL: 1], [MOLINER 7: 1], [BELUSHI: 1], [DOMINGOS 13 Y 27 D: 1], [PARTE DE EL HIJO D: 1], [PABELLÓN SOCIOCULT: 1], [PABELLÓN MULTIUSOS: 1], [CARPA DEL BARRIO S: 1], [MUSEO DEL TEATRO D: 1]",
       "🖼️ Salas de Exposiciones detectadas: [OTROS ESCENARIOS: 37], [IAACC P. SERRANO: 9], [TODOS LOS DÍAS: 8], [IBERCAJA: 4], [CENTRO HISTORIAS: 3], [MUSEO DEL FUEGO Y: 2], [CENTRO CÍVICO: 2], [SALA DE EXPOSICION: 2], [PARANINFO: 2], [PALACIO DE LA ALJA: 2], [MUSEO DEL FORO DE: 1], [LA LONJA: 1], [MOBILITY CITY (PAB: 1], [ZONA JOVEN MOVERA: 1], [CASA DE LA MUJER.: 1], [ALMA MATER: 1], [AMARILLO ESPACIO C: 1], [TEATRO ESQUINAS: 1], [SALA 4º ESPACIO DE: 1], [CENTRO JOAQUÍN RON: 1]",
-      "🎵 Estilos musicales detectados en la descripción: [SIN ESPECIFICAR: 207], [ROCK: 38], [CLÁSICA: 26], [FOLK / CANTAUTOR: 11], [ELECTRÓNICA: 9], [URBANO / RAP: 9], [POP: 8], [INDIE / ALT: 6], [JAZZ: 5], [SOUL / FUNK: 4], [LATINO / SKA: 3], [PUNK: 2], [FLAMENCO: 2], [METAL / HEAVY: 1]",
+      "🎵 Estilos musicales detectados en la descripción: [SIN ESPECIFICAR: 181], [ROCK: 44], [CLÁSICA: 26], [POP: 15], [ELECTRÓNICA: 12], [FOLK / CANTAUTOR: 11], [INDIE / ALT: 10], [URBANO / RAP: 9], [JAZZ: 6], [SOUL / FUNK: 4], [LATINO / SKA: 4], [PUNK: 4], [FLAMENCO: 3], [METAL / HEAVY: 2]",
       "🎯 Total eventos únicos añadidos al calendario (sin duplicados): 578"
     ]
   },
