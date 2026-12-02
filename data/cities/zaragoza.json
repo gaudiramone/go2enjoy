@@ -237,7 +237,7 @@
       "id": "vz-aHR0cHM6Ly92aXZlemFyYW-2026-12-02",
       "title": "Desconcierto: concierto con instrumentos cotidianos",
       "artistName": "Desconcierto: concierto con instrumentos cotidianos",
-      "musicStyle": "",
+      "musicStyle": "Rock",
       "date": "2026-12-02",
       "time": "18:00",
       "venue": "Centros Cívicos Zaragoza",
@@ -250,8 +250,8 @@
       "sourceName": "vivezaragoza.es",
       "price": "Ver web",
       "actionLabel": "Ir a Más info",
-      "styleTag": "SIN ESPECIFICAR",
-      "styleColor": "#64748b"
+      "styleTag": "ROCK",
+      "styleColor": "#ef4444"
     },
     {
       "id": "vz-aHR0cHM6Ly92aXZlemFyYW-2026-12-02",
@@ -1193,44 +1193,61 @@
       "styleColor": "#84cc16"
     },
     {
+      "id": "aev-aHR0cHM6Ly9hcmFnb25lbn-2026-12-02",
+      "title": "SOMARDAS COMEDY – OPEN MIC COMEDY",
+      "artistName": "SOMARDAS COMEDY – OPEN MIC COMEDY",
+      "musicStyle": "",
+      "date": "2026-12-02",
+      "time": "20:00",
+      "venue": "El Refugio del Crápula",
+      "venueTag": "REFUGIO CRÁPULA",
+      "venueColor": "#a855f7",
+      "url": "https://aragonenvivo.com/evento/somardas-comedy-open-mic-comedy/",
+      "section": "A",
+      "subType": "Teatro",
+      "hasOriginalSource": true,
+      "sourceName": "aragonenvivo.com",
+      "price": "Ver web"
+    },
+    {
       "id": "vz-aHR0cHM6Ly92aXZlemFyYW-2026-12-02",
       "title": "Mocedades y los Panchos: 60 Aniversario",
       "artistName": "Mocedades y los Panchos: 60 Aniversario",
-      "musicStyle": "Clásica",
+      "musicStyle": "",
       "date": "2026-12-02",
       "time": "21:00",
       "venue": "Auditorio de Zaragoza",
       "venueTag": "AUDITORIO ZGZ",
       "venueColor": "#6366f1",
-      "url": "https://entradas.ibercaja.es/compra/mocedades-y-los-panchos-60-aniversario/MCD60/",
+      "url": "https://vivezaragoza.es/hoy/evento/mocedades-y-los-panchos-60-aniversario",
       "section": "A",
       "subType": "Conciertos",
       "prioritySource": 2,
-      "sourceName": "entradas.ibercaja.es",
+      "sourceName": "vivezaragoza.es",
       "price": "40 €",
-      "actionLabel": "Comprar entradas",
-      "styleTag": "CLÁSICA",
-      "styleColor": "#6366f1"
+      "actionLabel": "Ir a Más info",
+      "styleTag": "SIN ESPECIFICAR",
+      "styleColor": "#64748b"
     },
     {
       "id": "vz-aHR0cHM6Ly92aXZlemFyYW-2026-12-02",
       "title": "Kosmetica (Australia)",
       "artistName": "Kosmetica (Australia)",
-      "musicStyle": "Electrónica",
+      "musicStyle": "Rock",
       "date": "2026-12-02",
       "time": "21:00",
       "venue": "Sala Creedence",
       "venueTag": "SALA CREEDENCE",
       "venueColor": "#ef4444",
-      "url": "https://vivezaragoza.es/hoy/evento/kosmetica-australia",
+      "url": "https://www.zaragoza.es/sede/servicio/cultura/evento/317530",
       "section": "A",
       "subType": "Conciertos",
       "prioritySource": 2,
-      "sourceName": "vivezaragoza.es",
+      "sourceName": "zaragoza.es",
       "price": "Ver web",
       "actionLabel": "Ir a Más info",
-      "styleTag": "ELECTRÓNICA",
-      "styleColor": "#06b6d4"
+      "styleTag": "ROCK",
+      "styleColor": "#ef4444"
     },
     {
       "id": "vz-aHR0cHM6Ly92aXZlemFyYW-2026-12-02",
@@ -1900,6 +1917,25 @@
       "styleColor": "#8b5cf6"
     },
     {
+      "id": "aev-aHR0cHM6Ly9hcmFnb25lbn-2026-12-04",
+      "title": "dj albertin",
+      "artistName": "dj albertin",
+      "musicStyle": "Electrónica",
+      "date": "2026-12-04",
+      "time": "23:59",
+      "venue": "Sala Corleone",
+      "venueTag": "SALA CORLEONE",
+      "venueColor": "#ef4444",
+      "url": "https://aragonenvivo.com/evento/dj-albertin/",
+      "section": "A",
+      "subType": "Conciertos",
+      "hasOriginalSource": true,
+      "sourceName": "aragonenvivo.com",
+      "price": "Ver web",
+      "styleTag": "ELECTRÓNICA",
+      "styleColor": "#06b6d4"
+    },
+    {
       "id": "vz-aHR0cHM6Ly92aXZlemFyYW-2026-12-05",
       "title": "La Magia de un Trotamundos",
       "artistName": "La Magia de un Trotamundos",
@@ -2398,7 +2434,7 @@
       "id": "salalopez-TEFNQVJBIENSVVoyMDI2-2026-12-06",
       "title": "LAMARA CRUZ",
       "artistName": "LAMARA CRUZ",
-      "musicStyle": "",
+      "musicStyle": "Latino / Mestizaje",
       "date": "2026-12-06",
       "time": "20:30",
       "venue": "Sala López",
@@ -2412,14 +2448,14 @@
       "prioritySource": 1,
       "sourceName": "site.fourvenues.com",
       "price": "ANTICIPADA: 15,00€ + GASTOS",
-      "styleTag": "SIN ESPECIFICAR",
-      "styleColor": "#64748b"
+      "styleTag": "LATINO / SKA",
+      "styleColor": "#14b8a6"
     },
     {
       "id": "loco-UkVCUk9URTIwMjYtMTIt-2026-12-06",
       "title": "REBROTE",
       "artistName": "REBROTE",
-      "musicStyle": "",
+      "musicStyle": "Rock",
       "date": "2026-12-06",
       "time": "21:00",
       "venue": "La Casa del Loco (Loco Zaragoza)",
@@ -2433,8 +2469,8 @@
       "prioritySource": 3,
       "sourceName": "entradas.com",
       "price": "Ver entradas",
-      "styleTag": "SIN ESPECIFICAR",
-      "styleColor": "#64748b"
+      "styleTag": "ROCK",
+      "styleColor": "#ef4444"
     },
     {
       "id": "cc-aHR0cHM6Ly9jb25jaWVy-2026-12-06",
@@ -3025,7 +3061,7 @@
       "id": "salalopez-RVZBIE1jQkVMMjAyNi0x-2026-12-11",
       "title": "EVA McBEL",
       "artistName": "EVA McBEL",
-      "musicStyle": "",
+      "musicStyle": "Pop",
       "date": "2026-12-11",
       "time": "20:00",
       "venue": "Sala López",
@@ -3039,8 +3075,8 @@
       "prioritySource": 1,
       "sourceName": "entradium.com",
       "price": "ANTICIPADA: 15,84 € + GASTOS",
-      "styleTag": "SIN ESPECIFICAR",
-      "styleColor": "#64748b"
+      "styleTag": "POP",
+      "styleColor": "#ec4899"
     },
     {
       "id": "loco-UEVEUsOBIChUcmlidXRv-2026-12-11",
@@ -3471,7 +3507,7 @@
       "id": "loco-U1IgSVNBU0kgKyBUSEUg-2026-12-12",
       "title": "SR ISASI + THE CUCUMBERS",
       "artistName": "SR ISASI + THE CUCUMBERS",
-      "musicStyle": "",
+      "musicStyle": "Rock",
       "date": "2026-12-12",
       "time": "21:00",
       "venue": "La Casa del Loco (Loco Zaragoza)",
@@ -3485,8 +3521,8 @@
       "prioritySource": 3,
       "sourceName": "localentradas.entradas.plus",
       "price": "Ver entradas",
-      "styleTag": "SIN ESPECIFICAR",
-      "styleColor": "#64748b"
+      "styleTag": "ROCK",
+      "styleColor": "#ef4444"
     },
     {
       "id": "cc-aHR0cHM6Ly9jb25jaWVy-2026-12-12",
@@ -5901,7 +5937,7 @@
       "id": "loco-QUxNQSBBTklNQUwgKEVu-2026-12-26",
       "title": "ALMA ANIMAL (Entrada libre)",
       "artistName": "ALMA ANIMAL (Entrada libre)",
-      "musicStyle": "",
+      "musicStyle": "Rock",
       "date": "2026-12-26",
       "time": "21:00",
       "venue": "La Casa del Loco (Loco Zaragoza)",
@@ -5915,8 +5951,8 @@
       "prioritySource": 3,
       "sourceName": "arenarock.es",
       "price": "Entrada libre",
-      "styleTag": "SIN ESPECIFICAR",
-      "styleColor": "#64748b"
+      "styleTag": "ROCK",
+      "styleColor": "#ef4444"
     },
     {
       "id": "cc-aHR0cHM6Ly9jb25jaWVy-2026-12-26",
@@ -8316,7 +8352,7 @@
       "id": "vz-aHR0cHM6Ly92aXZlemFyYW-2027-01-30",
       "title": "Elyella",
       "artistName": "Elyella",
-      "musicStyle": "",
+      "musicStyle": "Indie / Alternativo",
       "date": "2027-01-30",
       "time": "19:30",
       "venue": "Sala Oasis",
@@ -8329,8 +8365,8 @@
       "sourceName": "vivezaragoza.es",
       "price": "Ver web",
       "actionLabel": "Ir a Más info",
-      "styleTag": "SIN ESPECIFICAR",
-      "styleColor": "#64748b"
+      "styleTag": "INDIE / ALT",
+      "styleColor": "#10b981"
     },
     {
       "id": "vz-aHR0cHM6Ly92aXZlemFyYW-2027-01-30",
@@ -8487,7 +8523,7 @@
       "id": "vz-aHR0cHM6Ly92aXZlemFyYW-2027-02-05",
       "title": "Tu Otra Bonita",
       "artistName": "Tu Otra Bonita",
-      "musicStyle": "",
+      "musicStyle": "Indie / Alternativo",
       "date": "2027-02-05",
       "time": "19:30",
       "venue": "Sala Oasis",
@@ -8500,8 +8536,8 @@
       "sourceName": "vivezaragoza.es",
       "price": "Ver web",
       "actionLabel": "Ir a Más info",
-      "styleTag": "SIN ESPECIFICAR",
-      "styleColor": "#64748b"
+      "styleTag": "INDIE / ALT",
+      "styleColor": "#10b981"
     },
     {
       "id": "vz-aHR0cHM6Ly92aXZlemFyYW-2027-02-05",
@@ -8525,7 +8561,7 @@
       "id": "salalopez-TGEgQ29ycmVkZXJhMjAy-2027-02-05",
       "title": "La Corredera",
       "artistName": "La Corredera",
-      "musicStyle": "",
+      "musicStyle": "Flamenco",
       "date": "2027-02-05",
       "time": "19:30",
       "venue": "Sala López",
@@ -8539,8 +8575,8 @@
       "prioritySource": 1,
       "sourceName": "enterticket.es",
       "price": "ANTICIPADA: 18,00€ + GASTOS",
-      "styleTag": "SIN ESPECIFICAR",
-      "styleColor": "#64748b"
+      "styleTag": "FLAMENCO",
+      "styleColor": "#f97316"
     },
     {
       "id": "loco-IkFNRVJJQ0FOIFJPQ0sg-2027-02-05",
@@ -8665,7 +8701,7 @@
       "id": "loco-w4lYVEFTSVMyMDI3LTAy-2027-02-06",
       "title": "ÉXTASIS",
       "artistName": "ÉXTASIS",
-      "musicStyle": "",
+      "musicStyle": "Rock",
       "date": "2027-02-06",
       "time": "21:00",
       "venue": "La Casa del Loco (Loco Zaragoza)",
@@ -8679,8 +8715,8 @@
       "prioritySource": 3,
       "sourceName": "localentradas.entradas.plus",
       "price": "Ver entradas",
-      "styleTag": "SIN ESPECIFICAR",
-      "styleColor": "#64748b"
+      "styleTag": "ROCK",
+      "styleColor": "#ef4444"
     },
     {
       "id": "vz-aHR0cHM6Ly92aXZlemFyYW-2027-02-07",
@@ -8724,7 +8760,7 @@
       "id": "vz-aHR0cHM6Ly92aXZlemFyYW-2027-02-08",
       "title": "LA GUIRLANDE",
       "artistName": "LA GUIRLANDE",
-      "musicStyle": "",
+      "musicStyle": "Clásica",
       "date": "2027-02-08",
       "time": "19:30",
       "venue": "Auditorio de Zaragoza",
@@ -8737,14 +8773,14 @@
       "sourceName": "vivezaragoza.es",
       "price": "Ver web",
       "actionLabel": "Ir a Más info",
-      "styleTag": "SIN ESPECIFICAR",
-      "styleColor": "#64748b"
+      "styleTag": "CLÁSICA",
+      "styleColor": "#6366f1"
     },
     {
       "id": "vz-aHR0cHM6Ly92aXZlemFyYW-2027-02-09",
       "title": "Royal Concertgebouw Orchestra",
       "artistName": "Royal Concertgebouw Orchestra",
-      "musicStyle": "",
+      "musicStyle": "Clásica",
       "date": "2027-02-09",
       "time": "19:30",
       "venue": "Auditorio de Zaragoza",
@@ -8757,8 +8793,8 @@
       "sourceName": "vivezaragoza.es",
       "price": "Ver web",
       "actionLabel": "Ir a Más info",
-      "styleTag": "SIN ESPECIFICAR",
-      "styleColor": "#64748b"
+      "styleTag": "CLÁSICA",
+      "styleColor": "#6366f1"
     },
     {
       "id": "vz-aHR0cHM6Ly92aXZlemFyYW-2027-02-10",
@@ -8822,7 +8858,7 @@
       "id": "vz-aHR0cHM6Ly92aXZlemFyYW-2027-02-12",
       "title": "True Strays",
       "artistName": "True Strays",
-      "musicStyle": "",
+      "musicStyle": "Blues",
       "date": "2027-02-12",
       "time": "19:30",
       "venue": "Rock & Blues Café",
@@ -8835,8 +8871,8 @@
       "sourceName": "vivezaragoza.es",
       "price": "Gratis",
       "actionLabel": "Ir a Más info",
-      "styleTag": "SIN ESPECIFICAR",
-      "styleColor": "#64748b"
+      "styleTag": "BLUES",
+      "styleColor": "#3b82f6"
     },
     {
       "id": "vz-aHR0cHM6Ly92aXZlemFyYW-2027-02-12",
@@ -8900,7 +8936,7 @@
       "id": "vz-aHR0cHM6Ly92aXZlemFyYW-2027-02-13",
       "title": "Uncle Sal",
       "artistName": "Uncle Sal",
-      "musicStyle": "",
+      "musicStyle": "Electrónica",
       "date": "2027-02-13",
       "time": "19:30",
       "venue": "Rock & Blues Café",
@@ -8913,8 +8949,8 @@
       "sourceName": "vivezaragoza.es",
       "price": "Gratis",
       "actionLabel": "Ir a Más info",
-      "styleTag": "SIN ESPECIFICAR",
-      "styleColor": "#64748b"
+      "styleTag": "ELECTRÓNICA",
+      "styleColor": "#06b6d4"
     },
     {
       "id": "vz-aHR0cHM6Ly92aXZlemFyYW-2027-02-13",
@@ -8938,7 +8974,7 @@
       "id": "vz-aHR0cHM6Ly92aXZlemFyYW-2027-02-14",
       "title": "James Oliver Band",
       "artistName": "James Oliver Band",
-      "musicStyle": "",
+      "musicStyle": "Blues",
       "date": "2027-02-14",
       "time": "19:30",
       "venue": "Rock & Blues Café",
@@ -8951,8 +8987,8 @@
       "sourceName": "vivezaragoza.es",
       "price": "Gratis",
       "actionLabel": "Ir a Más info",
-      "styleTag": "SIN ESPECIFICAR",
-      "styleColor": "#64748b"
+      "styleTag": "BLUES",
+      "styleColor": "#3b82f6"
     },
     {
       "id": "vz-aHR0cHM6Ly92aXZlemFyYW-2027-02-14",
@@ -9035,7 +9071,7 @@
       "id": "salalopez-QkVHVVQgfCBJTlZFUkZF-2027-02-19",
       "title": "BEGUT | INVERFEST",
       "artistName": "BEGUT",
-      "musicStyle": "",
+      "musicStyle": "Pop",
       "date": "2027-02-19",
       "time": "19:00",
       "venue": "Sala López",
@@ -9049,8 +9085,8 @@
       "prioritySource": 1,
       "sourceName": "inverfest.com",
       "price": "ANTICIPADA: 20,00€ + GASTOS",
-      "styleTag": "SIN ESPECIFICAR",
-      "styleColor": "#64748b"
+      "styleTag": "POP",
+      "styleColor": "#ec4899"
     },
     {
       "id": "vz-aHR0cHM6Ly92aXZlemFyYW-2027-02-19",
@@ -9076,7 +9112,7 @@
       "id": "vz-aHR0cHM6Ly92aXZlemFyYW-2027-02-19",
       "title": "Corazones Electricos",
       "artistName": "Corazones Electricos",
-      "musicStyle": "",
+      "musicStyle": "Rock",
       "date": "2027-02-19",
       "time": "19:30",
       "venue": "Rock & Blues Café",
@@ -9089,14 +9125,14 @@
       "sourceName": "vivezaragoza.es",
       "price": "Gratis",
       "actionLabel": "Ir a Más info",
-      "styleTag": "SIN ESPECIFICAR",
-      "styleColor": "#64748b"
+      "styleTag": "ROCK",
+      "styleColor": "#ef4444"
     },
     {
       "id": "vz-aHR0cHM6Ly92aXZlemFyYW-2027-02-19",
       "title": "Carlos Sadness",
       "artistName": "Carlos Sadness",
-      "musicStyle": "",
+      "musicStyle": "Pop",
       "date": "2027-02-19",
       "time": "19:30",
       "venue": "Sala Oasis",
@@ -9109,8 +9145,8 @@
       "sourceName": "vivezaragoza.es",
       "price": "Ver web",
       "actionLabel": "Ir a Más info",
-      "styleTag": "SIN ESPECIFICAR",
-      "styleColor": "#64748b"
+      "styleTag": "POP",
+      "styleColor": "#ec4899"
     },
     {
       "id": "vz-aHR0cHM6Ly92aXZlemFyYW-2027-02-19",
@@ -9233,7 +9269,7 @@
       "id": "vz-aHR0cHM6Ly92aXZlemFyYW-2027-02-20",
       "title": "PIGNOISE",
       "artistName": "PIGNOISE",
-      "musicStyle": "",
+      "musicStyle": "Rock",
       "date": "2027-02-20",
       "time": "19:30",
       "venue": "Auditorio de Zaragoza",
@@ -9246,8 +9282,8 @@
       "sourceName": "vivezaragoza.es",
       "price": "Ver web",
       "actionLabel": "Ir a Más info",
-      "styleTag": "SIN ESPECIFICAR",
-      "styleColor": "#64748b"
+      "styleTag": "ROCK",
+      "styleColor": "#ef4444"
     },
     {
       "id": "vz-aHR0cHM6Ly92aXZlemFyYW-2027-02-20",
@@ -9388,7 +9424,7 @@
       "id": "vz-aHR0cHM6Ly92aXZlemFyYW-2027-02-25",
       "title": "Martin Bruhn",
       "artistName": "Martin Bruhn",
-      "musicStyle": "",
+      "musicStyle": "Latino / Mestizaje",
       "date": "2027-02-25",
       "time": "19:30",
       "venue": "Rock & Blues Café",
@@ -9401,14 +9437,14 @@
       "sourceName": "vivezaragoza.es",
       "price": "Gratis",
       "actionLabel": "Ir a Más info",
-      "styleTag": "SIN ESPECIFICAR",
-      "styleColor": "#64748b"
+      "styleTag": "LATINO / SKA",
+      "styleColor": "#14b8a6"
     },
     {
       "id": "vz-aHR0cHM6Ly92aXZlemFyYW-2027-02-25",
       "title": "Macaco",
       "artistName": "Macaco",
-      "musicStyle": "",
+      "musicStyle": "Pop",
       "date": "2027-02-25",
       "time": "19:30",
       "venue": "Sala Oasis",
@@ -9421,8 +9457,8 @@
       "sourceName": "vivezaragoza.es",
       "price": "Ver web",
       "actionLabel": "Ir a Más info",
-      "styleTag": "SIN ESPECIFICAR",
-      "styleColor": "#64748b"
+      "styleTag": "POP",
+      "styleColor": "#ec4899"
     },
     {
       "id": "vz-aHR0cHM6Ly92aXZlemFyYW-2027-02-25",
@@ -9465,7 +9501,7 @@
       "id": "vz-aHR0cHM6Ly92aXZlemFyYW-2027-02-26",
       "title": "CATHERINE RUSSELL",
       "artistName": "CATHERINE RUSSELL",
-      "musicStyle": "",
+      "musicStyle": "Jazz",
       "date": "2027-02-26",
       "time": "19:30",
       "venue": "Auditorio de Zaragoza",
@@ -9478,14 +9514,14 @@
       "sourceName": "vivezaragoza.es",
       "price": "Ver web",
       "actionLabel": "Ir a Más info",
-      "styleTag": "SIN ESPECIFICAR",
-      "styleColor": "#64748b"
+      "styleTag": "JAZZ",
+      "styleColor": "#f59e0b"
     },
     {
       "id": "vz-aHR0cHM6Ly92aXZlemFyYW-2027-02-26",
       "title": "Gara Durán",
       "artistName": "Gara Durán",
-      "musicStyle": "",
+      "musicStyle": "Pop",
       "date": "2027-02-26",
       "time": "19:30",
       "venue": "Sala López",
@@ -9498,14 +9534,14 @@
       "sourceName": "vivezaragoza.es",
       "price": "20€",
       "actionLabel": "Ir a Más info",
-      "styleTag": "SIN ESPECIFICAR",
-      "styleColor": "#64748b"
+      "styleTag": "POP",
+      "styleColor": "#ec4899"
     },
     {
       "id": "vz-aHR0cHM6Ly92aXZlemFyYW-2027-02-26",
       "title": "D.VALENTINO",
       "artistName": "D.VALENTINO",
-      "musicStyle": "",
+      "musicStyle": "Soul / Funk",
       "date": "2027-02-26",
       "time": "19:30",
       "venue": "Auditorio de Zaragoza",
@@ -9518,14 +9554,14 @@
       "sourceName": "vivezaragoza.es",
       "price": "Ver web",
       "actionLabel": "Ir a Más info",
-      "styleTag": "SIN ESPECIFICAR",
-      "styleColor": "#64748b"
+      "styleTag": "SOUL / FUNK",
+      "styleColor": "#eab308"
     },
     {
       "id": "vz-aHR0cHM6Ly92aXZlemFyYW-2027-02-26",
       "title": "Ginebras",
       "artistName": "Ginebras",
-      "musicStyle": "",
+      "musicStyle": "Indie / Alternativo",
       "date": "2027-02-26",
       "time": "19:30",
       "venue": "Sala Oasis",
@@ -9538,8 +9574,8 @@
       "sourceName": "vivezaragoza.es",
       "price": "Ver web",
       "actionLabel": "Ir a Más info",
-      "styleTag": "SIN ESPECIFICAR",
-      "styleColor": "#64748b"
+      "styleTag": "INDIE / ALT",
+      "styleColor": "#10b981"
     },
     {
       "id": "vz-aHR0cHM6Ly92aXZlemFyYW-2027-02-26",
@@ -9620,7 +9656,7 @@
       "id": "loco-QklIT1RaQTIwMjctMDIt-2027-02-26",
       "title": "BIHOTZA",
       "artistName": "BIHOTZA",
-      "musicStyle": "",
+      "musicStyle": "Rock",
       "date": "2027-02-26",
       "time": "21:00",
       "venue": "La Casa del Loco (Loco Zaragoza)",
@@ -9634,8 +9670,8 @@
       "prioritySource": 3,
       "sourceName": "woutick.com",
       "price": "Ver entradas",
-      "styleTag": "SIN ESPECIFICAR",
-      "styleColor": "#64748b"
+      "styleTag": "ROCK",
+      "styleColor": "#ef4444"
     },
     {
       "id": "salalopez-SUJFUiBST0NLIFpBUkFH-2027-02-27",
@@ -9682,7 +9718,7 @@
       "id": "vz-aHR0cHM6Ly92aXZlemFyYW-2027-02-27",
       "title": "Patronato",
       "artistName": "Patronato",
-      "musicStyle": "",
+      "musicStyle": "Pop",
       "date": "2027-02-27",
       "time": "19:30",
       "venue": "La Lata de Bombillas",
@@ -9695,14 +9731,14 @@
       "sourceName": "vivezaragoza.es",
       "price": "Ver web",
       "actionLabel": "Ir a Más info",
-      "styleTag": "SIN ESPECIFICAR",
-      "styleColor": "#64748b"
+      "styleTag": "POP",
+      "styleColor": "#ec4899"
     },
     {
       "id": "vz-aHR0cHM6Ly92aXZlemFyYW-2027-02-27",
       "title": "RODRIGO CUEVAS",
       "artistName": "RODRIGO CUEVAS",
-      "musicStyle": "",
+      "musicStyle": "Electrónica",
       "date": "2027-02-27",
       "time": "19:30",
       "venue": "Auditorio de Zaragoza",
@@ -9715,14 +9751,14 @@
       "sourceName": "vivezaragoza.es",
       "price": "Ver web",
       "actionLabel": "Ir a Más info",
-      "styleTag": "SIN ESPECIFICAR",
-      "styleColor": "#64748b"
+      "styleTag": "ELECTRÓNICA",
+      "styleColor": "#06b6d4"
     },
     {
       "id": "vz-aHR0cHM6Ly92aXZlemFyYW-2027-02-27",
       "title": "Metrika",
       "artistName": "Metrika",
-      "musicStyle": "",
+      "musicStyle": "Urbano / Rap",
       "date": "2027-02-27",
       "time": "19:30",
       "venue": "Sala Oasis",
@@ -9735,8 +9771,8 @@
       "sourceName": "vivezaragoza.es",
       "price": "Ver web",
       "actionLabel": "Ir a Más info",
-      "styleTag": "SIN ESPECIFICAR",
-      "styleColor": "#64748b"
+      "styleTag": "URBANO / RAP",
+      "styleColor": "#8b5cf6"
     },
     {
       "id": "vz-aHR0cHM6Ly92aXZlemFyYW-2027-02-27",
@@ -9856,7 +9892,7 @@
       "id": "vz-aHR0cHM6Ly92aXZlemFyYW-2027-03-06",
       "title": "Iñigo Quintero",
       "artistName": "Iñigo Quintero",
-      "musicStyle": "",
+      "musicStyle": "Pop",
       "date": "2027-03-06",
       "time": "19:30",
       "venue": "Sala López",
@@ -9869,14 +9905,14 @@
       "sourceName": "vivezaragoza.es",
       "price": "22€",
       "actionLabel": "Ir a Más info",
-      "styleTag": "SIN ESPECIFICAR",
-      "styleColor": "#64748b"
+      "styleTag": "POP",
+      "styleColor": "#ec4899"
     },
     {
       "id": "vz-aHR0cHM6Ly92aXZlemFyYW-2027-03-06",
       "title": "Jodie Cash",
       "artistName": "Jodie Cash",
-      "musicStyle": "",
+      "musicStyle": "Rock",
       "date": "2027-03-06",
       "time": "19:30",
       "venue": "Rock & Blues Café",
@@ -9889,8 +9925,8 @@
       "sourceName": "vivezaragoza.es",
       "price": "Gratis",
       "actionLabel": "Ir a Más info",
-      "styleTag": "SIN ESPECIFICAR",
-      "styleColor": "#64748b"
+      "styleTag": "ROCK",
+      "styleColor": "#ef4444"
     },
     {
       "id": "vz-aHR0cHM6Ly92aXZlemFyYW-2027-03-06",
@@ -9914,7 +9950,7 @@
       "id": "loco-REEgSUdVQUwyMDI3LTAz-2027-03-06",
       "title": "DA IGUAL",
       "artistName": "DA IGUAL",
-      "musicStyle": "",
+      "musicStyle": "Rock",
       "date": "2027-03-06",
       "time": "21:00",
       "venue": "La Casa del Loco (Loco Zaragoza)",
@@ -9928,8 +9964,8 @@
       "prioritySource": 3,
       "sourceName": "woutick.com",
       "price": "Ver entradas",
-      "styleTag": "SIN ESPECIFICAR",
-      "styleColor": "#64748b"
+      "styleTag": "ROCK",
+      "styleColor": "#ef4444"
     },
     {
       "id": "vz-aHR0cHM6Ly92aXZlemFyYW-2027-03-09",
@@ -9975,7 +10011,7 @@
       "id": "vz-aHR0cHM6Ly92aXZlemFyYW-2027-03-10",
       "title": "Johnny Mafia",
       "artistName": "Johnny Mafia",
-      "musicStyle": "",
+      "musicStyle": "Rock",
       "date": "2027-03-10",
       "time": "19:30",
       "venue": "Rock & Blues Café",
@@ -9988,8 +10024,8 @@
       "sourceName": "vivezaragoza.es",
       "price": "Gratis",
       "actionLabel": "Ir a Más info",
-      "styleTag": "SIN ESPECIFICAR",
-      "styleColor": "#64748b"
+      "styleTag": "ROCK",
+      "styleColor": "#ef4444"
     },
     {
       "id": "vz-aHR0cHM6Ly92aXZlemFyYW-2027-03-11",
@@ -10013,7 +10049,7 @@
       "id": "salalopez-TGFzIFBldHVuaWFzMjAy-2027-03-11",
       "title": "Las Petunias",
       "artistName": "Las Petunias",
-      "musicStyle": "",
+      "musicStyle": "Rock",
       "date": "2027-03-11",
       "time": "20:30",
       "venue": "Sala López",
@@ -10027,14 +10063,14 @@
       "prioritySource": 1,
       "sourceName": "feverup.com",
       "price": "ANTICIPADA: 16,00€ + GASTOS",
-      "styleTag": "SIN ESPECIFICAR",
-      "styleColor": "#64748b"
+      "styleTag": "ROCK",
+      "styleColor": "#ef4444"
     },
     {
       "id": "vz-aHR0cHM6Ly92aXZlemFyYW-2027-03-12",
       "title": "J Teixi Band",
       "artistName": "J Teixi Band",
-      "musicStyle": "",
+      "musicStyle": "Pop",
       "date": "2027-03-12",
       "time": "19:30",
       "venue": "Rock & Blues Café",
@@ -10047,8 +10083,8 @@
       "sourceName": "vivezaragoza.es",
       "price": "Gratis",
       "actionLabel": "Ir a Más info",
-      "styleTag": "SIN ESPECIFICAR",
-      "styleColor": "#64748b"
+      "styleTag": "POP",
+      "styleColor": "#ec4899"
     },
     {
       "id": "vz-aHR0cHM6Ly92aXZlemFyYW-2027-03-12",
@@ -10093,7 +10129,7 @@
       "id": "vz-aHR0cHM6Ly92aXZlemFyYW-2027-03-13",
       "title": "Greasy Belly",
       "artistName": "Greasy Belly",
-      "musicStyle": "",
+      "musicStyle": "Rock",
       "date": "2027-03-13",
       "time": "19:30",
       "venue": "Rock & Blues Café",
@@ -10106,14 +10142,14 @@
       "sourceName": "vivezaragoza.es",
       "price": "Gratis",
       "actionLabel": "Ir a Más info",
-      "styleTag": "SIN ESPECIFICAR",
-      "styleColor": "#64748b"
+      "styleTag": "ROCK",
+      "styleColor": "#ef4444"
     },
     {
       "id": "vz-aHR0cHM6Ly92aXZlemFyYW-2027-03-13",
       "title": "Sons of Aguirre & Scila",
       "artistName": "Sons of Aguirre & Scila",
-      "musicStyle": "",
+      "musicStyle": "Metal / Heavy",
       "date": "2027-03-13",
       "time": "19:30",
       "venue": "Sala Oasis",
@@ -10126,14 +10162,14 @@
       "sourceName": "vivezaragoza.es",
       "price": "Ver web",
       "actionLabel": "Ir a Más info",
-      "styleTag": "SIN ESPECIFICAR",
-      "styleColor": "#64748b"
+      "styleTag": "METAL / HEAVY",
+      "styleColor": "#7c3aed"
     },
     {
       "id": "salalopez-SXRhY2EgQmFuZDIwMjct-2027-03-13",
       "title": "Itaca Band",
       "artistName": "Itaca Band",
-      "musicStyle": "",
+      "musicStyle": "Indie / Alternativo",
       "date": "2027-03-13",
       "time": "20:00",
       "venue": "Sala López",
@@ -10147,8 +10183,8 @@
       "prioritySource": 1,
       "sourceName": "itacaband.com",
       "price": "ANTICIPADA: 19,80€ + GASTOS",
-      "styleTag": "SIN ESPECIFICAR",
-      "styleColor": "#64748b"
+      "styleTag": "INDIE / ALT",
+      "styleColor": "#10b981"
     },
     {
       "id": "loco-Qk9NQkFJMjAyNy0wMy0x-2027-03-13",
@@ -10175,7 +10211,7 @@
       "id": "vz-aHR0cHM6Ly92aXZlemFyYW-2027-03-14",
       "title": "Paula Koops",
       "artistName": "Paula Koops",
-      "musicStyle": "",
+      "musicStyle": "Pop",
       "date": "2027-03-14",
       "time": "19:30",
       "venue": "Sala Oasis",
@@ -10188,8 +10224,8 @@
       "sourceName": "vivezaragoza.es",
       "price": "Ver web",
       "actionLabel": "Ir a Más info",
-      "styleTag": "SIN ESPECIFICAR",
-      "styleColor": "#64748b"
+      "styleTag": "POP",
+      "styleColor": "#ec4899"
     },
     {
       "id": "vz-aHR0cHM6Ly92aXZlemFyYW-2027-03-17",
@@ -10215,7 +10251,7 @@
       "id": "vz-aHR0cHM6Ly92aXZlemFyYW-2027-03-19",
       "title": "Connie And The Rockets",
       "artistName": "Connie And The Rockets",
-      "musicStyle": "",
+      "musicStyle": "Rock",
       "date": "2027-03-19",
       "time": "19:30",
       "venue": "Rock & Blues Café",
@@ -10228,14 +10264,14 @@
       "sourceName": "vivezaragoza.es",
       "price": "Gratis",
       "actionLabel": "Ir a Más info",
-      "styleTag": "SIN ESPECIFICAR",
-      "styleColor": "#64748b"
+      "styleTag": "ROCK",
+      "styleColor": "#ef4444"
     },
     {
       "id": "vz-aHR0cHM6Ly92aXZlemFyYW-2027-03-20",
       "title": "Sarria",
       "artistName": "Sarria",
-      "musicStyle": "",
+      "musicStyle": "Rock",
       "date": "2027-03-20",
       "time": "19:30",
       "venue": "Rock & Blues Café",
@@ -10248,14 +10284,14 @@
       "sourceName": "vivezaragoza.es",
       "price": "Ver web",
       "actionLabel": "Ir a Más info",
-      "styleTag": "SIN ESPECIFICAR",
-      "styleColor": "#64748b"
+      "styleTag": "ROCK",
+      "styleColor": "#ef4444"
     },
     {
       "id": "salalopez-UkFUQSAtIEdJUkEgVklC-2027-03-20",
       "title": "RATA - GIRA VIBRA MAHOU",
       "artistName": "RATA - GIRA VIBRA MAHOU",
-      "musicStyle": "",
+      "musicStyle": "Rock",
       "date": "2027-03-20",
       "time": "20:30",
       "venue": "Sala López",
@@ -10269,8 +10305,8 @@
       "prioritySource": 1,
       "sourceName": "tixxlab.com",
       "price": "ANTICIPADA: € + GASTOS",
-      "styleTag": "SIN ESPECIFICAR",
-      "styleColor": "#64748b"
+      "styleTag": "ROCK",
+      "styleColor": "#ef4444"
     },
     {
       "id": "vz-aHR0cHM6Ly92aXZlemFyYW-2027-03-28",
@@ -10294,7 +10330,7 @@
       "id": "vz-aHR0cHM6Ly92aXZlemFyYW-2027-04-01",
       "title": "Barry B",
       "artistName": "Barry B",
-      "musicStyle": "",
+      "musicStyle": "Pop",
       "date": "2027-04-01",
       "time": "19:30",
       "venue": "Sala Oasis",
@@ -10307,14 +10343,14 @@
       "sourceName": "vivezaragoza.es",
       "price": "Ver web",
       "actionLabel": "Ir a Más info",
-      "styleTag": "SIN ESPECIFICAR",
-      "styleColor": "#64748b"
+      "styleTag": "POP",
+      "styleColor": "#ec4899"
     },
     {
       "id": "vz-aHR0cHM6Ly92aXZlemFyYW-2027-04-03",
       "title": "Jessie Lee & The Alchemist",
       "artistName": "Jessie Lee & The Alchemist",
-      "musicStyle": "",
+      "musicStyle": "Blues",
       "date": "2027-04-03",
       "time": "19:30",
       "venue": "Rock & Blues Café",
@@ -10327,8 +10363,8 @@
       "sourceName": "vivezaragoza.es",
       "price": "Gratis",
       "actionLabel": "Ir a Más info",
-      "styleTag": "SIN ESPECIFICAR",
-      "styleColor": "#64748b"
+      "styleTag": "BLUES",
+      "styleColor": "#3b82f6"
     },
     {
       "id": "vz-aHR0cHM6Ly92aXZlemFyYW-2027-04-04",
@@ -10352,7 +10388,7 @@
       "id": "vz-aHR0cHM6Ly92aXZlemFyYW-2027-04-06",
       "title": "Netherlands Philharmonic Orchestra",
       "artistName": "Netherlands Philharmonic Orchestra",
-      "musicStyle": "",
+      "musicStyle": "Clásica",
       "date": "2027-04-06",
       "time": "19:30",
       "venue": "Auditorio de Zaragoza",
@@ -10365,14 +10401,14 @@
       "sourceName": "vivezaragoza.es",
       "price": "Ver web",
       "actionLabel": "Ir a Más info",
-      "styleTag": "SIN ESPECIFICAR",
-      "styleColor": "#64748b"
+      "styleTag": "CLÁSICA",
+      "styleColor": "#6366f1"
     },
     {
       "id": "vz-aHR0cHM6Ly92aXZlemFyYW-2027-04-07",
       "title": "ARNAU TOMÁS",
       "artistName": "ARNAU TOMÁS",
-      "musicStyle": "",
+      "musicStyle": "Clásica",
       "date": "2027-04-07",
       "time": "19:30",
       "venue": "Auditorio de Zaragoza",
@@ -10385,14 +10421,14 @@
       "sourceName": "vivezaragoza.es",
       "price": "Ver web",
       "actionLabel": "Ir a Más info",
-      "styleTag": "SIN ESPECIFICAR",
-      "styleColor": "#64748b"
+      "styleTag": "CLÁSICA",
+      "styleColor": "#6366f1"
     },
     {
       "id": "vz-aHR0cHM6Ly92aXZlemFyYW-2027-04-09",
       "title": "Kenneth Brian Band",
       "artistName": "Kenneth Brian Band",
-      "musicStyle": "",
+      "musicStyle": "Rock",
       "date": "2027-04-09",
       "time": "19:30",
       "venue": "Rock & Blues Café",
@@ -10405,8 +10441,8 @@
       "sourceName": "vivezaragoza.es",
       "price": "Gratis",
       "actionLabel": "Ir a Más info",
-      "styleTag": "SIN ESPECIFICAR",
-      "styleColor": "#64748b"
+      "styleTag": "ROCK",
+      "styleColor": "#ef4444"
     },
     {
       "id": "loco-TUVSQ0VERVMgQ0HDkUFT-2027-04-09",
@@ -10433,7 +10469,7 @@
       "id": "vz-aHR0cHM6Ly92aXZlemFyYW-2027-04-10",
       "title": "DIRE STRAITS: HOMENAJE POR ALCHEMY PROJECT",
       "artistName": "DIRE STRAITS: HOMENAJE POR ALCHEMY PROJECT",
-      "musicStyle": "",
+      "musicStyle": "Rock",
       "date": "2027-04-10",
       "time": "19:30",
       "venue": "Auditorio de Zaragoza",
@@ -10446,8 +10482,8 @@
       "sourceName": "vivezaragoza.es",
       "price": "Ver web",
       "actionLabel": "Ir a Más info",
-      "styleTag": "SIN ESPECIFICAR",
-      "styleColor": "#64748b"
+      "styleTag": "ROCK",
+      "styleColor": "#ef4444"
     },
     {
       "id": "vz-aHR0cHM6Ly92aXZlemFyYW-2027-04-11",
@@ -10514,7 +10550,7 @@
       "id": "vz-aHR0cHM6Ly92aXZlemFyYW-2027-04-17",
       "title": "Ashley Sherlock",
       "artistName": "Ashley Sherlock",
-      "musicStyle": "",
+      "musicStyle": "Blues",
       "date": "2027-04-17",
       "time": "19:30",
       "venue": "Rock & Blues Café",
@@ -10527,8 +10563,8 @@
       "sourceName": "vivezaragoza.es",
       "price": "Gratis",
       "actionLabel": "Ir a Más info",
-      "styleTag": "SIN ESPECIFICAR",
-      "styleColor": "#64748b"
+      "styleTag": "BLUES",
+      "styleColor": "#3b82f6"
     },
     {
       "id": "vz-aHR0cHM6Ly92aXZlemFyYW-2027-04-19",
@@ -10574,7 +10610,7 @@
       "id": "vz-aHR0cHM6Ly92aXZlemFyYW-2027-04-21",
       "title": "Berner Symphonieorchester",
       "artistName": "Berner Symphonieorchester",
-      "musicStyle": "",
+      "musicStyle": "Clásica",
       "date": "2027-04-21",
       "time": "19:30",
       "venue": "Auditorio de Zaragoza",
@@ -10587,14 +10623,14 @@
       "sourceName": "vivezaragoza.es",
       "price": "Ver web",
       "actionLabel": "Ir a Más info",
-      "styleTag": "SIN ESPECIFICAR",
-      "styleColor": "#64748b"
+      "styleTag": "CLÁSICA",
+      "styleColor": "#6366f1"
     },
     {
       "id": "vz-aHR0cHM6Ly92aXZlemFyYW-2027-04-22",
       "title": "Marwán",
       "artistName": "Marwán",
-      "musicStyle": "",
+      "musicStyle": "Pop",
       "date": "2027-04-22",
       "time": "19:30",
       "venue": "Sala Oasis",
@@ -10607,8 +10643,8 @@
       "sourceName": "vivezaragoza.es",
       "price": "Ver web",
       "actionLabel": "Ir a Más info",
-      "styleTag": "SIN ESPECIFICAR",
-      "styleColor": "#64748b"
+      "styleTag": "POP",
+      "styleColor": "#ec4899"
     },
     {
       "id": "loco-TkVSVkUgQUdFTlQyMDI3-2027-04-30",
@@ -10696,7 +10732,7 @@
       "id": "vz-aHR0cHM6Ly92aXZlemFyYW-2027-05-14",
       "title": "Índigo",
       "artistName": "Índigo",
-      "musicStyle": "",
+      "musicStyle": "Indie / Alternativo",
       "date": "2027-05-14",
       "time": "19:30",
       "venue": "Rock & Blues Café",
@@ -10709,8 +10745,8 @@
       "sourceName": "vivezaragoza.es",
       "price": "Ver web",
       "actionLabel": "Ir a Más info",
-      "styleTag": "SIN ESPECIFICAR",
-      "styleColor": "#64748b"
+      "styleTag": "INDIE / ALT",
+      "styleColor": "#10b981"
     },
     {
       "id": "vz-aHR0cHM6Ly92aXZlemFyYW-2027-05-17",
@@ -10736,7 +10772,7 @@
       "id": "vz-aHR0cHM6Ly92aXZlemFyYW-2027-05-21",
       "title": "Los Punsetes",
       "artistName": "Los Punsetes",
-      "musicStyle": "",
+      "musicStyle": "Indie / Alternativo",
       "date": "2027-05-21",
       "time": "19:30",
       "venue": "Sala Oasis",
@@ -10749,14 +10785,14 @@
       "sourceName": "vivezaragoza.es",
       "price": "Ver web",
       "actionLabel": "Ir a Más info",
-      "styleTag": "SIN ESPECIFICAR",
-      "styleColor": "#64748b"
+      "styleTag": "INDIE / ALT",
+      "styleColor": "#10b981"
     },
     {
       "id": "salalopez-Q2VjaWxpbyBHMjAyNy0w-2027-05-22",
       "title": "Cecilio G",
       "artistName": "Cecilio G",
-      "musicStyle": "",
+      "musicStyle": "Urbano / Rap",
       "date": "2027-05-22",
       "time": "20:00",
       "venue": "Sala López",
@@ -10770,14 +10806,14 @@
       "prioritySource": 1,
       "sourceName": "dice.fm",
       "price": "ANTICIPADA: 20,00€ + GASTOS",
-      "styleTag": "SIN ESPECIFICAR",
-      "styleColor": "#64748b"
+      "styleTag": "URBANO / RAP",
+      "styleColor": "#8b5cf6"
     },
     {
       "id": "vz-aHR0cHM6Ly92aXZlemFyYW-2027-05-23",
       "title": "MusicAeterna",
       "artistName": "MusicAeterna",
-      "musicStyle": "",
+      "musicStyle": "Clásica",
       "date": "2027-05-23",
       "time": "19:30",
       "venue": "Auditorio de Zaragoza",
@@ -10790,14 +10826,14 @@
       "sourceName": "vivezaragoza.es",
       "price": "Ver web",
       "actionLabel": "Ir a Más info",
-      "styleTag": "SIN ESPECIFICAR",
-      "styleColor": "#64748b"
+      "styleTag": "CLÁSICA",
+      "styleColor": "#6366f1"
     },
     {
       "id": "vz-aHR0cHM6Ly92aXZlemFyYW-2027-05-27",
       "title": "The Muggs",
       "artistName": "The Muggs",
-      "musicStyle": "",
+      "musicStyle": "Rock",
       "date": "2027-05-27",
       "time": "19:30",
       "venue": "Rock & Blues Café",
@@ -10810,8 +10846,8 @@
       "sourceName": "vivezaragoza.es",
       "price": "Gratis",
       "actionLabel": "Ir a Más info",
-      "styleTag": "SIN ESPECIFICAR",
-      "styleColor": "#64748b"
+      "styleTag": "ROCK",
+      "styleColor": "#ef4444"
     },
     {
       "id": "vz-aHR0cHM6Ly92aXZlemFyYW-2027-05-29",
@@ -11391,6 +11427,12 @@
       "count": 1
     },
     {
+      "tag": "SALA CORLEONE",
+      "name": "Sala Corleone",
+      "color": "#ef4444",
+      "count": 1
+    },
+    {
       "tag": "ZONA JOVEN MIGUEL",
       "name": "Zona Joven Miguel Servet (IES)",
       "color": "#6366f1",
@@ -11543,6 +11585,12 @@
       "name": "Otros Escenarios (Zaragoza)",
       "color": "#64748b",
       "count": 2
+    },
+    {
+      "tag": "REFUGIO CRÁPULA",
+      "name": "El Refugio del Crápula",
+      "color": "#a855f7",
+      "count": 1
     },
     {
       "tag": "ZONA JOVEN MIGUEL",
@@ -11726,31 +11774,37 @@
       "tag": "SIN ESPECIFICAR",
       "name": "Otros / Sin especificar",
       "color": "#64748b",
-      "count": 181
+      "count": 126
     },
     {
       "tag": "ROCK",
       "name": "Rock",
       "color": "#ef4444",
-      "count": 44
+      "count": 64
     },
     {
       "tag": "CLÁSICA",
       "name": "Clásica",
       "color": "#6366f1",
-      "count": 26
+      "count": 31
     },
     {
       "tag": "POP",
       "name": "Pop",
       "color": "#ec4899",
-      "count": 15
+      "count": 26
+    },
+    {
+      "tag": "INDIE / ALT",
+      "name": "Indie / Alternativo",
+      "color": "#10b981",
+      "count": 16
     },
     {
       "tag": "ELECTRÓNICA",
       "name": "Electrónica",
       "color": "#06b6d4",
-      "count": 12
+      "count": 14
     },
     {
       "tag": "FOLK / CANTAUTOR",
@@ -11759,34 +11813,28 @@
       "count": 11
     },
     {
-      "tag": "INDIE / ALT",
-      "name": "Indie / Alternativo",
-      "color": "#10b981",
-      "count": 10
-    },
-    {
       "tag": "URBANO / RAP",
       "name": "Urbano / Rap",
       "color": "#8b5cf6",
-      "count": 9
+      "count": 11
     },
     {
       "tag": "JAZZ",
       "name": "Jazz",
       "color": "#f59e0b",
+      "count": 7
+    },
+    {
+      "tag": "LATINO / SKA",
+      "name": "Latino / Mestizaje",
+      "color": "#14b8a6",
       "count": 6
     },
     {
       "tag": "SOUL / FUNK",
       "name": "Soul / Funk",
       "color": "#eab308",
-      "count": 4
-    },
-    {
-      "tag": "LATINO / SKA",
-      "name": "Latino / Mestizaje",
-      "color": "#14b8a6",
-      "count": 4
+      "count": 5
     },
     {
       "tag": "PUNK",
@@ -11798,22 +11846,28 @@
       "tag": "FLAMENCO",
       "name": "Flamenco",
       "color": "#f97316",
-      "count": 3
+      "count": 4
+    },
+    {
+      "tag": "BLUES",
+      "name": "Blues",
+      "color": "#3b82f6",
+      "count": 4
     },
     {
       "tag": "METAL / HEAVY",
       "name": "Metal / Heavy",
       "color": "#7c3aed",
-      "count": 2
+      "count": 3
     }
   ],
   "meta": {
-    "updatedAt": "2026-12-02T08:33:18.373Z",
+    "updatedAt": "2026-12-02T10:04:26.136Z",
     "city": "Zaragoza",
     "referenceDate": "2026-12-02",
     "oneYearHorizon": "2027-12-02",
     "totalScanned": 953,
-    "totalMatched": 578,
+    "totalMatched": 580,
     "logs": [
       "👤 Usuario Google activo (Agenda e IA): arturo.ordobas@gmail.com",
       "🚀 Iniciando búsqueda de Espectáculos (A) para Zaragoza",
@@ -11833,13 +11887,13 @@
       "🎪 Escaneado Festival (https://inverfest.com/conciertos/) para Zaragoza: 0 eventos en esta ciudad",
       "🎪 Escaneado Festival (https://inverfest.com/zgz/) para Zaragoza: 0 eventos en esta ciudad",
       "🎪 Escaneado Festival (https://negufest.com/) para Zaragoza: 2 eventos en esta ciudad",
-      "🤖 IA Estilos Musicales: 223 conciertos catalogados (87 por IA, 221 sin especificar).",
-      "🎸 Salas con conciertos detectadas: [ROCK & BLUES: 53], [AUDITORIO ZGZ: 49], [SALA LÓPEZ: 30], [SALA OASIS: 29], [LOCO ZARAGOZA: 23], [LATA BOMBILLAS: 20], [CENTRO CÍVICO: 18], [PLAZA DEL PILAR: 12], [SALA CREEDENCE: 10], [IBERCAJA: 8], [PRÍNCIPE FELIPE: 8], [ACUARIO DE ZARAGOZ: 8], [GRAN HOTEL DE ZARA: 6], [SALA Z: 5], [OTROS ESCENARIOS: 4], [SALA UTOPÍA: 4], [CAIXAFORUM: 4], [LA AZUCARERA: 3], [BEMBÉ CLUB: 3], [EL TÚNEL: 3], [LA LEY SECA: 2], [MOLINER 7: 2], [EL CORAZÓN VERDE: 2], [PALACIO CONGRESOS: 2], [TEATRO ESQUINAS: 2], [ESPACIO LAS ARMAS: 1], [BIBLIOTECA PÚBLICA: 1], [AYUNTAMIENTO DE ZA: 1], [LIBRERÍA CÁLAMO: 1], [EDIFICIO GRUPO SAN: 1], [ETOPIA: 1], [LA PANTERA ROSSA: 1], [VER DESCRIPCIÓN: 1], [ZONA JOVEN MIGUEL: 1], [ROZE: 1], [REFUGIO CRÁPULA: 1], [ZONA JOVEN MOVERA: 1], [ZONA JOVEN MONTAÑA: 1], [PLAZA ESPAÑA: 1], [BASÍLICA DE SANTA: 1], [IGLESIA SAN PABLO: 1], [CENTRO SOCIOEDUCAT: 1], [GRAN CASA: 1], [VARIOS LUGARES: 1], [TODOS LOS DÍAS: 1], [HÏDE CLUB: 1]",
+      "🤖 IA Estilos Musicales: 288 conciertos catalogados (151 por IA, 158 sin especificar).",
+      "🎸 Salas con conciertos detectadas: [ROCK & BLUES: 53], [AUDITORIO ZGZ: 49], [SALA LÓPEZ: 30], [SALA OASIS: 29], [LOCO ZARAGOZA: 23], [LATA BOMBILLAS: 20], [CENTRO CÍVICO: 18], [PLAZA DEL PILAR: 12], [SALA CREEDENCE: 10], [IBERCAJA: 8], [PRÍNCIPE FELIPE: 8], [ACUARIO DE ZARAGOZ: 8], [GRAN HOTEL DE ZARA: 6], [SALA Z: 5], [OTROS ESCENARIOS: 4], [SALA UTOPÍA: 4], [CAIXAFORUM: 4], [LA AZUCARERA: 3], [BEMBÉ CLUB: 3], [EL TÚNEL: 3], [LA LEY SECA: 2], [MOLINER 7: 2], [EL CORAZÓN VERDE: 2], [PALACIO CONGRESOS: 2], [TEATRO ESQUINAS: 2], [ESPACIO LAS ARMAS: 1], [BIBLIOTECA PÚBLICA: 1], [AYUNTAMIENTO DE ZA: 1], [LIBRERÍA CÁLAMO: 1], [EDIFICIO GRUPO SAN: 1], [ETOPIA: 1], [LA PANTERA ROSSA: 1], [VER DESCRIPCIÓN: 1], [SALA CORLEONE: 1], [ZONA JOVEN MIGUEL: 1], [ROZE: 1], [REFUGIO CRÁPULA: 1], [ZONA JOVEN MOVERA: 1], [ZONA JOVEN MONTAÑA: 1], [PLAZA ESPAÑA: 1], [BASÍLICA DE SANTA: 1], [IGLESIA SAN PABLO: 1], [CENTRO SOCIOEDUCAT: 1], [GRAN CASA: 1], [VARIOS LUGARES: 1], [TODOS LOS DÍAS: 1], [HÏDE CLUB: 1]",
       "🎪 Festivales en Zaragoza: [NEGUFEST: 2]",
-      "🎭 Teatros / Salas detectadas: [TEATRO ESQUINAS: 66], [TEATRO PRINCIPAL: 17], [TEATRO ARBOLÉ: 16], [T. DEL MERCADO: 9], [CENTRO CÍVICO: 8], [T. LA ESTACIÓN: 4], [PLAZA DEL PILAR: 3], [PARTE DE DUCK POND: 3], [TODOS LOS DÍAS: 2], [PARTE DE TEATRE DE: 2], [OTROS ESCENARIOS: 2], [ZONA JOVEN MIGUEL: 1], [MOLINER 7: 1], [BELUSHI: 1], [DOMINGOS 13 Y 27 D: 1], [PARTE DE EL HIJO D: 1], [PABELLÓN SOCIOCULT: 1], [PABELLÓN MULTIUSOS: 1], [CARPA DEL BARRIO S: 1], [MUSEO DEL TEATRO D: 1]",
+      "🎭 Teatros / Salas detectadas: [TEATRO ESQUINAS: 66], [TEATRO PRINCIPAL: 17], [TEATRO ARBOLÉ: 16], [T. DEL MERCADO: 9], [CENTRO CÍVICO: 8], [T. LA ESTACIÓN: 4], [PLAZA DEL PILAR: 3], [PARTE DE DUCK POND: 3], [TODOS LOS DÍAS: 2], [PARTE DE TEATRE DE: 2], [OTROS ESCENARIOS: 2], [REFUGIO CRÁPULA: 1], [ZONA JOVEN MIGUEL: 1], [MOLINER 7: 1], [BELUSHI: 1], [DOMINGOS 13 Y 27 D: 1], [PARTE DE EL HIJO D: 1], [PABELLÓN SOCIOCULT: 1], [PABELLÓN MULTIUSOS: 1], [CARPA DEL BARRIO S: 1], [MUSEO DEL TEATRO D: 1]",
       "🖼️ Salas de Exposiciones detectadas: [OTROS ESCENARIOS: 37], [IAACC P. SERRANO: 9], [TODOS LOS DÍAS: 8], [IBERCAJA: 4], [CENTRO HISTORIAS: 3], [MUSEO DEL FUEGO Y: 2], [CENTRO CÍVICO: 2], [SALA DE EXPOSICION: 2], [PARANINFO: 2], [PALACIO DE LA ALJA: 2], [MUSEO DEL FORO DE: 1], [LA LONJA: 1], [MOBILITY CITY (PAB: 1], [ZONA JOVEN MOVERA: 1], [CASA DE LA MUJER.: 1], [ALMA MATER: 1], [AMARILLO ESPACIO C: 1], [TEATRO ESQUINAS: 1], [SALA 4º ESPACIO DE: 1], [CENTRO JOAQUÍN RON: 1]",
-      "🎵 Estilos musicales detectados en la descripción: [SIN ESPECIFICAR: 181], [ROCK: 44], [CLÁSICA: 26], [POP: 15], [ELECTRÓNICA: 12], [FOLK / CANTAUTOR: 11], [INDIE / ALT: 10], [URBANO / RAP: 9], [JAZZ: 6], [SOUL / FUNK: 4], [LATINO / SKA: 4], [PUNK: 4], [FLAMENCO: 3], [METAL / HEAVY: 2]",
-      "🎯 Total eventos únicos añadidos al calendario (sin duplicados): 578"
+      "🎵 Estilos musicales detectados en la descripción: [SIN ESPECIFICAR: 126], [ROCK: 64], [CLÁSICA: 31], [POP: 26], [INDIE / ALT: 16], [ELECTRÓNICA: 14], [FOLK / CANTAUTOR: 11], [URBANO / RAP: 11], [JAZZ: 7], [LATINO / SKA: 6], [SOUL / FUNK: 5], [PUNK: 4], [FLAMENCO: 4], [BLUES: 4], [METAL / HEAVY: 3]",
+      "🎯 Total eventos únicos añadidos al calendario (sin duplicados): 580"
     ]
   }
 }
