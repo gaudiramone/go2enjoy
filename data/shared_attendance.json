@@ -276,6 +276,17 @@
           "avatarImage": ""
         }
       }
+    ],
+    "2026-12-26||21:00||La Séptima Farola||https://conciertos.club/zaragoza/conciertos/130534-la-septima-farola": [
+      {
+        "userId": "email:pilarcirezpueyo@gmail.com",
+        "chosenDate": "2026-12-26",
+        "updatedAt": "2026-12-02T20:35:50.951Z",
+        "profile": {
+          "avatar": "😎",
+          "avatarImage": ""
+        }
+      }
     ]
   }
 }
