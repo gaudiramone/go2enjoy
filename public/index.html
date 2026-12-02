@@ -816,13 +816,12 @@
           <span id="modalNavPos" class="text-[11px] font-mono tabular-nums text-slate-400 text-center"></span>
           <button id="modalNextBtn" type="button" onclick="navigateModalEvent(1)" class="w-full px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 disabled:opacity-40 disabled:cursor-not-allowed text-xs font-bold text-slate-200 border border-slate-700 transition whitespace-nowrap text-center">Siguiente ➡️</button>
         </div>
-        <div class="grid grid-cols-[84px_1fr_168px] items-center gap-2">
-          <button onclick="closeEventModal()" class="w-full px-3 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-bold text-slate-300 whitespace-nowrap text-center">Cerrar</button>
-          <a id="modalAddGoogleCalBtn" href="#" target="_blank" rel="noopener noreferrer" class="w-full px-3 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold shadow-lg shadow-emerald-600/30 flex items-center justify-center gap-1.5 whitespace-nowrap">
-            <span>📅 Añadir al calendario</span>
+        <div class="grid grid-cols-2 items-center gap-2">
+          <a id="modalAddGoogleCalBtn" href="#" target="_blank" rel="noopener noreferrer" class="w-full px-2.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] sm:text-xs font-extrabold shadow-lg shadow-emerald-600/30 flex items-center justify-center gap-1 whitespace-nowrap">
+            <span>📅 Añadir Cal.</span>
           </a>
-          <a id="modalRefLink" href="#" target="_blank" rel="noopener noreferrer" class="w-full px-3 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-extrabold shadow-lg shadow-indigo-600/30 flex items-center justify-center gap-1.5 whitespace-nowrap">
-            <span>Ir a la Fuente</span>
+          <a id="modalRefLink" href="#" target="_blank" rel="noopener noreferrer" class="w-full px-2.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-[11px] sm:text-xs font-extrabold shadow-lg shadow-indigo-600/30 flex items-center justify-center gap-1 whitespace-nowrap">
+            <span>Más Info</span>
             <span>↗</span>
           </a>
         </div>
@@ -1500,11 +1499,12 @@
           week: 'Semana',
           listDay: 'Día'
         },
-        datesSet: function() {
+        datesSet: function(info) {
           const titleEl = el.querySelector('.fc-toolbar-title');
-          if (titleEl) {
-            titleEl.textContent = titleEl.textContent.replace(/\s+de\s+/gi, ' ').trim();
-          }
+          if (!titleEl) return;
+          const d = info?.view?.currentStart || new Date();
+          const mes = d.toLocaleDateString('es-ES', { month: 'long' });
+          titleEl.textContent = `${mes} ${d.getFullYear()}`;
         },
         eventClick: function(info) {
           info.jsEvent.preventDefault();
@@ -1897,7 +1897,8 @@
       document.getElementById('modalAddGoogleCalBtn').href = buildGoogleCalendarUrl(ev);
 
       const refLink = document.getElementById('modalRefLink');
-      const label = ev.actionLabel || (ev.isTicketUrl ? 'Comprar entradas' : 'Ir a Más info');
+      const isTicket = Boolean(ev.isTicketUrl || /comprar|entrada|ticket/i.test(ev.actionLabel || ''));
+      const label = isTicket ? 'Comprar Ent.' : 'Más Info';
       refLink.href = ev.url || '#';
       refLink.innerHTML = `<span>${label}</span><span>↗</span>`;
 
