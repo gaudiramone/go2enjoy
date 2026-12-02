@@ -1,3 +1,5 @@
+const fs = require('fs');
+const path = require('path');
 const cheerio = require('cheerio');
 
 const SPANISH_MONTHS = {
@@ -408,832 +410,6 @@ function getCleanHostname(urlStr) {
  * https://www.locozaragozadiscoteca.com/
  * Asigna el TAG [LOCO ZARAGOZA] y extrae todos los conciertos de 2026 y 2027 con su enlace directo de entradas/info.
  */
-async function scrapeLocoZaragoza(baseUrl, city, referenceDate) {
-  const targetUrl = baseUrl || 'https://www.locozaragozadiscoteca.com/';
-  const events = [];
-
-  try {
-    const html = await fetchHtmlWithTimeout(targetUrl, 9000);
-    const $ = cheerio.load(html);
-
-    let currentYear = referenceDate.getFullYear();
-    const dateStartRegex = /^(lun|mar|mi[eé]|jue|vie|s[aá]b|dom)[a-záéíóú]*\.?\s+(\d{1,2})\s+(enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|octubre|noviembre|diciembre)\b\s*(.*)$/i;
-
-    const elements = $('h1, h2, h3, h4, a').toArray();
-    let pendingEvent = null;
-
-    const flushPending = () => {
-      if (!pendingEvent) return;
-      const vMeta = resolveVenueTagAndColor('Loco Zaragoza', city);
-      const style = extractStyleFromDescription(pendingEvent.title, pendingEvent.title);
-      const finalUrl = pendingEvent.url || targetUrl;
-
-      events.push({
-        id: `loco-${Buffer.from(pendingEvent.title + pendingEvent.date).toString('base64').slice(0, 20)}-${pendingEvent.date}`,
-        title: pendingEvent.title,
-        artistName: cleanArtistOrGroupName(pendingEvent.title),
-        musicStyle: style,
-        date: pendingEvent.date,
-        time: pendingEvent.time || '21:00',
-        venue: vMeta.venueName,
-        venueTag: vMeta.venueTag,     // [LOCO ZARAGOZA]
-        venueColor: vMeta.venueColor,
-        url: finalUrl,
-        isTicketUrl: Boolean(pendingEvent.url),
-        section: 'A',
-        subType: 'Conciertos',
-        hasOriginalSource: true,
-        prioritySource: 3,            // Prioridad máxima frente a agregadores para evitar duplicados
-        sourceName: getCleanHostname(finalUrl),
-        price: /entrada\s*libre|gratis/i.test(pendingEvent.title) ? 'Entrada libre' : 'Ver entradas'
-      });
-      pendingEvent = null;
-    };
-
-    for (const el of elements) {
-      const tag = (el.tagName || '').toLowerCase();
-      const text = $(el).text().replace(/\u00a0/g, ' ').replace(/\s+/g, ' ').trim();
-      if (!text) continue;
-
-      // Detectar cambio de bloque de año (ej: "# 2027")
-      if (/^202[6-9]$/.test(text)) {
-        flushPending();
-        currentYear = parseInt(text, 10);
-        continue;
-      }
-
-      if (tag === 'h4') {
-        const m = text.match(dateStartRegex);
-        if (m) {
-          flushPending();
-          const dayNum = parseInt(m[2], 10);
-          const monthName = m[3].toLowerCase();
-          const monthIdx = SPANISH_MONTHS[monthName];
-          const artistPart = (m[4] || '').trim();
-
-          if (monthIdx !== undefined && artistPart) {
-            let yearToUse = currentYear;
-            let dt = new Date(yearToUse, monthIdx, dayNum, 12, 0, 0);
-            if (dt.getTime() < referenceDate.getTime() - 5 * 86400000 && yearToUse === referenceDate.getFullYear()) {
-              yearToUse += 1;
-              dt = new Date(yearToUse, monthIdx, dayNum, 12, 0, 0);
-            }
-            pendingEvent = {
-              date: formatDateYMD(dt),
-              title: artistPart,
-              time: '21:00',
-              url: null
-            };
-          }
-        } else if (pendingEvent) {
-          // Continuación del nombre del grupo en un h4 siguiente, ej: "(Tributo a Extremoduro)" o "+ LOS FURTIVOS"
-          pendingEvent.title = `${pendingEvent.title} ${text}`.replace(/\s+/g, ' ').trim();
-        }
-      } else if (tag === 'a' && pendingEvent) {
-        const href = $(el).attr('href');
-        if (href && href.startsWith('http') && /comprar\s+entradas|m[aá]s\s+info|entradas/i.test(text)) {
-          pendingEvent.url = href;
-          // Extraer hora si viene en la URL de entradas (ej: sessions/12-03-2027-20-00)
-          const timeInUrl = href.match(/-(\d{2})-(\d{2})$/);
-          if (timeInUrl) {
-            pendingEvent.time = `${timeInUrl[1]}:${timeInUrl[2]}`;
-          }
-          flushPending();
-        }
-      }
-    }
-    flushPending();
-
-    return { ok: true, targetUrl, count: events.length, events };
-  } catch (err) {
-    return { ok: false, targetUrl, error: err.message, count: 0, events: [] };
-  }
-}
-
-/**
- * Escanea directamente la página oficial de Sala López:
- * https://salalopez.com/eventos/
- * Asigna el TAG [SALA LÓPEZ] y extrae conciertos con su enlace de entradas/info, evitando duplicados con otros agregadores.
- */
-async function scrapeSalaLopez(baseUrl, city, referenceDate) {
-  const targetUrl = baseUrl || 'https://salalopez.com/eventos/';
-  const events = [];
-
-  try {
-    const html = await fetchHtmlWithTimeout(targetUrl, 9000);
-    const $ = cheerio.load(html);
-    const vMeta = resolveVenueTagAndColor('Sala López', city);
-
-    $('.dmach-grid-item').each((_, card) => {
-      const acfValues = $(card)
-        .find('.dmach-acf-value')
-        .map((__, el) => $(el).text().replace(/\u00a0/g, ' ').replace(/\s+/g, ' ').trim())
-        .get()
-        .filter(Boolean);
-
-      if (acfValues.length === 0) return;
-
-      let title = '';
-      let price = 'Ver entradas';
-      let dateStr = '';
-      let timeStr = '21:00';
-
-      for (const val of acfValues) {
-        const dMatch = val.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
-        if (dMatch) {
-          dateStr = `${dMatch[3]}-${dMatch[2].padStart(2, '0')}-${dMatch[1].padStart(2, '0')}`;
-          continue;
-        }
-        const tMatch = val.match(/HORARIO:\s*(\d{1,2}:\d{2})/i) || val.match(/\b(\d{1,2}:\d{2})\s*HS?\b/i);
-        if (tMatch) {
-          timeStr = tMatch[1].padStart(5, '0');
-          continue;
-        }
-        if (/anticip|taquilla|€|gratis|libre/i.test(val)) {
-          price = val;
-          continue;
-        }
-        if (!title) {
-          title = val;
-        }
-      }
-
-      if (!title || !dateStr) return;
-
-      let ticketUrl = targetUrl;
-      $(card).find('a.et_pb_button, a').each((__, aEl) => {
-        const txt = $(aEl).text().replace(/\s+/g, ' ').trim();
-        const href = $(aEl).attr('href');
-        if (!href || !href.startsWith('http')) return;
-        if (/autorizacion|menores|\.pdf|\.zip/i.test(txt + ' ' + href)) return;
-        if (/comprar\s+entradas|m[aá]s\s+info|m[aá]s\s+datos|entradas/i.test(txt)) {
-          ticketUrl = href;
-        }
-      });
-
-      const style = extractStyleFromDescription(title, title);
-      events.push({
-        id: `salalopez-${Buffer.from(title + dateStr).toString('base64').slice(0, 20)}-${dateStr}`,
-        title,
-        artistName: cleanArtistOrGroupName(title),
-        musicStyle: style,
-        date: dateStr,
-        time: timeStr,
-        venue: vMeta.venueName,
-        venueTag: vMeta.venueTag, // [SALA LÓPEZ]
-        venueColor: vMeta.venueColor,
-        url: ticketUrl,
-        isTicketUrl: ticketUrl !== targetUrl,
-        section: 'A',
-        subType: 'Conciertos',
-        hasOriginalSource: true,
-        prioritySource: 1,
-        sourceName: getCleanHostname(ticketUrl),
-        price
-      });
-    });
-
-    return { ok: true, targetUrl, count: events.length, events };
-  } catch (err) {
-    return { ok: false, targetUrl, error: err.message, count: 0, events: [] };
-  }
-}
-
-/**
- * Escanea directamente la página oficial de Rock & Blues Café:
- * https://www.rockandbluescafe.com/conciertos/
- * Asigna el TAG [ROCK & BLUES] y extrae todos los conciertos en una sola pasada sin navegación extra.
- */
-async function scrapeRockAndBlues(baseUrl, city, referenceDate) {
-  const targetUrl = baseUrl || 'https://www.rockandbluescafe.com/conciertos/';
-  const events = [];
-
-  try {
-    const html = await fetchHtmlWithTimeout(targetUrl, 9000);
-    const $ = cheerio.load(html);
-    const vMeta = resolveVenueTagAndColor('Rock & Blues', city);
-    const seenUrls = new Set();
-
-    $('a').each((_, aEl) => {
-      const href = $(aEl).attr('href') || '';
-      const slugMatch = href.match(/\/conciertos\/.+-(\d{2})-(\d{2})-(\d{4})\/?$/);
-      if (!slugMatch) return;
-
-      const fullUrl = new URL(href, targetUrl).toString();
-      if (seenUrls.has(fullUrl)) return;
-      seenUrls.add(fullUrl);
-
-      const title = $(aEl).find('h3.rb-event-title, h3').first().text().replace(/\s+/g, ' ').trim();
-      if (!title) return;
-
-      const cycleText = $(aEl).find('.rb-event-cycle').first().text().replace(/\s+/g, ' ').trim();
-      const ribbonText = $(aEl).find('.rb-ribbon').first().text().replace(/\s+/g, ' ').trim();
-      const dateText = $(aEl).find('.rb-event-date').first().text().replace(/\s+/g, ' ').trim();
-
-      const dateStr = `${slugMatch[3]}-${slugMatch[2]}-${slugMatch[1]}`;
-      const timeStr = extractTimeFromText(dateText || '21:00');
-      const style = extractStyleFromDescription(title, `${title} ${cycleText}`);
-
-      events.push({
-        id: `rb-${Buffer.from(fullUrl).toString('base64').slice(0, 20)}-${dateStr}`,
-        title,
-        artistName: cleanArtistOrGroupName(title),
-        musicStyle: style,
-        date: dateStr,
-        time: timeStr,
-        venue: vMeta.venueName,
-        venueTag: vMeta.venueTag, // [ROCK & BLUES]
-        venueColor: vMeta.venueColor,
-        url: fullUrl,
-        section: 'A',
-        subType: 'Conciertos',
-        hasOriginalSource: true,
-        prioritySource: 1,
-        sourceName: getCleanHostname(fullUrl),
-        price: /libre|gratis/i.test(ribbonText) ? 'Acceso libre' : (ribbonText || 'Ver web')
-      });
-    });
-
-    return { ok: true, targetUrl, count: events.length, events };
-  } catch (err) {
-    return { ok: false, targetUrl, error: err.message, count: 0, events: [] };
-  }
-}
-
-/**
- * Escanea directamente la página oficial del Auditorio de Zaragoza:
- * https://auditoriozaragoza.com/
- * Extrae los eventos del calendario con ?occurrence=YYYY-MM-DD en una sola pasada sin navegación extra.
- */
-async function scrapeAuditorioZaragoza(baseUrl, city, referenceDate) {
-  const targetUrl = baseUrl || 'https://auditoriozaragoza.com/';
-  const events = [];
-
-  try {
-    const html = await fetchHtmlWithTimeout(targetUrl, 9000);
-    const $ = cheerio.load(html);
-    $('noscript').remove();
-    const vMeta = resolveVenueTagAndColor('Auditorio de Zaragoza', city);
-    const seenKeys = new Set();
-
-    $('a[href*="occurrence="]').each((_, aEl) => {
-      const href = $(aEl).attr('href') || '';
-      const occMatch = href.match(/occurrence=(\d{4}-\d{2}-\d{2})/);
-      if (!occMatch) return;
-
-      const dateStr = occMatch[1];
-      const title = $(aEl).text().replace(/\s+/g, ' ').trim();
-      if (!title || title.length < 2) return;
-
-      const fullUrl = new URL(href, targetUrl).toString();
-      const dedupKey = `${normalizeText(title)}|${dateStr}`;
-      if (seenKeys.has(dedupKey)) return;
-      seenKeys.add(dedupKey);
-
-      const containerText = $(aEl).parent().parent().text().replace(/\s+/g, ' ').trim();
-      const timeStr = extractTimeFromText(containerText);
-      const showType = classifyShowTypeFromText(title, containerText, 'Conciertos') || 'Conciertos';
-      const style = showType === 'Conciertos' ? extractStyleFromDescription(title, containerText) : '';
-
-      events.push({
-        id: `aud-${Buffer.from(fullUrl).toString('base64').slice(0, 20)}-${dateStr}`,
-        title,
-        artistName: cleanArtistOrGroupName(title),
-        musicStyle: style,
-        date: dateStr,
-        time: timeStr,
-        venue: vMeta.venueName,
-        venueTag: vMeta.venueTag, // [AUDITORIO ZGZ]
-        venueColor: vMeta.venueColor,
-        url: fullUrl,
-        section: 'A',
-        subType: showType,
-        hasOriginalSource: true,
-        prioritySource: 1,
-        sourceName: getCleanHostname(fullUrl),
-        price: 'Ver web'
-      });
-    });
-
-    return { ok: true, targetUrl, count: events.length, events };
-  } catch (err) {
-    return { ok: false, targetUrl, error: err.message, count: 0, events: [] };
-  }
-}
-
-async function scrapeAragonEnVivo(baseUrl, city, referenceDate) {
-  const eventsUrl = new URL('/eventos/', baseUrl).toString();
-  const events = [];
-
-  try {
-    const html = await fetchHtmlWithTimeout(eventsUrl, 9000);
-    const $ = cheerio.load(html);
-
-    $('script[type="application/ld+json"]').each((_, sEl) => {
-      try {
-        const parsed = JSON.parse($(sEl).html());
-        const list = Array.isArray(parsed) ? parsed : (parsed['@graph'] || [parsed]);
-
-        for (const item of list) {
-          if (item['@type'] !== 'Event' || !item.name || !item.url) continue;
-
-          const cleanTitle = item.name.replace(/&#8211;/g, '–').replace(/&#038;/g, '&').trim();
-          const rawDesc = (item.description || '')
-            .replace(/&lt;/g, '<')
-            .replace(/&gt;/g, '>')
-            .replace(/<[^>]+>/g, ' ')
-            .replace(/\s+/g, ' ')
-            .trim();
-
-          const rawVenueName = (item.location?.name || '').replace(/&#038;/g, '&').trim();
-          const venueDesc = (item.location?.description || '').replace(/<[^>]+>/g, ' ');
-
-          let dateStr = formatDateYMD(referenceDate);
-          let timeStr = '20:00';
-          if (item.startDate) {
-            const m = String(item.startDate).match(/^(\d{4}-\d{2}-\d{2})T(\d{2}:\d{2})/);
-            if (m) {
-              dateStr = m[1];
-              timeStr = m[2];
-            }
-          }
-
-          const showType = classifyShowTypeFromText(cleanTitle, `${rawDesc} ${rawVenueName} ${venueDesc}`, 'Conciertos');
-          const vMeta = resolveVenueTagAndColor(rawVenueName, city);
-          const musicStyle = extractStyleFromDescription(cleanTitle, `${rawDesc} ${venueDesc}`);
-
-          events.push({
-            id: `aev-${Buffer.from(item.url).toString('base64').slice(0, 22)}-${dateStr}`,
-            title: cleanTitle,
-            artistName: cleanArtistOrGroupName(cleanTitle),
-            musicStyle,
-            date: dateStr,
-            time: timeStr,
-            venue: vMeta.venueName,
-            venueTag: vMeta.venueTag,
-            venueColor: vMeta.venueColor,
-            url: item.url,
-            section: 'A',
-            subType: showType || 'Conciertos',
-            hasOriginalSource: true,
-            sourceName: 'aragonenvivo.com',
-            price: item.offers?.price ? String(item.offers.price) : 'Ver web'
-          });
-        }
-      } catch (_) {}
-    });
-
-    return { ok: true, targetUrl: eventsUrl, count: events.length, events };
-  } catch (err) {
-    return { ok: false, targetUrl: eventsUrl, error: err.message, count: 0, events: [] };
-  }
-}
-
-async function scrapeViveZaragozaSection(baseUrl, pathSuffix, fixedShowType, city, referenceDate) {
-  const targetUrl = new URL(pathSuffix, baseUrl).toString();
-  const events = [];
-
-  try {
-    const html = await fetchHtmlWithTimeout(targetUrl, 9000);
-    const $ = cheerio.load(html);
-
-    $('a[href*="/hoy/evento/"]').each((_, el) => {
-      const $a = $(el);
-      const href = $a.attr('href');
-      if (!href) return;
-      const fullUrl = new URL(href, baseUrl).toString();
-
-      let title = $a.find('h3, h2, .font-semibold.text-gray-900, .font-bold.text-gray-900').first().text().trim();
-      if (!title) {
-        title = $a.attr('title') || $a.find('img').attr('alt') || '';
-      }
-      title = title.replace(/\s+/g, ' ').trim();
-      if (!title || title.length < 3) return;
-
-      const allText = $a.text().replace(/\s+/g, ' ').trim();
-      const showType = classifyShowTypeFromText(title, allText, fixedShowType);
-      if (!showType) return;
-
-      const time = extractTimeFromText(allText);
-      const dateObj = parseSpanishDateText(allText, href, referenceDate);
-
-      let venue = '';
-      const pTags = $a.find('span.truncate, p');
-      pTags.each((__, pEl) => {
-        if (venue) return;
-        const pTxt = $(pEl).text().replace(/\s+/g, ' ').trim();
-        let candidate = pTxt
-          .split('★')[0]
-          .split('·')[0]
-          .replace(/^(Gratis|Consultar\s*precio|Entrada\s*libre|Agotado|Sold\s*out)\s*/i, '')
-          .trim();
-        if (candidate && candidate !== title && !/\b(hoy|lunes|martes|miércoles|jueves|viernes|sábado|domingo)\b/i.test(candidate) && !isInvalidVenueString(candidate)) {
-          venue = candidate;
-        }
-      });
-
-      const vMeta = resolveVenueTagAndColor(venue, city);
-      // Evitar que el nombre de la sala (p.ej. "Rock & Blues") falsee el estilo musical
-      const textWithoutVenue = venue ? allText.split(venue).join(' ') : allText;
-      const musicStyle = showType === 'Conciertos' ? extractStyleFromDescription(title, textWithoutVenue) : '';
-
-      events.push({
-        id: `vz-${Buffer.from(fullUrl).toString('base64').slice(0, 22)}-${formatDateYMD(dateObj)}`,
-        title,
-        artistName: cleanArtistOrGroupName(title),
-        musicStyle,
-        date: formatDateYMD(dateObj),
-        time,
-        venue: vMeta.venueName,
-        venueTag: vMeta.venueTag,
-        venueColor: vMeta.venueColor,
-        url: fullUrl,
-        section: 'A',
-        subType: showType,
-        prioritySource: 2,
-        sourceName: getCleanHostname(baseUrl),
-        price: /gratis/i.test(allText) ? 'Gratis' : ((allText.match(/\d+\s*€/) || ['Ver web'])[0])
-      });
-    });
-
-    return { ok: true, targetUrl, count: events.length, events };
-  } catch (err) {
-    return { ok: false, targetUrl, error: err.message, count: 0, events: [] };
-  }
-}
-
-async function scrapeViveZaragoza(baseUrl, selectedShowTypes, city, referenceDate) {
-  const cleanBase = (baseUrl || 'https://vivezaragoza.es').replace(/\/$/, '');
-  const sectionsToScan = [];
-  if (selectedShowTypes.includes('Conciertos')) {
-    sectionsToScan.push({ path: '/conciertos', fixedType: 'Conciertos' });
-  }
-  if (selectedShowTypes.includes('Teatro')) {
-    sectionsToScan.push({ path: '/teatro', fixedType: 'Teatro' });
-  }
-  if (selectedShowTypes.includes('Cine')) {
-    sectionsToScan.push({ path: '/cartelera', fixedType: 'Cine' });
-  }
-  if (selectedShowTypes.includes('Exposiciones')) {
-    sectionsToScan.push({ path: '/exposiciones', fixedType: 'Exposiciones' });
-  }
-  sectionsToScan.push({ path: '/', fixedType: null });
-
-  const results = await Promise.all(
-    sectionsToScan.map(sec => scrapeViveZaragozaSection(cleanBase, sec.path, sec.fixedType, city, referenceDate))
-  );
-
-  const events = [];
-  let okCount = 0;
-  for (const r of results) {
-    if (r.ok) {
-      okCount++;
-      events.push(...r.events);
-    }
-  }
-  return {
-    ok: okCount > 0,
-    targetUrl: `${cleanBase}/`,
-    count: events.length,
-    events,
-    error: okCount === 0 ? 'No se pudo acceder a Vive Zaragoza' : undefined
-  };
-}
-
-async function scrapeEsMadrid(targetUrl, city, referenceDate) {
-  const events = [];
-
-  try {
-    const html = await fetchHtmlWithTimeout(targetUrl, 9000);
-    const $ = cheerio.load(html);
-    $('noscript').remove();
-    const seenUrls = new Set();
-
-    const fixedByUrl = /agenda-teatro|agenda-musicales/i.test(targetUrl)
-      ? 'Teatro'
-      : (/agenda-musica/i.test(targetUrl)
-          ? 'Conciertos'
-          : (/agenda-exposiciones/i.test(targetUrl) ? 'Exposiciones' : null));
-
-    $('.node-event').each((_, el) => {
-      const $node = $(el);
-      const rawText = $node.text().replace(/\s+/g, ' ').trim();
-      if (!rawText || /^finalizado\b/i.test(rawText)) return;
-
-      const href = $node.find('a[href*="/agenda/"]').first().attr('href') || $node.find('a').first().attr('href');
-      if (!href) return;
-      const fullUrl = new URL(href, targetUrl).toString();
-      if (seenUrls.has(fullUrl)) return;
-      seenUrls.add(fullUrl);
-
-      const title = (
-        $node.find('h2, h3, h4, .field-name-title a').first().text().trim() ||
-        $node.find('img').attr('alt') ||
-        $node.find('a').filter((__, a) => $(a).text().trim().length > 2).first().text().trim()
-      ).replace(/\s+/g, ' ').trim();
-      if (!title || title.length < 3) return;
-
-      // Extraer lugar y fecha de paréntesis tipo "(Movistar Arena. 5 noviembre)" o "(Varios locales. 2 oct a 30 nov)"
-      let rawVenue = '';
-      let dateContext = rawText;
-      const parenMatch = rawText.match(/\(([^()]+)\)\s*$/);
-      if (parenMatch) {
-        const inside = parenMatch[1].trim();
-        const dotIdx = inside.indexOf('.');
-        if (dotIdx > 0) {
-          rawVenue = inside.slice(0, dotIdx).trim();
-          dateContext = inside.slice(dotIdx + 1).trim();
-        } else {
-          dateContext = inside;
-        }
-      }
-
-      const dateObj = parseSpanishDateText(dateContext, href, referenceDate);
-      const refDayStart = new Date(referenceDate.getFullYear(), referenceDate.getMonth(), referenceDate.getDate(), 0, 0, 0);
-      const effectiveDate = dateObj.getTime() < refDayStart.getTime() ? referenceDate : dateObj;
-      const timeStr = extractTimeFromText(rawText);
-      const vMeta = resolveVenueTagAndColor(rawVenue, city);
-      const showType = fixedByUrl || classifyShowTypeFromText(title, rawText, 'Conciertos') || 'Conciertos';
-      const cleanVenue = rawVenue || '';
-      const textForStyle = cleanVenue ? rawText.split(cleanVenue).join(' ') : rawText;
-      const musicStyle = showType === 'Conciertos' ? extractStyleFromDescription(title, textForStyle) : '';
-
-      events.push({
-        id: `esm-${Buffer.from(fullUrl).toString('base64').slice(0, 20)}-${formatDateYMD(effectiveDate)}`,
-        title,
-        artistName: cleanArtistOrGroupName(title),
-        musicStyle,
-        date: formatDateYMD(effectiveDate),
-        time: timeStr,
-        venue: vMeta.venueName,
-        venueTag: vMeta.venueTag,
-        venueColor: vMeta.venueColor,
-        url: fullUrl,
-        actionLabel: 'Ir a Más info',
-        section: 'A',
-        subType: showType,
-        hasOriginalSource: true,
-        prioritySource: 2,
-        sourceName: getCleanHostname(fullUrl),
-        price: /gratis|gratuito|entrada libre/i.test(rawText) ? 'Gratis' : 'Ver web'
-      });
-    });
-
-    return { ok: true, targetUrl, count: events.length, events };
-  } catch (err) {
-    return { ok: false, targetUrl, error: err.message, count: 0, events: [] };
-  }
-}
-
-async function scrapeFilmotecaZaragoza(targetUrl, city, referenceDate) {
-  const events = [];
-  const seenKeys = new Set();
-  const monthsMap = {
-    ene: 1, enero: 1,
-    feb: 2, febrero: 2,
-    mar: 3, marzo: 3,
-    abr: 4, abril: 4,
-    may: 5, mayo: 5,
-    jun: 6, junio: 6,
-    jul: 7, julio: 7,
-    ago: 8, agosto: 8,
-    sep: 9, sept: 9, septiembre: 9, setiembre: 9,
-    oct: 10, octubre: 10,
-    nov: 11, noviembre: 11,
-    dic: 12, diciembre: 12
-  };
-  const norm = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
-
-  try {
-    const html = await fetchHtmlWithTimeout(targetUrl, 12000);
-    const $ = cheerio.load(html);
-    const vMeta = resolveVenueTagAndColor('Filmoteca de Zaragoza', city || 'Zaragoza');
-
-    $('article.elementor-post').each((_, el) => {
-      const $a = $(el);
-      const titleEl = $a.find('.elementor-post__title a, h2 a, h3 a').first();
-      const title = titleEl.text().replace(/\s+/g, ' ').trim();
-      const href = titleEl.attr('href') || $a.find('a[href]').first().attr('href') || '';
-      if (!title || !href) return;
-      const fullUrl = href.startsWith('http') ? href : new URL(href, targetUrl).href;
-
-      const fullText = $a.text().replace(/\s+/g, ' ').trim();
-      const dateMatch = fullText.match(/(?:Lunes|Martes|Mi[eé]rcoles|Jueves|Viernes|S[aá]bado|Domingo)?\s*(\d{1,2})\s+(?:de\s+)?([A-Za-zÁÉÍÓÚáéíóúñÑ]+)\s+(\d{4})/i);
-      if (!dateMatch) return;
-
-      const day = Number(dateMatch[1]);
-      const monKey = norm(dateMatch[2]).replace(/[^a-z]/g, '');
-      const month = monthsMap[monKey] || monthsMap[monKey.slice(0, 3)];
-      const year = Number(dateMatch[3]);
-      if (!day || !month || !year) return;
-      const dateStr = `${year}-${String(month).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
-
-      const timeMatches = [...fullText.matchAll(/(\d{1,2}:\d{2})\s*h?/gi)].map(m => m[1].padStart(5, '0'));
-      const times = timeMatches.length > 0 ? [...new Set(timeMatches)] : ['18:00'];
-
-      for (const timeStr of times) {
-        const dedupKey = `${fullUrl}|${dateStr}|${timeStr}`;
-        if (seenKeys.has(dedupKey)) continue;
-        seenKeys.add(dedupKey);
-
-        events.push({
-          id: `filmoteca-${Buffer.from(dedupKey).toString('base64').slice(0, 18)}-${dateStr}`,
-          title,
-          date: dateStr,
-          time: timeStr,
-          city: city || 'Zaragoza',
-          venue: 'Filmoteca de Zaragoza',
-          venueTag: vMeta.venueTag || 'FILMOTECA',
-          venueColor: '#f59e0b',
-          url: fullUrl,
-          actionLabel: 'Ir a Más info',
-          section: 'A',
-          subType: 'Cine',
-          hasOriginalSource: true,
-          prioritySource: 2,
-          sourceName: 'filmotecazaragoza.com',
-          price: 'Consultar'
-        });
-      }
-    });
-
-    return { ok: true, targetUrl, count: events.length, events };
-  } catch (err) {
-    return { ok: false, targetUrl, error: err.message, count: 0, events: [] };
-  }
-}
-
-async function scrapePlanetaCierzo(targetUrl, city, referenceDate) {
-  const events = [];
-  const seenKeys = new Set();
-  const origin = new URL(targetUrl).origin;
-  const norm = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
-  const cityNorm = norm(city || 'Zaragoza');
-  const provParam = cityNorm.includes('huesca') ? '2' : (cityNorm.includes('teruel') ? '3' : '1');
-
-  const urlsToFetch = [
-    `${origin}/agenda?provincia=${provParam}`,
-    `${origin}/agenda?provincia=${provParam}&page=2`,
-    `${origin}/agenda?provincia=${provParam}&page=3`,
-    `${origin}/agenda?provincia=${provParam}&categorias=3` // Cine si aplica o página adicional
-  ];
-
-  try {
-    const htmlList = await runWithConcurrency(urlsToFetch, 3, async (u) => {
-      try {
-        return { url: u, html: await fetchHtmlWithTimeout(u, 10000) };
-      } catch {
-        return { url: u, html: '' };
-      }
-    });
-
-    for (const page of htmlList) {
-      if (!page.html) continue;
-      const $ = cheerio.load(page.html);
-      $('article.event-card').each((_, cardEl) => {
-        const $c = $(cardEl);
-        const titleLink = $c.find('a[href*="/agenda/"]').filter((__, a) => $(a).text().replace(/\s+/g, ' ').trim().length > 2).first();
-        const title = titleLink.text().replace(/\s+/g, ' ').trim();
-        const rawHref = titleLink.attr('href') || $c.find('a.event-image-wrapper').attr('href') || '';
-        if (!title || !rawHref) return;
-        const cleanHref = rawHref.split('?')[0];
-        const fullUrl = cleanHref.startsWith('http') ? cleanHref : new URL(cleanHref, origin).href;
-
-        const gcalHref = $c.find('a.event-calendar-icon').attr('href') || '';
-        let dateStr = '';
-        let timeStr = '19:30';
-        let venueFromGcal = '';
-
-        if (gcalHref) {
-          try {
-            const gUrl = new URL(gcalHref);
-            const datesParam = gUrl.searchParams.get('dates') || '';
-            const m = datesParam.match(/^(\d{4})(\d{2})(\d{2})T(\d{2})(\d{2})/);
-            if (m) {
-              dateStr = `${m[1]}-${m[2]}-${m[3]}`;
-              timeStr = `${m[4]}:${m[5]}`;
-            }
-            venueFromGcal = (gUrl.searchParams.get('location') || '').trim();
-          } catch {}
-        }
-
-        if (!dateStr) {
-          const cardText = $c.text().replace(/\s+/g, ' ').trim();
-          const parsedDt = parseSpanishDateText(cardText, fullUrl, referenceDate);
-          if (parsedDt) dateStr = formatDateYMD(parsedDt);
-          const tm = extractTimeFromText(cardText);
-          if (tm) timeStr = tm;
-        }
-        if (!dateStr) return;
-
-        const catText = ($c.find('.category-badge, .event-flag, .event-cat-inline').first().text() || '').replace(/\s+/g, ' ').trim();
-        const cardText = $c.text().replace(/\s+/g, ' ').trim();
-        const lugarMatch = cardText.match(/Lugar:\s*([^·\n]+?)(?:\s*·|\s*Ver\s+\d+|$)/i);
-        const rawVenue = (venueFromGcal || (lugarMatch ? lugarMatch[1].trim() : '') || 'Zaragoza').replace(/,\s*Zaragoza$/i, '').trim();
-
-        const showType = classifyShowTypeFromText(title, `${catText} ${rawVenue} ${cardText}`, 'Conciertos') || 'Conciertos';
-        const vMeta = resolveVenueTagAndColor(rawVenue, city || 'Zaragoza');
-        const musicStyle = showType === 'Conciertos' ? extractStyleFromDescription(title, catText) : '';
-
-        const dedupKey = `${fullUrl}|${dateStr}|${timeStr}`;
-        if (seenKeys.has(dedupKey)) return;
-        seenKeys.add(dedupKey);
-
-        events.push({
-          id: `cierzo-${Buffer.from(dedupKey).toString('base64').slice(0, 18)}-${dateStr}`,
-          title,
-          date: dateStr,
-          time: timeStr,
-          city: city || 'Zaragoza',
-          venue: vMeta.venueName || rawVenue,
-          venueTag: vMeta.venueTag,
-          venueColor: vMeta.venueColor,
-          musicStyle,
-          url: fullUrl,
-          actionLabel: 'Ir a Más info',
-          section: 'A',
-          subType: showType,
-          hasOriginalSource: true,
-          prioritySource: 2,
-          sourceName: 'planetacierzo.es',
-          price: 'Ver web'
-        });
-      });
-    }
-
-    return { ok: true, targetUrl, count: events.length, events };
-  } catch (err) {
-    return { ok: false, targetUrl, error: err.message, count: 0, events: [] };
-  }
-}
-
-async function scrapeZaragenda(targetUrl, city, referenceDate) {
-  const events = [];
-  const seenKeys = new Set();
-  const origin = new URL(targetUrl).origin;
-  const startYMD = formatDateYMD(referenceDate);
-
-  try {
-    let page = 1;
-    let totalPages = 1;
-    while (page <= totalPages && page <= 5) {
-      const apiUrl = `${origin}/wp-json/tribe/events/v1/events?per_page=50&page=${page}&start_date=${encodeURIComponent(startYMD)}`;
-      const jsonText = await fetchHtmlWithTimeout(apiUrl, 10000);
-      const data = JSON.parse(jsonText);
-      const list = Array.isArray(data.events) ? data.events : [];
-      totalPages = Number(data.total_pages || 1);
-
-      for (const item of list) {
-        const title = cheerio.load(`<span>${item.title || ''}</span>`).text().replace(/\s+/g, ' ').trim();
-        if (!title || title.length < 2) continue;
-
-        const startRaw = String(item.start_date || '').trim();
-        const dateStr = startRaw.slice(0, 10);
-        if (!/^\d{4}-\d{2}-\d{2}$/.test(dateStr)) continue;
-        const timeStr = /^\d{4}-\d{2}-\d{2}\s+(\d{2}:\d{2})/.test(startRaw)
-          ? startRaw.match(/^\d{4}-\d{2}-\d{2}\s+(\d{2}:\d{2})/)[1]
-          : '19:30';
-
-        const catsText = (item.categories || []).map(c => c.name || '').join(' ');
-        const descText = cheerio.load(`<div>${item.description || ''}</div>`).text().replace(/\s+/g, ' ').trim();
-        const rawVenue = cheerio.load(`<span>${item.venue?.venue || ''}</span>`).text().replace(/\s+/g, ' ').trim() || 'Zaragenda';
-        const showType = classifyShowTypeFromText(title, `${catsText} ${rawVenue} ${descText}`, 'Conciertos') || 'Conciertos';
-        const vMeta = resolveVenueTagAndColor(rawVenue, city);
-        const musicStyle = showType === 'Conciertos' ? extractStyleFromDescription(title, `${catsText} ${descText}`) : '';
-
-        const fullUrl = item.url || targetUrl;
-        const dedupKey = `${fullUrl}|${dateStr}|${timeStr}`;
-        if (seenKeys.has(dedupKey)) continue;
-        seenKeys.add(dedupKey);
-
-        events.push({
-          id: `zaragenda-${item.id || Buffer.from(dedupKey).toString('base64').slice(0, 16)}-${dateStr}`,
-          title,
-          date: dateStr,
-          time: timeStr,
-          city: city || 'Zaragoza',
-          venue: vMeta.venueName || rawVenue,
-          venueTag: vMeta.venueTag,
-          venueColor: vMeta.venueColor,
-          musicStyle,
-          url: fullUrl,
-          actionLabel: 'Ir a Más info',
-          section: 'A',
-          subType: showType,
-          hasOriginalSource: true,
-          prioritySource: 2,
-          sourceName: 'zaragenda.com',
-          price: item.cost ? String(item.cost).trim() : 'Ver web'
-        });
-      }
-      page += 1;
-    }
-
-    return { ok: true, targetUrl, count: events.length, events };
-  } catch (err) {
-    return { ok: false, targetUrl, error: err.message, count: 0, events: [] };
-  }
-}
 
 async function scrapeAdiccine(targetUrl, city, referenceDate) {
   const events = [];
@@ -1366,156 +542,6 @@ async function scrapeAdiccine(targetUrl, city, referenceDate) {
   }
 }
 
-async function scrapeMadridEnVivo(targetUrl, city, referenceDate) {
-  const events = [];
-  const seenKeys = new Set();
-
-  const pagesToFetch = [{ url: targetUrl, explicitDate: null }];
-  const isRootOrAgenda = /madridenvivo\.com\/(agenda-de-conciertos-y-espectaculo\/?)?$/i.test(targetUrl);
-  if (isRootOrAgenda) {
-    // Consultar los próximos 14 días de agenda diaria (?fecha=DD-MM-YYYY) en paralelo
-    for (let offset = 0; offset < 14; offset++) {
-      const dt = addDays(referenceDate, offset);
-      const dd = String(dt.getDate()).padStart(2, '0');
-      const mm = String(dt.getMonth() + 1).padStart(2, '0');
-      const yyyy = dt.getFullYear();
-      pagesToFetch.push({
-        url: `https://madridenvivo.com/agenda-de-conciertos-y-espectaculo/?fecha=${dd}-${mm}-${yyyy}`,
-        explicitDate: formatDateYMD(dt)
-      });
-    }
-  }
-
-  let lastErr = '';
-  try {
-    const htmlList = await runWithConcurrency(pagesToFetch, 3, async (p) => {
-      try {
-        return { ...p, html: await fetchHtmlWithTimeout(p.url, 15000) };
-      } catch (err) {
-        lastErr = err?.message || 'Timeout/Error';
-        return { ...p, html: '' };
-      }
-    });
-
-    for (const page of htmlList) {
-      if (!page.html) continue;
-      const $ = cheerio.load(page.html);
-      $('noscript').remove();
-
-      // 1. Tarjetas de listado completo (.item-evento) en /agenda-de-conciertos-y-espectaculo/?fecha=DD-MM-YYYY
-      $('.item-evento').each((_, cardEl) => {
-        const $c = $(cardEl);
-        const href = $c.find('a[href*="/evento/"]').first().attr('href') || '';
-        if (!href) return;
-        const fullUrl = new URL(href, page.url).toString();
-
-        const title = (
-          $c.find('.item-evento__nombre__enlace').first().text() ||
-          $c.find('.item-evento__nombre').first().text() ||
-          ''
-        ).replace(/\s+/g, ' ').trim();
-        if (!title || title.length < 2) return;
-
-        const genreText = ($c.find('.item-evento__generos__enlace, .item-evento__generos').first().text() || '').replace(/\s+/g, ' ').trim();
-        const rawVenue = (
-          $c.find('.item-evento__sala__enlace').first().text() ||
-          $c.find('.item-evento__sala').first().text() ||
-          ''
-        ).replace(/\s+/g, ' ').trim();
-        const timeRaw = ($c.find('.item-evento__pases').first().text() || '').replace(/\s+/g, ' ').trim();
-        const priceRaw = ($c.find('.item-evento__anticipada__texto').first().text() || '').replace(/\s+/g, ' ').trim();
-
-        const dateStr = page.explicitDate || formatDateYMD(parseSpanishDateText(title, href, referenceDate));
-        const dedupKey = `${fullUrl}|${dateStr}`;
-        if (seenKeys.has(dedupKey)) return;
-        seenKeys.add(dedupKey);
-
-        const timeStr = extractTimeFromText(timeRaw);
-        const vMeta = resolveVenueTagAndColor(rawVenue, city);
-        const showType = classifyShowTypeFromText(title, `${genreText} ${rawVenue}`, 'Conciertos') || 'Conciertos';
-        const musicStyle = showType === 'Conciertos'
-          ? (extractStyleFromDescription(title, genreText) || mapExternalGenreToStyleLabel(genreText))
-          : '';
-
-        events.push({
-          id: `mev-${Buffer.from(fullUrl).toString('base64').slice(0, 20)}-${dateStr}`,
-          title,
-          artistName: cleanArtistOrGroupName(title),
-          musicStyle,
-          date: dateStr,
-          time: timeStr,
-          venue: vMeta.venueName,
-          venueTag: vMeta.venueTag,
-          venueColor: vMeta.venueColor,
-          url: fullUrl,
-          actionLabel: 'Ir a Más info',
-          section: 'A',
-          subType: showType,
-          hasOriginalSource: true,
-          prioritySource: 1,
-          sourceName: getCleanHostname(fullUrl),
-          price: priceRaw || 'Ver web'
-        });
-      });
-
-      // 2. Tarjetas destacadas en portada (a[href*="/evento/"] con .destacados-titulo)
-      if (!page.explicitDate) {
-        $('a[href*="/evento/"]').each((_, aEl) => {
-          const $a = $(aEl);
-          const href = $a.attr('href') || '';
-          if (!href) return;
-          const fullUrl = new URL(href, page.url).toString();
-
-          const title = ($a.find('.destacados-titulo, h2, h3').first().text() || '').replace(/\s+/g, ' ').trim();
-          if (!title || title.length < 2) return;
-
-          const dateText = ($a.find('.destacados-fecha').first().text() || $a.text()).replace(/\s+/g, ' ').trim();
-          const dateObj = parseSpanishDateText(dateText, href, referenceDate);
-          const dateStr = formatDateYMD(dateObj);
-
-          const dedupKey = `${fullUrl}|${dateStr}`;
-          if (seenKeys.has(dedupKey)) return;
-          seenKeys.add(dedupKey);
-
-          const rawVenue = ($a.find('.sala_destacado').first().text() || '').replace(/\s+/g, ' ').trim();
-          const timeRaw = ($a.find('.destacados-sala-hora').first().text() || $a.text()).replace(/\s+/g, ' ').trim();
-          const timeStr = extractTimeFromText(timeRaw);
-
-          const vMeta = resolveVenueTagAndColor(rawVenue, city);
-          const showType = classifyShowTypeFromText(title, `${rawVenue} ${timeRaw}`, 'Conciertos') || 'Conciertos';
-          const musicStyle = showType === 'Conciertos' ? extractStyleFromDescription(title, title) : '';
-
-          events.push({
-            id: `mev-${Buffer.from(fullUrl).toString('base64').slice(0, 20)}-${dateStr}`,
-            title,
-            artistName: cleanArtistOrGroupName(title),
-            musicStyle,
-            date: dateStr,
-            time: timeStr,
-            venue: vMeta.venueName,
-            venueTag: vMeta.venueTag,
-            venueColor: vMeta.venueColor,
-            url: fullUrl,
-            actionLabel: 'Ir a Más info',
-            section: 'A',
-            subType: showType,
-            hasOriginalSource: true,
-            prioritySource: 1,
-            sourceName: getCleanHostname(fullUrl),
-            price: 'Ver web'
-          });
-        });
-      }
-    }
-
-    if (events.length === 0 && htmlList.every(p => !p.html) && lastErr) {
-      return { ok: false, targetUrl, error: lastErr, count: 0, events: [] };
-    }
-    return { ok: true, targetUrl, count: events.length, events };
-  } catch (err) {
-    return { ok: false, targetUrl, error: err.message, count: 0, events: [] };
-  }
-}
 
 async function scrapeConciertosClub(targetUrl, city, referenceDate) {
   const events = [];
@@ -1956,6 +982,81 @@ function extractConcertFestivalsCatalog(allEvents) {
   return Array.from(festMap.values()).sort((a, b) => b.count - a.count);
 }
 
+
+const sharedScraperHelpers = {
+  cheerio,
+  SPANISH_MONTHS,
+  normalizeText,
+  isInvalidVenueString,
+  resolveVenueTagAndColor,
+  formatDateYMD,
+  addDays,
+  parseSpanishDateText,
+  extractTimeFromText,
+  extractStyleFromDescription,
+  cleanArtistOrGroupName,
+  classifyShowTypeFromText,
+  fetchHtmlWithTimeout,
+  getCleanHostname,
+  mapExternalGenreToStyleLabel,
+  runWithConcurrency
+};
+
+const createZaragozaScrapers = require('./scrapers/cities/zaragoza');
+const createMadridScrapers = require('./scrapers/cities/madrid');
+
+const zaragozaScrapers = createZaragozaScrapers(sharedScraperHelpers);
+const madridScrapers = createMadridScrapers(sharedScraperHelpers);
+
+const cityScraperRegistry = new Map([
+  ['zaragoza', zaragozaScrapers],
+  ['madrid', madridScrapers]
+]);
+
+function normalizeCitySlug(cityName) {
+  return String(cityName || '')
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '');
+}
+
+function getCityScraperModule(cityName) {
+  const slug = normalizeCitySlug(cityName);
+  if (!slug) return null;
+  if (cityScraperRegistry.has(slug)) return cityScraperRegistry.get(slug);
+
+  const cityFile = path.join(__dirname, 'scrapers', 'cities', `${slug}.js`);
+  if (!fs.existsSync(cityFile)) {
+    cityScraperRegistry.set(slug, null);
+    return null;
+  }
+
+  const factory = require(cityFile);
+  const instance = typeof factory === 'function' ? factory(sharedScraperHelpers) : factory;
+  cityScraperRegistry.set(slug, instance);
+  return instance;
+}
+
+const {
+  scrapeLocoZaragoza,
+  scrapeSalaLopez,
+  scrapeRockAndBlues,
+  scrapeAuditorioZaragoza,
+  scrapeAragonEnVivo,
+  scrapeViveZaragozaSection,
+  scrapeViveZaragoza,
+  scrapeFilmotecaZaragoza,
+  scrapePlanetaCierzo,
+  scrapeZaragenda
+} = zaragozaScrapers;
+
+const {
+  scrapeEsMadrid,
+  scrapeMadridEnVivo
+} = madridScrapers;
+
 async function runCalendarUpdate({ cityConfig, festivalUrls = [], preferences, userEmail, referenceDate = new Date() }) {
   const logs = [];
   const city = cityConfig.name || 'Zaragoza';
@@ -2006,53 +1107,15 @@ async function runCalendarUpdate({ cityConfig, festivalUrls = [], preferences, u
     urls.map(async (rawUrl) => {
       const cleanBase = rawUrl.replace(/\/$/, '');
 
-      if (cleanBase.includes('vivezaragoza.es')) {
-        const res = await scrapeViveZaragoza(rawUrl, selectedShowTypes, city, referenceDate);
-        return { label: 'Vive Zaragoza', res };
+      const cityModule = getCityScraperModule(city);
+      if (cityModule && typeof cityModule.tryScrape === 'function') {
+        const cityResult = await cityModule.tryScrape(cleanBase, rawUrl, selectedShowTypes, city, referenceDate);
+        if (cityResult) return cityResult;
       }
-      if (cleanBase.includes('locozaragozadiscoteca.com')) {
-        const res = await scrapeLocoZaragoza(rawUrl, city, referenceDate);
-        return { label: 'Sala [LOCO ZARAGOZA]', res };
-      }
-      if (cleanBase.includes('salalopez.com')) {
-        const res = await scrapeSalaLopez(rawUrl, city, referenceDate);
-        return { label: 'Sala [SALA LÓPEZ]', res };
-      }
-      if (cleanBase.includes('rockandbluescafe.com')) {
-        const res = await scrapeRockAndBlues(rawUrl, city, referenceDate);
-        return { label: 'Sala [ROCK & BLUES]', res };
-      }
-      if (cleanBase.includes('auditoriozaragoza.com')) {
-        const res = await scrapeAuditorioZaragoza(rawUrl, city, referenceDate);
-        return { label: 'Sala [AUDITORIO ZGZ]', res };
-      }
-      if (cleanBase.includes('aragonenvivo.com')) {
-        const res = await scrapeAragonEnVivo(cleanBase, city, referenceDate);
-        return { label: 'Aragón en Vivo', res };
-      }
-      if (cleanBase.includes('esmadrid.com')) {
-        const res = await scrapeEsMadrid(rawUrl, city, referenceDate);
-        return { label: 'esMADRID', res };
-      }
-      if (cleanBase.includes('madridenvivo.com')) {
-        const res = await scrapeMadridEnVivo(rawUrl, city, referenceDate);
-        return { label: 'Madrid en Vivo', res };
-      }
+
       if (cleanBase.includes('adiccine.net')) {
         const res = await scrapeAdiccine(rawUrl, city, referenceDate);
         return { label: 'Adiccine', res };
-      }
-      if (cleanBase.includes('zaragenda.com')) {
-        const res = await scrapeZaragenda(rawUrl, city, referenceDate);
-        return { label: 'Zaragenda', res };
-      }
-      if (cleanBase.includes('filmotecazaragoza.com')) {
-        const res = await scrapeFilmotecaZaragoza(rawUrl, city, referenceDate);
-        return { label: 'Filmoteca de Zaragoza', res };
-      }
-      if (cleanBase.includes('planetacierzo.es')) {
-        const res = await scrapePlanetaCierzo(rawUrl, city, referenceDate);
-        return { label: 'Planeta Cierzo', res };
       }
       if (cleanBase.includes('conciertos.club') || cleanBase.includes('escenaensevilla.es') || cleanBase.includes('conciertosengranada.es')) {
         const res = await scrapeConciertosClub(rawUrl, city, referenceDate);
