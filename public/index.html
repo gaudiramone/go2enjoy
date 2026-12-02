@@ -91,6 +91,20 @@
       padding: 0.2rem 0.4rem !important;
       font-size: 0.72rem !important;
     }
+    .fc .fc-col-header-cell-cushion {
+      font-size: 0.72rem !important;
+      padding: 3px 2px !important;
+      font-weight: 700 !important;
+    }
+    .fc .fc-daygrid-day-number {
+      font-size: 0.72rem !important;
+      padding: 2px 4px !important;
+    }
+    .fc .fc-list-day-cushion {
+      background-color: #1e293b !important;
+      font-size: 0.78rem !important;
+      padding: 6px 10px !important;
+    }
     @media (max-width: 640px) {
       .fc .fc-toolbar {
         gap: 0.25rem;
@@ -109,6 +123,18 @@
       }
       .fc .fc-icon {
         font-size: 0.8em !important;
+      }
+      .fc .fc-col-header-cell-cushion {
+        font-size: 0.6rem !important;
+        padding: 2px 1px !important;
+      }
+      .fc .fc-daygrid-day-number {
+        font-size: 0.62rem !important;
+        padding: 1px 3px !important;
+      }
+      .fc .fc-daygrid-event {
+        font-size: 0.64rem !important;
+        padding: 1px 3px !important;
       }
     }
   </style>
@@ -1498,6 +1524,18 @@
           month: 'Mes',
           week: 'Semana',
           listDay: 'Día'
+        },
+        views: {
+          dayGridMonth: {
+            dayHeaderFormat: { weekday: 'short' }
+          },
+          dayGridWeek: {
+            dayHeaderFormat: { weekday: 'short', day: 'numeric' }
+          },
+          listDay: {
+            listDayFormat: { weekday: 'long', day: 'numeric', month: 'short' },
+            listDaySideFormat: false
+          }
         },
         datesSet: function(info) {
           const titleEl = el.querySelector('.fc-toolbar-title');
