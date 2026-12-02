@@ -105,6 +105,20 @@
       font-size: 0.78rem !important;
       padding: 6px 10px !important;
     }
+    .fc .fc-list-event-time {
+      font-size: 0.72rem !important;
+      white-space: nowrap !important;
+      padding: 6px 8px !important;
+    }
+    .fc .fc-list-event-graphic {
+      padding: 6px 4px !important;
+    }
+    .fc .fc-list-event-title {
+      font-size: 0.72rem !important;
+      padding: 6px 8px !important;
+      max-width: 0;
+      width: 100%;
+    }
     @media (max-width: 640px) {
       .fc .fc-toolbar {
         gap: 0.25rem;
@@ -253,6 +267,12 @@
             </div>
           </label>
         </div>
+        <div class="grid grid-cols-4 gap-1 sm:gap-2 text-center text-[11px] sm:text-xs text-slate-400">
+          <span title="Concierto">🎵</span>
+          <span title="Teatro">🎭</span>
+          <span title="Cine">🎬</span>
+          <span title="Exposiciones">🖼️</span>
+        </div>
       </div>
 
       <!-- Calendario Visual (FullCalendar) -->
@@ -338,6 +358,12 @@
             </div>
           </label>
         </div>
+        <div class="grid grid-cols-4 gap-1 sm:gap-2 text-center text-[11px] sm:text-xs text-slate-400">
+          <span title="Concierto">🎵</span>
+          <span title="Teatro">🎭</span>
+          <span title="Cine">🎬</span>
+          <span title="Exposiciones">🖼️</span>
+        </div>
       </div>
 
       <!-- Lista de Eventos con TAG de Sala, Color y Enlace Directo -->
@@ -411,6 +437,12 @@
               <span data-stat="Exposiciones" class="text-[10px] sm:text-sm font-extrabold text-emerald-400 shrink-0">0</span>
             </div>
           </label>
+        </div>
+        <div class="grid grid-cols-4 gap-1 sm:gap-2 text-center text-[11px] sm:text-xs text-slate-400">
+          <span title="Concierto">🎵</span>
+          <span title="Teatro">🎭</span>
+          <span title="Cine">🎬</span>
+          <span title="Exposiciones">🖼️</span>
         </div>
       </div>
 
@@ -1527,14 +1559,32 @@
         },
         views: {
           dayGridMonth: {
-            dayHeaderFormat: { weekday: 'short' }
+            dayHeaderFormat: { weekday: 'short' },
+            displayEventTime: false
           },
           dayGridWeek: {
-            dayHeaderFormat: { weekday: 'short', day: 'numeric' }
+            dayHeaderFormat: { weekday: 'short', day: 'numeric' },
+            displayEventTime: false
           },
           listDay: {
             listDayFormat: { weekday: 'long', day: 'numeric', month: 'short' },
-            listDaySideFormat: false
+            listDaySideFormat: false,
+            eventTimeFormat: { hour: '2-digit', minute: '2-digit', hour12: false },
+            eventContent: function(arg) {
+              const st = arg.event.extendedProps?.subType || '';
+              const icon = st === 'Teatro' ? '🎭' : st === 'Cine' ? '🎬' : st === 'Exposiciones' ? '🖼️' : st === 'EVENTO' ? '🍸' : '🎵';
+              const wrap = document.createElement('div');
+              wrap.className = 'flex items-center justify-between gap-2 min-w-0 w-full';
+              const titleSpan = document.createElement('span');
+              titleSpan.className = 'truncate text-[11px] sm:text-xs font-semibold text-slate-100';
+              titleSpan.textContent = arg.event.title || '';
+              const iconSpan = document.createElement('span');
+              iconSpan.className = 'shrink-0 text-xs';
+              iconSpan.textContent = icon;
+              wrap.appendChild(titleSpan);
+              wrap.appendChild(iconSpan);
+              return { domNodes: [wrap] };
+            }
           }
         },
         datesSet: function(info) {
@@ -1594,10 +1644,14 @@
         ev._modalIndex = idx;
         const color = ev.color || getEventColor(ev);
         const sortKey = getFullCalendarSortKey(ev);
+        const rawTime = String(ev.time || '').trim();
+        const validTime = /^\d{1,2}:\d{2}$/.test(rawTime) ? rawTime.padStart(5, '0') : '';
+        const startStr = validTime ? `${ev.date}T${validTime}:00` : ev.date;
         return {
           id: String(idx),
           title: getFullCalendarDisplayTitle(ev),
-          start: ev.date,
+          start: startStr,
+          allDay: !validTime,
           url: ev.url,
           backgroundColor: color,
           borderColor: color,
