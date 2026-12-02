@@ -4,6 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>go2enjoy.com — Calendario Inteligente de Espectáculos</title>
+  <link rel="icon" type="image/jpeg" href="/assets/logo-icon.jpg" />
+  <link rel="apple-touch-icon" href="/assets/logo-icon.jpg" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.15/index.global.min.js"></script>
   <script src="https://accounts.google.com/gsi/client" async defer></script>
@@ -159,12 +161,10 @@
   <header class="sticky top-0 z-30 border-b border-slate-800 bg-slate-900/90 backdrop-blur-md">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-4">
       <div class="flex items-center gap-3">
-        <div class="h-10 w-10 rounded-xl bg-gradient-to-br from-indigo-500 via-purple-500 to-pink-500 flex items-center justify-center shadow-lg shadow-indigo-500/25 font-extrabold text-white text-lg">
-          G2
-        </div>
+        <img src="/assets/logo-icon.jpg" alt="Go2Enjoy" class="h-10 w-10 rounded-xl object-cover shadow-lg shadow-indigo-500/25 border border-indigo-500/30 shrink-0" />
         <div>
           <div class="flex flex-wrap items-baseline gap-2.5">
-            <span class="text-xl font-extrabold tracking-tight bg-gradient-to-r from-white via-indigo-200 to-purple-300 bg-clip-text text-transparent">go2enjoy.com</span>
+            <span class="text-xl font-extrabold tracking-tight text-white">Go<span class="bg-gradient-to-r from-indigo-400 via-purple-400 to-pink-400 bg-clip-text text-transparent">2</span>Enjoy</span>
             <span class="text-xs text-slate-400">Agenda cultural por ciudad</span>
           </div>
           <div class="flex flex-wrap items-center gap-2 text-xs text-slate-400 mt-1">
@@ -828,7 +828,7 @@
   <div id="googleLoginModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/90 backdrop-blur-md p-4">
     <form onsubmit="submitGoogleLogin(event)" class="w-full max-w-md rounded-2xl bg-slate-900 border border-slate-700 p-6 shadow-2xl space-y-5">
       <div class="flex items-center gap-3">
-        <div class="h-11 w-11 rounded-xl bg-gradient-to-br from-indigo-500 via-purple-500 to-pink-500 flex items-center justify-center font-extrabold text-white text-lg">G</div>
+        <img src="/assets/logo-icon.jpg" alt="Go2Enjoy" class="h-12 w-12 rounded-xl object-cover shadow-lg shadow-indigo-500/25 border border-indigo-500/30 shrink-0" />
         <div>
           <h2 class="text-lg font-extrabold text-white">Iniciar sesión con Google</h2>
           <p class="text-xs text-slate-400">Introduce tu Gmail y conecta con Google Drive para cargar tu perfil y tu caché privada.</p>
