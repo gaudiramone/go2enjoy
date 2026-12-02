@@ -1,5 +1,15 @@
 [
   {
+    "timestamp": "2026-12-02T20:35:51.443Z",
+    "madridTime": "2026-12-02 21:35:51",
+    "type": "profile_save",
+    "email": "pilarcirezpueyo@gmail.com",
+    "city": "Zaragoza",
+    "ip": "77.209.13.204",
+    "userAgent": "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36",
+    "detail": "Perfil actualizado (1 apuntes)"
+  },
+  {
     "timestamp": "2026-12-02T20:31:57.815Z",
     "madridTime": "2026-12-02 21:31:57",
     "type": "login",
