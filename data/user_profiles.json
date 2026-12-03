@@ -409,54 +409,6 @@
     },
     "profileCalendar": [
       {
-        "id": "vz-aHR0cHM6Ly92aXZlemFyYW-2026-11-23",
-        "city": "Zaragoza",
-        "subType": "Exposiciones",
-        "title": "Explorar la Tierra: un viaje con Verne y las geociencias",
-        "artistName": "Explorar la Tierra: un viaje con Verne y las geociencias",
-        "date": "2026-12-02",
-        "rangeStart": "2026-11-23",
-        "rangeEnd": "2026-12-12",
-        "time": "10:00",
-        "venue": "Otros Escenarios (Zaragoza)",
-        "venueTag": "OTROS ESCENARIOS",
-        "musicStyle": "",
-        "styleTag": "",
-        "styleColor": "",
-        "price": "Gratis",
-        "url": "https://museonat.es/nueva-exposicion-temporal-verne-y-las-geociencias/",
-        "isTicketUrl": false,
-        "actionLabel": "Ir a Más info",
-        "color": "#10b981",
-        "shareConfig": {
-          "isPublic": true,
-          "alias": true,
-          "email": false,
-          "politicalPhrase": false,
-          "politicalScale": false,
-          "religion": false,
-          "religionPractice": false,
-          "appearance": false,
-          "sexuality": false,
-          "seekingPerson": false,
-          "seekingRelation": false,
-          "photos": [
-            false,
-            true,
-            false
-          ],
-          "socialLinks": {
-            "instagram": false,
-            "tiktok": false,
-            "x": false,
-            "facebook": false,
-            "youtube": false,
-            "linkedin": false,
-            "web": false
-          }
-        }
-      },
-      {
         "id": "cc-aHR0cHM6Ly9jb25jaWVy-2026-12-04",
         "city": "Madrid",
         "subType": "Conciertos",
