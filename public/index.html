@@ -1503,6 +1503,8 @@
         locale: 'es',
         firstDay: 1,
         height: 'auto',
+        eventDisplay: 'list-item',
+        nextDayThreshold: '23:59:59',
         eventOrder: 'sortKey,title',
         headerToolbar: {
           left: 'prev,next today',
@@ -1630,7 +1632,9 @@
           id: String(idx),
           title: getFullCalendarDisplayTitle(ev),
           start: startStr,
+          end: validTime ? `${ev.date}T23:59:00` : undefined,
           allDay: !validTime,
+          display: 'list-item',
           url: ev.url,
           backgroundColor: color,
           borderColor: color,
