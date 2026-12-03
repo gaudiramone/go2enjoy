@@ -543,6 +543,105 @@ async function scrapeAdiccine(targetUrl, city, referenceDate) {
 }
 
 
+async function scrapeSongkick(targetUrl, city, referenceDate) {
+  const events = [];
+  const seenKeys = new Set();
+
+  try {
+    const refDayStart = new Date(referenceDate.getFullYear(), referenceDate.getMonth(), referenceDate.getDate(), 0, 0, 0);
+    const baseClean = targetUrl.split('#')[0];
+    const hasPageParam = /[?&]page=\d+/i.test(baseClean);
+    const pageUrls = hasPageParam
+      ? [baseClean]
+      : [1, 2, 3, 4].map(p => (p === 1 ? baseClean : `${baseClean}${baseClean.includes('?') ? '&' : '?'}page=${p}`));
+
+    const htmlPages = await Promise.all(
+      pageUrls.map(u => fetchHtmlWithTimeout(u, 15000).catch(() => ''))
+    );
+    if (!htmlPages[0]) {
+      throw new Error('No se pudo descargar la página principal de Songkick');
+    }
+
+    for (const html of htmlPages) {
+      if (!html) continue;
+      const $ = cheerio.load(html);
+      $('script[type="application/ld+json"]').each((_, scriptEl) => {
+        try {
+          const parsed = JSON.parse($(scriptEl).html() || '{}');
+          const nodes = Array.isArray(parsed) ? parsed : [parsed];
+          for (const node of nodes) {
+            if (!node || !/^(?:Music)?Event$/i.test(String(node['@type'] || ''))) continue;
+            if (/EventCancelled/i.test(String(node.eventStatus || ''))) continue;
+
+            const startRaw = String(node.startDate || '').trim();
+            const dateMatch = startRaw.match(/^(\d{4}-\d{2}-\d{2})(?:T(\d{2}:\d{2}))?/);
+            if (!dateMatch) continue;
+
+            const dateStr = dateMatch[1];
+            const [y, m, d] = dateStr.split('-').map(Number);
+            const dateObj = new Date(y, m - 1, d, 12, 0, 0);
+            if (dateObj.getTime() < refDayStart.getTime()) continue;
+
+            const timeStr = dateMatch[2] || '';
+            const rawUrl = String(node.url || targetUrl).split('?')[0];
+            const dedupKey = `${rawUrl}|${dateStr}`;
+            if (seenKeys.has(dedupKey)) continue;
+            seenKeys.add(dedupKey);
+
+            const rawVenue = String(node.location?.name || '').trim();
+            let title = String(node.name || '').replace(/\s+/g, ' ').trim();
+            if (rawVenue) {
+              title = title.replace(new RegExp(`\\s*@\\s*${rawVenue.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\s*$`, 'i'), '').trim();
+            } else {
+              title = title.replace(/\s+@\s+[^@]+$/, '').trim();
+            }
+            if (!title || title.length < 2) continue;
+
+            const performers = Array.isArray(node.performer) ? node.performer : (node.performer ? [node.performer] : []);
+            const genres = performers.flatMap(p => Array.isArray(p?.genre) ? p.genre : (p?.genre ? [p.genre] : []));
+            let musicStyle = '';
+            for (const g of genres) {
+              const mapped = mapExternalGenreToStyleLabel(String(g).replace(/_/g, ' '));
+              if (mapped) {
+                musicStyle = mapped;
+                break;
+              }
+            }
+            if (!musicStyle) {
+              musicStyle = extractStyleFromDescription(title, String(node.description || ''));
+            }
+
+            const vMeta = resolveVenueTagAndColor(rawVenue, city);
+            events.push({
+              id: `sk-${Buffer.from(dedupKey).toString('base64').slice(0, 20)}`,
+              title,
+              artistName: cleanArtistOrGroupName(title),
+              musicStyle,
+              date: dateStr,
+              time: timeStr,
+              venue: vMeta.venueName,
+              venueTag: vMeta.venueTag,
+              venueColor: vMeta.venueColor,
+              url: rawUrl,
+              actionLabel: 'Ir a Más info',
+              section: 'A',
+              subType: 'Conciertos',
+              hasOriginalSource: true,
+              prioritySource: 2,
+              sourceName: getCleanHostname(rawUrl),
+              price: 'Ver web'
+            });
+          }
+        } catch (_) {}
+      });
+    }
+
+    return { ok: true, targetUrl, count: events.length, events };
+  } catch (err) {
+    return { ok: false, targetUrl, error: err.message, count: 0, events: [] };
+  }
+}
+
 async function scrapeConciertosClub(targetUrl, city, referenceDate) {
   const events = [];
   const seenKeys = new Set();
@@ -1125,6 +1224,10 @@ async function runCalendarUpdate({ cityConfig, festivalUrls = [], preferences, u
         const res = await scrapeAdiccine(rawUrl, city, referenceDate);
         return { label: 'Adiccine', res };
       }
+      if (cleanBase.includes('songkick.com')) {
+        const res = await scrapeSongkick(rawUrl, city, referenceDate);
+        return { label: 'Songkick', res };
+      }
       if (cleanBase.includes('conciertos.club') || cleanBase.includes('escenaensevilla.es') || cleanBase.includes('conciertosengranada.es')) {
         const res = await scrapeConciertosClub(rawUrl, city, referenceDate);
         const label = cleanBase.includes('escenaensevilla.es')
@@ -1520,6 +1623,7 @@ module.exports = {
   scrapeFilmotecaZaragoza,
   scrapePlanetaCierzo,
   scrapeConciertosClub,
+  scrapeSongkick,
   scrapeFestivalUrl,
   scrapeGenericUrl,
   resolveVenueTagAndColor,
