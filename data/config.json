@@ -11,6 +11,7 @@
   "cities": {
     "Zaragoza": {
       "name": "Zaragoza",
+      "country": "España",
       "urls": [
         "https://vivezaragoza.es/",
         "https://aragonenvivo.com/",
@@ -26,6 +27,7 @@
     },
     "Madrid": {
       "name": "Madrid",
+      "country": "España",
       "urls": [
         "https://www.esmadrid.com/agenda-exposiciones-madrid",
         "https://www.esmadrid.com/agenda-musica-madrid",
@@ -39,6 +41,7 @@
     },
     "Barcelona": {
       "name": "Barcelona",
+      "country": "España",
       "urls": [
         "https://guia.barcelona.cat/es",
         "https://conciertos.club/barcelona",
@@ -48,6 +51,7 @@
     },
     "VALENCIA": {
       "name": "VALENCIA",
+      "country": "España",
       "urls": [
         "https://conciertos.club/valencia",
         "https://www.songkick.com/metro-areas/28802-spain-valencia"
@@ -55,6 +59,7 @@
     },
     "Bilbao Bizkaia": {
       "name": "Bilbao Bizkaia",
+      "country": "España",
       "urls": [
         "https://conciertos.club/bilbao-bizkaia",
         "https://www.songkick.com/metro-areas/28716-spain-bilbao"
@@ -62,6 +67,7 @@
     },
     "Murcia": {
       "name": "Murcia",
+      "country": "España",
       "urls": [
         "https://conciertos.club/murcia",
         "https://www.songkick.com/metro-areas/28768-spain-murcia"
@@ -69,6 +75,7 @@
     },
     "Alicante": {
       "name": "Alicante",
+      "country": "España",
       "urls": [
         "https://conciertos.club/alicante",
         "https://www.songkick.com/metro-areas/34604-spain-alicante"
@@ -76,12 +83,14 @@
     },
     "Baleares": {
       "name": "Baleares",
+      "country": "España",
       "urls": [
         "https://conciertos.club/baleares"
       ]
     },
     "Valladolid": {
       "name": "Valladolid",
+      "country": "España",
       "urls": [
         "https://conciertos.club/valladolid",
         "https://www.songkick.com/metro-areas/28803-spain-valladolid"
@@ -89,12 +98,14 @@
     },
     "Asturias": {
       "name": "Asturias",
+      "country": "España",
       "urls": [
         "https://conciertos.club/asturias"
       ]
     },
     "A Coruña": {
       "name": "A Coruña",
+      "country": "España",
       "urls": [
         "https://conciertos.club/a-coruna",
         "https://www.songkick.com/metro-areas/56366-spain-la-coruna"
@@ -102,6 +113,7 @@
     },
     "Pontevedra Vigo": {
       "name": "Pontevedra Vigo",
+      "country": "España",
       "urls": [
         "https://conciertos.club/pontevedra-vigo",
         "https://www.songkick.com/metro-areas/28777-spain-pontevedra",
@@ -110,6 +122,7 @@
     },
     "Malaga": {
       "name": "Malaga",
+      "country": "España",
       "urls": [
         "https://conciertos.club/malaga",
         "https://www.songkick.com/metro-areas/71431-spain-malaga"
@@ -117,6 +130,7 @@
     },
     "Almeria": {
       "name": "Almeria",
+      "country": "España",
       "urls": [
         "https://conciertos.club/almeria",
         "https://www.songkick.com/metro-areas/28710-spain-almeria"
@@ -124,6 +138,7 @@
     },
     "Cordoba": {
       "name": "Cordoba",
+      "country": "España",
       "urls": [
         "https://conciertos.club/cordoba",
         "https://www.songkick.com/metro-areas/28725-spain-cordoba"
@@ -131,6 +146,7 @@
     },
     "Jaen": {
       "name": "Jaen",
+      "country": "España",
       "urls": [
         "https://conciertos.club/jaen",
         "https://www.songkick.com/metro-areas/71326-spain-jaen"
@@ -138,6 +154,7 @@
     },
     "Sevilla": {
       "name": "Sevilla",
+      "country": "España",
       "urls": [
         "https://www.escenaensevilla.es/",
         "https://www.songkick.com/metro-areas/34871-spain-seville"
@@ -145,6 +162,7 @@
     },
     "Granada": {
       "name": "Granada",
+      "country": "España",
       "urls": [
         "https://www.conciertosengranada.es/",
         "https://www.songkick.com/metro-areas/28739-spain-granada"
@@ -152,9 +170,17 @@
     },
     "Salamanca": {
       "name": "Salamanca",
+      "country": "España",
       "urls": [
         "https://conciertos.club/salamanca",
         "https://www.songkick.com/metro-areas/28784-spain-salamanca"
+      ]
+    },
+    "New York": {
+      "name": "New York",
+      "country": "USA",
+      "urls": [
+        "https://www.songkick.com/metro-areas/7644-us-new-york-nyc"
       ]
     }
   }
