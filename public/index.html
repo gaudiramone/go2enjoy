@@ -93,8 +93,11 @@
     }
     .fc .fc-prev-button,
     .fc .fc-next-button {
-      padding: 0.2rem 0.4rem !important;
-      font-size: 0.72rem !important;
+      padding: 0.25rem 0.65rem !important;
+      font-size: 0.75rem !important;
+    }
+    .fc .fc-today-button {
+      padding: 0.25rem 0.75rem !important;
     }
     .fc .fc-col-header-cell-cushion {
       font-size: 0.72rem !important;
@@ -138,7 +141,10 @@
       }
       .fc .fc-prev-button,
       .fc .fc-next-button {
-        padding: 0.12rem 0.26rem !important;
+        padding: 0.16rem 0.48rem !important;
+      }
+      .fc .fc-today-button {
+        padding: 0.16rem 0.55rem !important;
       }
       .fc .fc-icon {
         font-size: 0.8em !important;
@@ -280,10 +286,7 @@
 
       <!-- Calendario Visual (FullCalendar) -->
       <div class="rounded-2xl bg-slate-900/90 border border-slate-800 p-2.5 sm:p-5 shadow-xl">
-        <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5 sm:mb-4 pb-2 sm:pb-3 border-b border-slate-800">
-          <div class="flex flex-wrap items-center gap-3 text-xs font-semibold text-slate-300">
-            <span>Coloreados según filtros · Ciudad de <strong id="calendarCityLabel" class="text-indigo-300">tu ciudad</strong></span>
-          </div>
+        <div class="flex flex-wrap items-center justify-end gap-2 mb-2.5 sm:mb-4 pb-2 sm:pb-3 border-b border-slate-800">
           <span id="lastUpdatedBadge" class="text-xs text-slate-400">Sin actualizar aún</span>
         </div>
         <div id="calendarEl" class="min-h-[560px]"></div>
@@ -1613,6 +1616,16 @@
         eventClick: function(info) {
           info.jsEvent.preventDefault();
           onEventClick(info.event.extendedProps);
+        },
+        eventDidMount: function(info) {
+          if (info.view.type === 'listDay') {
+            info.el.style.cursor = 'pointer';
+            info.el.addEventListener('click', function(e) {
+              e.preventDefault();
+              e.stopPropagation();
+              onEventClick(info.event.extendedProps);
+            });
+          }
         }
       });
       instance.render();
