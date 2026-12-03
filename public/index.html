@@ -3658,15 +3658,21 @@
         `;
       } else {
         listEl.innerHTML = `
-          <div class="grid grid-cols-4 sm:grid-cols-6 gap-3">
+          <div class="grid grid-cols-3 sm:grid-cols-5 gap-3">
             ${currentEventAttendees.map((att, idx) => {
               const p = att.profile || {};
+              const attId = String(att?.publicId || att?.userId || '').trim();
+              const isMe = Boolean(socialInboxState.publicId && attId === socialInboxState.publicId);
               const avatarHtml = p.avatarImage
                 ? `<img src="${p.avatarImage}" alt="Avatar" class="w-full h-full object-cover" />`
                 : `<span class="text-3xl">${p.avatar || '😎'}</span>`;
+              const label = isMe ? 'Tú' : (p.alias || 'Público');
               return `
-                <button type="button" onclick="openAttendeeDetailModal(${idx})" title="Ver perfil compartido" class="aspect-square rounded-2xl bg-slate-800/80 hover:bg-indigo-600/30 border border-slate-700 hover:border-indigo-400 flex items-center justify-center overflow-hidden transition transform hover:scale-105 shadow-md">
-                  ${avatarHtml}
+                <button type="button" onclick="openAttendeeDetailModal(${idx})" title="${isMe ? 'Tu perfil público' : 'Ver perfil compartido'}" class="relative rounded-2xl bg-slate-800/80 hover:bg-indigo-600/30 border ${isMe ? 'border-emerald-400 ring-1 ring-emerald-400/40' : 'border-slate-700 hover:border-indigo-400'} p-1.5 flex flex-col items-center gap-1 transition transform hover:scale-105 shadow-md">
+                  <div class="w-full aspect-square rounded-xl overflow-hidden flex items-center justify-center bg-slate-900/60">
+                    ${avatarHtml}
+                  </div>
+                  <span class="w-full text-center text-[10px] font-extrabold truncate ${isMe ? 'text-emerald-300' : 'text-slate-300'}">${label}</span>
                 </button>
               `;
             }).join('')}
@@ -3689,7 +3695,9 @@
       const avatarHtml = p.avatarImage
         ? `<img src="${p.avatarImage}" alt="Avatar" class="w-full h-full object-cover" />`
         : `<span class="text-4xl">${p.avatar || '😎'}</span>`;
-      const displayName = p.alias || 'Usuario público';
+      const targetId = String(att?.publicId || att?.userId || '').trim();
+      const isMe = Boolean(socialInboxState.publicId && targetId === socialInboxState.publicId);
+      const displayName = (p.alias || 'Usuario público') + (isMe ? ' (Tú)' : '');
       const socialsHtml = p.socialLinks
         ? Object.entries(p.socialLinks).map(([k, v]) => {
             const meta = PROFILE_SOCIAL_FIELDS.find(f => f.key === k);
