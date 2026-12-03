@@ -1,7 +1,7 @@
 {
   "userProfile": {
     "email": "arturo.ordobas@gmail.com",
-    "selectedCity": "Almeria",
+    "selectedCity": "Jaen",
     "preferences": {
       "A": {
         "showTypes": [
@@ -100,29 +100,29 @@
   "concertVenues": [],
   "calendarEvents": [],
   "lastUpdateMeta": {
-    "updatedAt": "2026-12-03T09:15:06.349Z",
-    "city": "Almeria",
+    "updatedAt": "2026-12-03T09:16:02.314Z",
+    "city": "Jaen",
     "referenceDate": "2026-12-03",
     "oneYearHorizon": "2027-12-03",
-    "totalScanned": 95,
-    "totalMatched": 86,
+    "totalScanned": 11,
+    "totalMatched": 11,
     "logs": [
       "👤 Usuario Google activo (Agenda e IA): arturo.ordobas@gmail.com",
-      "🚀 Iniciando búsqueda de Espectáculos (A) para Almeria",
-      "🔗 URLs configuradas para Almeria: https://conciertos.club/almeria, https://www.songkick.com/metro-areas/28710-spain-almeria",
+      "🚀 Iniciando búsqueda de Espectáculos (A) para Jaen",
+      "🔗 URLs configuradas para Jaen: https://conciertos.club/jaen, https://www.songkick.com/metro-areas/71326-spain-jaen",
       "🎪 URLs generales de Festivales: https://inverfest.com/conciertos/, https://inverfest.com/zgz/, https://negufest.com/",
       "🎭 Tipos seleccionados: Conciertos, Teatro, Cine, Exposiciones",
-      "✓ Escaneado Conciertos.club (https://conciertos.club/almeria): 88 eventos extraídos",
-      "✓ Escaneado Songkick (https://www.songkick.com/metro-areas/28710-spain-almeria): 7 eventos extraídos",
-      "🎪 Escaneado Festival (https://inverfest.com/conciertos/) para Almeria: 0 eventos en esta ciudad",
-      "🎪 Escaneado Festival (https://inverfest.com/zgz/) para Almeria: 0 eventos en esta ciudad",
-      "🎪 Escaneado Festival (https://negufest.com/) para Almeria: 0 eventos en esta ciudad",
-      "🤖 IA Estilos Musicales: 70 conciertos catalogados (1 por IA, 25 sin especificar).",
-      "🎸 Salas con conciertos detectadas: [CLASIJAZZ CAFÉ: 28], [PORT OF SPAIN: 19], [AUDITORIO ZGZ: 13], [CÍRCULO MERCANTIL: 9], [BERLÍN SOCIAL CLUB: 6], [DRAGONFLY: 3], [BERLIN SOCIAL CLUB: 2], [THE TIME CLUB: 1], [EMMA - ESCUELA MUN: 1], [TÁNDEM CAFÉ & COPA: 1], [EL ZAGUÁN CERVECER: 1], [PLAYA DE ADRA: 1], [RECINTO DE CONCIER: 1]",
+      "✓ Escaneado Conciertos.club (https://conciertos.club/jaen): 7 eventos extraídos",
+      "✓ Escaneado Songkick (https://www.songkick.com/metro-areas/71326-spain-jaen): 4 eventos extraídos",
+      "🎪 Escaneado Festival (https://inverfest.com/conciertos/) para Jaen: 0 eventos en esta ciudad",
+      "🎪 Escaneado Festival (https://inverfest.com/zgz/) para Jaen: 0 eventos en esta ciudad",
+      "🎪 Escaneado Festival (https://negufest.com/) para Jaen: 0 eventos en esta ciudad",
+      "🤖 IA Estilos Musicales: 4 conciertos catalogados (1 por IA, 7 sin especificar).",
+      "🎸 Salas con conciertos detectadas: [DÉJÀ VU 4.8: 2], [SEMINARIO DIOCESAN: 2], [HOTEL INFANTA CRIS: 2], [TEATRO INFANTA LEO: 1], [INFERNO: 1], [GARRISON: 1], [ESCAÑUELA: 1], [RECINTO FERIAL IFE: 1]",
       "🎭 Teatros / Salas detectadas: ",
       "🖼️ Salas de Exposiciones detectadas: ",
-      "🎵 Estilos musicales detectados en la descripción: [SIN ESPECIFICAR: 21], [JAZZ: 21], [ROCK: 10], [LATINO / SKA: 8], [FLAMENCO: 6], [CLÁSICA: 5], [SOUL / FUNK: 3], [FOLK / CANTAUTOR: 3], [POP: 3], [ELECTRÓNICA: 3], [URBANO / RAP: 2], [BLUES: 1]",
-      "🎯 Total eventos únicos añadidos al calendario (sin duplicados): 86"
+      "🎵 Estilos musicales detectados en la descripción: [SIN ESPECIFICAR: 7], [ROCK: 2], [CLÁSICA: 1], [LATINO / SKA: 1]",
+      "🎯 Total eventos únicos añadidos al calendario (sin duplicados): 11"
     ]
   },
   "concertStyles": [],
