@@ -597,20 +597,24 @@
         <div id="profileTabPanelFriends" class="hidden space-y-3">
           <!-- Buzón social: Invitaciones, Solicitudes de Amistad y Mis Amigos (guardados en Drive) -->
           <div id="socialInboxPanel" class="space-y-2.5">
-            <div id="socialInvitesSection" class="hidden rounded-xl border border-emerald-500/30 bg-emerald-500/5 p-2.5 space-y-2">
+            <div id="socialInvitesSection" class="rounded-xl border border-emerald-500/30 bg-emerald-500/5 p-2.5 space-y-2">
               <div class="text-xs font-extrabold text-emerald-300 flex items-center justify-between">
                 <span>📩 Invitaciones a eventos</span>
                 <span id="socialInvitesCount" class="text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-200">0</span>
               </div>
-              <div id="socialInvitesList" class="space-y-1.5"></div>
+              <div id="socialInvitesList" class="space-y-1.5">
+                <p class="text-[11px] text-slate-400">No tienes invitaciones a eventos pendientes.</p>
+              </div>
             </div>
 
-            <div id="socialRequestsSection" class="hidden rounded-xl border border-pink-500/30 bg-pink-500/5 p-2.5 space-y-2">
+            <div id="socialRequestsSection" class="rounded-xl border border-pink-500/30 bg-pink-500/5 p-2.5 space-y-2">
               <div class="text-xs font-extrabold text-pink-300 flex items-center justify-between">
                 <span>🤝 Solicitudes de amistad</span>
                 <span id="socialRequestsCount" class="text-[10px] px-2 py-0.5 rounded-full bg-pink-500/20 text-pink-200">0</span>
               </div>
-              <div id="socialRequestsList" class="space-y-1.5"></div>
+              <div id="socialRequestsList" class="space-y-1.5">
+                <p class="text-[11px] text-slate-400">No tienes solicitudes de amistad pendientes.</p>
+              </div>
             </div>
 
             <div class="rounded-xl border border-slate-800 bg-slate-950/50 p-2.5 space-y-2">
@@ -618,7 +622,9 @@
                 <span>💛 Mis Amigos (en tu Drive)</span>
                 <span id="socialAcceptedFriendsCount" class="text-[10px] px-2 py-0.5 rounded-full bg-slate-800 text-slate-300">0</span>
               </div>
-              <div id="socialAcceptedFriendsList" class="space-y-1.5"></div>
+              <div id="socialAcceptedFriendsList" class="space-y-1.5">
+                <p class="text-[11px] text-slate-400">Todavía no has aceptado amigos.</p>
+              </div>
             </div>
           </div>
 
@@ -2189,6 +2195,7 @@
           driveAccessToken = resp.access_token;
           driveFileId = '';
           setDriveStatus('☁️ Drive conectado (go2enjoy_cache.json)', true);
+          refreshSocialInbox().catch(() => {});
 
           try {
             const driveJson = await readSingleDriveCache();
@@ -3849,10 +3856,11 @@
       const frCount = document.getElementById('socialAcceptedFriendsCount');
 
       const invites = socialInboxState.incomingInvites || [];
-      if (invSec && invList && invCount) {
+      if (invList && invCount) {
         invCount.textContent = String(invites.length);
-        invSec.classList.toggle('hidden', invites.length === 0);
-        invList.innerHTML = invites.map(inv => `
+        invList.innerHTML = invites.length === 0
+          ? `<p class="text-[11px] text-slate-400">${driveAccessToken ? 'No tienes invitaciones a eventos pendientes.' : 'Conecta Google Drive arriba para ver tus invitaciones a eventos.'}</p>`
+          : invites.map(inv => `
           <div class="rounded-lg bg-slate-900/90 border border-slate-800 p-2 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <div class="min-w-0">
               <p class="text-[11px] text-emerald-300 font-bold">📩 ${inv.fromAlias || 'Un amigo'} te invita a:</p>
@@ -3868,10 +3876,11 @@
       }
 
       const requests = socialInboxState.incomingRequests || [];
-      if (reqSec && reqList && reqCount) {
+      if (reqList && reqCount) {
         reqCount.textContent = String(requests.length);
-        reqSec.classList.toggle('hidden', requests.length === 0);
-        reqList.innerHTML = requests.map((req, idx) => `
+        reqList.innerHTML = requests.length === 0
+          ? `<p class="text-[11px] text-slate-400">${driveAccessToken ? 'No tienes solicitudes de amistad pendientes.' : 'Conecta Google Drive arriba para ver tus solicitudes de amistad.'}</p>`
+          : requests.map((req, idx) => `
           <div class="rounded-lg bg-slate-900/90 border border-slate-800 p-2 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <div class="flex items-center gap-2 min-w-0">
               <span class="w-8 h-8 rounded-lg bg-pink-500/20 flex items-center justify-center text-lg shrink-0">${req.fromAvatar || '😎'}</span>
@@ -4070,6 +4079,7 @@
     }
 
     async function renderFriendsTab() {
+      renderSocialInboxUI();
       refreshSocialInbox().catch(() => {});
       const listEl = document.getElementById('friendsAgendaList');
       const countEl = document.getElementById('friendsAgendaCount');
