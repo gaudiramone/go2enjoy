@@ -28,20 +28,26 @@ function createMadridScrapers(shared) {
       $('noscript').remove();
       const seenUrls = new Set();
 
-      const fixedByUrl = /agenda-teatro|agenda-musicales/i.test(targetUrl)
+      const fixedByUrl = /agenda-teatro|agenda-musicales|teatro-y-danza|musicales/i.test(targetUrl)
         ? 'Teatro'
-        : (/agenda-musica/i.test(targetUrl)
+        : (/agenda-musica|\/musica\b/i.test(targetUrl)
             ? 'Conciertos'
-            : (/agenda-exposiciones/i.test(targetUrl) ? 'Exposiciones' : null));
+            : (/agenda-exposiciones|\/exposiciones\b/i.test(targetUrl) ? 'Exposiciones' : null));
 
-      $('.node-event').each((_, el) => {
+      const baseOrigin = 'https://www.madridcitytourism.com';
+      const legacyNodes = $('.node-event');
+      const cardList = legacyNodes.length > 0
+        ? legacyNodes.toArray()
+        : $('a[href*="/agenda/"]').toArray().map(a => $(a).parent()[0]);
+
+      cardList.forEach((el) => {
         const $node = $(el);
         const rawText = $node.text().replace(/\s+/g, ' ').trim();
         if (!rawText || /^finalizado\b/i.test(rawText)) return;
 
         const href = $node.find('a[href*="/agenda/"]').first().attr('href') || $node.find('a').first().attr('href');
         if (!href) return;
-        const fullUrl = new URL(href, targetUrl).toString();
+        const fullUrl = new URL(href, legacyNodes.length > 0 ? targetUrl : baseOrigin).toString();
         if (seenUrls.has(fullUrl)) return;
         seenUrls.add(fullUrl);
 
@@ -52,10 +58,12 @@ function createMadridScrapers(shared) {
         ).replace(/\s+/g, ' ').trim();
         if (!title || title.length < 3) return;
 
-        // Extraer lugar y fecha de paréntesis tipo "(Movistar Arena. 5 noviembre)" o "(Varios locales. 2 oct a 30 nov)"
+        const descText = $node.find('.rich-text, p').first().text().replace(/\s+/g, ' ').trim() || rawText;
+
+        // Extraer lugar y fecha de paréntesis tipo "(Movistar Arena. 4 dic)." o texto tipo "Museo Thyssen. Hasta 24 ene"
         let rawVenue = '';
-        let dateContext = rawText;
-        const parenMatch = rawText.match(/\(([^()]+)\)\s*$/);
+        let dateContext = descText;
+        const parenMatch = descText.match(/\(([^()]+)\)\.?\s*$/);
         if (parenMatch) {
           const inside = parenMatch[1].trim();
           const dotIdx = inside.indexOf('.');
@@ -64,6 +72,12 @@ function createMadridScrapers(shared) {
             dateContext = inside.slice(dotIdx + 1).trim();
           } else {
             dateContext = inside;
+          }
+        } else {
+          const splitDateMatch = descText.match(/^(.+?)\.\s*((?:Hasta|Desde|Del?)\b.+|\d{1,2}\s+(?:de\s+)?[a-záéíóúñ]+.*)$/i);
+          if (splitDateMatch) {
+            rawVenue = splitDateMatch[1].trim();
+            dateContext = splitDateMatch[2].trim();
           }
         }
 
@@ -258,7 +272,7 @@ function createMadridScrapers(shared) {
 
 
   async function tryScrape(cleanBase, rawUrl, _selectedShowTypes, city, referenceDate) {
-    if (cleanBase.includes('esmadrid.com')) {
+    if (cleanBase.includes('esmadrid.com') || cleanBase.includes('madridcitytourism.com')) {
       const res = await scrapeEsMadrid(rawUrl, city, referenceDate);
       return { label: 'esMADRID', res };
     }
