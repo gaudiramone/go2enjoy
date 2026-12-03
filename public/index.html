@@ -594,7 +594,34 @@
         </div>
 
         <!-- TAB Amigos (movido a continuación de Calendario) -->
-        <div id="profileTabPanelFriends" class="hidden space-y-2.5 sm:space-y-3">
+        <div id="profileTabPanelFriends" class="hidden space-y-3">
+          <!-- Buzón social: Invitaciones, Solicitudes de Amistad y Mis Amigos (guardados en Drive) -->
+          <div id="socialInboxPanel" class="space-y-2.5">
+            <div id="socialInvitesSection" class="hidden rounded-xl border border-emerald-500/30 bg-emerald-500/5 p-2.5 space-y-2">
+              <div class="text-xs font-extrabold text-emerald-300 flex items-center justify-between">
+                <span>📩 Invitaciones a eventos</span>
+                <span id="socialInvitesCount" class="text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-200">0</span>
+              </div>
+              <div id="socialInvitesList" class="space-y-1.5"></div>
+            </div>
+
+            <div id="socialRequestsSection" class="hidden rounded-xl border border-pink-500/30 bg-pink-500/5 p-2.5 space-y-2">
+              <div class="text-xs font-extrabold text-pink-300 flex items-center justify-between">
+                <span>🤝 Solicitudes de amistad</span>
+                <span id="socialRequestsCount" class="text-[10px] px-2 py-0.5 rounded-full bg-pink-500/20 text-pink-200">0</span>
+              </div>
+              <div id="socialRequestsList" class="space-y-1.5"></div>
+            </div>
+
+            <div class="rounded-xl border border-slate-800 bg-slate-950/50 p-2.5 space-y-2">
+              <div class="text-xs font-extrabold text-indigo-300 flex items-center justify-between">
+                <span>💛 Mis Amigos (en tu Drive)</span>
+                <span id="socialAcceptedFriendsCount" class="text-[10px] px-2 py-0.5 rounded-full bg-slate-800 text-slate-300">0</span>
+              </div>
+              <div id="socialAcceptedFriendsList" class="space-y-1.5"></div>
+            </div>
+          </div>
+
           <div class="flex items-center justify-between gap-2 border-b border-slate-800 pb-2">
             <div class="min-w-0">
               <h3 class="text-xs sm:text-sm font-extrabold text-white flex items-center gap-1.5 truncate">
@@ -602,7 +629,7 @@
                 <span class="truncate">Amigos · Apuntados</span>
                 <span id="friendsAgendaCount" class="text-[10px] sm:text-[11px] font-bold px-2 py-0.5 rounded-full bg-slate-800 text-slate-300 border border-slate-700 shrink-0">0</span>
               </h3>
-              <p class="hidden sm:block text-xs text-slate-400 mt-0.5">Consulta quién se ha apuntado públicamente y cambia tu privacidad (Público / Privado) en cada evento.</p>
+              <p class="hidden sm:block text-xs text-slate-400 mt-0.5">Consulta quién se ha apuntado públicamente, solicita amistad o cambia tu privacidad en cada evento.</p>
             </div>
             <button type="button" onclick="renderFriendsTab()" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-[11px] sm:text-xs font-bold text-slate-200 border border-slate-700 transition shrink-0">🔄 Actualizar</button>
           </div>
@@ -866,6 +893,10 @@
         <button id="modalAttendeesBtn" type="button" onclick="openEventAttendeesModal()" class="w-full px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-indigo-200 border border-slate-700 text-xs font-bold flex items-center justify-center gap-1.5 whitespace-nowrap transition">
           <span>👥 ¿Quién se ha apuntado? (0)</span>
         </button>
+        <button id="modalInviteFriendBtn" type="button" onclick="toggleModalInviteFriendBox()" class="w-full px-3 py-2 rounded-xl bg-pink-600/20 hover:bg-pink-600 text-pink-200 hover:text-white border border-pink-500/40 text-xs font-bold flex items-center justify-center gap-1.5 whitespace-nowrap transition">
+          <span>📩 Invitar a un amigo</span>
+        </button>
+        <div id="modalInviteFriendBox" class="hidden rounded-xl bg-slate-950/90 border border-pink-500/30 p-2.5 space-y-2 max-h-36 overflow-y-auto"></div>
       </div>
     </div>
   </div>
@@ -2009,6 +2040,7 @@
       }
       document.getElementById('modalVenue').textContent = ev.venue || evCity || 'Zaragoza';
       document.getElementById('modalPrice').textContent = ev.price || 'Consultar en enlace';
+      document.getElementById('modalInviteFriendBox')?.classList.add('hidden');
       const notesRow = document.getElementById('modalNotesRow');
       const notesEl = document.getElementById('modalNotes');
       if (notesRow && notesEl) {
@@ -2359,7 +2391,8 @@
         seekingRelation: '',
         photos: ['', '', ''],
         socialLinks: { instagram: '', tiktok: '', x: '', facebook: '', youtube: '', linkedin: '', web: '' },
-        profileCalendar: []
+        profileCalendar: [],
+        acceptedFriends: []
       };
     }
 
@@ -2419,7 +2452,10 @@
         },
         profileCalendar: Array.isArray(local.profileCalendar)
           ? local.profileCalendar
-          : (Array.isArray(srv.profileCalendar) ? srv.profileCalendar : [])
+          : (Array.isArray(srv.profileCalendar) ? srv.profileCalendar : []),
+        acceptedFriends: Array.isArray(local.acceptedFriends)
+          ? local.acceptedFriends
+          : (Array.isArray(srv.acceptedFriends) ? srv.acceptedFriends : [])
       };
     }
 
@@ -3646,6 +3682,7 @@
         ${photosHtml}
         ${socialsHtml ? `<div class="flex flex-wrap gap-2 pt-1">${socialsHtml}</div>` : ''}
         ${!hasExtra ? `<p class="text-xs text-slate-400 italic">Este usuario solo comparte su icono de perfil para este evento.</p>` : ''}
+        ${renderAttendeeFriendActionHtml(att, idx)}
       `;
       const modal = document.getElementById('attendeeDetailModal');
       modal.classList.remove('hidden');
@@ -3666,8 +3703,374 @@
 
     let orderedFriendsEvents = [];
     let friendsAttendeesMap = {};
+    let socialInboxState = {
+      publicId: '',
+      incomingRequests: [],
+      outgoingRequestIds: [],
+      incomingInvites: [],
+      friendIds: []
+    };
+
+    function getAcceptedFriendsList() {
+      const p = getUserProfileSettings();
+      return Array.isArray(p.acceptedFriends) ? p.acceptedFriends : [];
+    }
+
+    async function saveAcceptedFriendsList(friends) {
+      const p = getUserProfileSettings();
+      const updated = { ...p, acceptedFriends: friends };
+      setLocalUserProfile(updated);
+      if (appState?.userProfile) {
+        appState.userProfile.acceptedFriends = friends;
+      }
+      if (driveAccessToken) {
+        await writeSingleDriveCache(appState?.cityCache || {}).catch(() => {});
+      }
+    }
+
+    function buildMyPublicPreviewForRequest() {
+      const profile = getUserProfileSettings();
+      const preview = {};
+      const noDataKeys = Array.isArray(profile.noDataFields) ? profile.noDataFields : [];
+      const addIfAllowed = (k, val) => {
+        if (!noDataKeys.includes(k) && val) preview[k] = val;
+      };
+      addIfAllowed('politicalPhrase', profile.politicalPhrase);
+      addIfAllowed('politicalScale', profile.politicalScale);
+      addIfAllowed('religion', profile.religion);
+      addIfAllowed('religionPractice', profile.religionPractice);
+      addIfAllowed('appearance', profile.appearance);
+      addIfAllowed('sexuality', profile.sexuality);
+      addIfAllowed('seekingPerson', profile.seekingPerson);
+      addIfAllowed('seekingRelation', profile.seekingRelation);
+      return preview;
+    }
+
+    function renderAttendeeFriendActionHtml(att, idx) {
+      const targetId = String(att?.publicId || att?.userId || '').trim();
+      if (!targetId || !targetId.startsWith('u_')) return '';
+      if (socialInboxState.publicId && targetId === socialInboxState.publicId) {
+        return `<div class="pt-2 border-t border-slate-800 text-[11px] text-slate-400">Este es tu propio perfil público.</div>`;
+      }
+      const isFriend = getAcceptedFriendsList().some(f => f.friendId === targetId) || socialInboxState.friendIds.includes(targetId);
+      if (isFriend) {
+        return `<div class="pt-2 border-t border-slate-800"><span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 text-xs font-extrabold">✅ Ya sois amigos</span></div>`;
+      }
+      if (socialInboxState.outgoingRequestIds.includes(targetId)) {
+        return `<div class="pt-2 border-t border-slate-800"><span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-500/15 border border-amber-500/40 text-amber-200 text-xs font-bold">⏳ Solicitud de amistad enviada</span></div>`;
+      }
+      return `
+        <div class="pt-2 border-t border-slate-800">
+          <button id="btnSendFriendReq_${idx}" type="button" onclick="sendFriendRequestFromAttendee(${idx})" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-pink-600 to-indigo-600 hover:from-pink-500 hover:to-indigo-500 text-white text-xs font-extrabold shadow-lg transition">
+            🤝 Solicitar amistad
+          </button>
+        </div>
+      `;
+    }
+
+    async function sendFriendRequestFromAttendee(idx) {
+      const att = currentEventAttendees[idx];
+      if (!att) return;
+      if (!driveAccessToken) {
+        alert('Conecta primero tu Google Drive para verificar tu identidad y enviar solicitudes.');
+        return;
+      }
+      const toId = String(att.publicId || att.userId || '').trim();
+      if (!toId.startsWith('u_')) return;
+
+      const btn = document.getElementById(`btnSendFriendReq_${idx}`);
+      if (btn) {
+        btn.disabled = true;
+        btn.textContent = 'Enviando solicitud...';
+      }
+
+      const profile = getUserProfileSettings();
+      const res = await fetch('/api/social/friend-request', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${driveAccessToken}`
+        },
+        body: JSON.stringify({
+          toId,
+          fromAlias: profile.alias || 'Usuario',
+          fromAvatar: profile.avatar || '😎',
+          fromProfilePreview: buildMyPublicPreviewForRequest(),
+          eventKey: currentModalEvent ? getProfileEventKey(currentModalEvent) : '',
+          eventTitle: currentModalEvent?.title || ''
+        })
+      });
+      const data = await res.json();
+      if (data.ok) {
+        if (!socialInboxState.outgoingRequestIds.includes(toId)) {
+          socialInboxState.outgoingRequestIds.push(toId);
+        }
+        openAttendeeDetailModal(idx);
+      } else {
+        if (btn) {
+          btn.disabled = false;
+          btn.textContent = '🤝 Solicitar amistad';
+        }
+        alert(data.error || 'No se pudo enviar la solicitud');
+      }
+    }
+
+    async function refreshSocialInbox() {
+      if (!driveAccessToken) {
+        renderSocialInboxUI();
+        return;
+      }
+      try {
+        const res = await fetch('/api/social/inbox', {
+          headers: { Authorization: `Bearer ${driveAccessToken}` }
+        });
+        const data = await res.json();
+        if (data.ok) {
+          socialInboxState = {
+            publicId: data.publicId || '',
+            incomingRequests: Array.isArray(data.incomingRequests) ? data.incomingRequests : [],
+            outgoingRequestIds: Array.isArray(data.outgoingRequestIds) ? data.outgoingRequestIds : [],
+            incomingInvites: Array.isArray(data.incomingInvites) ? data.incomingInvites : [],
+            friendIds: Array.isArray(data.friendIds) ? data.friendIds : []
+          };
+        }
+      } catch {}
+      renderSocialInboxUI();
+    }
+
+    function renderSocialInboxUI() {
+      const invSec = document.getElementById('socialInvitesSection');
+      const invList = document.getElementById('socialInvitesList');
+      const invCount = document.getElementById('socialInvitesCount');
+      const reqSec = document.getElementById('socialRequestsSection');
+      const reqList = document.getElementById('socialRequestsList');
+      const reqCount = document.getElementById('socialRequestsCount');
+      const frList = document.getElementById('socialAcceptedFriendsList');
+      const frCount = document.getElementById('socialAcceptedFriendsCount');
+
+      const invites = socialInboxState.incomingInvites || [];
+      if (invSec && invList && invCount) {
+        invCount.textContent = String(invites.length);
+        invSec.classList.toggle('hidden', invites.length === 0);
+        invList.innerHTML = invites.map(inv => `
+          <div class="rounded-lg bg-slate-900/90 border border-slate-800 p-2 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div class="min-w-0">
+              <p class="text-[11px] text-emerald-300 font-bold">📩 ${inv.fromAlias || 'Un amigo'} te invita a:</p>
+              <p class="text-xs font-extrabold text-white truncate">${inv.event?.title || ''}</p>
+              <p class="text-[10px] text-slate-400">📅 ${inv.event?.date || ''} ${inv.event?.time ? '· ' + inv.event.time : ''} ${inv.event?.venue ? '· 📍 ' + inv.event.venue : ''}</p>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button type="button" onclick="respondEventInvite('${inv.id}', 'accept')" class="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-bold">✅ Voy</button>
+              <button type="button" onclick="respondEventInvite('${inv.id}', 'dismiss')" class="px-2 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-[11px] font-bold">✕</button>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      const requests = socialInboxState.incomingRequests || [];
+      if (reqSec && reqList && reqCount) {
+        reqCount.textContent = String(requests.length);
+        reqSec.classList.toggle('hidden', requests.length === 0);
+        reqList.innerHTML = requests.map((req, idx) => `
+          <div class="rounded-lg bg-slate-900/90 border border-slate-800 p-2 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="w-8 h-8 rounded-lg bg-pink-500/20 flex items-center justify-center text-lg shrink-0">${req.fromAvatar || '😎'}</span>
+              <div class="min-w-0">
+                <p class="text-xs font-extrabold text-white truncate">${req.fromAlias || 'Usuario'}</p>
+                <p class="text-[10px] text-slate-400 truncate">${req.eventTitle ? `Visto en: ${req.eventTitle}` : 'Quiere conectar contigo'}</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button type="button" onclick="previewIncomingRequestProfile(${idx})" class="px-2 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-indigo-200 text-[11px] font-bold">👁️ Ver</button>
+              <button type="button" onclick="respondFriendRequest('${req.id}', 'accept')" class="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-bold">✅ Aceptar</button>
+              <button type="button" onclick="respondFriendRequest('${req.id}', 'reject')" class="px-2 py-1 rounded-lg bg-rose-600/20 hover:bg-rose-600 text-rose-200 hover:text-white text-[11px] font-bold">✕</button>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      const friends = getAcceptedFriendsList();
+      if (frList && frCount) {
+        frCount.textContent = String(friends.length);
+        frList.innerHTML = friends.length === 0
+          ? `<p class="text-[11px] text-slate-400">Todavía no has aceptado amigos. Pulsa 👥 en un evento para ver perfiles y enviar solicitud.</p>`
+          : friends.map((f, idx) => `
+              <div class="rounded-lg bg-slate-900/70 border border-slate-800 px-2.5 py-1.5 flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2 min-w-0">
+                  <span class="text-base shrink-0">${f.avatar || '😎'}</span>
+                  <span class="text-xs font-bold text-white truncate">${f.alias || 'Amigo'}</span>
+                  <span class="text-[9px] font-mono text-slate-500 hidden sm:inline">${f.friendId || ''}</span>
+                </div>
+                <div class="flex items-center gap-1.5 shrink-0">
+                  <button type="button" onclick="previewAcceptedFriendProfile(${idx})" class="px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-[10px] font-bold text-indigo-200">👁️ Perfil</button>
+                  <button type="button" onclick="removeAcceptedFriend('${f.friendId}')" class="px-2 py-0.5 rounded bg-rose-600/20 hover:bg-rose-600 text-[10px] font-bold text-rose-300 hover:text-white">Quitar</button>
+                </div>
+              </div>
+            `).join('');
+      }
+    }
+
+    function previewIncomingRequestProfile(idx) {
+      const req = socialInboxState.incomingRequests?.[idx];
+      if (!req) return;
+      currentEventAttendees = [{
+        publicId: req.fromId,
+        userId: req.fromId,
+        profile: { alias: req.fromAlias, avatar: req.fromAvatar, ...(req.fromProfilePreview || {}) }
+      }];
+      openAttendeeDetailModal(0);
+    }
+
+    function previewAcceptedFriendProfile(idx) {
+      const f = getAcceptedFriendsList()[idx];
+      if (!f) return;
+      currentEventAttendees = [{
+        publicId: f.friendId,
+        userId: f.friendId,
+        profile: { alias: f.alias, avatar: f.avatar, ...(f.profilePreview || {}) }
+      }];
+      openAttendeeDetailModal(0);
+    }
+
+    async function respondFriendRequest(requestId, action) {
+      if (!driveAccessToken) return alert('Conecta Google Drive primero.');
+      const res = await fetch('/api/social/friend-respond', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${driveAccessToken}`
+        },
+        body: JSON.stringify({ requestId, action })
+      });
+      const data = await res.json();
+      if (data.ok) {
+        if (action === 'accept' && data.acceptedFriend) {
+          const list = getAcceptedFriendsList();
+          if (!list.some(f => f.friendId === data.acceptedFriend.friendId)) {
+            list.push(data.acceptedFriend);
+            await saveAcceptedFriendsList(list);
+          }
+        }
+        await refreshSocialInbox();
+      } else {
+        alert(data.error || 'Error al responder solicitud');
+      }
+    }
+
+    async function removeAcceptedFriend(friendId) {
+      if (!driveAccessToken) return alert('Conecta Google Drive primero.');
+      const res = await fetch('/api/social/friend-remove', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${driveAccessToken}`
+        },
+        body: JSON.stringify({ friendId })
+      });
+      const data = await res.json();
+      if (data.ok) {
+        const filtered = getAcceptedFriendsList().filter(f => f.friendId !== friendId);
+        await saveAcceptedFriendsList(filtered);
+        await refreshSocialInbox();
+      }
+    }
+
+    async function respondEventInvite(inviteId, action) {
+      if (!driveAccessToken) return alert('Conecta Google Drive primero.');
+      const res = await fetch('/api/social/event-invite-respond', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${driveAccessToken}`
+        },
+        body: JSON.stringify({ inviteId, action })
+      });
+      const data = await res.json();
+      if (data.ok) {
+        if (action === 'accept' && data.event) {
+          const p = getUserProfileSettings();
+          const cal = Array.isArray(p.profileCalendar) ? [...p.profileCalendar] : [];
+          const evKey = getProfileEventKey(data.event);
+          if (!cal.some(e => getProfileEventKey(e) === evKey)) {
+            cal.push({ ...data.event, shareConfig: { isPublic: false } });
+            const updated = { ...p, profileCalendar: cal };
+            setLocalUserProfile(updated);
+            if (appState?.userProfile) appState.userProfile.profileCalendar = cal;
+            if (driveAccessToken) {
+              await writeSingleDriveCache(appState?.cityCache || {}).catch(() => {});
+            }
+          }
+        }
+        await refreshSocialInbox();
+        await renderFriendsTab();
+      }
+    }
+
+    function toggleModalInviteFriendBox() {
+      const box = document.getElementById('modalInviteFriendBox');
+      if (!box) return;
+      if (!box.classList.contains('hidden')) {
+        box.classList.add('hidden');
+        return;
+      }
+      const friends = getAcceptedFriendsList();
+      if (friends.length === 0) {
+        box.innerHTML = `<p class="text-[11px] text-slate-400">Aún no tienes amigos aceptados. Ve a <strong>Mi perfil → Amigos</strong> o pulsa en <strong>¿Quién se ha apuntado?</strong> para enviar una solicitud.</p>`;
+      } else {
+        box.innerHTML = `
+          <p class="text-[10px] font-bold uppercase tracking-wider text-pink-300">Selecciona a quién invitar:</p>
+          <div class="space-y-1">
+            ${friends.map(f => `
+              <button type="button" onclick="sendEventInviteToFriend('${f.friendId}', this)" class="w-full px-2.5 py-1.5 rounded-lg bg-slate-900 hover:bg-pink-600/30 border border-slate-700 text-left text-xs font-bold text-white flex items-center justify-between transition">
+                <span>${f.avatar || '😎'} ${f.alias || 'Amigo'}</span>
+                <span class="text-[10px] text-pink-300">📩 Enviar</span>
+              </button>
+            `).join('')}
+          </div>
+        `;
+      }
+      box.classList.remove('hidden');
+    }
+
+    async function sendEventInviteToFriend(friendId, btnEl) {
+      if (!currentModalEvent) return;
+      if (!driveAccessToken) return alert('Conecta Google Drive primero.');
+      if (btnEl) btnEl.disabled = true;
+      const profile = getUserProfileSettings();
+      const res = await fetch('/api/social/event-invite', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${driveAccessToken}`
+        },
+        body: JSON.stringify({
+          toId: friendId,
+          fromAlias: profile.alias || 'Un amigo',
+          event: {
+            id: currentModalEvent.id,
+            title: currentModalEvent.title,
+            date: currentModalEvent.date,
+            time: currentModalEvent.time,
+            venue: currentModalEvent.venue,
+            venueTag: currentModalEvent.venueTag,
+            venueColor: currentModalEvent.venueColor,
+            url: currentModalEvent.url,
+            subType: currentModalEvent.subType,
+            city: currentModalEvent.city || document.getElementById('userCitySelect')?.value || ''
+          }
+        })
+      });
+      const data = await res.json();
+      if (data.ok && btnEl) {
+        btnEl.innerHTML = `<span>${btnEl.querySelector('span')?.textContent || ''}</span><span class="text-[10px] text-emerald-300">✓ Enviada</span>`;
+      } else if (!data.ok) {
+        if (btnEl) btnEl.disabled = false;
+        alert(data.error || 'No se pudo enviar la invitación');
+      }
+    }
 
     async function renderFriendsTab() {
+      refreshSocialInbox().catch(() => {});
       const listEl = document.getElementById('friendsAgendaList');
       const countEl = document.getElementById('friendsAgendaCount');
       if (!listEl) return;
