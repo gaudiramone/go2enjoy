@@ -823,6 +823,16 @@ function sanitizeAttendeeForPublic(item) {
   };
 }
 
+function deduplicateSanitizedAttendees(rawList) {
+  const seen = new Map();
+  for (const item of rawList) {
+    const clean = sanitizeAttendeeForPublic(item);
+    if (!clean || !clean.publicId) continue;
+    seen.set(clean.publicId, clean);
+  }
+  return Array.from(seen.values());
+}
+
 // GET public attendees for an event
 app.get('/api/events/attendance', (req, res) => {
   const eventKey = String(req.query.key || '').trim();
@@ -831,7 +841,7 @@ app.get('/api/events/attendance', (req, res) => {
   }
   const store = loadSharedAttendance();
   const rawList = Array.isArray(store.events[eventKey]) ? store.events[eventKey] : [];
-  res.json({ ok: true, attendees: rawList.map(sanitizeAttendeeForPublic) });
+  res.json({ ok: true, attendees: deduplicateSanitizedAttendees(rawList) });
 });
 
 // PUT publish/update public attendance for an event
@@ -850,20 +860,24 @@ app.put('/api/events/attendance', (req, res) => {
     store.events[eventKey] = [];
   }
   const list = store.events[eventKey];
+  const incomingPublicId = userId.startsWith('email:') ? computePublicUserId(userId.slice(6)) : userId;
   const entry = {
     userId,
     chosenDate,
     updatedAt: new Date().toISOString(),
     profile
   };
-  const existingIdx = list.findIndex(item => item.userId === userId);
+  const existingIdx = list.findIndex(item => {
+    const itemPub = sanitizeAttendeeForPublic(item)?.publicId;
+    return item.userId === userId || (incomingPublicId && itemPub === incomingPublicId);
+  });
   if (existingIdx >= 0) {
     list[existingIdx] = entry;
   } else {
     list.push(entry);
   }
   saveSharedAttendance(store);
-  res.json({ ok: true, attendees: list.map(sanitizeAttendeeForPublic) });
+  res.json({ ok: true, attendees: deduplicateSanitizedAttendees(list) });
 });
 
 // DELETE remove public attendance for an event
@@ -919,14 +933,35 @@ async function verifyGoogleAccessToken(accessToken) {
   }
 
   try {
+    let email = '';
+    let emailVerified = false;
+    let expSec = 0;
+
     const res = await fetch(`https://www.googleapis.com/oauth2/v3/tokeninfo?access_token=${encodeURIComponent(token)}`);
-    if (!res.ok) return null;
-    const info = await res.json();
-    const email = String(info.email || '').trim().toLowerCase();
-    const emailVerified = info.email_verified === true || info.email_verified === 'true';
+    if (res.ok) {
+      const info = await res.json();
+      email = String(info.email || '').trim().toLowerCase();
+      emailVerified = info.email_verified === true || info.email_verified === 'true';
+      expSec = Number(info.exp || 0);
+    }
+
+    // Fallback: si el token solo tenía scope drive.file y tokeninfo no devolvió email, consultar Drive About
+    if (!email || !emailVerified) {
+      const driveRes = await fetch('https://www.googleapis.com/drive/v3/about?fields=user(emailAddress)', {
+        headers: { Authorization: `Bearer ${token}` }
+      });
+      if (driveRes.ok) {
+        const driveInfo = await driveRes.json();
+        const driveEmail = String(driveInfo?.user?.emailAddress || '').trim().toLowerCase();
+        if (driveEmail) {
+          email = driveEmail;
+          emailVerified = true;
+        }
+      }
+    }
+
     if (!email || !emailVerified) return null;
 
-    const expSec = Number(info.exp || 0);
     const ttlMs = expSec ? Math.min(Math.max(expSec * 1000 - Date.now(), 0), 5 * 60 * 1000) : 5 * 60 * 1000;
     const data = { email, publicId: computePublicUserId(email) };
     if (ttlMs > 5000) {
