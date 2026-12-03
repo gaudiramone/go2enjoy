@@ -4797,6 +4797,7 @@
 
       connectGoogleDrive({
         hintEmail: email,
+        prompt: 'select_account',
         onError: (msg) => {
           errEl.textContent = msg;
           errEl.classList.remove('hidden');
@@ -4845,6 +4846,11 @@
     }
 
     function logoutGoogleUser() {
+      driveAccessToken = '';
+      driveFileId = '';
+      socialInboxState = { publicId: '', incomingRequests: [], outgoingRequestIds: [], incomingInvites: [], friendIds: [] };
+      socialInboxError = '';
+      setDriveStatus('Drive no conectado', false);
       localStorage.removeItem('go2enjoy_user_email');
       resetUserSessionData('');
       closeProfileModal();
