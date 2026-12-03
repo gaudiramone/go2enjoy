@@ -2849,6 +2849,27 @@
         disp.textContent = val || 'Sin alias';
         editRow.classList.add('hidden');
         viewRow.classList.remove('hidden');
+
+        const current = getUserProfileSettings();
+        if (val !== (current.alias || '')) {
+          const updated = { ...current, alias: val };
+          setLocalUserProfile(updated);
+          if (appState?.userProfile) {
+            appState.userProfile.alias = val;
+          }
+          updateHeaderUserUI(updated.email);
+          if (updated.email) {
+            fetch('/api/user-profile', {
+              method: 'PUT',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ email: updated.email, alias: val })
+            }).catch(() => {});
+          }
+          if (driveAccessToken) {
+            writeSingleDriveCache(appState?.cityCache || {}).catch(() => {});
+          }
+          syncPublicAttendancesToServer(updated.profileCalendar || []).catch(() => {});
+        }
       }
     }
 
