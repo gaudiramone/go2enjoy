@@ -1,7 +1,7 @@
 {
   "userProfile": {
     "email": "arturo.ordobas@gmail.com",
-    "selectedCity": "Manchester",
+    "selectedCity": "Glasgow",
     "preferences": {
       "A": {
         "showTypes": [
@@ -100,24 +100,24 @@
   "concertVenues": [],
   "calendarEvents": [],
   "lastUpdateMeta": {
-    "updatedAt": "2026-12-03T10:47:20.434Z",
-    "city": "Manchester",
+    "updatedAt": "2026-12-03T10:48:35.116Z",
+    "city": "Glasgow",
     "referenceDate": "2026-12-03",
     "oneYearHorizon": "2027-12-03",
-    "totalScanned": 1304,
-    "totalMatched": 1282,
+    "totalScanned": 1222,
+    "totalMatched": 1196,
     "logs": [
       "👤 Usuario Google activo (Agenda e IA): arturo.ordobas@gmail.com",
-      "🚀 Iniciando búsqueda de Espectáculos (A) para Manchester",
-      "🔗 URLs configuradas para Manchester: https://www.songkick.com/metro-areas/24475-uk-manchester",
+      "🚀 Iniciando búsqueda de Espectáculos (A) para Glasgow",
+      "🔗 URLs configuradas para Glasgow: https://www.songkick.com/metro-areas/24473-uk-glasgow",
       "🎭 Tipos seleccionados: Conciertos, Teatro, Cine, Exposiciones",
-      "✓ Escaneado Songkick (https://www.songkick.com/metro-areas/24475-uk-manchester): 1304 eventos extraídos",
-      "🤖 IA Estilos Musicales: 559 conciertos catalogados (7 por IA, 745 sin especificar).",
-      "🎸 Salas con conciertos detectadas: [BAND ON THE WALL: 83], [MANCHESTER ACADEMY: 80], [O2 RITZ MANCHESTER: 70], [THE DEAF INSTITUTE: 64], [CO-OP LIVE: 56], [GORILLA: 55], [ALBERT HALL MANCHE: 53], [O2 APOLLO MANCHEST: 51], [ACADEMY 2: 37], [AO ARENA: 36], [YES BASEMENT: 34], [PINK ROOM, YES: 32], [NEW CENTURY LOCKER: 32], [REBELLION: 31], [NEW CENTURY HALL: 31], [O2 VICTORIA WAREHO: 29], [GULLIVERS: 25], [CLUB ACADEMY: 23], [BRIDGEWATER HALL: 23], [QUAYS THEATRE, THE: 20], [NIGHT & DAY: 18], [STAR & GARTER: 18], [OPERA HOUSE: 17], [THE STOLLER HALL: 15], [THE ABBEY: 15], [THE LODGE, THE DEA: 14], [CASTLE HOTEL: 14], [ETIHAD STADIUM: 13], [STOCKPORT PLAZA: 12], [COPPER BAR, BAND O: 10], [JOSHUA BROOKS: 9], [THE LOWRY: 9], [NEW CENTURY: 9], [DAHLIA STEREO: 8], [DEPOT MAYFIELD: 8], [THE STRINES NIGHTI: 8], [THE MET: 8], [SANKEY'S MANCHESTE: 8], [THE PEER HAT: 8], [AMBER'S: 8], [DELAMERE FOREST: 8], [HALLÉ ST PETER'S: 7], [SOUP: 7], [AVIVA STUDIOS: 7], [THE WHITE HOTEL: 5], [YES MANCHESTER: 5], [THE BLUES KITCHEN: 5], [RNCM THEATRE: 5], [CASTLEFIELD BOWL: 5], [THE RAT AND PIGEON: 4], [FAIRFIELD SOCIAL C: 4], [AVIVA STUDIOS - TH: 4], [BOUNDARY: 4], [HEATON PARK: 4], [BEC ARENA: 3], [THE LOFT MCR: 3], [BREAD SHED: 3], [EAGLE INN: 3], [THE SPINNING TOP: 3], [THE HALL, AVIVA ST: 3], [RNCM CONCERT HALL: 3], [THE YARD: 3], [WAREHOUSE, AVIVA S: 3], [AATMA: 3], [NIGHT AND DAY CAFE: 3], [CONCOURSE DEPOT MA: 2], [HALLÉ AT ST MICHAE: 2], [HIDDEN: 2], [THE ALMA INN: 2], [THE GLOBE GLOSSOP: 2], [IDRA: 2], [HIDDEN @ DOWNTEX M: 2], [MATT & PHRED'S JAZ: 2], [ALBERT HALL: 2], [THE SALTY DOG: 2], [THE DEAF INSITUTE: 2], [THE LODGE: 2], [HALLÂ‚ AT ST MICHA: 2], [KAMERA AT LLOYD &: 2], [SIX TREES KITCHEN: 2], [THE LODGE, MANCHES: 2], [HALLÉ ST MICHAEL'S: 2], [NORTHWICH MEMORIAL: 2], [WHITTLES: 2], [WAREHOUSE PROJECT: 1], [BRUK: 1], [OTROS ESCENARIOS: 1], [CREATURES COMEDY C: 1], [SOFAR SOUNDS: 1], [FROG & BUCKET COME: 1], [INTERNATIONAL ANTH: 1], [THE HIDEOUT ARENA: 1], [MANCHESTER CATHEDR: 1], [ST MARY'S PARISH C: 1], [WAX & BEANS: 1], [HOLY DIVER: 1], [ST MARY'S IN THE M: 1], [THE LODGE - DEAF I: 1], [SACRED TRINITY CHU: 1], [LEVENSHULME OLD LI: 1], [FROG & BUCKET: 1], [LOW FOUR STUDIO: 1], [KAMERA BALLROOM: 1], [STAGE & RADIO: 1], [HEYWOOD CIVIC CENT: 1], [THE UNION, MANCHES: 1], [THE TALLEYRAND: 1], [LION'S DEN: 1], [BASEMENT, O2 VICTO: 1], [FREIGHT ISLAND - M: 1], [VICTORIA BATHS: 1], [CONCEPT HAUS LTD: 1], [LOOM FESTIVAL 2027: 1], [PRINCE'S PARK: 1], [BEC ARENA OUTDOORS: 1], [BOWLERS EXHIBITION: 1], [TATTON PARK: 1], [ASHLEY HALL SHOWGR: 1], [Y NOT FESTIVAL 202: 1], [PLATTFORM, PLATT F: 1], [PLATT FIELDS: 1], [PLATTS FIELD PARK: 1], [PLATT FIELDS PARK: 1], [WHITEBOTTOM FARM,: 1], [BRIGHTON PSYCH FES: 1], [VADA VADA: 1], [KNUTSFORD LITTLE T: 1]",
+      "✓ Escaneado Songkick (https://www.songkick.com/metro-areas/24473-uk-glasgow): 1222 eventos extraídos",
+      "🤖 IA Estilos Musicales: 478 conciertos catalogados (2 por IA, 744 sin especificar).",
+      "🎸 Salas con conciertos detectadas: [KING TUT'S WAH WAH: 90], [OVO HYDRO: 78], [BARROWLAND BALLROO: 77], [ST LUKE'S: 70], [O2 ACADEMY GLASGOW: 61], [SEC ARMADILLO: 55], [ORAN MOR: 46], [THE HUG & PINT: 42], [SLAY: 40], [THE GARAGE: 39], [SWG3: 31], [STEREO: 31], [GLASGOW ROYAL CONC: 30], [GLAD CAFÉ: 24], [PAVILION THEATRE: 20], [NICE N' SLEAZY: 19], [COTTIERS THEATRE: 19], [TV STUDIO, SWG3: 17], [POETRY CLUB, SWG3: 17], [OTROS ESCENARIOS: 16], [AUDIO: 16], [THE CLASSIC GRAND: 15], [OLD FRUITMARKET: 15], [GALVANIZERS YARD,: 14], [IVORY BLACKS: 14], [KING'S THEATRE, GL: 14], [MCCHUILL'S: 13], [ART SCHOOL, GLASGO: 13], [GLEE CLUB - GLASGO: 13], [QUEEN MARGARET UNI: 13], [ROOM 2: 12], [WAREHOUSE, SWG3: 10], [THE RUM SHACK: 10], [THE ART SCHOOL: 9], [THE STAND COMEDY C: 9], [THE TOLBOOTH: 7], [THE CATHOUSE: 6], [ATTIC BAR, THE GAR: 6], [SUB CLUB: 6], [MONO: 6], [GALVANIZERS, SWG3: 6], [ALBERT HALLS: 6], [THE OLD HAIRDRESSE: 6], [THE CORINTHIAN CLU: 6], [CITIZENS THEATRE: 6], [LISTENING ROOM, GE: 5], [CELTIC PARK: 5], [SAINT LUKE'S: 4], [AYR PAVILION: 4], [GLASGOW GREEN: 4], [GLASGOW INTERNATIO: 3], [FU-BAR: 3], [BAAD: 3], [COTTIERS: 3], [ROYAL CONCERT HALL: 3], [ORAN MOR AUDITORIU: 3], [RECORD FACTORY: 3], [SLAY GLASGOW, SCOT: 2], [PAISLEY TOWN HALL: 2], [THE DOUBLET: 2], [THE AUDIO LOUNGE: 2], [DRYGATE BREWING CO: 2], [SEC GLASGOW: 2], [STRATHCLYDE SUITE,: 2], [SEC CENTRE: 2], [MACKINTOSH CHURCH: 2], [CELTIC CONNECTIONS: 2], [DRYGATE: 2], [BRIDGE GARDENS: 2], [MONO - KINGS COURT: 2], [THE PAISLEY ARTS C: 2], [HARBOUR ARTS CENTR: 2], [CLYDESIDE LIVE: 2], [BELLAHOUSTON PARK: 2], [TROON CONCERT HALL: 1], [CONDORRAT WAR MEMO: 1], [O2 ACADAMY, GLASGO: 1], [THE VENUE, GLASGOW: 1], [PRINCESS BAR: 1], [ST LUKE'S & THE WI: 1], [TEMPO GLASGOW: 1], [CASTLE ROOMS: 1], [BAKERS NITE CLUB -: 1], [THE BERKLEY SUITE: 1], [GROSVENOR CAFE: 1], [TEMPO NIGHTCLUB &: 1], [ST MICHAEL'S PARIS: 1], [VICTORIA HALL: 1], [KELVINGROVE ART GA: 1], [THE VIC BAR: 1], [LNFG TOWERS: 1], [THE INSTITUTE: 1], [COTTIER THEATRE: 1], [THE GARAGE 490: 1], [CATHOUSE ROCK CLUB: 1], [CLASSIC GRAND, GLA: 1], [EASTWOOD PARK THEA: 1], [LANTERNHOUSE: 1], [THE GLAD CAFE CIC: 1], [CORRAN HALLS: 1], [MACKINTOSH CHURCH,: 1], [ANDERSON'S: 1], [THE POETRY CLUB, S: 1], [GLEE CLUB: 1], [THE FERRY: 1], [HOUSE GUEST 2027: 1], [ERSKINE ARTS: 1], [CATSTRAND: 1], [GAIETY THEATRE: 1], [NEW AUDITORIUM, GL: 1], [GREENOCK TOWN HALL: 1], [IVORY BLACK: 1], [CATHCART CASTLE GO: 1], [BARCLAYS HAMPDEN: 1], [DOUNE THE RABBIT H: 1], [GLASGOW UNIVERSITY: 1], [ROUKEN GLEN PARK: 1], [BEACON ARTS CENTRE: 1], [TENEMENT TRAIL 202: 1], [GLASGOW: 1]",
       "🎭 Teatros / Salas detectadas: ",
       "🖼️ Salas de Exposiciones detectadas: ",
-      "🎵 Estilos musicales detectados en la descripción: [SIN ESPECIFICAR: 734], [ROCK: 113], [INDIE / ALT: 98], [ELECTRÓNICA: 87], [POP: 66], [METAL / HEAVY: 55], [BLUES: 34], [URBANO / RAP: 22], [SOUL / FUNK: 22], [CLÁSICA: 16], [FOLK / CANTAUTOR: 13], [JAZZ: 12], [LATINO / SKA: 10]",
-      "🎯 Total eventos únicos añadidos al calendario (sin duplicados): 1282"
+      "🎵 Estilos musicales detectados en la descripción: [SIN ESPECIFICAR: 726], [ROCK: 114], [ELECTRÓNICA: 101], [INDIE / ALT: 73], [POP: 43], [BLUES: 43], [METAL / HEAVY: 41], [FOLK / CANTAUTOR: 18], [URBANO / RAP: 10], [SOUL / FUNK: 10], [JAZZ: 7], [LATINO / SKA: 5], [CLÁSICA: 5]",
+      "🎯 Total eventos únicos añadidos al calendario (sin duplicados): 1196"
     ]
   },
   "concertStyles": [],
