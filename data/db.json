@@ -1,7 +1,7 @@
 {
   "userProfile": {
     "email": "arturo.ordobas@gmail.com",
-    "selectedCity": "Madrid",
+    "selectedCity": "Barcelona",
     "preferences": {
       "A": {
         "showTypes": [
@@ -100,35 +100,31 @@
   "concertVenues": [],
   "calendarEvents": [],
   "lastUpdateMeta": {
-    "updatedAt": "2026-12-03T08:25:59.893Z",
-    "city": "Madrid",
+    "updatedAt": "2026-12-03T08:35:09.985Z",
+    "city": "Barcelona",
     "referenceDate": "2026-12-03",
     "oneYearHorizon": "2027-12-03",
-    "totalScanned": 778,
-    "totalMatched": 721,
+    "totalScanned": 356,
+    "totalMatched": 339,
     "logs": [
       "👤 Usuario Google activo (Agenda e IA): arturo.ordobas@gmail.com",
-      "🚀 Iniciando búsqueda de Espectáculos (A) para Madrid",
-      "🔗 URLs configuradas para Madrid: https://www.esmadrid.com/agenda-exposiciones-madrid, https://www.esmadrid.com/agenda-musica-madrid, https://www.esmadrid.com/agenda-teatro-madrid, https://www.esmadrid.com/agenda-musicales, https://madridenvivo.com/, https://conciertos.club/madrid, https://www.adiccine.net/ciclos-y-eventos/",
+      "🚀 Iniciando búsqueda de Espectáculos (A) para Barcelona",
+      "🔗 URLs configuradas para Barcelona: https://guia.barcelona.cat/es, https://conciertos.club/barcelona, https://teatroyconciertosbarcelona.com/",
       "🎪 URLs generales de Festivales: https://inverfest.com/conciertos/, https://inverfest.com/zgz/, https://negufest.com/",
       "🎭 Tipos seleccionados: Conciertos, Teatro, Cine, Exposiciones",
-      "✓ Escaneado esMADRID (https://www.esmadrid.com/agenda-exposiciones-madrid): 0 eventos extraídos",
-      "✓ Escaneado esMADRID (https://www.esmadrid.com/agenda-musica-madrid): 0 eventos extraídos",
-      "✓ Escaneado esMADRID (https://www.esmadrid.com/agenda-teatro-madrid): 0 eventos extraídos",
-      "✓ Escaneado esMADRID (https://www.esmadrid.com/agenda-musicales): 0 eventos extraídos",
-      "✓ Escaneado Madrid en Vivo (https://madridenvivo.com/): 464 eventos extraídos",
-      "✓ Escaneado Conciertos.club (https://conciertos.club/madrid): 308 eventos extraídos",
-      "✓ Escaneado Adiccine (https://www.adiccine.net/ciclos-y-eventos/): 4 eventos extraídos",
-      "🎪 Escaneado Festival (https://inverfest.com/conciertos/) para Madrid: 1 eventos en esta ciudad",
-      "🎪 Escaneado Festival (https://inverfest.com/zgz/) para Madrid: 0 eventos en esta ciudad",
-      "🎪 Escaneado Festival (https://negufest.com/) para Madrid: 1 eventos en esta ciudad",
-      "🤖 IA Estilos Musicales: 621 conciertos catalogados (32 por IA, 134 sin especificar).",
-      "🎸 Salas con conciertos detectadas: [RINCÓN DEL ARTE NU: 29], [INTRUSO BAR: 29], [HONKY TONK: 26], [JAZZVILLE: 25], [LA COQUETTE: 24], [SALA VILLANOS: 23], [CAFÉ BERLÍN: 20], [MOVISTAR ARENA: 20], [CADAVRA CLUB: 19], [THUNDERCAT: 18], [MOE: 18], [SALA EL SOL: 17], [FUN HOUSE: 17], [EL DESPERTAR CAFÉ: 16], [SIROCO: 15], [GALILEO GALILEI: 15], [MOBY DICK: 15], [TABLAO ÓPERA FLAME: 14], [TABLAO FLAMENCO 19: 14], [TABLAO DE LA VILLA: 14], [MARAVILLAS: 14], [TABLAO FLAMENCO TO: 14], [TEMPO AUDIOPHILE C: 13], [CAFÉ CENTRAL: 13], [SALA CLAMORES: 12], [ROCKVILLE: 11], [EL CAFÉ DE LA ÓPER: 11], [EL PERRO CLUB: 10], [BIG MAMA BALLROOM: 10], [CAFÉ LA PALMA: 9], [BARRACUDAS ROCK BA: 9], [FOUR SEASONS HOTEL: 9], [DIME QUE ME QUIERE: 8], [LA RIVIERA: 8], [CÍRCULO DE BELLAS: 8], [PALACIO DE VISTALE: 7], [ATENEO DE MADRID: 7], [CAFÉ EL DESPERTAR: 6], [SALA UNI: 6], [CARDAMOMO: 6], [IFEMA: 6], [OTROS ESCENARIOS: 5], [VESTA: 5], [EL SÓTANO: 5], [FULANITA DE TAL: 5], [REVI LIVE: 5], [SALA VESTA: 5], [FOTOMATÓN: 5], [MARAVILLAS CLUB: 5], [SALA NAZCA: 4], [BABYLON: 4], [HANGAR 48: 4], [BASÍLICA PONTIFICI: 4], [CANDELA: 4], [GRAN TEATRO CAIXAB: 4], [STAIRWAY: 4], [ELEFANTE BLANCO: 3], [CADILLAC SOLITARIO: 3], [MOROCCO: 3], [SILIKONA: 3], [LIVE LAS VENTAS: 3], [INDEPENDANCE CLUB: 3], [TEATRO ALCALÁ: 2], [EL PERRO DE LA PAR: 2], [SALA LA TRINCHERA: 2], [WURLITZER BALLROOM: 2], [SALA OLVIDO: 2], [AUTOCINE MADRID: 2], [LA VEGA DEL HENARE: 2], [CIEN POR CIEN: 1], [COPÉRNICO: 1], [ESPACIO AL MARGEN: 1], [SALA BUT: 1], [CANOPY BY HILTON M: 1], [SALA TARAMBANA: 1], [LA CUBIERTA DE LEG: 1], [TEATRO JOSÉ MARÍA: 1], [SALA OESTE: 1], [WELLINGTON HOTEL: 1], [SALA MON LIVE: 1], [COLEGIO MAYOR ELÍA: 1], [EXE VICTORIA PALAC: 1], [TEATRO ESLAVA: 1], [MUSIC STATION PRÍN: 1], [TEATRO CAPITOL: 1], [KAFE ANTZOKIA: 1]",
-      "🎪 Festivales en Madrid: [PROGRAMACIÓN — INVERFE: 1], [NEGUFEST: 1]",
-      "🎭 Teatros / Salas detectadas: [T. FLAMENCO MAD: 4], [CAFÉ CENTRAL: 2], [CAFÉ LA PALMA: 2], [OTROS ESCENARIOS: 1], [EL SÓTANO: 1], [EL PERRO CLUB: 1], [MOE: 1], [CAFÉ EL DESPERTAR: 1], [BARRACUDAS ROCK BA: 1], [RINCÓN DEL ARTE NU: 1], [VESTA: 1], [SALA CLAMORES: 1], [JAZZVILLE: 1]",
+      "✓ Escaneado guia.barcelona.cat (https://guia.barcelona.cat/es): 0 eventos extraídos",
+      "✓ Escaneado Conciertos.club (https://conciertos.club/barcelona): 355 eventos extraídos",
+      "✓ Escaneado teatroyconciertosbarcelona.com (https://teatroyconciertosbarcelona.com/): 0 eventos extraídos",
+      "🎪 Escaneado Festival (https://inverfest.com/conciertos/) para Barcelona: 0 eventos en esta ciudad",
+      "🎪 Escaneado Festival (https://inverfest.com/zgz/) para Barcelona: 0 eventos en esta ciudad",
+      "🎪 Escaneado Festival (https://negufest.com/) para Barcelona: 1 eventos en esta ciudad",
+      "🤖 IA Estilos Musicales: 213 conciertos catalogados (4 por IA, 143 sin especificar).",
+      "🎸 Salas con conciertos detectadas: [TEATRE TÍVOLI: 46], [JAMBOREE JAZZ CLUB: 30], [APOLO: 24], [REAL CÍRCULO ARTÍS: 20], [MARULA CAFÉ: 17], [RAZZMATAZZ 1: 17], [LA NAU: 17], [RAZZMATAZZ 3: 13], [RAZZMATAZZ 2: 13], [BASÍLICA DE LA MER: 12], [PALAU DE LA MÚSICA: 12], [SALA UPLOAD: 11], [PALAU SANT JORDI: 11], [SALAMANDRA: 9], [MUSEO EUROPEO DE A: 8], [PARROQUIA DE SAN F: 8], [LA 2 DE APOLO: 8], [LA JAZZ CAVA: 7], [IGLESIA DEL SAGRAD: 7], [SAUVAGE CLUB: 6], [MUSEO DEL AGUA Y E: 5], [LUZ DE GAS: 5], [SANT JORDI CLUB: 5], [HARLEM JAZZ CLUB: 4], [DOSROMBOS: 3], [LA CINC DE APOLO: 2], [SALA PARAL: 2], [GARAGE 1950'S DINE: 2], [CASA MUSEO NURIA P: 2], [LENNON'S CLUB: 1], [ALMO2BAR: 1], [CRIPTA GAUDÍ: 1], [AUDITORI L’ILLA: 1], [LA FARGA: 1], [BAR MEDITERRÁNEO: 1], [LEGENDS DANCE HALL: 1], [AUDITORI JOAN BORD: 1], [FACTORÍA CULTURAL: 1], [GRAN TEATRE DEL LI: 1], [NEW FIZZ: 1], [ANTIGUA FÁBRICA ES: 1], [KAFE ANTZOKIA: 1]",
+      "🎪 Festivales en Barcelona: [NEGUFEST: 1]",
+      "🎭 Teatros / Salas detectadas: ",
       "🖼️ Salas de Exposiciones detectadas: ",
-      "🎵 Estilos musicales detectados en la descripción: [ROCK: 308], [SIN ESPECIFICAR: 117], [FLAMENCO: 78], [JAZZ: 57], [BLUES: 42], [ELECTRÓNICA: 18], [LATINO / SKA: 17], [URBANO / RAP: 16], [CLÁSICA: 15], [SOUL / FUNK: 13], [POP: 12], [FOLK / CANTAUTOR: 5], [INDIE / ALT: 3], [PUNK: 1]",
-      "🎯 Total eventos únicos añadidos al calendario (sin duplicados): 721"
+      "🎵 Estilos musicales detectados en la descripción: [SIN ESPECIFICAR: 129], [ROCK: 77], [JAZZ: 35], [URBANO / RAP: 26], [CLÁSICA: 19], [LATINO / SKA: 18], [BLUES: 11], [POP: 7], [FOLK / CANTAUTOR: 7], [PUNK: 3], [SOUL / FUNK: 2], [FLAMENCO: 2], [ELECTRÓNICA: 2], [INDIE / ALT: 1]",
+      "🎯 Total eventos únicos añadidos al calendario (sin duplicados): 339"
     ]
   },
   "concertStyles": [],
