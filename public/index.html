@@ -2184,7 +2184,7 @@
       const activeEmail = (options.hintEmail || localStorage.getItem('go2enjoy_user_email') || '').trim().toLowerCase();
       const tokenClient = window.google.accounts.oauth2.initTokenClient({
         client_id: clientId,
-        scope: 'https://www.googleapis.com/auth/drive.file',
+        scope: 'https://www.googleapis.com/auth/drive.file openid email',
         hint: activeEmail || undefined,
         callback: async (resp) => {
           if (resp.error || !resp.access_token) {
@@ -3433,7 +3433,7 @@
       await Promise.all(
         publicEvents.map(async ev => {
           const key = getProfileEventKey(ev);
-          if (attendeesMap && Array.isArray(attendeesMap[key]) && attendeesMap[key].some(a => a.userId === userId)) {
+          if (attendeesMap && Array.isArray(attendeesMap[key]) && attendeesMap[key].some(a => a.userId === userId || (socialInboxState.publicId && a.publicId === socialInboxState.publicId))) {
             return;
           }
           const publicProfile = buildPublicProfileFromShareConfig(ev.shareConfig, profile);
