@@ -796,6 +796,28 @@ function loadSharedAttendance() {
     }
     const parsed = JSON.parse(fs.readFileSync(SHARED_ATTENDANCE_PATH, 'utf8'));
     if (!parsed || typeof parsed.events !== 'object') return { events: {} };
+
+    // Purgar eventos con fecha pasada (> 1 día) y eliminar arrays vacíos
+    const cutoff = getMadridCutoffYMD(1);
+    let changed = false;
+    for (const [k, arr] of Object.entries(parsed.events)) {
+      if (!Array.isArray(arr) || arr.length === 0) {
+        delete parsed.events[k];
+        changed = true;
+        continue;
+      }
+      const kept = arr.filter(item => {
+        if (!item || !item.userId || String(item.userId).startsWith('anon_')) return false;
+        const d = String(item.chosenDate || '').trim();
+        return !d || !/^\d{4}-\d{2}-\d{2}$/.test(d) || d >= cutoff;
+      });
+      if (kept.length !== arr.length) {
+        changed = true;
+        if (kept.length === 0) delete parsed.events[k];
+        else parsed.events[k] = kept;
+      }
+    }
+    if (changed) saveSharedAttendance(parsed);
     return parsed;
   } catch {
     return { events: {} };
@@ -895,6 +917,61 @@ app.delete('/api/events/attendance', (req, res) => {
   }
   saveSharedAttendance(store);
   res.json({ ok: true, attendees: (store.events[eventKey] || []).map(sanitizeAttendeeForPublic) });
+});
+
+// POST full reconciliation sync for the verified Google user's public attendances
+app.post('/api/events/attendance/sync', requireVerifiedGoogleUser, (req, res) => {
+  const items = Array.isArray(req.body?.items) ? req.body.items : [];
+  const myPublicId = req.publicId;
+  const myLegacyId = `email:${req.verifiedEmail}`;
+  const store = loadSharedAttendance();
+
+  const desiredByKey = new Map();
+  for (const raw of items) {
+    const eventKey = String(raw?.eventKey || '').trim();
+    const chosenDate = String(raw?.chosenDate || '').trim();
+    const profile = raw?.profile && typeof raw.profile === 'object' ? raw.profile : null;
+    if (!eventKey || !profile) continue;
+    desiredByKey.set(eventKey, {
+      userId: myPublicId,
+      publicId: myPublicId,
+      chosenDate,
+      updatedAt: new Date().toISOString(),
+      profile
+    });
+  }
+
+  const isMine = (entry) => {
+    if (!entry) return false;
+    const uid = String(entry.userId || '').trim();
+    const pid = String(entry.publicId || '').trim();
+    return uid === myPublicId || pid === myPublicId || uid === myLegacyId;
+  };
+
+  // Eliminar apuntes antiguos del usuario que ya no estén en su Drive
+  for (const [k, list] of Object.entries(store.events)) {
+    if (!Array.isArray(list)) {
+      delete store.events[k];
+      continue;
+    }
+    const filtered = list.filter(entry => !isMine(entry));
+    if (filtered.length === 0) {
+      delete store.events[k];
+    } else {
+      store.events[k] = filtered;
+    }
+  }
+
+  // Insertar los eventos públicos actuales del usuario
+  for (const [eventKey, entry] of desiredByKey.entries()) {
+    if (!Array.isArray(store.events[eventKey])) {
+      store.events[eventKey] = [];
+    }
+    store.events[eventKey].push(entry);
+  }
+
+  saveSharedAttendance(store);
+  res.json({ ok: true, publicId: myPublicId, synced: desiredByKey.size });
 });
 
 // =========================================================================
