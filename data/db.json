@@ -1,7 +1,7 @@
 {
   "userProfile": {
     "email": "arturo.ordobas@gmail.com",
-    "selectedCity": "Valladolid",
+    "selectedCity": "A Coruña",
     "preferences": {
       "A": {
         "showTypes": [
@@ -100,29 +100,30 @@
   "concertVenues": [],
   "calendarEvents": [],
   "lastUpdateMeta": {
-    "updatedAt": "2026-12-03T09:11:06.726Z",
-    "city": "Valladolid",
+    "updatedAt": "2026-12-03T09:12:11.841Z",
+    "city": "A Coruña",
     "referenceDate": "2026-12-03",
     "oneYearHorizon": "2027-12-03",
-    "totalScanned": 72,
-    "totalMatched": 68,
+    "totalScanned": 84,
+    "totalMatched": 75,
     "logs": [
       "👤 Usuario Google activo (Agenda e IA): arturo.ordobas@gmail.com",
-      "🚀 Iniciando búsqueda de Espectáculos (A) para Valladolid",
-      "🔗 URLs configuradas para Valladolid: https://conciertos.club/valladolid, https://www.songkick.com/metro-areas/28803-spain-valladolid",
+      "🚀 Iniciando búsqueda de Espectáculos (A) para A Coruña",
+      "🔗 URLs configuradas para A Coruña: https://conciertos.club/a-coruna, https://www.songkick.com/metro-areas/56366-spain-la-coruna",
       "🎪 URLs generales de Festivales: https://inverfest.com/conciertos/, https://inverfest.com/zgz/, https://negufest.com/",
       "🎭 Tipos seleccionados: Conciertos, Teatro, Cine, Exposiciones",
-      "✓ Escaneado Conciertos.club (https://conciertos.club/valladolid): 42 eventos extraídos",
-      "✓ Escaneado Songkick (https://www.songkick.com/metro-areas/28803-spain-valladolid): 30 eventos extraídos",
-      "🎪 Escaneado Festival (https://inverfest.com/conciertos/) para Valladolid: 0 eventos en esta ciudad",
-      "🎪 Escaneado Festival (https://inverfest.com/zgz/) para Valladolid: 0 eventos en esta ciudad",
-      "🎪 Escaneado Festival (https://negufest.com/) para Valladolid: 0 eventos en esta ciudad",
-      "🤖 IA Estilos Musicales: 38 conciertos catalogados (4 por IA, 34 sin especificar).",
-      "🎸 Salas con conciertos detectadas: [TEATRO CARRION: 10], [PORTA CAELI: 10], [SALA PORTA CAELI: 9], [CENTRO CULTURAL MI: 8], [CÍRCULO DE RECREO: 4], [LAVA - LABORATORIO: 3], [TEATRO CARRIÓN: 3], [POLIDEPORTIVO PISU: 3], [SALA CIENTOCERO: 2], [TEATRO CERVANTES: 2], [COLEGIO SAN JOSÉ: 2], [TEATRO CALDERÓN: 2], [EL DESIERTO ROJO: 2], [TEATRO ZORRILLA: 1], [SALA SECRETOS: 1], [LEVEL CLUB: 1], [ESTADIO JOSÉ ZORRI: 1], [DESIERTO ROJO: 1], [CAFÉ BAR TEATRO: 1], [PLAZA DE TOROS DE: 1], [PINGÜINOS ARENA: 1]",
+      "✓ Escaneado Conciertos.club (https://conciertos.club/a-coruna): 40 eventos extraídos",
+      "✓ Escaneado Songkick (https://www.songkick.com/metro-areas/56366-spain-la-coruna): 43 eventos extraídos",
+      "🎪 Escaneado Festival (https://inverfest.com/conciertos/) para A Coruña: 0 eventos en esta ciudad",
+      "🎪 Escaneado Festival (https://inverfest.com/zgz/) para A Coruña: 0 eventos en esta ciudad",
+      "🎪 Escaneado Festival (https://negufest.com/) para A Coruña: 1 eventos en esta ciudad",
+      "🤖 IA Estilos Musicales: 50 conciertos catalogados (2 por IA, 34 sin especificar).",
+      "🎸 Salas con conciertos detectadas: [SALA CAPITOL: 7], [COLISEUM DA CORUÑA: 7], [SALA PELÍCANO: 7], [INN CLUB: 6], [GARUFA CLUB: 6], [HOTEL MONUMENTO SA: 6], [MARDI GRAS: 4], [COLISEUM: 4], [PALACIO DE LA ÓPER: 3], [HOTEL NH COLLECTIO: 3], [DON GIORGIO: 2], [PALACIO CONGRESOS: 2], [SALA PANTALÁN: 2], [MALAVIDA: 1], [MUROS: 1], [CAMPING LAGO-MAR,: 1], [SALA URANIA: 1], [AUDITORIO ZGZ: 1], [KAFE ANTZOKIA: 1], [SALA MARDI GRAS: 1], [SALA MALAVIDA: 1], [TEATRO COLÓN: 1], [PANTALAN: 1], [EXPOCORUÑA: 1], [SALA MARÉ: 1], [THE CLAB: 1], [PELÍCANO: 1], [PUERTO DE A CORUÑA: 1], [JAZZ FILLOA: 1]",
+      "🎪 Festivales en A Coruña: [NEGUFEST: 1]",
       "🎭 Teatros / Salas detectadas: ",
       "🖼️ Salas de Exposiciones detectadas: ",
-      "🎵 Estilos musicales detectados en la descripción: [SIN ESPECIFICAR: 34], [ROCK: 8], [POP: 5], [URBANO / RAP: 3], [JAZZ: 3], [CLÁSICA: 3], [LATINO / SKA: 3], [FOLK / CANTAUTOR: 2], [ELECTRÓNICA: 1], [FLAMENCO: 1], [SOUL / FUNK: 1], [INDIE / ALT: 1], [BLUES: 1], [METAL / HEAVY: 1], [PUNK: 1]",
-      "🎯 Total eventos únicos añadidos al calendario (sin duplicados): 68"
+      "🎵 Estilos musicales detectados en la descripción: [SIN ESPECIFICAR: 32], [ROCK: 15], [ELECTRÓNICA: 7], [LATINO / SKA: 4], [POP: 4], [URBANO / RAP: 3], [CLÁSICA: 3], [FOLK / CANTAUTOR: 2], [INDIE / ALT: 1], [METAL / HEAVY: 1], [BLUES: 1], [PUNK: 1], [JAZZ: 1]",
+      "🎯 Total eventos únicos añadidos al calendario (sin duplicados): 75"
     ]
   },
   "concertStyles": [],
