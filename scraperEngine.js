@@ -1004,13 +1004,16 @@ const sharedScraperHelpers = {
 
 const createZaragozaScrapers = require('./scrapers/cities/zaragoza');
 const createMadridScrapers = require('./scrapers/cities/madrid');
+const createBarcelonaScrapers = require('./scrapers/cities/barcelona');
 
 const zaragozaScrapers = createZaragozaScrapers(sharedScraperHelpers);
 const madridScrapers = createMadridScrapers(sharedScraperHelpers);
+const barcelonaScrapers = createBarcelonaScrapers(sharedScraperHelpers);
 
 const cityScraperRegistry = new Map([
   ['zaragoza', zaragozaScrapers],
-  ['madrid', madridScrapers]
+  ['madrid', madridScrapers],
+  ['barcelona', barcelonaScrapers]
 ]);
 
 function normalizeCitySlug(cityName) {
@@ -1056,6 +1059,11 @@ const {
   scrapeEsMadrid,
   scrapeMadridEnVivo
 } = madridScrapers;
+
+const {
+  scrapeGuiaBarcelona,
+  scrapeTeatroYConciertosBarcelona
+} = barcelonaScrapers;
 
 async function runCalendarUpdate({ cityConfig, festivalUrls = [], preferences, userEmail, referenceDate = new Date() }) {
   const logs = [];
@@ -1505,6 +1513,8 @@ module.exports = {
   scrapeAuditorioZaragoza,
   scrapeEsMadrid,
   scrapeMadridEnVivo,
+  scrapeGuiaBarcelona,
+  scrapeTeatroYConciertosBarcelona,
   scrapeAdiccine,
   scrapeZaragenda,
   scrapeFilmotecaZaragoza,
