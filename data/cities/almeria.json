@@ -1,7 +1,7 @@
 {
   "city": "Almeria",
   "date": "2026-12-03",
-  "urlsKey": "{\"city\":[\"https://conciertos.club/almeria\"],\"festivals\":[\"https://inverfest.com/conciertos/\",\"https://inverfest.com/zgz/\",\"https://negufest.com/\"]}",
+  "urlsKey": "{\"city\":[\"https://conciertos.club/almeria\",\"https://www.songkick.com/metro-areas/28710-spain-almeria\"],\"festivals\":[\"https://inverfest.com/conciertos/\",\"https://inverfest.com/zgz/\",\"https://negufest.com/\"]}",
   "events": [
     {
       "id": "cc-aHR0cHM6Ly9jb25jaWVy-2026-12-03",
@@ -361,25 +361,25 @@
       "styleColor": "#f59e0b"
     },
     {
-      "id": "cc-aHR0cHM6Ly9jb25jaWVy-2026-12-11",
+      "id": "sk-aHR0cHM6Ly93d3cuc29u",
       "title": "Ara Malikian",
       "artistName": "Ara Malikian",
-      "musicStyle": "Clásica",
+      "musicStyle": "",
       "date": "2026-12-11",
-      "time": "18:30",
+      "time": "19:00",
       "venue": "Auditorio de Zaragoza",
       "venueTag": "AUDITORIO ZGZ",
       "venueColor": "#6366f1",
-      "url": "https://conciertos.club/almeria/conciertos/131544-ara-malikian",
+      "url": "https://www.songkick.com/concerts/43454643-ara-malikian-at-auditorio-municipal-maestro-padilla",
       "actionLabel": "Ir a Más info",
       "section": "A",
       "subType": "Conciertos",
       "hasOriginalSource": true,
-      "prioritySource": 1,
-      "sourceName": "conciertos.club",
+      "prioritySource": 2,
+      "sourceName": "songkick.com",
       "price": "Ver web",
-      "styleTag": "CLÁSICA",
-      "styleColor": "#6366f1"
+      "styleTag": "SIN ESPECIFICAR",
+      "styleColor": "#64748b"
     },
     {
       "id": "cc-aHR0cHM6Ly9jb25jaWVy-2026-12-11",
@@ -907,6 +907,27 @@
       "styleColor": "#ec4899"
     },
     {
+      "id": "sk-aHR0cHM6Ly93d3cuc29u",
+      "title": "Diego El Cigala",
+      "artistName": "Diego El Cigala",
+      "musicStyle": "",
+      "date": "2026-12-26",
+      "time": "20:30",
+      "venue": "Auditorio de Zaragoza",
+      "venueTag": "AUDITORIO ZGZ",
+      "venueColor": "#6366f1",
+      "url": "https://www.songkick.com/concerts/43448979-diego-el-cigala-at-auditorio-municipal-maestro-padilla",
+      "actionLabel": "Ir a Más info",
+      "section": "A",
+      "subType": "Conciertos",
+      "hasOriginalSource": true,
+      "prioritySource": 2,
+      "sourceName": "songkick.com",
+      "price": "Ver web",
+      "styleTag": "SIN ESPECIFICAR",
+      "styleColor": "#64748b"
+    },
+    {
       "id": "cc-aHR0cHM6Ly9jb25jaWVy-2026-12-26",
       "title": "Nuevos Aires",
       "artistName": "Nuevos Aires",
@@ -928,25 +949,25 @@
       "styleColor": "#14b8a6"
     },
     {
-      "id": "cc-aHR0cHM6Ly9jb25jaWVy-2026-12-26",
-      "title": "Diego El Cigala",
-      "artistName": "Diego El Cigala",
-      "musicStyle": "Flamenco",
-      "date": "2026-12-26",
-      "time": "20:30",
+      "id": "sk-aHR0cHM6Ly93d3cuc29u",
+      "title": "CantaJuego",
+      "artistName": "CantaJuego",
+      "musicStyle": "",
+      "date": "2026-12-27",
+      "time": "",
       "venue": "Auditorio de Zaragoza",
       "venueTag": "AUDITORIO ZGZ",
       "venueColor": "#6366f1",
-      "url": "https://conciertos.club/almeria/conciertos/131499-diego-el-cigala",
+      "url": "https://www.songkick.com/concerts/43242984-cantajuego-at-auditorio-municipal-maestro-padilla",
       "actionLabel": "Ir a Más info",
       "section": "A",
       "subType": "Conciertos",
       "hasOriginalSource": true,
-      "prioritySource": 1,
-      "sourceName": "conciertos.club",
+      "prioritySource": 2,
+      "sourceName": "songkick.com",
       "price": "Ver web",
-      "styleTag": "FLAMENCO",
-      "styleColor": "#f97316"
+      "styleTag": "SIN ESPECIFICAR",
+      "styleColor": "#64748b"
     },
     {
       "id": "cc-aHR0cHM6Ly9jb25jaWVy-2026-12-27",
@@ -1225,7 +1246,7 @@
       "id": "cc-aHR0cHM6Ly9jb25jaWVy-2027-01-09",
       "title": "Tributo a Michael Jackson",
       "artistName": "Tributo a Michael Jackson",
-      "musicStyle": "",
+      "musicStyle": "Pop",
       "date": "2027-01-09",
       "time": "17:00",
       "venue": "Auditorio de Zaragoza",
@@ -1239,8 +1260,8 @@
       "prioritySource": 1,
       "sourceName": "conciertos.club",
       "price": "Ver web",
-      "styleTag": "SIN ESPECIFICAR",
-      "styleColor": "#64748b"
+      "styleTag": "POP",
+      "styleColor": "#ec4899"
     },
     {
       "id": "cc-aHR0cHM6Ly9jb25jaWVy-2027-01-09",
@@ -1703,6 +1724,90 @@
       "price": "Ver web",
       "styleTag": "URBANO / RAP",
       "styleColor": "#8b5cf6"
+    },
+    {
+      "id": "sk-aHR0cHM6Ly93d3cuc29u",
+      "title": "Marky Ramone",
+      "artistName": "Marky Ramone",
+      "musicStyle": "Electrónica",
+      "date": "2027-02-18",
+      "time": "",
+      "venue": "BERLIN SOCIAL CLUB",
+      "venueTag": "BERLIN SOCIAL CLUB",
+      "venueColor": "#f59e0b",
+      "url": "https://www.songkick.com/concerts/43509566-marky-ramone-at-berlin-social-club",
+      "actionLabel": "Ir a Más info",
+      "section": "A",
+      "subType": "Conciertos",
+      "hasOriginalSource": true,
+      "prioritySource": 2,
+      "sourceName": "songkick.com",
+      "price": "Ver web",
+      "styleTag": "ELECTRÓNICA",
+      "styleColor": "#06b6d4"
+    },
+    {
+      "id": "sk-aHR0cHM6Ly93d3cuc29u",
+      "title": "Los Invaders",
+      "artistName": "Los Invaders",
+      "musicStyle": "Electrónica",
+      "date": "2027-04-09",
+      "time": "",
+      "venue": "BERLIN SOCIAL CLUB",
+      "venueTag": "BERLIN SOCIAL CLUB",
+      "venueColor": "#f59e0b",
+      "url": "https://www.songkick.com/concerts/43429352-los-invaders-at-berlin-social-club",
+      "actionLabel": "Ir a Más info",
+      "section": "A",
+      "subType": "Conciertos",
+      "hasOriginalSource": true,
+      "prioritySource": 2,
+      "sourceName": "songkick.com",
+      "price": "Ver web",
+      "styleTag": "ELECTRÓNICA",
+      "styleColor": "#06b6d4"
+    },
+    {
+      "id": "sk-aHR0cHM6Ly93d3cuc29u",
+      "title": "The Juergas Rock Festival 2027",
+      "artistName": "The Juergas Rock Festival 2027",
+      "musicStyle": "Rock",
+      "date": "2027-08-04",
+      "time": "",
+      "venue": "Playa de Adra",
+      "venueTag": "PLAYA DE ADRA",
+      "venueColor": "#10b981",
+      "url": "https://www.songkick.com/festivals/1265873-juergas-rock/id/43510015-the-juergas-rock-festival-2027",
+      "actionLabel": "Ir a Más info",
+      "section": "A",
+      "subType": "Conciertos",
+      "hasOriginalSource": true,
+      "prioritySource": 2,
+      "sourceName": "songkick.com",
+      "price": "Ver web",
+      "styleTag": "ROCK",
+      "styleColor": "#ef4444"
+    },
+    {
+      "id": "sk-aHR0cHM6Ly93d3cuc29u",
+      "title": "COOLTURAL FEST 2027",
+      "artistName": "COOLTURAL FEST 2027",
+      "musicStyle": "Urbano / Rap",
+      "date": "2027-08-19",
+      "time": "",
+      "venue": "Recinto de Conciertos Ferial",
+      "venueTag": "RECINTO DE CONCIER",
+      "venueColor": "#ec4899",
+      "url": "https://www.songkick.com/festivals/2130929-cooltural-fest/id/43537475-cooltural-fest-2027",
+      "actionLabel": "Ir a Más info",
+      "section": "A",
+      "subType": "Conciertos",
+      "hasOriginalSource": true,
+      "prioritySource": 2,
+      "sourceName": "songkick.com",
+      "price": "Ver web",
+      "styleTag": "URBANO / RAP",
+      "styleColor": "#8b5cf6"
     }
   ],
   "concertVenues": [
@@ -1722,7 +1827,7 @@
       "tag": "AUDITORIO ZGZ",
       "name": "Auditorio de Zaragoza",
       "color": "#6366f1",
-      "count": 12
+      "count": 13
     },
     {
       "tag": "CÍRCULO MERCANTIL",
@@ -1741,6 +1846,12 @@
       "name": "Dragonfly",
       "color": "#10b981",
       "count": 3
+    },
+    {
+      "tag": "BERLIN SOCIAL CLUB",
+      "name": "BERLIN SOCIAL CLUB",
+      "color": "#f59e0b",
+      "count": 2
     },
     {
       "tag": "THE TIME CLUB",
@@ -1765,6 +1876,18 @@
       "name": "El Zaguán Cervecería Internacional",
       "color": "#0ea5e9",
       "count": 1
+    },
+    {
+      "tag": "PLAYA DE ADRA",
+      "name": "Playa de Adra",
+      "color": "#10b981",
+      "count": 1
+    },
+    {
+      "tag": "RECINTO DE CONCIER",
+      "name": "Recinto de Conciertos Ferial",
+      "color": "#ec4899",
+      "count": 1
     }
   ],
   "concertFestivals": [],
@@ -1772,22 +1895,22 @@
   "exhibitionVenues": [],
   "concertStyles": [
     {
+      "tag": "SIN ESPECIFICAR",
+      "name": "Otros / Sin especificar",
+      "color": "#64748b",
+      "count": 21
+    },
+    {
       "tag": "JAZZ",
       "name": "Jazz",
       "color": "#f59e0b",
       "count": 21
     },
     {
-      "tag": "SIN ESPECIFICAR",
-      "name": "Otros / Sin especificar",
-      "color": "#64748b",
-      "count": 19
-    },
-    {
       "tag": "ROCK",
       "name": "Rock",
       "color": "#ef4444",
-      "count": 9
+      "count": 10
     },
     {
       "tag": "LATINO / SKA",
@@ -1799,13 +1922,13 @@
       "tag": "FLAMENCO",
       "name": "Flamenco",
       "color": "#f97316",
-      "count": 7
+      "count": 6
     },
     {
       "tag": "CLÁSICA",
       "name": "Clásica",
       "color": "#6366f1",
-      "count": 6
+      "count": 5
     },
     {
       "tag": "SOUL / FUNK",
@@ -1823,6 +1946,18 @@
       "tag": "POP",
       "name": "Pop",
       "color": "#ec4899",
+      "count": 3
+    },
+    {
+      "tag": "ELECTRÓNICA",
+      "name": "Electrónica",
+      "color": "#06b6d4",
+      "count": 3
+    },
+    {
+      "tag": "URBANO / RAP",
+      "name": "Urbano / Rap",
+      "color": "#8b5cf6",
       "count": 2
     },
     {
@@ -1830,43 +1965,32 @@
       "name": "Blues",
       "color": "#3b82f6",
       "count": 1
-    },
-    {
-      "tag": "ELECTRÓNICA",
-      "name": "Electrónica",
-      "color": "#06b6d4",
-      "count": 1
-    },
-    {
-      "tag": "URBANO / RAP",
-      "name": "Urbano / Rap",
-      "color": "#8b5cf6",
-      "count": 1
     }
   ],
   "meta": {
-    "updatedAt": "2026-12-03T08:14:01.629Z",
+    "updatedAt": "2026-12-03T09:15:06.349Z",
     "city": "Almeria",
     "referenceDate": "2026-12-03",
     "oneYearHorizon": "2027-12-03",
-    "totalScanned": 88,
-    "totalMatched": 81,
+    "totalScanned": 95,
+    "totalMatched": 86,
     "logs": [
       "👤 Usuario Google activo (Agenda e IA): arturo.ordobas@gmail.com",
       "🚀 Iniciando búsqueda de Espectáculos (A) para Almeria",
-      "🔗 URLs configuradas para Almeria: https://conciertos.club/almeria",
+      "🔗 URLs configuradas para Almeria: https://conciertos.club/almeria, https://www.songkick.com/metro-areas/28710-spain-almeria",
       "🎪 URLs generales de Festivales: https://inverfest.com/conciertos/, https://inverfest.com/zgz/, https://negufest.com/",
       "🎭 Tipos seleccionados: Conciertos, Teatro, Cine, Exposiciones",
       "✓ Escaneado Conciertos.club (https://conciertos.club/almeria): 88 eventos extraídos",
+      "✓ Escaneado Songkick (https://www.songkick.com/metro-areas/28710-spain-almeria): 7 eventos extraídos",
       "🎪 Escaneado Festival (https://inverfest.com/conciertos/) para Almeria: 0 eventos en esta ciudad",
       "🎪 Escaneado Festival (https://inverfest.com/zgz/) para Almeria: 0 eventos en esta ciudad",
       "🎪 Escaneado Festival (https://negufest.com/) para Almeria: 0 eventos en esta ciudad",
-      "🤖 IA Estilos Musicales: 65 conciertos catalogados (0 por IA, 23 sin especificar).",
-      "🎸 Salas con conciertos detectadas: [CLASIJAZZ CAFÉ: 28], [PORT OF SPAIN: 19], [AUDITORIO ZGZ: 12], [CÍRCULO MERCANTIL: 9], [BERLÍN SOCIAL CLUB: 6], [DRAGONFLY: 3], [THE TIME CLUB: 1], [EMMA - ESCUELA MUN: 1], [TÁNDEM CAFÉ & COPA: 1], [EL ZAGUÁN CERVECER: 1]",
+      "🤖 IA Estilos Musicales: 70 conciertos catalogados (1 por IA, 25 sin especificar).",
+      "🎸 Salas con conciertos detectadas: [CLASIJAZZ CAFÉ: 28], [PORT OF SPAIN: 19], [AUDITORIO ZGZ: 13], [CÍRCULO MERCANTIL: 9], [BERLÍN SOCIAL CLUB: 6], [DRAGONFLY: 3], [BERLIN SOCIAL CLUB: 2], [THE TIME CLUB: 1], [EMMA - ESCUELA MUN: 1], [TÁNDEM CAFÉ & COPA: 1], [EL ZAGUÁN CERVECER: 1], [PLAYA DE ADRA: 1], [RECINTO DE CONCIER: 1]",
       "🎭 Teatros / Salas detectadas: ",
       "🖼️ Salas de Exposiciones detectadas: ",
-      "🎵 Estilos musicales detectados en la descripción: [JAZZ: 21], [SIN ESPECIFICAR: 19], [ROCK: 9], [LATINO / SKA: 8], [FLAMENCO: 7], [CLÁSICA: 6], [SOUL / FUNK: 3], [FOLK / CANTAUTOR: 3], [POP: 2], [BLUES: 1], [ELECTRÓNICA: 1], [URBANO / RAP: 1]",
-      "🎯 Total eventos únicos añadidos al calendario (sin duplicados): 81"
+      "🎵 Estilos musicales detectados en la descripción: [SIN ESPECIFICAR: 21], [JAZZ: 21], [ROCK: 10], [LATINO / SKA: 8], [FLAMENCO: 6], [CLÁSICA: 5], [SOUL / FUNK: 3], [FOLK / CANTAUTOR: 3], [POP: 3], [ELECTRÓNICA: 3], [URBANO / RAP: 2], [BLUES: 1]",
+      "🎯 Total eventos únicos añadidos al calendario (sin duplicados): 86"
     ]
   }
 }
