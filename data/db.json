@@ -1,7 +1,7 @@
 {
   "userProfile": {
     "email": "arturo.ordobas@gmail.com",
-    "selectedCity": "A Coruña",
+    "selectedCity": "Pontevedra Vigo",
     "preferences": {
       "A": {
         "showTypes": [
@@ -100,29 +100,28 @@
   "concertVenues": [],
   "calendarEvents": [],
   "lastUpdateMeta": {
-    "updatedAt": "2026-12-03T08:13:31.373Z",
-    "city": "A Coruña",
+    "updatedAt": "2026-12-03T08:13:38.281Z",
+    "city": "Pontevedra Vigo",
     "referenceDate": "2026-12-03",
     "oneYearHorizon": "2027-12-03",
-    "totalScanned": 41,
-    "totalMatched": 40,
+    "totalScanned": 24,
+    "totalMatched": 24,
     "logs": [
       "👤 Usuario Google activo (Agenda e IA): arturo.ordobas@gmail.com",
-      "🚀 Iniciando búsqueda de Espectáculos (A) para A Coruña",
-      "🔗 URLs configuradas para A Coruña: https://conciertos.club/a-coruna",
+      "🚀 Iniciando búsqueda de Espectáculos (A) para Pontevedra Vigo",
+      "🔗 URLs configuradas para Pontevedra Vigo: https://conciertos.club/pontevedra-vigo",
       "🎪 URLs generales de Festivales: https://inverfest.com/conciertos/, https://inverfest.com/zgz/, https://negufest.com/",
       "🎭 Tipos seleccionados: Conciertos, Teatro, Cine, Exposiciones",
-      "✓ Escaneado Conciertos.club (https://conciertos.club/a-coruna): 40 eventos extraídos",
-      "🎪 Escaneado Festival (https://inverfest.com/conciertos/) para A Coruña: 0 eventos en esta ciudad",
-      "🎪 Escaneado Festival (https://inverfest.com/zgz/) para A Coruña: 0 eventos en esta ciudad",
-      "🎪 Escaneado Festival (https://negufest.com/) para A Coruña: 1 eventos en esta ciudad",
-      "🤖 IA Estilos Musicales: 32 conciertos catalogados (2 por IA, 9 sin especificar).",
-      "🎸 Salas con conciertos detectadas: [SALA CAPITOL: 7], [HOTEL MONUMENTO SA: 6], [COLISEUM: 5], [INN CLUB: 4], [GARUFA CLUB: 3], [MARDI GRAS: 3], [PALACIO DE LA ÓPER: 3], [HOTEL NH COLLECTIO: 3], [PALACIO CONGRESOS: 2], [SALA URANIA: 1], [AUDITORIO ZGZ: 1], [PANTALÁN: 1], [KAFE ANTZOKIA: 1]",
-      "🎪 Festivales en A Coruña: [NEGUFEST: 1]",
+      "✓ Escaneado Conciertos.club (https://conciertos.club/pontevedra-vigo): 24 eventos extraídos",
+      "🎪 Escaneado Festival (https://inverfest.com/conciertos/) para Pontevedra Vigo: 0 eventos en esta ciudad",
+      "🎪 Escaneado Festival (https://inverfest.com/zgz/) para Pontevedra Vigo: 0 eventos en esta ciudad",
+      "🎪 Escaneado Festival (https://negufest.com/) para Pontevedra Vigo: 0 eventos en esta ciudad",
+      "🤖 IA Estilos Musicales: 17 conciertos catalogados (1 por IA, 7 sin especificar).",
+      "🎸 Salas con conciertos detectadas: [PAZO LOS ESCUDOS H: 6], [TEATRO AFUNDACIÓN: 4], [SUPERSONIC: 3], [MONDO CLUB: 3], [A FÁBRICA DE CHOCO: 3], [SALA MASTERCLUB: 2], [AUDITORIO ZGZ: 2], [THE TROOPER PUB: 1]",
       "🎭 Teatros / Salas detectadas: ",
       "🖼️ Salas de Exposiciones detectadas: ",
-      "🎵 Estilos musicales detectados en la descripción: [ROCK: 17], [SIN ESPECIFICAR: 8], [FOLK / CANTAUTOR: 3], [POP: 3], [URBANO / RAP: 3], [CLÁSICA: 3], [INDIE / ALT: 1], [BLUES: 1], [ELECTRÓNICA: 1]",
-      "🎯 Total eventos únicos añadidos al calendario (sin duplicados): 40"
+      "🎵 Estilos musicales detectados en la descripción: [ROCK: 11], [SIN ESPECIFICAR: 7], [CLÁSICA: 2], [FOLK / CANTAUTOR: 2], [URBANO / RAP: 1], [LATINO / SKA: 1]",
+      "🎯 Total eventos únicos añadidos al calendario (sin duplicados): 24"
     ]
   },
   "concertStyles": [],
