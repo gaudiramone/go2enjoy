@@ -3424,11 +3424,35 @@
     }
 
     async function syncPublicAttendancesToServer(eventsList, attendeesMap = null) {
-      const userId = getCurrentUserId();
-      if (!userId || !Array.isArray(eventsList) || eventsList.length === 0) return;
+      if (!Array.isArray(eventsList)) return;
       const profile = getUserProfileSettings();
       const publicEvents = eventsList.filter(ev => ev && !isEventDatePast(ev) && ev.shareConfig?.isPublic);
-      if (publicEvents.length === 0) return;
+
+      if (driveAccessToken) {
+        const items = publicEvents.map(ev => ({
+          eventKey: getProfileEventKey(ev),
+          chosenDate: ev.date || '',
+          profile: buildPublicProfileFromShareConfig(ev.shareConfig, profile)
+        }));
+        try {
+          const res = await fetch('/api/events/attendance/sync', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              Authorization: `Bearer ${driveAccessToken}`
+            },
+            body: JSON.stringify({ items })
+          });
+          const data = await res.json();
+          if (res.ok && data?.ok && data.publicId) {
+            socialInboxState.publicId = data.publicId;
+          }
+        } catch {}
+        return;
+      }
+
+      const userId = getCurrentUserId();
+      if (!userId || userId.startsWith('anon_') || publicEvents.length === 0) return;
 
       await Promise.all(
         publicEvents.map(async ev => {
@@ -4219,6 +4243,8 @@
 
       listEl.innerHTML = `<div class="text-xs text-slate-400 py-4 text-center">Cargando asistentes...</div>`;
 
+      await syncPublicAttendancesToServer(list);
+
       await Promise.all(
         list.map(async ev => {
           const key = getProfileEventKey(ev);
@@ -4231,8 +4257,6 @@
           }
         })
       );
-
-      await syncPublicAttendancesToServer(list, friendsAttendeesMap);
 
       listEl.innerHTML = list.map((ev, idx) => {
         const key = getProfileEventKey(ev);
