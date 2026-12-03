@@ -196,6 +196,13 @@
       "urls": [
         "https://www.songkick.com/metro-areas/17835-us-los-angeles-la"
       ]
+    },
+    "London": {
+      "name": "London",
+      "country": "United Kingdom",
+      "urls": [
+        "https://www.songkick.com/metro-areas/24426-uk-london"
+      ]
     }
   }
 }
