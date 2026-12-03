@@ -222,7 +222,8 @@
       "name": "Berlin",
       "country": "Germany",
       "urls": [
-        "https://www.songkick.com/metro-areas/28443-germany-berlin"
+        "https://www.songkick.com/metro-areas/28443-germany-berlin",
+        "https://www.berlin-buehnen.de/de/spielplan/"
       ]
     }
   }
