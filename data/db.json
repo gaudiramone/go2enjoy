@@ -1,7 +1,7 @@
 {
   "userProfile": {
     "email": "arturo.ordobas@gmail.com",
-    "selectedCity": "Sevilla",
+    "selectedCity": "Granada",
     "preferences": {
       "A": {
         "showTypes": [
@@ -100,30 +100,29 @@
   "concertVenues": [],
   "calendarEvents": [],
   "lastUpdateMeta": {
-    "updatedAt": "2026-12-03T09:16:42.400Z",
-    "city": "Sevilla",
+    "updatedAt": "2026-12-03T09:17:23.338Z",
+    "city": "Granada",
     "referenceDate": "2026-12-03",
     "oneYearHorizon": "2027-12-03",
-    "totalScanned": 182,
-    "totalMatched": 154,
+    "totalScanned": 170,
+    "totalMatched": 164,
     "logs": [
       "👤 Usuario Google activo (Agenda e IA): arturo.ordobas@gmail.com",
-      "🚀 Iniciando búsqueda de Espectáculos (A) para Sevilla",
-      "🔗 URLs configuradas para Sevilla: https://www.escenaensevilla.es/, https://www.songkick.com/metro-areas/34871-spain-seville",
+      "🚀 Iniciando búsqueda de Espectáculos (A) para Granada",
+      "🔗 URLs configuradas para Granada: https://www.conciertosengranada.es/, https://www.songkick.com/metro-areas/28739-spain-granada",
       "🎪 URLs generales de Festivales: https://inverfest.com/conciertos/, https://inverfest.com/zgz/, https://negufest.com/",
       "🎭 Tipos seleccionados: Conciertos, Teatro, Cine, Exposiciones",
-      "✓ Escaneado Escena en Sevilla (https://www.escenaensevilla.es/): 81 eventos extraídos",
-      "✓ Escaneado Songkick (https://www.songkick.com/metro-areas/34871-spain-seville): 100 eventos extraídos",
-      "🎪 Escaneado Festival (https://inverfest.com/conciertos/) para Sevilla: 1 eventos en esta ciudad",
-      "🎪 Escaneado Festival (https://inverfest.com/zgz/) para Sevilla: 0 eventos en esta ciudad",
-      "🎪 Escaneado Festival (https://negufest.com/) para Sevilla: 0 eventos en esta ciudad",
-      "🤖 IA Estilos Musicales: 70 conciertos catalogados (3 por IA, 112 sin especificar).",
-      "🎸 Salas con conciertos detectadas: [SALA HOLLÄNDER: 15], [SALA X: 13], [PANDORA: 11], [SALA CUSTOM: 10], [ECLIPSO CULTURAL A: 8], [CASALA TEATRO: 8], [SALA EVEN: 8], [ESTADIO LA CARTUJA: 7], [SEDE DE ASSEJAZZ: 6], [CARTUJA CENTER CIT: 6], [SALA MALANDAR: 6], [AUDITORIO ZGZ: 5], [MALANDAR MUSIC CLU: 4], [FUN CLUB: 4], [PLAZA DE ESPAÑA: 4], [PEÑA FLAMENCA TORR: 3], [FUNDACIÓN CAJASOL: 3], [SUPRA MUSIC HALL: 3], [SALA LONG ROCK: 2], [CAIXAFORUM: 2], [SALA LA2: 2], [PALACIO CONGRESOS: 2], [LADY DRAMA: 2], [CENTRO ANDALUZ DE: 2], [PANDORA CLUB: 1], [FUN CLUB SEVILLA: 1], [CUATROGATOS: 1], [TEATRO MAESTRANZA: 1], [IGLESIA DEL CONVEN: 1], [BAR MUTANTE: 1], [CASA PILATOS: 1], [CARTUJA CENTER: 1], [SALA LA CALLE: 1], [PANDORA SEVILLA: 1], [TEATRO DE LA MAEST: 1], [SEVILLA: 1], [SUPRA (ANTES SALA: 1], [HOLLANDER: 1], [SEVILLE: 1], [ASSEJAZZ: 1], [SALA MANDALAR: 1], [LIVE SUR STADIUM C: 1]",
-      "🎪 Festivales en Sevilla: [PROGRAMACIÓN — INVERFE: 1]",
+      "✓ Escaneado Conciertos en Granada (https://www.conciertosengranada.es/): 113 eventos extraídos",
+      "✓ Escaneado Songkick (https://www.songkick.com/metro-areas/28739-spain-granada): 57 eventos extraídos",
+      "🎪 Escaneado Festival (https://inverfest.com/conciertos/) para Granada: 0 eventos en esta ciudad",
+      "🎪 Escaneado Festival (https://inverfest.com/zgz/) para Granada: 0 eventos en esta ciudad",
+      "🎪 Escaneado Festival (https://negufest.com/) para Granada: 0 eventos en esta ciudad",
+      "🤖 IA Estilos Musicales: 111 conciertos catalogados (5 por IA, 59 sin especificar).",
+      "🎸 Salas con conciertos detectadas: [LEMON ROCK: 19], [PLANTA BAJA: 18], [INDUSTRIAL COPERA: 18], [OOL YA KOO: 11], [JJ TABERNA: 10], [ROCKNROLLA: 8], [PALACIO CONGRESOS: 8], [SALA RIFF: 8], [SALA EL TREN: 8], [LA LOLAINA: 7], [HOTEL PALACIO DE S: 6], [EL TREN: 5], [NOIR CAFÉ: 3], [AUDITORIO ZGZ: 3], [PLAZA DE TOROS DE: 3], [ALIATAR: 2], [LIBERIA CAFÉ PUB: 2], [IGLESIA SAGRADO CO: 2], [SALA PLANTA BAJA: 2], [SALA ALIATAR: 2], [BACKSTAGE: 1], [MONASTERIO DE SAN: 1], [TABERNA TERRA BLUE: 1], [SIN SENTIDO: 1], [SALA PREMIER: 1], [ESTACIÓN DE METRO: 1], [SALA VÍBORA: 1], [TABERNA J&J: 1], [CATEDRAL: 1], [TEATRO MUNICIPAL M: 1], [PALACIO MUNICIPAL: 1], [TABERNA DEL BESO: 1], [CENTRO CULTURAL ME: 1], [ROCKNROLLA UNDERGR: 1], [GRANADA: 1], [TEATRO CAJAGRANADA: 1], [PARKING PEÑONES/SI: 1], [PALACIO DE LOS COR: 1], [CORTIJO DEL CONDE: 1]",
       "🎭 Teatros / Salas detectadas: ",
       "🖼️ Salas de Exposiciones detectadas: ",
-      "🎵 Estilos musicales detectados en la descripción: [SIN ESPECIFICAR: 88], [FLAMENCO: 14], [ROCK: 10], [LATINO / SKA: 8], [JAZZ: 6], [ELECTRÓNICA: 6], [CLÁSICA: 6], [INDIE / ALT: 6], [METAL / HEAVY: 4], [POP: 3], [SOUL / FUNK: 2], [BLUES: 1]",
-      "🎯 Total eventos únicos añadidos al calendario (sin duplicados): 154"
+      "🎵 Estilos musicales detectados en la descripción: [SIN ESPECIFICAR: 57], [ROCK: 32], [ELECTRÓNICA: 19], [JAZZ: 11], [LATINO / SKA: 9], [FLAMENCO: 7], [FOLK / CANTAUTOR: 5], [CLÁSICA: 5], [SOUL / FUNK: 5], [BLUES: 4], [POP: 3], [PUNK: 2], [URBANO / RAP: 2], [METAL / HEAVY: 2], [INDIE / ALT: 1]",
+      "🎯 Total eventos únicos añadidos al calendario (sin duplicados): 164"
     ]
   },
   "concertStyles": [],
