@@ -1,7 +1,7 @@
 {
   "userProfile": {
     "email": "arturo.ordobas@gmail.com",
-    "selectedCity": "Murcia",
+    "selectedCity": "Alicante",
     "preferences": {
       "A": {
         "showTypes": [
@@ -100,29 +100,29 @@
   "concertVenues": [],
   "calendarEvents": [],
   "lastUpdateMeta": {
-    "updatedAt": "2026-12-03T09:09:36.907Z",
-    "city": "Murcia",
+    "updatedAt": "2026-12-03T09:10:09.996Z",
+    "city": "Alicante",
     "referenceDate": "2026-12-03",
     "oneYearHorizon": "2027-12-03",
-    "totalScanned": 189,
-    "totalMatched": 166,
+    "totalScanned": 123,
+    "totalMatched": 108,
     "logs": [
       "👤 Usuario Google activo (Agenda e IA): arturo.ordobas@gmail.com",
-      "🚀 Iniciando búsqueda de Espectáculos (A) para Murcia",
-      "🔗 URLs configuradas para Murcia: https://conciertos.club/murcia, https://www.songkick.com/metro-areas/28768-spain-murcia",
+      "🚀 Iniciando búsqueda de Espectáculos (A) para Alicante",
+      "🔗 URLs configuradas para Alicante: https://conciertos.club/alicante, https://www.songkick.com/metro-areas/34604-spain-alicante",
       "🎪 URLs generales de Festivales: https://inverfest.com/conciertos/, https://inverfest.com/zgz/, https://negufest.com/",
       "🎭 Tipos seleccionados: Conciertos, Teatro, Cine, Exposiciones",
-      "✓ Escaneado Conciertos.club (https://conciertos.club/murcia): 142 eventos extraídos",
-      "✓ Escaneado Songkick (https://www.songkick.com/metro-areas/28768-spain-murcia): 47 eventos extraídos",
-      "🎪 Escaneado Festival (https://inverfest.com/conciertos/) para Murcia: 0 eventos en esta ciudad",
-      "🎪 Escaneado Festival (https://inverfest.com/zgz/) para Murcia: 0 eventos en esta ciudad",
-      "🎪 Escaneado Festival (https://negufest.com/) para Murcia: 0 eventos en esta ciudad",
-      "🤖 IA Estilos Musicales: 92 conciertos catalogados (4 por IA, 97 sin especificar).",
-      "🎸 Salas con conciertos detectadas: [REAL CASINO DE MUR: 29], [SALA REM: 20], [GARAJE BEAT CLUB: 15], [SALA MAMBA!: 13], [AUDITORIO ZGZ: 11], [SALA MAMBA: 8], [TEATRO CIRCO MURCI: 6], [LA CASA DE LA LUZ: 5], [CAFÉ DE ALBA: 5], [PARQUE DE LA RAMBL: 5], [LA YESERÍA: 4], [SALA SPECTRUM: 4], [ARIZONA RUTA 66: 4], [LA YESERIA: 4], [PLAZA DE TOROS LA: 4], [MUSIK: 3], [SALA REVÓLVER: 3], [PABELLÓN DEPORTIVO: 2], [TEATRO ROMEA: 2], [TEATRO CIRCO: 2], [LA ALMAZARA, BULLA: 1], [LA ALMAZARA CENTRO: 1], [LA PUERTA FALSA: 1], [MISTER WITT: 1], [TEATRO CIRCO APOLO: 1], [SALA Z: 1], [LOS PÁJAROS: 1], [CASINO DE ÁGUILAS: 1], [GURU DANCE CLUB: 1], [CENTRO CULTURAL RA: 1], [MURCIA: 1], [CASA DE LA CULTURA: 1], [SALA MUSIK: 1], [GARAGE BEAT CLUB: 1], [WARM UP: 1], [ESPACIO NORTE: 1], [ESPACIO NORTE NUEV: 1]",
+      "✓ Escaneado Conciertos.club (https://conciertos.club/alicante): 84 eventos extraídos",
+      "✓ Escaneado Songkick (https://www.songkick.com/metro-areas/34604-spain-alicante): 39 eventos extraídos",
+      "🎪 Escaneado Festival (https://inverfest.com/conciertos/) para Alicante: 0 eventos en esta ciudad",
+      "🎪 Escaneado Festival (https://inverfest.com/zgz/) para Alicante: 0 eventos en esta ciudad",
+      "🎪 Escaneado Festival (https://negufest.com/) para Alicante: 0 eventos en esta ciudad",
+      "🤖 IA Estilos Musicales: 74 conciertos catalogados (7 por IA, 49 sin especificar).",
+      "🎸 Salas con conciertos detectadas: [MUSEO ARQUEOLÓGICO: 27], [SALA MAREAROCK: 12], [MARMARELA CLUB: 9], [SALA EUTERPE: 6], [SALA STEREO: 5], [SALA THE ONE: 4], [AUDITORIO ZGZ: 4], [HALÖ CLUB: 3], [MARMARELA: 2], [TEATRO PRINCIPAL: 2], [LA LLOTJA: 2], [LA GRAMOLA: 2], [GRAN TEATRO: 2], [TNT BLUES: 2], [FUNDACIÓN MEDITERR: 2], [TEATRO CHAPÍ: 2], [PAROLE CLUB: 2], [MAREAROCK: 1], [SÖDA BAR: 1], [LAS CIGARRERAS: 1], [KU BENIDORM: 1], [AVINGUDA DE L'ANTO: 1], [TEATRO CIRCO ATANA: 1], [METRO DANCE CLUB: 1], [CONFETTI: 1], [AUDITORI LA NUCIA: 1], [TEATRO RÍO: 1], [SALA STEREO ALICAN: 1], [MAGMA CLUB: 1], [LA LLOTJA SALA CUL: 1], [VB SPACES: 1], [THE ONE: 1], [ROCKSTAR: 1], [EL MUELLE LIVE: 1], [MULTIESPACIO RABAS: 1], [PENELOPE DISCOTECA: 1], [ÁREA 12 ALICANTE: 1]",
       "🎭 Teatros / Salas detectadas: ",
       "🖼️ Salas de Exposiciones detectadas: ",
-      "🎵 Estilos musicales detectados en la descripción: [SIN ESPECIFICAR: 82], [ROCK: 33], [CLÁSICA: 8], [FOLK / CANTAUTOR: 7], [LATINO / SKA: 7], [ELECTRÓNICA: 7], [JAZZ: 4], [FLAMENCO: 4], [POP: 4], [URBANO / RAP: 3], [PUNK: 3], [INDIE / ALT: 2], [SOUL / FUNK: 1], [METAL / HEAVY: 1]",
-      "🎯 Total eventos únicos añadidos al calendario (sin duplicados): 166"
+      "🎵 Estilos musicales detectados en la descripción: [SIN ESPECIFICAR: 42], [ROCK: 23], [ELECTRÓNICA: 14], [LATINO / SKA: 5], [CLÁSICA: 5], [METAL / HEAVY: 4], [POP: 4], [URBANO / RAP: 3], [PUNK: 2], [FOLK / CANTAUTOR: 2], [JAZZ: 1], [SOUL / FUNK: 1], [FLAMENCO: 1], [BLUES: 1]",
+      "🎯 Total eventos únicos añadidos al calendario (sin duplicados): 108"
     ]
   },
   "concertStyles": [],
