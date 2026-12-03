@@ -555,15 +555,37 @@ async function scrapeSongkick(targetUrl, city, referenceDate) {
     const refDayStart = new Date(referenceDate.getFullYear(), referenceDate.getMonth(), referenceDate.getDate(), 0, 0, 0);
     const baseClean = targetUrl.split('#')[0];
     const hasPageParam = /[?&]page=\d+/i.test(baseClean);
-    const pageUrls = hasPageParam
-      ? [baseClean]
-      : [1, 2, 3, 4].map(p => (p === 1 ? baseClean : `${baseClean}${baseClean.includes('?') ? '&' : '?'}page=${p}`));
 
-    const htmlPages = await Promise.all(
-      pageUrls.map(u => fetchHtmlWithTimeout(u, 15000).catch(() => ''))
-    );
-    if (!htmlPages[0]) {
+    const firstHtml = await fetchHtmlWithTimeout(baseClean, 15000).catch(() => '');
+    if (!firstHtml) {
       throw new Error('No se pudo descargar la página principal de Songkick');
+    }
+
+    const htmlPages = [firstHtml];
+    if (!hasPageParam) {
+      const $first = cheerio.load(firstHtml);
+      let maxDetectedPage = 1;
+      $first('.pagination a[href*="page="]').each((_, a) => {
+        const m = String($first(a).attr('href') || '').match(/[?&]page=(\d+)/i);
+        if (m) {
+          const pNum = parseInt(m[1], 10);
+          if (pNum > maxDetectedPage) maxDetectedPage = pNum;
+        }
+      });
+      // Limitar a 40 páginas (~2000 eventos próximos) con concurrencia controlada
+      const targetMaxPage = Math.min(Math.max(maxDetectedPage, 1), 40);
+      const extraPageUrls = [];
+      for (let p = 2; p <= targetMaxPage; p++) {
+        extraPageUrls.push(`${baseClean}${baseClean.includes('?') ? '&' : '?'}page=${p}`);
+      }
+      if (extraPageUrls.length > 0) {
+        const extraHtmls = await runWithConcurrency(
+          extraPageUrls,
+          6,
+          u => fetchHtmlWithTimeout(u, 15000).catch(() => '')
+        );
+        htmlPages.push(...extraHtmls);
+      }
     }
 
     for (const html of htmlPages) {
