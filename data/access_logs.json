@@ -1,5 +1,25 @@
 [
   {
+    "timestamp": "2026-12-03T08:04:32.889Z",
+    "madridTime": "2026-12-03 09:04:32",
+    "type": "profile_save",
+    "email": "gaudiramone@gmail.com",
+    "city": "Zaragoza",
+    "ip": "93.156.203.229",
+    "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E1",
+    "detail": "Perfil actualizado (7 apuntes)"
+  },
+  {
+    "timestamp": "2026-12-03T08:04:29.485Z",
+    "madridTime": "2026-12-03 09:04:29",
+    "type": "profile_save",
+    "email": "gaudiramone@gmail.com",
+    "city": "Bilbao Bizkaia",
+    "ip": "93.156.203.229",
+    "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E1",
+    "detail": "Perfil actualizado (7 apuntes)"
+  },
+  {
     "timestamp": "2026-12-02T21:38:20.627Z",
     "madridTime": "2026-12-02 22:38:20",
     "type": "profile_save",
