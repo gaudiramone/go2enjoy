@@ -3423,17 +3423,40 @@
       return publicProfile;
     }
 
+    async function buildSharedPhotosForEvent(shareConfig, profile) {
+      const sharedPhotos = [];
+      let cachedDrive = {};
+      try {
+        cachedDrive = JSON.parse(localStorage.getItem(getDrivePhotoCacheKey()) || '{}') || {};
+      } catch {}
+      for (let i = 0; i < 3; i++) {
+        if (shareConfig?.photos?.[i] && profile.photos?.[i]) {
+          const thumb = await makeThumbnailFromDataUrl(profile.photos[i], 220, 0.82);
+          const driveUrl = cachedDrive[i]?.url || '';
+          if (thumb || driveUrl) {
+            sharedPhotos.push({ thumb: thumb || driveUrl, url: driveUrl || thumb });
+          }
+        }
+      }
+      return sharedPhotos;
+    }
+
     async function syncPublicAttendancesToServer(eventsList, attendeesMap = null) {
       if (!Array.isArray(eventsList)) return;
       const profile = getUserProfileSettings();
       const publicEvents = eventsList.filter(ev => ev && !isEventDatePast(ev) && ev.shareConfig?.isPublic);
 
       if (driveAccessToken) {
-        const items = publicEvents.map(ev => ({
-          eventKey: getProfileEventKey(ev),
-          chosenDate: ev.date || '',
-          profile: buildPublicProfileFromShareConfig(ev.shareConfig, profile)
-        }));
+        const items = await Promise.all(
+          publicEvents.map(async ev => {
+            const sharedPhotos = await buildSharedPhotosForEvent(ev.shareConfig, profile);
+            return {
+              eventKey: getProfileEventKey(ev),
+              chosenDate: ev.date || '',
+              profile: buildPublicProfileFromShareConfig(ev.shareConfig, profile, sharedPhotos)
+            };
+          })
+        );
         try {
           const res = await fetch('/api/events/attendance/sync', {
             method: 'POST',
