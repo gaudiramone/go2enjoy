@@ -210,6 +210,13 @@
       "urls": [
         "https://www.songkick.com/metro-areas/24475-uk-manchester"
       ]
+    },
+    "Glasgow": {
+      "name": "Glasgow",
+      "country": "United Kingdom",
+      "urls": [
+        "https://www.songkick.com/metro-areas/24473-uk-glasgow"
+      ]
     }
   }
 }
