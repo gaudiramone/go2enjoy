@@ -1,7 +1,7 @@
 {
   "userProfile": {
     "email": "arturo.ordobas@gmail.com",
-    "selectedCity": "VALENCIA",
+    "selectedCity": "Bilbao Bizkaia",
     "preferences": {
       "A": {
         "showTypes": [
@@ -100,30 +100,29 @@
   "concertVenues": [],
   "calendarEvents": [],
   "lastUpdateMeta": {
-    "updatedAt": "2026-12-03T09:08:09.445Z",
-    "city": "VALENCIA",
+    "updatedAt": "2026-12-03T09:08:51.168Z",
+    "city": "Bilbao Bizkaia",
     "referenceDate": "2026-12-03",
     "oneYearHorizon": "2027-12-03",
-    "totalScanned": 328,
-    "totalMatched": 286,
+    "totalScanned": 188,
+    "totalMatched": 172,
     "logs": [
       "👤 Usuario Google activo (Agenda e IA): arturo.ordobas@gmail.com",
-      "🚀 Iniciando búsqueda de Espectáculos (A) para VALENCIA",
-      "🔗 URLs configuradas para VALENCIA: https://conciertos.club/valencia, https://www.songkick.com/metro-areas/28802-spain-valencia",
+      "🚀 Iniciando búsqueda de Espectáculos (A) para Bilbao Bizkaia",
+      "🔗 URLs configuradas para Bilbao Bizkaia: https://conciertos.club/bilbao-bizkaia, https://www.songkick.com/metro-areas/28716-spain-bilbao",
       "🎪 URLs generales de Festivales: https://inverfest.com/conciertos/, https://inverfest.com/zgz/, https://negufest.com/",
       "🎭 Tipos seleccionados: Conciertos, Teatro, Cine, Exposiciones",
-      "✓ Escaneado Conciertos.club (https://conciertos.club/valencia): 178 eventos extraídos",
-      "✓ Escaneado Songkick (https://www.songkick.com/metro-areas/28802-spain-valencia): 148 eventos extraídos",
-      "🎪 Escaneado Festival (https://inverfest.com/conciertos/) para VALENCIA: 0 eventos en esta ciudad",
-      "🎪 Escaneado Festival (https://inverfest.com/zgz/) para VALENCIA: 0 eventos en esta ciudad",
-      "🎪 Escaneado Festival (https://negufest.com/) para VALENCIA: 2 eventos en esta ciudad",
-      "🤖 IA Estilos Musicales: 199 conciertos catalogados (8 por IA, 129 sin especificar).",
-      "🎸 Salas con conciertos detectadas: [ROIG ARENA: 35], [LOCO CLUB: 33], [OTROS ESCENARIOS: 27], [AUDITORIO ZGZ: 22], [BLACK NOTE CLUB: 20], [SALA MOON: 16], [ATENEO MERCANTIL: 14], [SALA REPVBLICCA: 12], [SALA JERUSALEM: 11], [DUBLÍN: 11], [OCEANOGRÀFIC: 7], [REINA SOFÍA: 7], [PALACIO CONGRESOS: 7], [LA PÉRGOLA DE LA M: 6], [JERUSALEM CLUB: 5], [LA RAMBLETA: 5], [CA REVOLTA: 4], [EL VOLANDER: 4], [ROCK CITY: 3], [RADIO CITY: 3], [PETER ROCK CLUB: 2], [SALA MOON VALENCIA: 2], [THE WESTIN VALENCI: 2], [SALA TERRA: 2], [SALA MATISSE: 2], [RECINTO DE FESTIVA: 2], [PALAU ALAMEDA: 1], [CENTRO COMERCIAL S: 1], [ZULÚ KLUB: 1], [SPOOK: 1], [CSA LA RESIDENCIA: 1], [SALA LÓPEZ: 1], [PARC CENTRAL (MUEL: 1], [LOCOCLUB: 1], [TEATRO LA PLAZETA: 1], [AZKENA: 1], [JOY VALENCIA: 1], [VALENCIA: 1], [KAFE ANTZOKIA: 1], [EL LOCO CLUB: 1], [SALA 16 TONELADAS: 1], [AIELO DE MALFERIT: 1], [MATISSE CLUB: 1], [CENTRO EXCURSIONIS: 1], [SALA LA 3 (ANTIGUA: 1], [ESTADIO CIUTAT DE: 1], [ZEVRA FESTIVAL: 1], [ESTADI CIUTAT DE V: 1]",
-      "🎪 Festivales en VALENCIA: [NEGUFEST: 2]",
+      "✓ Escaneado Conciertos.club (https://conciertos.club/bilbao-bizkaia): 96 eventos extraídos",
+      "✓ Escaneado Songkick (https://www.songkick.com/metro-areas/28716-spain-bilbao): 92 eventos extraídos",
+      "🎪 Escaneado Festival (https://inverfest.com/conciertos/) para Bilbao Bizkaia: 0 eventos en esta ciudad",
+      "🎪 Escaneado Festival (https://inverfest.com/zgz/) para Bilbao Bizkaia: 0 eventos en esta ciudad",
+      "🎪 Escaneado Festival (https://negufest.com/) para Bilbao Bizkaia: 0 eventos en esta ciudad",
+      "🤖 IA Estilos Musicales: 102 conciertos catalogados (8 por IA, 86 sin especificar).",
+      "🎸 Salas con conciertos detectadas: [KAFE ANTZOKIA: 33], [SANTANA 27: 22], [IGLESIA DE LA ENCA: 18], [TEATRO CAMPOS ELÍS: 14], [SANTANA 27 / DISCO: 8], [BILBAO ARENA MIRIB: 7], [BIZKAIA ARENA, BEC: 6], [PALACIO EUSKALDUNA: 6], [STAGE LIVE: 5], [SALA BLUE, SANTANA: 5], [GROOVE ESTUDIOS Y: 4], [BILBOROCK: 4], [SALA AZKENA: 4], [JAZZON ARETOA: 3], [AZKENA: 3], [BIZKAIA ARENA BEC: 3], [SOCIEDAD FILARMÓNI: 3], [COTTON CLUB: 2], [ESTUDIOS GROOVE: 2], [D8 SORKUNTZA FAKTO: 2], [BILBAO: 2], [COTTON CLUB BILBAO: 2], [SALA FEVER, SANTAN: 2], [BILBAO ARENA: 2], [EUSKALDUNA: 1], [ERMUA ANTZOKIA: 1], [SALA SONORA: 1], [LOBIANO KULTUR GUN: 1], [ASTRA: 1], [GUGGENHEIM MUSEUM: 1], [MYTHO: 1], [COTTON BILBAO: 1], [TEATRO ARRIAGA: 1], [KOBETAMENDI: 1]",
       "🎭 Teatros / Salas detectadas: ",
       "🖼️ Salas de Exposiciones detectadas: ",
-      "🎵 Estilos musicales detectados en la descripción: [SIN ESPECIFICAR: 122], [ROCK: 72], [ELECTRÓNICA: 30], [URBANO / RAP: 9], [CLÁSICA: 9], [POP: 8], [LATINO / SKA: 8], [JAZZ: 7], [SOUL / FUNK: 5], [INDIE / ALT: 5], [FOLK / CANTAUTOR: 4], [METAL / HEAVY: 3], [BLUES: 2], [FLAMENCO: 1], [PUNK: 1]",
-      "🎯 Total eventos únicos añadidos al calendario (sin duplicados): 286"
+      "🎵 Estilos musicales detectados en la descripción: [SIN ESPECIFICAR: 86], [ROCK: 24], [CLÁSICA: 10], [LATINO / SKA: 9], [FOLK / CANTAUTOR: 7], [ELECTRÓNICA: 6], [JAZZ: 5], [URBANO / RAP: 5], [INDIE / ALT: 5], [SOUL / FUNK: 4], [POP: 4], [METAL / HEAVY: 4], [BLUES: 2], [FLAMENCO: 1]",
+      "🎯 Total eventos únicos añadidos al calendario (sin duplicados): 172"
     ]
   },
   "concertStyles": [],
