@@ -3612,8 +3612,11 @@
       }
     }
 
-    function openEventAttendeesModal() {
+    async function openEventAttendeesModal() {
       if (!currentModalEvent) return;
+      if (driveAccessToken) {
+        await refreshSocialInbox().catch(() => {});
+      }
       document.getElementById('attendeesModalEventTitle').textContent = currentModalEvent.title || '';
       const dtEl = document.getElementById('attendeesModalEventDateTime');
       if (dtEl) {
@@ -3651,7 +3654,10 @@
       modal.classList.add('flex');
     }
 
-    function openAttendeeDetailModal(idx) {
+    async function openAttendeeDetailModal(idx) {
+      if (driveAccessToken && !socialInboxState.publicId) {
+        await refreshSocialInbox().catch(() => {});
+      }
       const att = currentEventAttendees[idx];
       if (!att) return;
       const p = att.profile || {};
@@ -3770,6 +3776,14 @@
     function renderAttendeeFriendActionHtml(att, idx) {
       const targetId = String(att?.publicId || att?.userId || '').trim();
       if (!targetId || !targetId.startsWith('u_')) return '';
+      if (!driveAccessToken) {
+        return `
+          <div class="pt-2 border-t border-slate-800 space-y-1.5">
+            <p class="text-[11px] text-amber-300">Conecta tu Google Drive para verificar tu identidad, ver si ya enviaste solicitud o conectar.</p>
+            <button type="button" onclick="connectGoogleDriveForAttendee(${idx})" class="w-full py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold transition">☁️ Conectar Drive</button>
+          </div>
+        `;
+      }
       if (socialInboxState.publicId && targetId === socialInboxState.publicId) {
         return `<div class="pt-2 border-t border-slate-800 text-[11px] text-slate-400">Este es tu propio perfil público.</div>`;
       }
@@ -3792,6 +3806,18 @@
           </button>
         </div>
       `;
+    }
+
+    function connectGoogleDriveForAttendee(idx) {
+      const savedEmail = (localStorage.getItem('go2enjoy_user_email') || '').trim();
+      connectGoogleDrive({
+        hintEmail: savedEmail,
+        prompt: '',
+        onConnected: async () => {
+          await refreshSocialInbox();
+          await openAttendeeDetailModal(idx);
+        }
+      });
     }
 
     async function sendFriendRequestFromAttendee(idx) {
