@@ -1041,6 +1041,18 @@ app.post('/api/social/friend-request', requireVerifiedGoogleUser, (req, res) => 
   res.json({ ok: true, request });
 });
 
+app.post('/api/social/friend-cancel', requireVerifiedGoogleUser, (req, res) => {
+  const fromId = req.publicId;
+  const toId = String(req.body?.toId || '').trim();
+  if (!toId) {
+    return res.status(400).json({ ok: false, error: 'toId es obligatorio' });
+  }
+  const box = loadSocialMailbox();
+  box.friendRequests = box.friendRequests.filter(r => !(r.fromId === fromId && r.toId === toId));
+  saveSocialMailbox(box);
+  res.json({ ok: true });
+});
+
 app.post('/api/social/friend-respond', requireVerifiedGoogleUser, (req, res) => {
   const myId = req.publicId;
   const requestId = String(req.body?.requestId || '').trim();
