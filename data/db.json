@@ -1,7 +1,7 @@
 {
   "userProfile": {
     "email": "arturo.ordobas@gmail.com",
-    "selectedCity": "Cordoba",
+    "selectedCity": "Malaga",
     "preferences": {
       "A": {
         "showTypes": [
@@ -100,29 +100,29 @@
   "concertVenues": [],
   "calendarEvents": [],
   "lastUpdateMeta": {
-    "updatedAt": "2026-12-03T09:13:48.040Z",
-    "city": "Cordoba",
+    "updatedAt": "2026-12-03T09:14:31.342Z",
+    "city": "Malaga",
     "referenceDate": "2026-12-03",
     "oneYearHorizon": "2027-12-03",
-    "totalScanned": 66,
-    "totalMatched": 57,
+    "totalScanned": 294,
+    "totalMatched": 276,
     "logs": [
       "👤 Usuario Google activo (Agenda e IA): arturo.ordobas@gmail.com",
-      "🚀 Iniciando búsqueda de Espectáculos (A) para Cordoba",
-      "🔗 URLs configuradas para Cordoba: https://conciertos.club/cordoba, https://www.songkick.com/metro-areas/28725-spain-cordoba",
+      "🚀 Iniciando búsqueda de Espectáculos (A) para Malaga",
+      "🔗 URLs configuradas para Malaga: https://conciertos.club/malaga, https://www.songkick.com/metro-areas/71431-spain-malaga",
       "🎪 URLs generales de Festivales: https://inverfest.com/conciertos/, https://inverfest.com/zgz/, https://negufest.com/",
       "🎭 Tipos seleccionados: Conciertos, Teatro, Cine, Exposiciones",
-      "✓ Escaneado Conciertos.club (https://conciertos.club/cordoba): 45 eventos extraídos",
-      "✓ Escaneado Songkick (https://www.songkick.com/metro-areas/28725-spain-cordoba): 21 eventos extraídos",
-      "🎪 Escaneado Festival (https://inverfest.com/conciertos/) para Cordoba: 0 eventos en esta ciudad",
-      "🎪 Escaneado Festival (https://inverfest.com/zgz/) para Cordoba: 0 eventos en esta ciudad",
-      "🎪 Escaneado Festival (https://negufest.com/) para Cordoba: 0 eventos en esta ciudad",
-      "🤖 IA Estilos Musicales: 33 conciertos catalogados (3 por IA, 33 sin especificar).",
-      "🎸 Salas con conciertos detectadas: [SALA IMPALA: 11], [PALACIO CONGRESOS: 7], [SALA M100: 6], [AMBIGÚ AXERQUÍA: 6], [SALA 2, IMPALA: 5], [HANGAR: 3], [GRAN TEATRO DE CÓR: 2], [TEATRO AVANTI: 2], [EUROSTARS CONQUIST: 2], [PARROQUIA DE NUEST: 2], [RECINTO FERIAL EL: 2], [LONG ROCK CÓRDOBA: 1], [CÓRDOBA: 1], [PLAZA DE TOROS DE: 1], [PLAZA DE TOROS: 1], [TEATRO EL SILO | P: 1], [TEATRO GÓNGORA: 1], [TEATRO EL BRILLANT: 1], [TEATRO EL SILO: 1], [TEATRO VICTORIA: 1]",
+      "✓ Escaneado Conciertos.club (https://conciertos.club/malaga): 244 eventos extraídos",
+      "✓ Escaneado Songkick (https://www.songkick.com/metro-areas/71431-spain-malaga): 50 eventos extraídos",
+      "🎪 Escaneado Festival (https://inverfest.com/conciertos/) para Malaga: 0 eventos en esta ciudad",
+      "🎪 Escaneado Festival (https://inverfest.com/zgz/) para Malaga: 0 eventos en esta ciudad",
+      "🎪 Escaneado Festival (https://negufest.com/) para Malaga: 0 eventos en esta ciudad",
+      "🤖 IA Estilos Musicales: 177 conciertos catalogados (29 por IA, 117 sin especificar).",
+      "🎸 Salas con conciertos detectadas: [ZZ PUB: 30], [ALEGRÍA: 25], [GRAN HOTEL MIRAMAR: 20], [LA COCHERA CABARET: 17], [OTROS ESCENARIOS: 17], [SALA TRINCHERA: 14], [SALA MARTE: 11], [TEATRO CERVANTES: 11], [SALA PARÍS 15: 11], [LA TRINCHERA: 10], [PARÍS 15: 10], [LOUIE LOUIE: 9], [PALACIO DE FERIAS: 9], [SALA UNICAJA DE CO: 9], [THYSSEN: 9], [CLARENCE JAZZ CLUB: 6], [LA POLIVALENTE: 6], [AUDITORIO ZGZ: 5], [MARENOSTRUM FUENGI: 5], [NOMA BACKSTAGE CLU: 4], [SALA CORE: 4], [PALACIO DE DEPORTE: 3], [TEATRO ESAD MÁLAGA: 3], [TEATRO DEL SOHO CA: 3], [TEATRO LOPE DE VEG: 2], [TEATRO ECHEGARAY: 2], [FUNDACIÓN UNICAJA: 2], [HOTEL LAS PALMERAS: 2], [EDDY’S MUSIC FACTO: 2], [IGLESIA DEL SAGRAD: 2], [STUDIO CLUB: 1], [PALACIO DE DEP. MA: 1], [FINCA SOLVANA: 1], [THE CAZBAH: 1], [MALAGA: 1], [MUSEO INTERACTIVO: 1], [SALA GOLD: 1], [EL BAR DE LAS MOTO: 1], [PREMIERE CLUB MARB: 1], [CONSERVATORIO SUPE: 1], [VOLARE ROOM: 1], [SALA ROKA: 1], [CSA LAS VEGAS: 1]",
       "🎭 Teatros / Salas detectadas: ",
       "🖼️ Salas de Exposiciones detectadas: ",
-      "🎵 Estilos musicales detectados en la descripción: [SIN ESPECIFICAR: 30], [ROCK: 11], [FLAMENCO: 4], [CLÁSICA: 3], [POP: 3], [BLUES: 1], [ELECTRÓNICA: 1], [FOLK / CANTAUTOR: 1], [LATINO / SKA: 1], [PUNK: 1], [METAL / HEAVY: 1]",
-      "🎯 Total eventos únicos añadidos al calendario (sin duplicados): 57"
+      "🎵 Estilos musicales detectados en la descripción: [SIN ESPECIFICAR: 113], [ROCK: 38], [FLAMENCO: 36], [LATINO / SKA: 15], [CLÁSICA: 14], [POP: 12], [JAZZ: 10], [SOUL / FUNK: 8], [URBANO / RAP: 8], [ELECTRÓNICA: 6], [BLUES: 5], [FOLK / CANTAUTOR: 4], [METAL / HEAVY: 3], [INDIE / ALT: 3], [PUNK: 1]",
+      "🎯 Total eventos únicos añadidos al calendario (sin duplicados): 276"
     ]
   },
   "concertStyles": [],
