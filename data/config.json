@@ -227,5 +227,6 @@
         "https://www.visitberlin.de/es/events/teatro/all"
       ]
     }
-  }
+  },
+  "socialHmacSecret": "f54fc7f12c371f4fe1d8138e3ec1a1c23bc263b2fe806af6eaba97a704944685"
 }
