@@ -1,7 +1,7 @@
 {
   "userProfile": {
     "email": "arturo.ordobas@gmail.com",
-    "selectedCity": "Alicante",
+    "selectedCity": "Valladolid",
     "preferences": {
       "A": {
         "showTypes": [
@@ -100,29 +100,29 @@
   "concertVenues": [],
   "calendarEvents": [],
   "lastUpdateMeta": {
-    "updatedAt": "2026-12-03T09:10:09.996Z",
-    "city": "Alicante",
+    "updatedAt": "2026-12-03T09:11:06.726Z",
+    "city": "Valladolid",
     "referenceDate": "2026-12-03",
     "oneYearHorizon": "2027-12-03",
-    "totalScanned": 123,
-    "totalMatched": 108,
+    "totalScanned": 72,
+    "totalMatched": 68,
     "logs": [
       "👤 Usuario Google activo (Agenda e IA): arturo.ordobas@gmail.com",
-      "🚀 Iniciando búsqueda de Espectáculos (A) para Alicante",
-      "🔗 URLs configuradas para Alicante: https://conciertos.club/alicante, https://www.songkick.com/metro-areas/34604-spain-alicante",
+      "🚀 Iniciando búsqueda de Espectáculos (A) para Valladolid",
+      "🔗 URLs configuradas para Valladolid: https://conciertos.club/valladolid, https://www.songkick.com/metro-areas/28803-spain-valladolid",
       "🎪 URLs generales de Festivales: https://inverfest.com/conciertos/, https://inverfest.com/zgz/, https://negufest.com/",
       "🎭 Tipos seleccionados: Conciertos, Teatro, Cine, Exposiciones",
-      "✓ Escaneado Conciertos.club (https://conciertos.club/alicante): 84 eventos extraídos",
-      "✓ Escaneado Songkick (https://www.songkick.com/metro-areas/34604-spain-alicante): 39 eventos extraídos",
-      "🎪 Escaneado Festival (https://inverfest.com/conciertos/) para Alicante: 0 eventos en esta ciudad",
-      "🎪 Escaneado Festival (https://inverfest.com/zgz/) para Alicante: 0 eventos en esta ciudad",
-      "🎪 Escaneado Festival (https://negufest.com/) para Alicante: 0 eventos en esta ciudad",
-      "🤖 IA Estilos Musicales: 74 conciertos catalogados (7 por IA, 49 sin especificar).",
-      "🎸 Salas con conciertos detectadas: [MUSEO ARQUEOLÓGICO: 27], [SALA MAREAROCK: 12], [MARMARELA CLUB: 9], [SALA EUTERPE: 6], [SALA STEREO: 5], [SALA THE ONE: 4], [AUDITORIO ZGZ: 4], [HALÖ CLUB: 3], [MARMARELA: 2], [TEATRO PRINCIPAL: 2], [LA LLOTJA: 2], [LA GRAMOLA: 2], [GRAN TEATRO: 2], [TNT BLUES: 2], [FUNDACIÓN MEDITERR: 2], [TEATRO CHAPÍ: 2], [PAROLE CLUB: 2], [MAREAROCK: 1], [SÖDA BAR: 1], [LAS CIGARRERAS: 1], [KU BENIDORM: 1], [AVINGUDA DE L'ANTO: 1], [TEATRO CIRCO ATANA: 1], [METRO DANCE CLUB: 1], [CONFETTI: 1], [AUDITORI LA NUCIA: 1], [TEATRO RÍO: 1], [SALA STEREO ALICAN: 1], [MAGMA CLUB: 1], [LA LLOTJA SALA CUL: 1], [VB SPACES: 1], [THE ONE: 1], [ROCKSTAR: 1], [EL MUELLE LIVE: 1], [MULTIESPACIO RABAS: 1], [PENELOPE DISCOTECA: 1], [ÁREA 12 ALICANTE: 1]",
+      "✓ Escaneado Conciertos.club (https://conciertos.club/valladolid): 42 eventos extraídos",
+      "✓ Escaneado Songkick (https://www.songkick.com/metro-areas/28803-spain-valladolid): 30 eventos extraídos",
+      "🎪 Escaneado Festival (https://inverfest.com/conciertos/) para Valladolid: 0 eventos en esta ciudad",
+      "🎪 Escaneado Festival (https://inverfest.com/zgz/) para Valladolid: 0 eventos en esta ciudad",
+      "🎪 Escaneado Festival (https://negufest.com/) para Valladolid: 0 eventos en esta ciudad",
+      "🤖 IA Estilos Musicales: 38 conciertos catalogados (4 por IA, 34 sin especificar).",
+      "🎸 Salas con conciertos detectadas: [TEATRO CARRION: 10], [PORTA CAELI: 10], [SALA PORTA CAELI: 9], [CENTRO CULTURAL MI: 8], [CÍRCULO DE RECREO: 4], [LAVA - LABORATORIO: 3], [TEATRO CARRIÓN: 3], [POLIDEPORTIVO PISU: 3], [SALA CIENTOCERO: 2], [TEATRO CERVANTES: 2], [COLEGIO SAN JOSÉ: 2], [TEATRO CALDERÓN: 2], [EL DESIERTO ROJO: 2], [TEATRO ZORRILLA: 1], [SALA SECRETOS: 1], [LEVEL CLUB: 1], [ESTADIO JOSÉ ZORRI: 1], [DESIERTO ROJO: 1], [CAFÉ BAR TEATRO: 1], [PLAZA DE TOROS DE: 1], [PINGÜINOS ARENA: 1]",
       "🎭 Teatros / Salas detectadas: ",
       "🖼️ Salas de Exposiciones detectadas: ",
-      "🎵 Estilos musicales detectados en la descripción: [SIN ESPECIFICAR: 42], [ROCK: 23], [ELECTRÓNICA: 14], [LATINO / SKA: 5], [CLÁSICA: 5], [METAL / HEAVY: 4], [POP: 4], [URBANO / RAP: 3], [PUNK: 2], [FOLK / CANTAUTOR: 2], [JAZZ: 1], [SOUL / FUNK: 1], [FLAMENCO: 1], [BLUES: 1]",
-      "🎯 Total eventos únicos añadidos al calendario (sin duplicados): 108"
+      "🎵 Estilos musicales detectados en la descripción: [SIN ESPECIFICAR: 34], [ROCK: 8], [POP: 5], [URBANO / RAP: 3], [JAZZ: 3], [CLÁSICA: 3], [LATINO / SKA: 3], [FOLK / CANTAUTOR: 2], [ELECTRÓNICA: 1], [FLAMENCO: 1], [SOUL / FUNK: 1], [INDIE / ALT: 1], [BLUES: 1], [METAL / HEAVY: 1], [PUNK: 1]",
+      "🎯 Total eventos únicos añadidos al calendario (sin duplicados): 68"
     ]
   },
   "concertStyles": [],
