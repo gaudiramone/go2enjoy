@@ -1,7 +1,7 @@
 {
   "userProfile": {
     "email": "arturo.ordobas@gmail.com",
-    "selectedCity": "Pontevedra Vigo",
+    "selectedCity": "Malaga",
     "preferences": {
       "A": {
         "showTypes": [
@@ -100,28 +100,28 @@
   "concertVenues": [],
   "calendarEvents": [],
   "lastUpdateMeta": {
-    "updatedAt": "2026-12-03T08:13:38.281Z",
-    "city": "Pontevedra Vigo",
+    "updatedAt": "2026-12-03T08:13:54.227Z",
+    "city": "Malaga",
     "referenceDate": "2026-12-03",
     "oneYearHorizon": "2027-12-03",
-    "totalScanned": 24,
-    "totalMatched": 24,
+    "totalScanned": 244,
+    "totalMatched": 232,
     "logs": [
       "👤 Usuario Google activo (Agenda e IA): arturo.ordobas@gmail.com",
-      "🚀 Iniciando búsqueda de Espectáculos (A) para Pontevedra Vigo",
-      "🔗 URLs configuradas para Pontevedra Vigo: https://conciertos.club/pontevedra-vigo",
+      "🚀 Iniciando búsqueda de Espectáculos (A) para Malaga",
+      "🔗 URLs configuradas para Malaga: https://conciertos.club/malaga",
       "🎪 URLs generales de Festivales: https://inverfest.com/conciertos/, https://inverfest.com/zgz/, https://negufest.com/",
       "🎭 Tipos seleccionados: Conciertos, Teatro, Cine, Exposiciones",
-      "✓ Escaneado Conciertos.club (https://conciertos.club/pontevedra-vigo): 24 eventos extraídos",
-      "🎪 Escaneado Festival (https://inverfest.com/conciertos/) para Pontevedra Vigo: 0 eventos en esta ciudad",
-      "🎪 Escaneado Festival (https://inverfest.com/zgz/) para Pontevedra Vigo: 0 eventos en esta ciudad",
-      "🎪 Escaneado Festival (https://negufest.com/) para Pontevedra Vigo: 0 eventos en esta ciudad",
-      "🤖 IA Estilos Musicales: 17 conciertos catalogados (1 por IA, 7 sin especificar).",
-      "🎸 Salas con conciertos detectadas: [PAZO LOS ESCUDOS H: 6], [TEATRO AFUNDACIÓN: 4], [SUPERSONIC: 3], [MONDO CLUB: 3], [A FÁBRICA DE CHOCO: 3], [SALA MASTERCLUB: 2], [AUDITORIO ZGZ: 2], [THE TROOPER PUB: 1]",
+      "✓ Escaneado Conciertos.club (https://conciertos.club/malaga): 244 eventos extraídos",
+      "🎪 Escaneado Festival (https://inverfest.com/conciertos/) para Malaga: 0 eventos en esta ciudad",
+      "🎪 Escaneado Festival (https://inverfest.com/zgz/) para Malaga: 0 eventos en esta ciudad",
+      "🎪 Escaneado Festival (https://negufest.com/) para Malaga: 0 eventos en esta ciudad",
+      "🤖 IA Estilos Musicales: 153 conciertos catalogados (17 por IA, 91 sin especificar).",
+      "🎸 Salas con conciertos detectadas: [ZZ PUB: 28], [ALEGRÍA: 25], [GRAN HOTEL MIRAMAR: 20], [SALA TRINCHERA: 17], [OTROS ESCENARIOS: 17], [LA COCHERA CABARET: 16], [PARÍS 15: 11], [LOUIE LOUIE: 9], [PALACIO DE FERIAS: 9], [SALA UNICAJA DE CO: 9], [THYSSEN: 9], [TEATRO CERVANTES: 8], [SALA MARTE: 6], [LA POLIVALENTE: 6], [NOMA BACKSTAGE CLU: 4], [CLARENCE JAZZ CLUB: 4], [SALA CORE: 4], [PALACIO DE DEPORTE: 4], [TEATRO ESAD MÁLAGA: 3], [TEATRO DEL SOHO CA: 3], [TEATRO LOPE DE VEG: 2], [AUDITORIO ZGZ: 2], [TEATRO ECHEGARAY: 2], [FUNDACIÓN UNICAJA: 2], [EDDY’S MUSIC FACTO: 2], [IGLESIA DEL SAGRAD: 2], [FINCA SOLVANA: 1], [THE CAZBAH: 1], [MUSEO INTERACTIVO: 1], [SALA GOLD: 1], [EL BAR DE LAS MOTO: 1], [PREMIERE CLUB MARB: 1], [CONSERVATORIO SUPE: 1], [VOLARE ROOM: 1]",
       "🎭 Teatros / Salas detectadas: ",
       "🖼️ Salas de Exposiciones detectadas: ",
-      "🎵 Estilos musicales detectados en la descripción: [ROCK: 11], [SIN ESPECIFICAR: 7], [CLÁSICA: 2], [FOLK / CANTAUTOR: 2], [URBANO / RAP: 1], [LATINO / SKA: 1]",
-      "🎯 Total eventos únicos añadidos al calendario (sin duplicados): 24"
+      "🎵 Estilos musicales detectados en la descripción: [SIN ESPECIFICAR: 86], [FLAMENCO: 36], [ROCK: 32], [CLÁSICA: 14], [LATINO / SKA: 11], [URBANO / RAP: 10], [JAZZ: 8], [SOUL / FUNK: 8], [POP: 8], [BLUES: 5], [ELECTRÓNICA: 4], [FOLK / CANTAUTOR: 4], [METAL / HEAVY: 3], [INDIE / ALT: 2], [PUNK: 1]",
+      "🎯 Total eventos únicos añadidos al calendario (sin duplicados): 232"
     ]
   },
   "concertStyles": [],
