@@ -101,7 +101,19 @@
           <div class="lg:col-span-7 space-y-4">
             <div class="rounded-xl bg-slate-950/60 border border-slate-800 p-4 space-y-3">
               <div class="text-xs font-bold text-white">🌐 Añadir o Editar Ciudad</div>
-              <input id="adminCfgCityName" type="text" placeholder="Ej: Zaragoza, Madrid..." class="w-full rounded-xl bg-slate-900 border border-slate-700 px-3 py-2 text-xs text-white focus:outline-none focus:border-indigo-500" />
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <input id="adminCfgCityCountry" list="adminCountrySuggestions" type="text" placeholder="País (Ej: España, Portugal...)" value="España" class="w-full rounded-xl bg-slate-900 border border-slate-700 px-3 py-2 text-xs text-white focus:outline-none focus:border-indigo-500" />
+                <datalist id="adminCountrySuggestions">
+                  <option value="España"></option>
+                  <option value="Portugal"></option>
+                  <option value="Francia"></option>
+                  <option value="Reino Unido"></option>
+                  <option value="Italia"></option>
+                  <option value="Alemania"></option>
+                  <option value="Estados Unidos"></option>
+                </datalist>
+                <input id="adminCfgCityName" type="text" placeholder="Ciudad (Ej: Zaragoza, Madrid...)" class="w-full rounded-xl bg-slate-900 border border-slate-700 px-3 py-2 text-xs text-white focus:outline-none focus:border-indigo-500" />
+              </div>
               <textarea id="adminCfgCityUrls" rows="4" placeholder="Una URL por línea..." class="w-full rounded-xl bg-slate-900 border border-slate-700 px-3 py-2 text-xs font-mono text-indigo-200 focus:outline-none focus:border-indigo-500"></textarea>
               <div class="flex items-center justify-between gap-2">
                 <span id="adminCfgSaveMsg" class="text-xs text-emerald-400 font-semibold"></span>
@@ -530,16 +542,21 @@
 
       const listEl = document.getElementById('adminCfgCitiesList');
       if (listEl) {
-        listEl.innerHTML = cityNames.length === 0
+        const sortedNames = [...cityNames].sort((a, b) => {
+          const ca = (citiesObj[a]?.country || 'España').localeCompare(citiesObj[b]?.country || 'España', 'es');
+          return ca !== 0 ? ca : a.localeCompare(b, 'es');
+        });
+        listEl.innerHTML = sortedNames.length === 0
           ? '<p class="text-slate-400">No hay ciudades configuradas.</p>'
-          : cityNames.map(name => {
+          : sortedNames.map(name => {
               const c = citiesObj[name];
+              const country = c?.country || 'España';
               const urls = Array.isArray(c?.urls) ? c.urls : [];
               const hasCache = cachedSet.has(name);
               return `
                 <div onclick="adminLoadCityForm('${esc(name).replace(/'/g, "\\'")}')" class="cursor-pointer rounded-xl bg-slate-950/70 hover:bg-slate-800 border border-slate-800 p-3 transition space-y-1">
                   <div class="flex items-center justify-between gap-2">
-                    <span class="font-bold text-white">📍 ${esc(name)}</span>
+                    <span class="font-bold text-white">📍 ${esc(name)} <span class="text-[10px] font-semibold text-indigo-300/90">(${esc(country)})</span></span>
                     <div class="flex items-center gap-1.5">
                       <span class="px-2 py-0.5 rounded text-[10px] font-mono ${hasCache ? 'bg-emerald-950/60 text-emerald-300 border border-emerald-500/30' : 'bg-slate-900 text-slate-500 border border-slate-700'}">${hasCache ? '✓ Caché' : 'Sin caché'}</span>
                       <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300 text-[10px]">${urls.length} URLs</span>
@@ -560,6 +577,7 @@
     function adminLoadCityForm(name) {
       const c = adminAppConfig?.cities?.[name];
       if (!c) return;
+      document.getElementById('adminCfgCityCountry').value = c.country || 'España';
       document.getElementById('adminCfgCityName').value = c.name || name;
       document.getElementById('adminCfgCityUrls').value = (c.urls || []).join('\n');
       const sel = document.getElementById('adminScrapeCitySelect');
@@ -567,6 +585,7 @@
     }
 
     async function adminSaveCityConfig() {
+      const country = (document.getElementById('adminCfgCityCountry')?.value || '').trim() || 'España';
       const name = document.getElementById('adminCfgCityName').value.trim();
       const urls = document.getElementById('adminCfgCityUrls').value.split('\n').map(u => u.trim()).filter(Boolean);
       const msg = document.getElementById('adminCfgSaveMsg');
@@ -577,11 +596,11 @@
       const res = await fetch('/api/app-config/city', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ name, urls })
+        body: JSON.stringify({ name, country, urls })
       });
       const data = await res.json();
       if (data.ok) {
-        msg.textContent = `✅ ${name} guardada en config.json`;
+        msg.textContent = `✅ ${name} (${country}) guardada en config.json`;
         setTimeout(() => { msg.textContent = ''; }, 3000);
         await loadAdminOverview();
       } else {
