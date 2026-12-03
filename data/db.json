@@ -1,7 +1,7 @@
 {
   "userProfile": {
     "email": "arturo.ordobas@gmail.com",
-    "selectedCity": "Pontevedra Vigo",
+    "selectedCity": "Cordoba",
     "preferences": {
       "A": {
         "showTypes": [
@@ -100,30 +100,29 @@
   "concertVenues": [],
   "calendarEvents": [],
   "lastUpdateMeta": {
-    "updatedAt": "2026-12-03T09:13:10.365Z",
-    "city": "Pontevedra Vigo",
+    "updatedAt": "2026-12-03T09:13:48.040Z",
+    "city": "Cordoba",
     "referenceDate": "2026-12-03",
     "oneYearHorizon": "2027-12-03",
     "totalScanned": 66,
-    "totalMatched": 61,
+    "totalMatched": 57,
     "logs": [
       "👤 Usuario Google activo (Agenda e IA): arturo.ordobas@gmail.com",
-      "🚀 Iniciando búsqueda de Espectáculos (A) para Pontevedra Vigo",
-      "🔗 URLs configuradas para Pontevedra Vigo: https://conciertos.club/pontevedra-vigo, https://www.songkick.com/metro-areas/28777-spain-pontevedra, https://www.songkick.com/metro-areas/28805-spain-vigo",
+      "🚀 Iniciando búsqueda de Espectáculos (A) para Cordoba",
+      "🔗 URLs configuradas para Cordoba: https://conciertos.club/cordoba, https://www.songkick.com/metro-areas/28725-spain-cordoba",
       "🎪 URLs generales de Festivales: https://inverfest.com/conciertos/, https://inverfest.com/zgz/, https://negufest.com/",
       "🎭 Tipos seleccionados: Conciertos, Teatro, Cine, Exposiciones",
-      "✓ Escaneado Conciertos.club (https://conciertos.club/pontevedra-vigo): 24 eventos extraídos",
-      "✓ Escaneado Songkick (https://www.songkick.com/metro-areas/28777-spain-pontevedra): 3 eventos extraídos",
-      "✓ Escaneado Songkick (https://www.songkick.com/metro-areas/28805-spain-vigo): 39 eventos extraídos",
-      "🎪 Escaneado Festival (https://inverfest.com/conciertos/) para Pontevedra Vigo: 0 eventos en esta ciudad",
-      "🎪 Escaneado Festival (https://inverfest.com/zgz/) para Pontevedra Vigo: 0 eventos en esta ciudad",
-      "🎪 Escaneado Festival (https://negufest.com/) para Pontevedra Vigo: 0 eventos en esta ciudad",
-      "🤖 IA Estilos Musicales: 38 conciertos catalogados (1 por IA, 28 sin especificar).",
-      "🎸 Salas con conciertos detectadas: [FÁBRICA DE CHOCOLA: 8], [LA FÁBRICA DE CHOC: 8], [MONDO CLUB: 8], [PAZO LOS ESCUDOS H: 6], [TEATRO AFUNDACIÓN: 4], [SUPERSONIC: 3], [SALA QUEEN: 3], [SALA MASTER CLUB: 3], [AUDITORIO ZGZ: 2], [A FÁBRICA DE CHOCO: 2], [TEATRO AFUNDACION: 2], [JJ COPAS: 2], [SALA REBULLÓN: 1], [THE TROOPER PUB: 1], [CS FUSCALHO: 1], [SALA MASTERCLUB: 1], [SALA ROUGE: 1], [LA PECERA: 1], [ÁREA RECREATIVA DA: 1], [CAFÉ DE CATRO A CA: 1], [ESTADIO ABANCA BAL: 1], [TEATRO SALESIANOS: 1]",
+      "✓ Escaneado Conciertos.club (https://conciertos.club/cordoba): 45 eventos extraídos",
+      "✓ Escaneado Songkick (https://www.songkick.com/metro-areas/28725-spain-cordoba): 21 eventos extraídos",
+      "🎪 Escaneado Festival (https://inverfest.com/conciertos/) para Cordoba: 0 eventos en esta ciudad",
+      "🎪 Escaneado Festival (https://inverfest.com/zgz/) para Cordoba: 0 eventos en esta ciudad",
+      "🎪 Escaneado Festival (https://negufest.com/) para Cordoba: 0 eventos en esta ciudad",
+      "🤖 IA Estilos Musicales: 33 conciertos catalogados (3 por IA, 33 sin especificar).",
+      "🎸 Salas con conciertos detectadas: [SALA IMPALA: 11], [PALACIO CONGRESOS: 7], [SALA M100: 6], [AMBIGÚ AXERQUÍA: 6], [SALA 2, IMPALA: 5], [HANGAR: 3], [GRAN TEATRO DE CÓR: 2], [TEATRO AVANTI: 2], [EUROSTARS CONQUIST: 2], [PARROQUIA DE NUEST: 2], [RECINTO FERIAL EL: 2], [LONG ROCK CÓRDOBA: 1], [CÓRDOBA: 1], [PLAZA DE TOROS DE: 1], [PLAZA DE TOROS: 1], [TEATRO EL SILO | P: 1], [TEATRO GÓNGORA: 1], [TEATRO EL BRILLANT: 1], [TEATRO EL SILO: 1], [TEATRO VICTORIA: 1]",
       "🎭 Teatros / Salas detectadas: ",
       "🖼️ Salas de Exposiciones detectadas: ",
-      "🎵 Estilos musicales detectados en la descripción: [SIN ESPECIFICAR: 28], [ELECTRÓNICA: 17], [ROCK: 6], [LATINO / SKA: 3], [CLÁSICA: 2], [FOLK / CANTAUTOR: 2], [METAL / HEAVY: 1], [URBANO / RAP: 1], [INDIE / ALT: 1]",
-      "🎯 Total eventos únicos añadidos al calendario (sin duplicados): 61"
+      "🎵 Estilos musicales detectados en la descripción: [SIN ESPECIFICAR: 30], [ROCK: 11], [FLAMENCO: 4], [CLÁSICA: 3], [POP: 3], [BLUES: 1], [ELECTRÓNICA: 1], [FOLK / CANTAUTOR: 1], [LATINO / SKA: 1], [PUNK: 1], [METAL / HEAVY: 1]",
+      "🎯 Total eventos únicos añadidos al calendario (sin duplicados): 57"
     ]
   },
   "concertStyles": [],
