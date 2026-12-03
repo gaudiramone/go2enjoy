@@ -1,7 +1,7 @@
 {
   "userProfile": {
     "email": "arturo.ordobas@gmail.com",
-    "selectedCity": "A Coruña",
+    "selectedCity": "Pontevedra Vigo",
     "preferences": {
       "A": {
         "showTypes": [
@@ -100,30 +100,30 @@
   "concertVenues": [],
   "calendarEvents": [],
   "lastUpdateMeta": {
-    "updatedAt": "2026-12-03T09:12:11.841Z",
-    "city": "A Coruña",
+    "updatedAt": "2026-12-03T09:13:10.365Z",
+    "city": "Pontevedra Vigo",
     "referenceDate": "2026-12-03",
     "oneYearHorizon": "2027-12-03",
-    "totalScanned": 84,
-    "totalMatched": 75,
+    "totalScanned": 66,
+    "totalMatched": 61,
     "logs": [
       "👤 Usuario Google activo (Agenda e IA): arturo.ordobas@gmail.com",
-      "🚀 Iniciando búsqueda de Espectáculos (A) para A Coruña",
-      "🔗 URLs configuradas para A Coruña: https://conciertos.club/a-coruna, https://www.songkick.com/metro-areas/56366-spain-la-coruna",
+      "🚀 Iniciando búsqueda de Espectáculos (A) para Pontevedra Vigo",
+      "🔗 URLs configuradas para Pontevedra Vigo: https://conciertos.club/pontevedra-vigo, https://www.songkick.com/metro-areas/28777-spain-pontevedra, https://www.songkick.com/metro-areas/28805-spain-vigo",
       "🎪 URLs generales de Festivales: https://inverfest.com/conciertos/, https://inverfest.com/zgz/, https://negufest.com/",
       "🎭 Tipos seleccionados: Conciertos, Teatro, Cine, Exposiciones",
-      "✓ Escaneado Conciertos.club (https://conciertos.club/a-coruna): 40 eventos extraídos",
-      "✓ Escaneado Songkick (https://www.songkick.com/metro-areas/56366-spain-la-coruna): 43 eventos extraídos",
-      "🎪 Escaneado Festival (https://inverfest.com/conciertos/) para A Coruña: 0 eventos en esta ciudad",
-      "🎪 Escaneado Festival (https://inverfest.com/zgz/) para A Coruña: 0 eventos en esta ciudad",
-      "🎪 Escaneado Festival (https://negufest.com/) para A Coruña: 1 eventos en esta ciudad",
-      "🤖 IA Estilos Musicales: 50 conciertos catalogados (2 por IA, 34 sin especificar).",
-      "🎸 Salas con conciertos detectadas: [SALA CAPITOL: 7], [COLISEUM DA CORUÑA: 7], [SALA PELÍCANO: 7], [INN CLUB: 6], [GARUFA CLUB: 6], [HOTEL MONUMENTO SA: 6], [MARDI GRAS: 4], [COLISEUM: 4], [PALACIO DE LA ÓPER: 3], [HOTEL NH COLLECTIO: 3], [DON GIORGIO: 2], [PALACIO CONGRESOS: 2], [SALA PANTALÁN: 2], [MALAVIDA: 1], [MUROS: 1], [CAMPING LAGO-MAR,: 1], [SALA URANIA: 1], [AUDITORIO ZGZ: 1], [KAFE ANTZOKIA: 1], [SALA MARDI GRAS: 1], [SALA MALAVIDA: 1], [TEATRO COLÓN: 1], [PANTALAN: 1], [EXPOCORUÑA: 1], [SALA MARÉ: 1], [THE CLAB: 1], [PELÍCANO: 1], [PUERTO DE A CORUÑA: 1], [JAZZ FILLOA: 1]",
-      "🎪 Festivales en A Coruña: [NEGUFEST: 1]",
+      "✓ Escaneado Conciertos.club (https://conciertos.club/pontevedra-vigo): 24 eventos extraídos",
+      "✓ Escaneado Songkick (https://www.songkick.com/metro-areas/28777-spain-pontevedra): 3 eventos extraídos",
+      "✓ Escaneado Songkick (https://www.songkick.com/metro-areas/28805-spain-vigo): 39 eventos extraídos",
+      "🎪 Escaneado Festival (https://inverfest.com/conciertos/) para Pontevedra Vigo: 0 eventos en esta ciudad",
+      "🎪 Escaneado Festival (https://inverfest.com/zgz/) para Pontevedra Vigo: 0 eventos en esta ciudad",
+      "🎪 Escaneado Festival (https://negufest.com/) para Pontevedra Vigo: 0 eventos en esta ciudad",
+      "🤖 IA Estilos Musicales: 38 conciertos catalogados (1 por IA, 28 sin especificar).",
+      "🎸 Salas con conciertos detectadas: [FÁBRICA DE CHOCOLA: 8], [LA FÁBRICA DE CHOC: 8], [MONDO CLUB: 8], [PAZO LOS ESCUDOS H: 6], [TEATRO AFUNDACIÓN: 4], [SUPERSONIC: 3], [SALA QUEEN: 3], [SALA MASTER CLUB: 3], [AUDITORIO ZGZ: 2], [A FÁBRICA DE CHOCO: 2], [TEATRO AFUNDACION: 2], [JJ COPAS: 2], [SALA REBULLÓN: 1], [THE TROOPER PUB: 1], [CS FUSCALHO: 1], [SALA MASTERCLUB: 1], [SALA ROUGE: 1], [LA PECERA: 1], [ÁREA RECREATIVA DA: 1], [CAFÉ DE CATRO A CA: 1], [ESTADIO ABANCA BAL: 1], [TEATRO SALESIANOS: 1]",
       "🎭 Teatros / Salas detectadas: ",
       "🖼️ Salas de Exposiciones detectadas: ",
-      "🎵 Estilos musicales detectados en la descripción: [SIN ESPECIFICAR: 32], [ROCK: 15], [ELECTRÓNICA: 7], [LATINO / SKA: 4], [POP: 4], [URBANO / RAP: 3], [CLÁSICA: 3], [FOLK / CANTAUTOR: 2], [INDIE / ALT: 1], [METAL / HEAVY: 1], [BLUES: 1], [PUNK: 1], [JAZZ: 1]",
-      "🎯 Total eventos únicos añadidos al calendario (sin duplicados): 75"
+      "🎵 Estilos musicales detectados en la descripción: [SIN ESPECIFICAR: 28], [ELECTRÓNICA: 17], [ROCK: 6], [LATINO / SKA: 3], [CLÁSICA: 2], [FOLK / CANTAUTOR: 2], [METAL / HEAVY: 1], [URBANO / RAP: 1], [INDIE / ALT: 1]",
+      "🎯 Total eventos únicos añadidos al calendario (sin duplicados): 61"
     ]
   },
   "concertStyles": [],
