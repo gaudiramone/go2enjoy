@@ -182,6 +182,13 @@
       "urls": [
         "https://www.songkick.com/metro-areas/7644-us-new-york-nyc"
       ]
+    },
+    "San Francisco": {
+      "name": "San Francisco",
+      "country": "USA",
+      "urls": [
+        "https://www.songkick.com/metro-areas/26330-us-sf-bay-area"
+      ]
     }
   }
 }
