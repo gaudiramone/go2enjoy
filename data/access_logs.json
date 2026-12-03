@@ -1,5 +1,35 @@
 [
   {
+    "timestamp": "2026-12-03T11:25:24.514Z",
+    "madridTime": "2026-12-03 12:25:24",
+    "type": "profile_save",
+    "email": "arturo.ordobas@gmail.com",
+    "city": "Berlin",
+    "ip": "93.156.203.229",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36 Edg/157.",
+    "detail": "Perfil actualizado (2 apuntes)"
+  },
+  {
+    "timestamp": "2026-12-03T11:25:21.604Z",
+    "madridTime": "2026-12-03 12:25:21",
+    "type": "profile_save",
+    "email": "arturo.ordobas@gmail.com",
+    "city": "Zaragoza",
+    "ip": "93.156.203.229",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36 Edg/157.",
+    "detail": "Perfil actualizado (2 apuntes)"
+  },
+  {
+    "timestamp": "2026-12-03T11:25:18.782Z",
+    "madridTime": "2026-12-03 12:25:18",
+    "type": "profile_save",
+    "email": "arturo.ordobas@gmail.com",
+    "city": "A Coruña",
+    "ip": "93.156.203.229",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36 Edg/157.",
+    "detail": "Perfil actualizado (2 apuntes)"
+  },
+  {
     "timestamp": "2026-12-03T11:24:08.688Z",
     "madridTime": "2026-12-03 12:24:08",
     "type": "profile_save",
