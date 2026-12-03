@@ -1,26 +1,5 @@
 {
-  "friendRequests": [
-    {
-      "id": "fr_86fa7eebe9987dc7",
-      "fromId": "u_c23ec1417c4e0e8e",
-      "toId": "u_a8c19501b76a16c1",
-      "fromAlias": "Gaudiramone",
-      "fromAvatar": "🎭",
-      "fromProfilePreview": {
-        "politicalPhrase": "Anarquista Cientifico de Tendencia Tahoista",
-        "politicalScale": 1,
-        "religion": "Cristiana",
-        "religionPractice": "1 vez al día",
-        "appearance": "Otro",
-        "sexuality": "Otro",
-        "seekingPerson": "Cualquiera",
-        "seekingRelation": "Planes culturales"
-      },
-      "eventKey": "2027-03-04||20:00||HOVIK KEUCHKERIAN||https://www.teatrodelasesquinas.com/es/programacion/c/880-hovik-keuchkerian.html",
-      "eventTitle": "HOVIK KEUCHKERIAN",
-      "createdAt": "2026-12-03T12:34:51.166Z"
-    }
-  ],
+  "friendRequests": [],
   "friendships": {},
   "eventInvites": []
 }
