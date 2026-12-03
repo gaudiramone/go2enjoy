@@ -242,8 +242,8 @@
         "actionLabel": "Comprar entradas",
         "color": "#f43f5e",
         "shareConfig": {
-          "isPublic": false,
-          "alias": false,
+          "isPublic": true,
+          "alias": true,
           "email": false,
           "politicalPhrase": false,
           "politicalScale": false,
