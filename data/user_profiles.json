@@ -123,6 +123,54 @@
             "web": false
           }
         }
+      },
+      {
+        "id": "vz-aHR0cHM6Ly92aXZlemFyYW-2026-12-04",
+        "city": "Zaragoza",
+        "subType": "Conciertos",
+        "title": "Black Suits, Duro y Crudo",
+        "artistName": "Black Suits, Duro y Crudo",
+        "date": "2026-12-04",
+        "rangeStart": "",
+        "rangeEnd": "",
+        "time": "21:00",
+        "venue": "La Ley Seca",
+        "venueTag": "LA LEY SECA",
+        "musicStyle": "",
+        "styleTag": "SIN ESPECIFICAR",
+        "styleColor": "#64748b",
+        "price": "Ver web",
+        "url": "https://vivezaragoza.es/hoy/evento/black-suits-duro-y-crudo",
+        "isTicketUrl": false,
+        "actionLabel": "Ir a Más info",
+        "color": "#8b5cf6",
+        "shareConfig": {
+          "isPublic": true,
+          "alias": true,
+          "email": false,
+          "politicalPhrase": false,
+          "politicalScale": false,
+          "religion": false,
+          "religionPractice": false,
+          "appearance": false,
+          "sexuality": false,
+          "seekingPerson": false,
+          "seekingRelation": false,
+          "photos": [
+            true,
+            true,
+            false
+          ],
+          "socialLinks": {
+            "instagram": false,
+            "tiktok": false,
+            "x": false,
+            "facebook": false,
+            "youtube": false,
+            "linkedin": false,
+            "web": false
+          }
+        }
       }
     ],
     "selectedCity": "Zaragoza",
