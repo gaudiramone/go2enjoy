@@ -1,5 +1,15 @@
 [
   {
+    "timestamp": "2026-12-03T08:34:41.031Z",
+    "madridTime": "2026-12-03 09:34:41",
+    "type": "admin_login",
+    "email": "gaudiramone@gmail.com",
+    "city": "",
+    "ip": "93.156.203.229",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36 Edg/157.",
+    "detail": "Acceso al panel de administración"
+  },
+  {
     "timestamp": "2026-12-03T08:25:26.485Z",
     "madridTime": "2026-12-03 09:25:26",
     "type": "admin_login",
