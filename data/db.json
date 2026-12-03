@@ -1,7 +1,7 @@
 {
   "userProfile": {
     "email": "arturo.ordobas@gmail.com",
-    "selectedCity": "New York",
+    "selectedCity": "San Francisco",
     "preferences": {
       "A": {
         "showTypes": [
@@ -100,24 +100,24 @@
   "concertVenues": [],
   "calendarEvents": [],
   "lastUpdateMeta": {
-    "updatedAt": "2026-12-03T10:26:31.321Z",
-    "city": "New York",
+    "updatedAt": "2026-12-03T10:28:09.061Z",
+    "city": "San Francisco",
     "referenceDate": "2026-12-03",
     "oneYearHorizon": "2027-12-03",
-    "totalScanned": 199,
-    "totalMatched": 184,
+    "totalScanned": 182,
+    "totalMatched": 178,
     "logs": [
       "👤 Usuario Google activo (Agenda e IA): arturo.ordobas@gmail.com",
-      "🚀 Iniciando búsqueda de Espectáculos (A) para New York",
-      "🔗 URLs configuradas para New York: https://www.songkick.com/metro-areas/7644-us-new-york-nyc",
+      "🚀 Iniciando búsqueda de Espectáculos (A) para San Francisco",
+      "🔗 URLs configuradas para San Francisco: https://www.songkick.com/metro-areas/26330-us-sf-bay-area",
       "🎭 Tipos seleccionados: Conciertos, Teatro, Cine, Exposiciones",
-      "✓ Escaneado Songkick (https://www.songkick.com/metro-areas/7644-us-new-york-nyc): 199 eventos extraídos",
-      "🤖 IA Estilos Musicales: 195 conciertos catalogados (41 por IA, 4 sin especificar).",
-      "🎸 Salas con conciertos detectadas: [BOWERY BALLROOM: 12], [BLUE NOTE JAZZ CLU: 11], [BROOKLYN BOWL: 9], [WARSAW: 8], [WEBSTER HALL: 7], [BROOKLYN PARAMOUNT: 6], [SAINT VITUS BAR: 5], [BEACON THEATRE: 5], [BIRDLAND JAZZ CLUB: 5], [MUSIC HALL OF WILL: 4], [TOWN HALL: 4], [ELSEWHERE: 4], [UNION POOL: 4], [LE POISSON ROUGE: 4], [RUINS, KNOCKDOWN C: 4], [MADISON SQUARE GAR: 4], [CARNEGIE HALL: 3], [BROOKLYN STEEL: 3], [BARCLAYS CENTER: 3], [SONY HALL: 3], [GRAMERCY THEATRE: 3], [OTROS ESCENARIOS: 3], [MERCURY LOUNGE: 3], [BIRDLAND THEATER: 3], [KNOCKDOWN CENTER: 2], [MARQUEE: 2], [THE PARAMOUNT: 2], [PACHA NEW YORK: 2], [STERN AUDITORIUM,: 2], [PUBLIC RECORDS: 2], [DAVID GEFFEN HALL,: 2], [RACKET NYC: 2], [MULCAHY'S PUB & CO: 2], [PALLADIUM TIMES SQ: 2], [THE VOGEL, COUNT B: 2], [THE HALL, ELSEWHER: 2], [PIANOS: 2], [KINGS THEATRE: 2], [PIONEER WORKS: 2], [IRVING PLAZA: 2], [PLAZA HOTEL: 1], [UNITED PALACE: 1], [TERMINAL 5: 1], [PARAGON: 1], [REFUGE - SCHOLES: 1], [ARTSPACE: 1], [THE BITTER END: 1], [NATIONAL SAWDUST: 1], [ASBURY LANES: 1], [ST. ANN & THE HOLY: 1], [SILO: 1], [CROWN HILL THEATRE: 1], [HOUSE OF INDEPENDE: 1], [FLAGSTAR AT WESTBU: 1], [CAFE WHA?: 1], [HAMMERSTEIN BALLRO: 1], [GOLD SOUNDS: 1], [ALPHAVILLE: 1], [CASSETTE: 1], [IRIDIUM: 1], [SAINT VITUS BAR -: 1], [BABY'S ALL RIGHT: 1], [ZONE ONE, ELSEWHER: 1], [ZANKEL HALL, CARNE: 1], [UBS ARENA: 1], [SMOKE JAZZ & SUPPE: 1], [LITTLEFIELD: 1], [THE TOWN HALL: 1], [GERSHWIN THEATRE: 1], [ST. JAMES THEATRE: 1], [METROPOLITAN OPERA: 1], [LUCINDA'S: 1]",
+      "✓ Escaneado Songkick (https://www.songkick.com/metro-areas/26330-us-sf-bay-area): 182 eventos extraídos",
+      "🤖 IA Estilos Musicales: 165 conciertos catalogados (61 por IA, 17 sin especificar).",
+      "🎸 Salas con conciertos detectadas: [BOTTOM OF THE HILL: 12], [YOSHI'S: 12], [RICKSHAW STOP: 8], [THE INDEPENDENT: 7], [THE FILLMORE: 7], [THE MASONIC: 6], [OAKLAND ARENA: 6], [CASTRO THEATRE: 6], [MOE'S ALLEY: 6], [UC THEATRE: 5], [SAN JOSE CIVIC: 5], [OTROS ESCENARIOS: 4], [FOX THEATER: 4], [FELTON MUSIC HALL: 4], [GUILD THEATRE: 4], [CAFÉ DU NORD: 3], [REGENCY BALLROOM: 3], [PUBLIC WORKS: 3], [PURE NIGHTCLUB: 3], [BIMBO'S 365 CLUB: 3], [SWEETWATER MUSIC H: 3], [GREAT AMERICAN MUS: 3], [BRICK & MORTAR MUS: 3], [THE GREAT NORTHERN: 3], [KILOWATT: 2], [THE CATALYST: 2], [BILL GRAHAM CIVIC: 2], [THE RITZ SAN JOSE: 2], [RUTH BANCROFT GARD: 2], [CORNERSTONE: 2], [AUGUST HALL: 2], [AUDIO: 2], [DAVIES SYMPHONY HA: 2], [THE MIDWAY: 2], [SUNSET CULTURAL CE: 2], [HISTORIC BAL THEAT: 1], [THE LAB: 1], [ZELLERBACH AUDITOR: 1], [HALCYON: 1], [HOTEL UTAH SALOON: 1], [SAP CENTER AT SAN: 1], [WOODHOUSE BLENDING: 1], [SUNSET CENTER: 1], [KUUMBWA JAZZ: 1], [GOLDEN GATE THEATR: 1], [THE CHAPEL: 1], [SWEDISH AMERICAN H: 1], [PALACE OF FINE ART: 1], [THE WARFIELD: 1], [GOLDEN STATE THEAT: 1], [UC THEATRE TAUBE F: 1], [THEE STORK CLUB: 1], [SCOPO DIVINO: 1], [THE NATURAL: 1], [SF JAZZ: 1], [CLUB FOX: 1], [UNITARIAN UNIVERSA: 1], [ZELLERBACH HALL, U: 1], [EMPRESS THEATRE: 1], [EL NUEVO RODEO LA: 1], [HOTEL VIA: 1], [THE RITZ: 1], [THE FREIGHT: 1], [HOPMONK TAVERN - N: 1], [SWEETS BALLROOM: 1], [ALMOST FAMOUS WINE: 1], [WINTER'S TAVERN: 1], [MAKE-OUT ROOM: 1]",
       "🎭 Teatros / Salas detectadas: ",
       "🖼️ Salas de Exposiciones detectadas: ",
-      "🎵 Estilos musicales detectados en la descripción: [INDIE / ALT: 50], [JAZZ: 23], [ELECTRÓNICA: 19], [ROCK: 18], [SOUL / FUNK: 15], [URBANO / RAP: 12], [FOLK / CANTAUTOR: 9], [POP: 9], [BLUES: 6], [LATINO / SKA: 6], [METAL / HEAVY: 6], [CLÁSICA: 6], [SIN ESPECIFICAR: 4], [PUNK: 1]",
-      "🎯 Total eventos únicos añadidos al calendario (sin duplicados): 184"
+      "🎵 Estilos musicales detectados en la descripción: [ELECTRÓNICA: 29], [INDIE / ALT: 28], [ROCK: 28], [JAZZ: 16], [SIN ESPECIFICAR: 16], [URBANO / RAP: 15], [METAL / HEAVY: 10], [POP: 10], [FOLK / CANTAUTOR: 9], [SOUL / FUNK: 8], [LATINO / SKA: 6], [BLUES: 2], [CLÁSICA: 1]",
+      "🎯 Total eventos únicos añadidos al calendario (sin duplicados): 178"
     ]
   },
   "concertStyles": [],
