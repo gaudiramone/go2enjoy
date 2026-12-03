@@ -1,5 +1,15 @@
 [
   {
+    "timestamp": "2026-12-03T11:38:37.175Z",
+    "madridTime": "2026-12-03 12:38:37",
+    "type": "profile_save",
+    "email": "arturo.ordobas@gmail.com",
+    "city": "Zaragoza",
+    "ip": "93.156.203.229",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36 Edg/157.",
+    "detail": "Perfil actualizado (2 apuntes)"
+  },
+  {
     "timestamp": "2026-12-03T11:37:21.584Z",
     "madridTime": "2026-12-03 12:37:21",
     "type": "profile_save",
