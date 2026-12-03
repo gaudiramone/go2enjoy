@@ -3778,7 +3778,12 @@
         return `<div class="pt-2 border-t border-slate-800"><span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 text-xs font-extrabold">✅ Ya sois amigos</span></div>`;
       }
       if (socialInboxState.outgoingRequestIds.includes(targetId)) {
-        return `<div class="pt-2 border-t border-slate-800"><span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-500/15 border border-amber-500/40 text-amber-200 text-xs font-bold">⏳ Solicitud de amistad enviada</span></div>`;
+        return `
+          <div class="pt-2 border-t border-slate-800 flex items-center justify-between gap-2">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-500/15 border border-amber-500/40 text-amber-200 text-xs font-bold">⏳ Solicitud enviada</span>
+            <button type="button" onclick="cancelFriendRequestFromAttendee(${idx})" class="px-3 py-1.5 rounded-xl bg-rose-600/20 hover:bg-rose-600 text-rose-200 hover:text-white border border-rose-500/40 text-xs font-bold transition">❌ Cancelar</button>
+          </div>
+        `;
       }
       return `
         <div class="pt-2 border-t border-slate-800">
@@ -3836,7 +3841,36 @@
       }
     }
 
+    async function cancelFriendRequestFromAttendee(idx) {
+      const att = currentEventAttendees[idx];
+      if (!att) return;
+      if (!driveAccessToken) {
+        alert('Conecta primero tu Google Drive.');
+        return;
+      }
+      const toId = String(att.publicId || att.userId || '').trim();
+      if (!toId) return;
+      const res = await fetch('/api/social/friend-cancel', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${driveAccessToken}`
+        },
+        body: JSON.stringify({ toId })
+      });
+      const data = await res.json();
+      if (data.ok) {
+        socialInboxState.outgoingRequestIds = socialInboxState.outgoingRequestIds.filter(id => id !== toId);
+        openAttendeeDetailModal(idx);
+      } else {
+        alert(data.error || 'No se pudo cancelar la solicitud');
+      }
+    }
+
+    let socialInboxError = '';
+
     async function refreshSocialInbox() {
+      socialInboxError = '';
       if (!driveAccessToken) {
         renderSocialInboxUI();
         return;
@@ -3846,7 +3880,7 @@
           headers: { Authorization: `Bearer ${driveAccessToken}` }
         });
         const data = await res.json();
-        if (data.ok) {
+        if (res.ok && data.ok) {
           socialInboxState = {
             publicId: data.publicId || '',
             incomingRequests: Array.isArray(data.incomingRequests) ? data.incomingRequests : [],
@@ -3854,8 +3888,16 @@
             incomingInvites: Array.isArray(data.incomingInvites) ? data.incomingInvites : [],
             friendIds: Array.isArray(data.friendIds) ? data.friendIds : []
           };
+        } else {
+          socialInboxError = data.error || `Error HTTP ${res.status}`;
+          if (res.status === 401) {
+            driveAccessToken = '';
+            setDriveStatus('Drive desconectado (reconecta)', false);
+          }
         }
-      } catch {}
+      } catch (err) {
+        socialInboxError = err.message || 'Error de red al consultar buzón';
+      }
       renderSocialInboxUI();
     }
 
@@ -3892,8 +3934,13 @@
       const requests = socialInboxState.incomingRequests || [];
       if (reqList && reqCount) {
         reqCount.textContent = String(requests.length);
+        const emptyReqMsg = socialInboxError
+          ? `⚠️ ${socialInboxError}`
+          : (driveAccessToken
+              ? `No tienes solicitudes de amistad pendientes.${socialInboxState.publicId ? ` (Tu ID: ${socialInboxState.publicId})` : ''}`
+              : 'Conecta Google Drive arriba para ver tus solicitudes de amistad.');
         reqList.innerHTML = requests.length === 0
-          ? `<p class="text-[11px] text-slate-400">${driveAccessToken ? 'No tienes solicitudes de amistad pendientes.' : 'Conecta Google Drive arriba para ver tus solicitudes de amistad.'}</p>`
+          ? `<p class="text-[11px] ${socialInboxError ? 'text-rose-300' : 'text-slate-400'}">${emptyReqMsg}</p>`
           : requests.map((req, idx) => `
           <div class="rounded-lg bg-slate-900/90 border border-slate-800 p-2 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <div class="flex items-center gap-2 min-w-0">
