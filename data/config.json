@@ -189,6 +189,13 @@
       "urls": [
         "https://www.songkick.com/metro-areas/26330-us-sf-bay-area"
       ]
+    },
+    "Los Angeles": {
+      "name": "Los Angeles",
+      "country": "USA",
+      "urls": [
+        "https://www.songkick.com/metro-areas/17835-us-los-angeles-la"
+      ]
     }
   }
 }
