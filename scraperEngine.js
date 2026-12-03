@@ -3,19 +3,23 @@ const path = require('path');
 const cheerio = require('cheerio');
 
 const SPANISH_MONTHS = {
-  enero: 0, ene: 0,
-  febrero: 1, feb: 1,
-  marzo: 2, mar: 2,
-  abril: 3, abr: 3,
-  mayo: 4, may: 4,
-  junio: 5, jun: 5,
-  julio: 6, jul: 6,
-  agosto: 7, ago: 7,
-  septiembre: 8, sep: 8, set: 8,
-  octubre: 9, oct: 9,
-  noviembre: 10, nov: 10,
-  diciembre: 11, dic: 11
+  enero: 0, ene: 0, january: 0, jan: 0, janvier: 0, janv: 0, janeiro: 0, gennaio: 0, gen: 0, januar: 0,
+  febrero: 1, feb: 1, february: 1, fevrier: 1, février: 1, fevr: 1, fevereiro: 1, fev: 1, febbraio: 1, februar: 1,
+  marzo: 2, mar: 2, march: 2, mars: 2, marco: 2, março: 2,
+  abril: 3, abr: 3, april: 3, apr: 3, avril: 3, avr: 3, aprile: 3,
+  mayo: 4, may: 4, mai: 4, maio: 4, maggio: 4, mag: 4,
+  junio: 5, jun: 5, june: 5, juin: 5, junho: 5, giugno: 5, giu: 5, juni: 5,
+  julio: 6, jul: 6, july: 6, juillet: 6, juil: 6, julho: 6, luglio: 6, lug: 6, juli: 6,
+  agosto: 7, ago: 7, august: 7, aug: 7, aout: 7, août: 7,
+  septiembre: 8, sep: 8, set: 8, september: 8, sept: 8, septembre: 8, setembro: 8, settembre: 8,
+  octubre: 9, oct: 9, october: 9, octobre: 9, outubro: 9, out: 9, ottobre: 9, ott: 9, oktober: 9, okt: 9,
+  noviembre: 10, nov: 10, november: 10, novembre: 10, novembro: 10,
+  diciembre: 11, dic: 11, december: 11, dec: 11, decembre: 11, décembre: 11, dezembro: 11, dez: 11, dicembre: 11, dezember: 11
 };
+
+const MONTH_NAMES_PATTERN = Object.keys(SPANISH_MONTHS)
+  .sort((a, b) => b.length - a.length)
+  .join('|');
 
 const DAY_NAMES_TO_INDEX = {
   domingo: 0, dom: 0,
@@ -208,14 +212,14 @@ function parseSpanishDateText(text, urlSlug, referenceDate) {
     if (!isNaN(dt.getTime())) return dt;
   }
 
-  if (/\bhoy\b/i.test(raw)) return new Date(ref.getTime());
-  if (/\bmañana\b/i.test(raw)) return addDays(ref, 1);
+  if (/\b(hoy|today|aujourd'hui|hoje|oggi)\b/i.test(raw)) return new Date(ref.getTime());
+  if (/\b(mañana|tomorrow|demain|amanhã|domani)\b/i.test(raw)) return addDays(ref, 1);
 
-  const monthRegex = /(\d{1,2})\s*(?:de\s+)?(enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|octubre|noviembre|diciembre|ene|feb|mar|abr|may|jun|jul|ago|sep|set|oct|nov|dic)\b/i;
+  const monthRegex = new RegExp(`(\\d{1,2})\\s*(?:de\\s+|d'|of\\s+)?(${MONTH_NAMES_PATTERN})\\b|\\b(${MONTH_NAMES_PATTERN})\\s+(\\d{1,2})(?:st|nd|rd|th)?\\b`, 'i');
   const mMatch = combined.match(monthRegex);
   if (mMatch) {
-    const dayNum = parseInt(mMatch[1], 10);
-    const monthName = mMatch[2].toLowerCase();
+    const dayNum = parseInt(mMatch[1] || mMatch[4], 10);
+    const monthName = (mMatch[2] || mMatch[3]).toLowerCase();
     const monthIdx = SPANISH_MONTHS[monthName];
     if (monthIdx !== undefined) {
       let year = ref.getFullYear();
@@ -351,16 +355,16 @@ function buildArtistDedupFingerprint(rawTitle) {
 function classifyShowTypeFromText(title, text, fallbackType) {
   const norm = normalizeText(`${title} ${text}`);
 
-  if (/\bmusical(es)?\b/.test(norm) || norm.includes('teatro') || norm.includes('zarzuela') || norm.includes('cabaret') || norm.includes('comedia') || norm.includes('comedy') || norm.includes('escena') || norm.includes('monologo') || norm.includes('dramaturgia') || norm.includes('muestra internacional de teatro')) {
+  if (/\bmusical(es|s)?\b/.test(norm) || norm.includes('teatro') || norm.includes('theatre') || norm.includes('theater') || norm.includes('zarzuela') || norm.includes('cabaret') || norm.includes('comedia') || norm.includes('comedy') || norm.includes('stand up') || norm.includes('escena') || norm.includes('monologo') || norm.includes('dramaturgia') || norm.includes('ballet') || norm.includes('opera') || norm.includes('muestra internacional de teatro')) {
     return 'Teatro';
   }
-  if (norm.includes('cine') || norm.includes('filmoteca') || norm.includes('pelicula') || norm.includes('proyeccion') || norm.includes('cortometraje') || norm.includes('documental')) {
+  if (norm.includes('cine') || norm.includes('cinema') || norm.includes('filmoteca') || norm.includes('pelicula') || norm.includes('movie') || norm.includes('film') || norm.includes('screening') || norm.includes('proyeccion') || norm.includes('cortometraje') || norm.includes('documental')) {
     return 'Cine';
   }
-  if (norm.includes('exposicion') || norm.includes('muestra de arte') || norm.includes('museo') || norm.includes('galeria') || norm.includes('pintura') || norm.includes('escultura') || norm.includes('fotografia')) {
+  if (norm.includes('exposicion') || norm.includes('exhibition') || norm.includes('exposition') || norm.includes('exposicao') || norm.includes('mostra') || norm.includes('muestra de arte') || norm.includes('museo') || norm.includes('museum') || norm.includes('musee') || norm.includes('galeria') || norm.includes('gallery') || norm.includes('pintura') || norm.includes('escultura') || norm.includes('fotografia')) {
     return 'Exposiciones';
   }
-  if (norm.includes('concierto') || norm.includes('musica') || norm.includes('rock') || norm.includes('jazz') || norm.includes('pop') || norm.includes('orquesta') || norm.includes('banda') || norm.includes('acustico') || norm.includes('recital') || norm.includes('auditorio') || norm.includes('coro') || norm.includes('flamenco') || norm.includes('tributo')) {
+  if (norm.includes('concierto') || norm.includes('concert') || norm.includes('live music') || /\bgig\b/.test(norm) || norm.includes('musica') || norm.includes('music') || norm.includes('rock') || norm.includes('jazz') || norm.includes('pop') || norm.includes('orquesta') || norm.includes('orchestra') || norm.includes('banda') || norm.includes('acustico') || norm.includes('recital') || norm.includes('auditorio') || norm.includes('coro') || norm.includes('flamenco') || norm.includes('tributo')) {
     return 'Conciertos';
   }
   if (fallbackType && VALID_SHOW_TYPES.includes(fallbackType)) {

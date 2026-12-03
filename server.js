@@ -258,12 +258,14 @@ const DEFAULT_DB = {
     cities: {
       Zaragoza: {
         name: 'Zaragoza',
+        country: 'España',
         urls: [
           'https://vivezaragoza.es/'
         ]
       },
       Madrid: {
         name: 'Madrid',
+        country: 'España',
         urls: [
           'https://www.esmadrid.com/agenda-madrid',
           'https://www.esmadrid.com/agenda-musica-madrid',
@@ -273,6 +275,7 @@ const DEFAULT_DB = {
       },
       Barcelona: {
         name: 'Barcelona',
+        country: 'España',
         urls: ['https://guia.barcelona.cat/es']
       }
     }
@@ -303,6 +306,7 @@ const DEFAULT_DB = {
       web: ''
     },
     profileCalendar: [],
+    selectedCountry: 'España',
     selectedCity: 'Zaragoza',
     preferences: {
       A: {
@@ -414,13 +418,24 @@ function saveUserProfiles(profiles) {
 function normalizeAppConfig(raw) {
   const base = JSON.parse(JSON.stringify(DEFAULT_DB.appConfig));
   if (!raw || typeof raw !== 'object') return base;
+  const rawCities = raw.cities && typeof raw.cities === 'object' ? raw.cities : base.cities;
+  const normalizedCities = {};
+  for (const [k, v] of Object.entries(rawCities)) {
+    if (!v || typeof v !== 'object') continue;
+    const cityName = String(v.name || k).trim() || k;
+    normalizedCities[cityName] = {
+      name: cityName,
+      country: String(v.country || '').trim() || 'España',
+      urls: Array.isArray(v.urls) ? v.urls : []
+    };
+  }
   return {
     ...base,
     ...raw,
     googleClientId: raw.googleClientId || base.googleClientId,
     festivalUrls: Array.isArray(raw.festivalUrls) ? raw.festivalUrls : base.festivalUrls,
     activeCity: raw.activeCity || base.activeCity,
-    cities: raw.cities && typeof raw.cities === 'object' ? raw.cities : base.cities
+    cities: normalizedCities
   };
 }
 
@@ -526,6 +541,7 @@ app.get('/api/state', (req, res) => {
     lastUpdateMeta: activeEntry?.meta || db.lastUpdateMeta || null,
     userProfile: {
       ...DEFAULT_DB.userProfile,
+      selectedCountry: appConfig.cities?.[activeCity]?.country || db.userProfile?.selectedCountry || 'España',
       selectedCity: activeCity,
       preferences: db.userProfile?.preferences || DEFAULT_DB.userProfile.preferences
     }
@@ -547,17 +563,19 @@ app.put('/api/app-config', requireAdmin, (req, res) => {
 // POST add or update a single city (solo Admin)
 app.post('/api/app-config/city', requireAdmin, (req, res) => {
   const appConfig = loadAppConfig();
-  const { name, urls } = req.body;
+  const { name, country, urls } = req.body;
   if (!name || !name.trim()) {
     return res.status(400).json({ error: 'El nombre de la ciudad es obligatorio' });
   }
   const cleanName = name.trim();
+  const cleanCountry = String(country || '').trim() || 'España';
   const cleanUrls = Array.isArray(urls)
     ? urls.map(u => u.trim()).filter(Boolean)
     : String(urls || '').split('\n').map(u => u.trim()).filter(Boolean);
 
   appConfig.cities[cleanName] = {
     name: cleanName,
+    country: cleanCountry,
     urls: cleanUrls
   };
   const saved = saveAppConfig(appConfig);
@@ -1085,9 +1103,14 @@ app.post('/api/calendar/update', requireAdmin, async (req, res) => {
       });
     }
 
+    const cityCountry = String(cityConfig.country || 'España').trim() || 'España';
+    const effectiveFestivalUrls = cityCountry === 'España'
+      ? festivalUrls
+      : (appConfig.festivalUrlsByCountry?.[cityCountry] || []);
+
     const updateResult = await runCalendarUpdate({
       cityConfig,
-      festivalUrls,
+      festivalUrls: effectiveFestivalUrls,
       preferences: db.userProfile.preferences,
       userEmail: db.userProfile.email,
       referenceDate: new Date()
