@@ -637,7 +637,7 @@
               </h3>
               <p class="hidden sm:block text-xs text-slate-400 mt-0.5">Consulta quién se ha apuntado públicamente, solicita amistad o cambia tu privacidad en cada evento.</p>
             </div>
-            <button type="button" onclick="renderFriendsTab()" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-[11px] sm:text-xs font-bold text-slate-200 border border-slate-700 transition shrink-0">🔄 Actualizar</button>
+            <button type="button" onclick="renderFriendsTab(true)" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-[11px] sm:text-xs font-bold text-slate-200 border border-slate-700 transition shrink-0">🔄 Actualizar</button>
           </div>
           <div id="friendsAgendaList" class="space-y-1.5"></div>
         </div>
@@ -2195,7 +2195,6 @@
           driveAccessToken = resp.access_token;
           driveFileId = '';
           setDriveStatus('☁️ Drive conectado (go2enjoy_cache.json)', true);
-          refreshSocialInbox().catch(() => {});
 
           try {
             const driveJson = await readSingleDriveCache();
@@ -2219,6 +2218,7 @@
             updateHeaderUserUI(restored.email);
             hydrateProfilePageUI();
             await syncPublicAttendancesToServer(restored.profileCalendar || []);
+            await refreshSocialInbox().catch(() => {});
           } catch {}
 
           if (options.onConnected) {
@@ -2228,7 +2228,7 @@
           }
         }
       });
-      tokenClient.requestAccessToken({ prompt: 'select_account' });
+      tokenClient.requestAccessToken({ prompt: options.prompt ?? (activeEmail ? '' : 'select_account') });
     }
 
     async function findSingleDriveFileId() {
@@ -2985,6 +2985,20 @@
       const view = document.getElementById('profileFullScreenView');
       if (view) view.classList.remove('hidden');
       document.body.classList.add('overflow-hidden');
+
+      const savedEmail = (localStorage.getItem('go2enjoy_user_email') || '').trim();
+      if (!driveAccessToken && savedEmail) {
+        connectGoogleDrive({
+          hintEmail: savedEmail,
+          prompt: '',
+          onConnected: async () => {
+            hydrateProfilePageUI();
+            await refreshSocialInbox();
+          }
+        });
+      } else if (driveAccessToken) {
+        refreshSocialInbox().catch(() => {});
+      }
     }
 
     function closeProfileModal() {
@@ -4078,7 +4092,18 @@
       }
     }
 
-    async function renderFriendsTab() {
+    async function renderFriendsTab(forceConnect = false) {
+      if (forceConnect && !driveAccessToken) {
+        const savedEmail = (localStorage.getItem('go2enjoy_user_email') || '').trim();
+        if (savedEmail) {
+          connectGoogleDrive({
+            hintEmail: savedEmail,
+            prompt: '',
+            onConnected: () => renderFriendsTab(false)
+          });
+          return;
+        }
+      }
       renderSocialInboxUI();
       refreshSocialInbox().catch(() => {});
       const listEl = document.getElementById('friendsAgendaList');
