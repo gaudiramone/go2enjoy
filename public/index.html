@@ -554,6 +554,7 @@
             <div id="profileAliasViewRow" class="flex items-center gap-1.5 min-w-0">
               <h2 id="profileAliasDisplay" class="text-base sm:text-xl font-extrabold text-white truncate">Sin alias</h2>
               <button type="button" onclick="toggleProfileAliasEdit(true)" title="Modificar alias" class="px-1.5 py-0.5 rounded-md bg-slate-800 hover:bg-slate-700 border border-slate-700 text-[11px] font-bold text-indigo-300 transition shrink-0">✏️</button>
+              <span class="text-sm sm:text-base font-extrabold uppercase tracking-wider text-indigo-300 ml-1 shrink-0">MIS DATOS</span>
             </div>
             <div id="profileAliasEditRow" class="hidden flex items-center gap-1.5 max-w-sm">
               <input id="profileAliasInput" type="text" placeholder="Escribe tu alias..." onkeydown="if (event.key === 'Enter') { event.preventDefault(); toggleProfileAliasEdit(false); }" class="flex-1 min-w-0 rounded-lg bg-slate-950 border border-indigo-500 px-2.5 py-1 text-xs sm:text-sm font-bold text-white focus:outline-none" />
@@ -1496,6 +1497,7 @@
     let orderedProfileEvents = [];
 
     function createCalendarWidget(el, onEventClick) {
+      let lastViewType = 'dayGridMonth';
       const instance = new FullCalendar.Calendar(el, {
         initialView: 'dayGridMonth',
         locale: 'es',
@@ -1544,9 +1546,20 @@
           }
         },
         datesSet: function(info) {
+          const viewType = info?.view?.type || '';
+          const d = info?.view?.currentStart || new Date();
+          if (viewType === 'listDay' && lastViewType !== 'listDay') {
+            lastViewType = viewType;
+            const todayStart = new Date();
+            todayStart.setHours(0, 0, 0, 0);
+            if (d < todayStart) {
+              setTimeout(() => instance.today(), 0);
+              return;
+            }
+          }
+          lastViewType = viewType;
           const titleEl = el.querySelector('.fc-toolbar-title');
           if (!titleEl) return;
-          const d = info?.view?.currentStart || new Date();
           const mes = d.toLocaleDateString('es-ES', { month: 'long' });
           titleEl.textContent = `${mes} ${d.getFullYear()}`;
         },
