@@ -1,7 +1,7 @@
 {
   "userProfile": {
     "email": "arturo.ordobas@gmail.com",
-    "selectedCity": "Valladolid",
+    "selectedCity": "Asturias",
     "preferences": {
       "A": {
         "showTypes": [
@@ -100,28 +100,28 @@
   "concertVenues": [],
   "calendarEvents": [],
   "lastUpdateMeta": {
-    "updatedAt": "2026-12-03T08:13:04.525Z",
-    "city": "Valladolid",
+    "updatedAt": "2026-12-03T08:13:23.085Z",
+    "city": "Asturias",
     "referenceDate": "2026-12-03",
     "oneYearHorizon": "2027-12-03",
-    "totalScanned": 42,
-    "totalMatched": 41,
+    "totalScanned": 59,
+    "totalMatched": 57,
     "logs": [
       "👤 Usuario Google activo (Agenda e IA): arturo.ordobas@gmail.com",
-      "🚀 Iniciando búsqueda de Espectáculos (A) para Valladolid",
-      "🔗 URLs configuradas para Valladolid: https://conciertos.club/valladolid",
+      "🚀 Iniciando búsqueda de Espectáculos (A) para Asturias",
+      "🔗 URLs configuradas para Asturias: https://conciertos.club/asturias",
       "🎪 URLs generales de Festivales: https://inverfest.com/conciertos/, https://inverfest.com/zgz/, https://negufest.com/",
       "🎭 Tipos seleccionados: Conciertos, Teatro, Cine, Exposiciones",
-      "✓ Escaneado Conciertos.club (https://conciertos.club/valladolid): 42 eventos extraídos",
-      "🎪 Escaneado Festival (https://inverfest.com/conciertos/) para Valladolid: 0 eventos en esta ciudad",
-      "🎪 Escaneado Festival (https://inverfest.com/zgz/) para Valladolid: 0 eventos en esta ciudad",
-      "🎪 Escaneado Festival (https://negufest.com/) para Valladolid: 0 eventos en esta ciudad",
-      "🤖 IA Estilos Musicales: 33 conciertos catalogados (4 por IA, 9 sin especificar).",
-      "🎸 Salas con conciertos detectadas: [PORTA CAELI: 9], [CENTRO CULTURAL MI: 7], [TEATRO CARRIÓN: 6], [CÍRCULO DE RECREO: 4], [LAVA - LABORATORIO: 3], [TEATRO CERVANTES: 2], [COLEGIO SAN JOSÉ: 2], [TEATRO CALDERÓN: 2], [TEATRO ZORRILLA: 1], [SALA SECRETOS: 1], [SALA CIENTOCERO: 1], [LEVEL CLUB: 1], [POLIDEPORTIVO PISU: 1], [EL DESIERTO ROJO: 1]",
+      "✓ Escaneado Conciertos.club (https://conciertos.club/asturias): 59 eventos extraídos",
+      "🎪 Escaneado Festival (https://inverfest.com/conciertos/) para Asturias: 0 eventos en esta ciudad",
+      "🎪 Escaneado Festival (https://inverfest.com/zgz/) para Asturias: 0 eventos en esta ciudad",
+      "🎪 Escaneado Festival (https://negufest.com/) para Asturias: 0 eventos en esta ciudad",
+      "🤖 IA Estilos Musicales: 49 conciertos catalogados (5 por IA, 10 sin especificar).",
+      "🎸 Salas con conciertos detectadas: [TRIBECA: 9], [TEATRO DE LA LABOR: 8], [GONG GALAXY CLUB: 7], [HOTEL DE LA RECONQ: 6], [KUIVI ALMACENES: 5], [COLEGIO INMACULADA: 4], [TEATRO JOVELLANOS: 3], [SALA ACAPULCO (CAS: 3], [AUDITORIO ZGZ: 2], [GIJÓN ARENA: 2], [TEATRO ALBÉNIZ: 2], [TEATRO FILARMÓNICA: 1], [TEATRO CINE ROCES: 1], [CÓDIGO 23: 1], [LATA DE ZINC: 1], [AMC BOCANEGRA: 1], [FACTORÍA CULTURAL: 1]",
       "🎭 Teatros / Salas detectadas: ",
       "🖼️ Salas de Exposiciones detectadas: ",
-      "🎵 Estilos musicales detectados en la descripción: [SIN ESPECIFICAR: 9], [ROCK: 9], [POP: 4], [URBANO / RAP: 3], [JAZZ: 3], [CLÁSICA: 3], [FOLK / CANTAUTOR: 3], [LATINO / SKA: 2], [ELECTRÓNICA: 1], [FLAMENCO: 1], [SOUL / FUNK: 1], [INDIE / ALT: 1], [BLUES: 1]",
-      "🎯 Total eventos únicos añadidos al calendario (sin duplicados): 41"
+      "🎵 Estilos musicales detectados en la descripción: [ROCK: 28], [SIN ESPECIFICAR: 10], [INDIE / ALT: 3], [SOUL / FUNK: 3], [URBANO / RAP: 3], [FOLK / CANTAUTOR: 2], [LATINO / SKA: 2], [CLÁSICA: 2], [JAZZ: 2], [FLAMENCO: 1], [ELECTRÓNICA: 1]",
+      "🎯 Total eventos únicos añadidos al calendario (sin duplicados): 57"
     ]
   },
   "concertStyles": [],
