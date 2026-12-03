@@ -1,7 +1,7 @@
 {
   "userProfile": {
     "email": "arturo.ordobas@gmail.com",
-    "selectedCity": "Zaragoza",
+    "selectedCity": "New York",
     "preferences": {
       "A": {
         "showTypes": [
@@ -100,29 +100,24 @@
   "concertVenues": [],
   "calendarEvents": [],
   "lastUpdateMeta": {
-    "updatedAt": "2026-12-03T09:18:04.541Z",
-    "city": "Salamanca",
+    "updatedAt": "2026-12-03T10:26:31.321Z",
+    "city": "New York",
     "referenceDate": "2026-12-03",
     "oneYearHorizon": "2027-12-03",
-    "totalScanned": 20,
-    "totalMatched": 20,
+    "totalScanned": 199,
+    "totalMatched": 184,
     "logs": [
       "👤 Usuario Google activo (Agenda e IA): arturo.ordobas@gmail.com",
-      "🚀 Iniciando búsqueda de Espectáculos (A) para Salamanca",
-      "🔗 URLs configuradas para Salamanca: https://conciertos.club/salamanca, https://www.songkick.com/metro-areas/28784-spain-salamanca",
-      "🎪 URLs generales de Festivales: https://inverfest.com/conciertos/, https://inverfest.com/zgz/, https://negufest.com/",
+      "🚀 Iniciando búsqueda de Espectáculos (A) para New York",
+      "🔗 URLs configuradas para New York: https://www.songkick.com/metro-areas/7644-us-new-york-nyc",
       "🎭 Tipos seleccionados: Conciertos, Teatro, Cine, Exposiciones",
-      "✓ Escaneado Conciertos.club (https://conciertos.club/salamanca): 9 eventos extraídos",
-      "✓ Escaneado Songkick (https://www.songkick.com/metro-areas/28784-spain-salamanca): 11 eventos extraídos",
-      "🎪 Escaneado Festival (https://inverfest.com/conciertos/) para Salamanca: 0 eventos en esta ciudad",
-      "🎪 Escaneado Festival (https://inverfest.com/zgz/) para Salamanca: 0 eventos en esta ciudad",
-      "🎪 Escaneado Festival (https://negufest.com/) para Salamanca: 0 eventos en esta ciudad",
-      "🤖 IA Estilos Musicales: 6 conciertos catalogados (1 por IA, 14 sin especificar).",
-      "🎸 Salas con conciertos detectadas: [PALACIO CONGRESOS: 7], [CASINO DE SALAMANC: 3], [CAMELOT: 2], [MUSIC FACTORY SALA: 2], [SALA CAMELOT: 2], [SALA POTEMKIM: 1], [SALA B, CAEM: 1], [LA CHICA DE AYER: 1], [ENJOY MULTIUSOS: 1]",
+      "✓ Escaneado Songkick (https://www.songkick.com/metro-areas/7644-us-new-york-nyc): 199 eventos extraídos",
+      "🤖 IA Estilos Musicales: 195 conciertos catalogados (41 por IA, 4 sin especificar).",
+      "🎸 Salas con conciertos detectadas: [BOWERY BALLROOM: 12], [BLUE NOTE JAZZ CLU: 11], [BROOKLYN BOWL: 9], [WARSAW: 8], [WEBSTER HALL: 7], [BROOKLYN PARAMOUNT: 6], [SAINT VITUS BAR: 5], [BEACON THEATRE: 5], [BIRDLAND JAZZ CLUB: 5], [MUSIC HALL OF WILL: 4], [TOWN HALL: 4], [ELSEWHERE: 4], [UNION POOL: 4], [LE POISSON ROUGE: 4], [RUINS, KNOCKDOWN C: 4], [MADISON SQUARE GAR: 4], [CARNEGIE HALL: 3], [BROOKLYN STEEL: 3], [BARCLAYS CENTER: 3], [SONY HALL: 3], [GRAMERCY THEATRE: 3], [OTROS ESCENARIOS: 3], [MERCURY LOUNGE: 3], [BIRDLAND THEATER: 3], [KNOCKDOWN CENTER: 2], [MARQUEE: 2], [THE PARAMOUNT: 2], [PACHA NEW YORK: 2], [STERN AUDITORIUM,: 2], [PUBLIC RECORDS: 2], [DAVID GEFFEN HALL,: 2], [RACKET NYC: 2], [MULCAHY'S PUB & CO: 2], [PALLADIUM TIMES SQ: 2], [THE VOGEL, COUNT B: 2], [THE HALL, ELSEWHER: 2], [PIANOS: 2], [KINGS THEATRE: 2], [PIONEER WORKS: 2], [IRVING PLAZA: 2], [PLAZA HOTEL: 1], [UNITED PALACE: 1], [TERMINAL 5: 1], [PARAGON: 1], [REFUGE - SCHOLES: 1], [ARTSPACE: 1], [THE BITTER END: 1], [NATIONAL SAWDUST: 1], [ASBURY LANES: 1], [ST. ANN & THE HOLY: 1], [SILO: 1], [CROWN HILL THEATRE: 1], [HOUSE OF INDEPENDE: 1], [FLAGSTAR AT WESTBU: 1], [CAFE WHA?: 1], [HAMMERSTEIN BALLRO: 1], [GOLD SOUNDS: 1], [ALPHAVILLE: 1], [CASSETTE: 1], [IRIDIUM: 1], [SAINT VITUS BAR -: 1], [BABY'S ALL RIGHT: 1], [ZONE ONE, ELSEWHER: 1], [ZANKEL HALL, CARNE: 1], [UBS ARENA: 1], [SMOKE JAZZ & SUPPE: 1], [LITTLEFIELD: 1], [THE TOWN HALL: 1], [GERSHWIN THEATRE: 1], [ST. JAMES THEATRE: 1], [METROPOLITAN OPERA: 1], [LUCINDA'S: 1]",
       "🎭 Teatros / Salas detectadas: ",
       "🖼️ Salas de Exposiciones detectadas: ",
-      "🎵 Estilos musicales detectados en la descripción: [SIN ESPECIFICAR: 14], [ELECTRÓNICA: 1], [FOLK / CANTAUTOR: 1], [INDIE / ALT: 1], [ROCK: 1], [CLÁSICA: 1], [PUNK: 1]",
-      "🎯 Total eventos únicos añadidos al calendario (sin duplicados): 20"
+      "🎵 Estilos musicales detectados en la descripción: [INDIE / ALT: 50], [JAZZ: 23], [ELECTRÓNICA: 19], [ROCK: 18], [SOUL / FUNK: 15], [URBANO / RAP: 12], [FOLK / CANTAUTOR: 9], [POP: 9], [BLUES: 6], [LATINO / SKA: 6], [METAL / HEAVY: 6], [CLÁSICA: 6], [SIN ESPECIFICAR: 4], [PUNK: 1]",
+      "🎯 Total eventos únicos añadidos al calendario (sin duplicados): 184"
     ]
   },
   "concertStyles": [],
