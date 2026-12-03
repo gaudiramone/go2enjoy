@@ -1,5 +1,55 @@
 [
   {
+    "timestamp": "2026-12-03T15:49:51.426Z",
+    "madridTime": "2026-12-03 16:49:51",
+    "type": "profile_save",
+    "email": "arturo.ordobas@gmail.com",
+    "city": "Zaragoza",
+    "ip": "93.156.203.229",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+    "detail": "Perfil actualizado (2 apuntes)"
+  },
+  {
+    "timestamp": "2026-12-03T15:49:38.661Z",
+    "madridTime": "2026-12-03 16:49:38",
+    "type": "profile_save",
+    "email": "arturo.ordobas@gmail.com",
+    "city": "Zaragoza",
+    "ip": "93.156.203.229",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+    "detail": "Perfil actualizado (2 apuntes)"
+  },
+  {
+    "timestamp": "2026-12-03T15:49:33.004Z",
+    "madridTime": "2026-12-03 16:49:33",
+    "type": "profile_save",
+    "email": "arturo.ordobas@gmail.com",
+    "city": "Zaragoza",
+    "ip": "93.156.203.229",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+    "detail": "Perfil actualizado (2 apuntes)"
+  },
+  {
+    "timestamp": "2026-12-03T15:49:28.535Z",
+    "madridTime": "2026-12-03 16:49:28",
+    "type": "login",
+    "email": "arturo.ordobas@gmail.com",
+    "city": "Zaragoza",
+    "ip": "93.156.203.229",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+    "detail": "Inicio de sesión usuario"
+  },
+  {
+    "timestamp": "2026-12-03T15:49:27.895Z",
+    "madridTime": "2026-12-03 16:49:27",
+    "type": "profile_save",
+    "email": "arturo.ordobas@gmail.com",
+    "city": "Zaragoza",
+    "ip": "93.156.203.229",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+    "detail": "Perfil actualizado (2 apuntes)"
+  },
+  {
     "timestamp": "2026-12-03T15:48:29.547Z",
     "madridTime": "2026-12-03 16:48:29",
     "type": "profile_save",
