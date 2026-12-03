@@ -1,5 +1,45 @@
 [
   {
+    "timestamp": "2026-12-03T09:20:16.571Z",
+    "madridTime": "2026-12-03 10:20:16",
+    "type": "profile_save",
+    "email": "gaudiramone@gmail.com",
+    "city": "Madrid",
+    "ip": "93.156.203.229",
+    "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E1",
+    "detail": "Perfil actualizado (7 apuntes)"
+  },
+  {
+    "timestamp": "2026-12-03T09:20:13.468Z",
+    "madridTime": "2026-12-03 10:20:13",
+    "type": "profile_save",
+    "email": "gaudiramone@gmail.com",
+    "city": "Barcelona",
+    "ip": "93.156.203.229",
+    "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E1",
+    "detail": "Perfil actualizado (7 apuntes)"
+  },
+  {
+    "timestamp": "2026-12-03T09:20:08.679Z",
+    "madridTime": "2026-12-03 10:20:08",
+    "type": "profile_save",
+    "email": "gaudiramone@gmail.com",
+    "city": "Pontevedra Vigo",
+    "ip": "93.156.203.229",
+    "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E1",
+    "detail": "Perfil actualizado (7 apuntes)"
+  },
+  {
+    "timestamp": "2026-12-03T09:20:03.501Z",
+    "madridTime": "2026-12-03 10:20:03",
+    "type": "profile_save",
+    "email": "gaudiramone@gmail.com",
+    "city": "Bilbao Bizkaia",
+    "ip": "93.156.203.229",
+    "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E1",
+    "detail": "Perfil actualizado (7 apuntes)"
+  },
+  {
     "timestamp": "2026-12-03T09:18:52.619Z",
     "madridTime": "2026-12-03 10:18:52",
     "type": "profile_save",
