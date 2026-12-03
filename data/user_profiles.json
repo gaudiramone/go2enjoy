@@ -48,9 +48,9 @@
         "url": "https://vivezaragoza.es/hoy/evento/hovik-keuchkerian-2027-03-04",
         "isTicketUrl": false,
         "actionLabel": "Ir a Más info",
-        "color": "#d946ef",
+        "color": "#f43f5e",
         "shareConfig": {
-          "isPublic": true,
+          "isPublic": false,
           "alias": true,
           "email": false,
           "politicalPhrase": false,
