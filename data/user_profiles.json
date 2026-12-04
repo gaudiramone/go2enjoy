@@ -50,7 +50,7 @@
         "actionLabel": "Ir a Más info",
         "color": "#f43f5e",
         "shareConfig": {
-          "isPublic": true,
+          "isPublic": false,
           "alias": true,
           "email": false,
           "politicalPhrase": false,
