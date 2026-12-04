@@ -3064,10 +3064,13 @@
         const email = (localStorage.getItem('go2enjoy_user_email') || getUserProfileSettings().email || '').trim().toLowerCase();
         const politicalPhrase = (document.getElementById('profilePoliticalPhrase').value || '').trim();
 
-        const selectedCity = document.getElementById('userCitySelect')?.value || getUserProfileSettings().selectedCity || 'Zaragoza';
+        const currentSettings = getUserProfileSettings();
+        const selectedCountry = document.getElementById('userCountrySelect')?.value || currentSettings.selectedCountry || 'España';
+        const selectedCity = document.getElementById('userCitySelect')?.value || currentSettings.selectedCity || 'Zaragoza';
         const payload = {
           alias,
           email,
+          selectedCountry,
           selectedCity,
           avatar: draftProfileAvatar,
           avatarImage: draftProfileAvatarImage,
@@ -3081,7 +3084,8 @@
           seekingRelation: draftSeekingRelation,
           photos: [...draftProfilePhotos],
           socialLinks: collectProfileSocialLinks(),
-          profileCalendar: getProfileCalendarEvents()
+          profileCalendar: getProfileCalendarEvents(),
+          acceptedFriends: getAcceptedFriendsList()
         };
         setLocalUserProfile(payload);
         if (email) {
@@ -3113,6 +3117,7 @@
           });
         } catch {}
 
+        await syncPublicAttendancesToServer(payload.profileCalendar || []).catch(() => {});
         updateHeaderUserUI(email);
         closeProfileModal();
       } finally {
