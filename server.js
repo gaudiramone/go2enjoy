@@ -1460,6 +1460,7 @@ app.get('/api/admin/overview', requireAdmin, (req, res) => {
       loadTimeMs: ceLoadTimeMs,
       cities: community.cities || {}
     },
+    sharedAttendance: loadSharedAttendance(),
     accessLogs: accessLogs.slice(0, 100),
     recentErrors: serverStats.recentErrors
   });
