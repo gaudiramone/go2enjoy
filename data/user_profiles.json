@@ -121,56 +121,7 @@
       "linkedin": "",
       "web": ""
     },
-    "profileCalendar": [
-      {
-        "id": "vz-aHR0cHM6Ly92aXZlemFyYW-2027-03-04",
-        "city": "Zaragoza",
-        "subType": "Teatro",
-        "title": "HOVIK KEUCHKERIAN",
-        "artistName": "HOVIK KEUCHKERIAN",
-        "date": "2027-03-04",
-        "rangeStart": "",
-        "rangeEnd": "",
-        "time": "19:30",
-        "venue": "Teatro de las Esquinas",
-        "venueTag": "TEATRO ESQUINAS",
-        "musicStyle": "",
-        "styleTag": "",
-        "styleColor": "",
-        "price": "30€",
-        "url": "https://vivezaragoza.es/hoy/evento/hovik-keuchkerian-2027-03-04",
-        "isTicketUrl": false,
-        "actionLabel": "Ir a Más info",
-        "color": "#d946ef",
-        "shareConfig": {
-          "isPublic": true,
-          "alias": true,
-          "email": false,
-          "politicalPhrase": false,
-          "politicalScale": false,
-          "religion": false,
-          "religionPractice": false,
-          "appearance": false,
-          "sexuality": false,
-          "seekingPerson": false,
-          "seekingRelation": false,
-          "photos": [
-            true,
-            true,
-            true
-          ],
-          "socialLinks": {
-            "instagram": false,
-            "tiktok": false,
-            "x": false,
-            "facebook": false,
-            "youtube": false,
-            "linkedin": false,
-            "web": false
-          }
-        }
-      }
-    ],
+    "profileCalendar": [],
     "selectedCountry": "España",
     "selectedCity": "Zaragoza",
     "preferences": {
