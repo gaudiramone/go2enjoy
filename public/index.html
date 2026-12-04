@@ -2485,7 +2485,7 @@
     function renderAvatarInto(el, avatar, avatarImage, imgClass = 'w-full h-full object-cover') {
       if (!el) return;
       if (avatarImage) {
-        el.innerHTML = `<img src="${avatarImage}" alt="Avatar" class="${imgClass}" />`;
+        el.innerHTML = `<img src="${avatarImage}" alt="Avatar" referrerpolicy="no-referrer" class="${imgClass}" />`;
       } else {
         el.textContent = avatar || '😎';
       }
@@ -2735,6 +2735,7 @@
     function makeThumbnailFromDataUrl(dataUrl, maxSide = 220, quality = 0.82) {
       return new Promise((resolve) => {
         if (!dataUrl) return resolve('');
+        if (!String(dataUrl).startsWith('data:')) return resolve(String(dataUrl));
         const img = new Image();
         img.onload = () => {
           const scale = Math.min(1, maxSide / Math.max(img.width, img.height));
@@ -3075,11 +3076,25 @@
         }
 
         if (driveAccessToken) {
-          await Promise.all([
-            draftProfileAvatarImage ? uploadPhotoToDriveForShare('avatar', draftProfileAvatarImage, 'go2enjoy_profile_avatar.jpg').catch(() => '') : Promise.resolve(),
-            ...[0, 1, 2].map(i => draftProfilePhotos[i] ? uploadPhotoToDriveForShare(i, draftProfilePhotos[i]).catch(() => '') : Promise.resolve()),
-            writeProfileToDrive(payload).catch(() => {})
+          const [avatarUrl, p0, p1, p2] = await Promise.all([
+            draftProfileAvatarImage ? uploadPhotoToDriveForShare('avatar', draftProfileAvatarImage, 'go2enjoy_profile_avatar.jpg').catch(() => '') : Promise.resolve(''),
+            draftProfilePhotos[0] ? uploadPhotoToDriveForShare(0, draftProfilePhotos[0]).catch(() => '') : Promise.resolve(''),
+            draftProfilePhotos[1] ? uploadPhotoToDriveForShare(1, draftProfilePhotos[1]).catch(() => '') : Promise.resolve(''),
+            draftProfilePhotos[2] ? uploadPhotoToDriveForShare(2, draftProfilePhotos[2]).catch(() => '') : Promise.resolve('')
           ]);
+          if (avatarUrl) {
+            payload.avatarImage = avatarUrl;
+            draftProfileAvatarImage = avatarUrl;
+          }
+          [p0, p1, p2].forEach((u, idx) => {
+            if (u) {
+              payload.photos[idx] = u;
+              draftProfilePhotos[idx] = u;
+            }
+          });
+          setLocalUserProfile(payload);
+          if (appState?.userProfile) Object.assign(appState.userProfile, payload);
+          await writeProfileToDrive(payload).catch(() => {});
         }
 
         try {
@@ -3323,15 +3338,17 @@
     }
 
     async function uploadPhotoToDriveForShare(slotIdx, dataUrl, customFileName = '') {
-      if (!driveAccessToken || !dataUrl) return '';
+      if (!dataUrl) return '';
+      if (!String(dataUrl).startsWith('data:')) return String(dataUrl);
+      if (!driveAccessToken) return '';
       const cacheKey = getDrivePhotoCacheKey();
       let cached = {};
       try {
         cached = JSON.parse(localStorage.getItem(cacheKey) || '{}') || {};
       } catch {}
       const sig = `${dataUrl.length}:${dataUrl.slice(-32)}`;
-      if (cached[slotIdx]?.sig === sig && cached[slotIdx]?.url) {
-        return cached[slotIdx].url;
+      if (cached[slotIdx]?.sig === sig && cached[slotIdx]?.imgUrl) {
+        return cached[slotIdx].imgUrl;
       }
 
       const fileName = customFileName || `go2enjoy_profile_photo_${Number(slotIdx) + 1}.jpg`;
@@ -3387,9 +3404,10 @@
       }).catch(() => {});
 
       const publicUrl = uploaded.webViewLink || `https://drive.google.com/file/d/${fileId}/view`;
-      cached[slotIdx] = { sig, url: publicUrl };
+      const imgUrl = `https://drive.google.com/thumbnail?id=${fileId}&sz=${slotIdx === 'avatar' ? 'w300' : 'w800'}`;
+      cached[slotIdx] = { sig, url: publicUrl, imgUrl };
       localStorage.setItem(cacheKey, JSON.stringify(cached));
-      return publicUrl;
+      return imgUrl;
     }
 
     function buildPublicProfileFromShareConfig(shareConfig, profile, sharedPhotos = []) {
@@ -3514,14 +3532,26 @@
         }
         if (shareConfig.isPublic) {
           const profile = getUserProfileSettings();
+          if (driveAccessToken && profile.avatarImage && String(profile.avatarImage).startsWith('data:')) {
+            const avatarRef = await uploadPhotoToDriveForShare('avatar', profile.avatarImage, 'go2enjoy_profile_avatar.jpg').catch(() => '');
+            if (avatarRef) {
+              profile.avatarImage = avatarRef;
+              setLocalUserProfile(profile);
+              if (appState?.userProfile) appState.userProfile.avatarImage = avatarRef;
+            }
+          }
           const photoResults = await Promise.all([0, 1, 2].map(async i => {
             if (!shareConfig.photos[i] || !profile.photos?.[i]) return null;
+            const rawPhoto = profile.photos[i];
+            if (!String(rawPhoto).startsWith('data:')) {
+              return { thumb: rawPhoto, url: rawPhoto };
+            }
             const [thumb, driveUrl] = await Promise.all([
-              makeThumbnailFromDataUrl(profile.photos[i], 220, 0.82),
-              driveAccessToken ? uploadPhotoToDriveForShare(i, profile.photos[i]).catch(() => '') : Promise.resolve('')
+              makeThumbnailFromDataUrl(rawPhoto, 220, 0.82),
+              driveAccessToken ? uploadPhotoToDriveForShare(i, rawPhoto).catch(() => '') : Promise.resolve('')
             ]);
             if (thumb || driveUrl) {
-              return { thumb: thumb || driveUrl, url: driveUrl || thumb };
+              return { thumb: driveUrl || thumb, url: driveUrl || thumb };
             }
             return null;
           }));
