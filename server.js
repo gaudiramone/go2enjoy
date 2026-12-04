@@ -13,6 +13,7 @@ const CONFIG_PATH = path.join(DATA_DIR, 'config.json');
 const DB_PATH = path.join(DATA_DIR, 'db.json');
 const USER_PROFILES_PATH = path.join(DATA_DIR, 'user_profiles.json');
 const SHARED_ATTENDANCE_PATH = path.join(DATA_DIR, 'shared_attendance.json');
+const SOCIAL_MAILBOX_PATH = path.join(DATA_DIR, 'social_mailbox.json');
 const COMMUNITY_EVENTS_PATH = path.join(DATA_DIR, 'community_events.json');
 const ACCESS_LOGS_PATH = path.join(DATA_DIR, 'access_logs.json');
 const DEFAULT_GOOGLE_CLIENT_ID =
@@ -42,6 +43,7 @@ const GITHUB_SYNC_FILES = [
   'db.json',
   'user_profiles.json',
   'shared_attendance.json',
+  'social_mailbox.json',
   'community_events.json',
   'access_logs.json'
 ];
@@ -823,6 +825,29 @@ function saveSharedAttendance(data) {
   scheduleGitHubSync('shared_attendance.json', 300);
 }
 
+function sanitizeAttendeeForPublic(item) {
+  if (!item || typeof item !== 'object') return item;
+  const rawUid = String(item.userId || '').trim();
+  const publicId = rawUid.startsWith('email:')
+    ? computePublicUserId(rawUid.slice(6))
+    : (rawUid.startsWith('u_') ? rawUid : (item.publicId || rawUid));
+  return {
+    ...item,
+    userId: publicId,
+    publicId
+  };
+}
+
+function deduplicateSanitizedAttendees(rawList) {
+  const seen = new Map();
+  for (const item of rawList) {
+    const clean = sanitizeAttendeeForPublic(item);
+    if (!clean || !clean.publicId) continue;
+    seen.set(clean.publicId, clean);
+  }
+  return Array.from(seen.values());
+}
+
 // GET public attendees for an event
 app.get('/api/events/attendance', (req, res) => {
   const eventKey = String(req.query.key || '').trim();
@@ -830,8 +855,8 @@ app.get('/api/events/attendance', (req, res) => {
     return res.json({ ok: true, attendees: [] });
   }
   const store = loadSharedAttendance();
-  const attendees = Array.isArray(store.events[eventKey]) ? store.events[eventKey] : [];
-  res.json({ ok: true, attendees });
+  const rawList = Array.isArray(store.events[eventKey]) ? store.events[eventKey] : [];
+  res.json({ ok: true, attendees: deduplicateSanitizedAttendees(rawList) });
 });
 
 // PUT publish/update public attendance for an event
@@ -853,20 +878,24 @@ app.put('/api/events/attendance', (req, res) => {
     store.events[eventKey] = [];
   }
   const list = store.events[eventKey];
+  const incomingPub = userId.startsWith('email:') ? computePublicUserId(userId.slice(6)) : userId;
   const entry = {
     userId,
     chosenDate,
     updatedAt: new Date().toISOString(),
     profile
   };
-  const existingIdx = list.findIndex(item => item.userId === userId);
+  const existingIdx = list.findIndex(item => {
+    const p = sanitizeAttendeeForPublic(item)?.publicId;
+    return item.userId === userId || (incomingPub && p === incomingPub);
+  });
   if (existingIdx >= 0) {
     list[existingIdx] = entry;
   } else {
     list.push(entry);
   }
   saveSharedAttendance(store);
-  res.json({ ok: true, attendees: list });
+  res.json({ ok: true, attendees: deduplicateSanitizedAttendees(list) });
 });
 
 // DELETE remove public attendance for an event
@@ -878,12 +907,265 @@ app.delete('/api/events/attendance', (req, res) => {
   }
   const store = loadSharedAttendance();
   const list = Array.isArray(store.events[eventKey]) ? store.events[eventKey] : [];
-  store.events[eventKey] = list.filter(item => item.userId !== userId);
+  const targetPub = userId.startsWith('email:') ? computePublicUserId(userId.slice(6)) : userId;
+  store.events[eventKey] = list.filter(item => {
+    const p = sanitizeAttendeeForPublic(item)?.publicId;
+    return item.userId !== userId && (!targetPub || p !== targetPub);
+  });
   if (store.events[eventKey].length === 0) {
     delete store.events[eventKey];
   }
   saveSharedAttendance(store);
-  res.json({ ok: true, attendees: store.events[eventKey] || [] });
+  res.json({ ok: true, attendees: deduplicateSanitizedAttendees(store.events[eventKey] || []) });
+});
+
+// =========================================================================
+// AMISTAD SEGURA (BUZÓN TEMPORAL EN SERVIDOR -> CARPETA AMIGOS/ EN DRIVE)
+// =========================================================================
+let cachedSocialSecret = String(process.env.SOCIAL_HMAC_SECRET || '').trim();
+const googleAccessTokenCache = new Map();
+
+function getSocialHmacSecret() {
+  if (cachedSocialSecret) return cachedSocialSecret;
+  const cfg = loadAppConfig();
+  if (cfg.socialHmacSecret) {
+    cachedSocialSecret = cfg.socialHmacSecret;
+    return cachedSocialSecret;
+  }
+  cachedSocialSecret = crypto.randomBytes(32).toString('hex');
+  cfg.socialHmacSecret = cachedSocialSecret;
+  saveAppConfig(cfg);
+  return cachedSocialSecret;
+}
+
+function computePublicUserId(email) {
+  const norm = String(email || '').trim().toLowerCase();
+  if (!norm) return '';
+  const digest = crypto.createHmac('sha256', getSocialHmacSecret()).update(norm).digest('hex');
+  return `u_${digest.slice(0, 16)}`;
+}
+
+async function verifyGoogleAccessToken(accessToken) {
+  const token = String(accessToken || '').trim();
+  if (!token) return null;
+  const cacheKey = crypto.createHash('sha256').update(token).digest('hex');
+  const cached = googleAccessTokenCache.get(cacheKey);
+  if (cached && cached.expiresAt > Date.now()) {
+    return cached.data;
+  }
+
+  try {
+    let email = '';
+    let emailVerified = false;
+    let expSec = 0;
+
+    const res = await fetch(`https://www.googleapis.com/oauth2/v3/tokeninfo?access_token=${encodeURIComponent(token)}`);
+    if (res.ok) {
+      const info = await res.json();
+      email = String(info.email || '').trim().toLowerCase();
+      emailVerified = info.email_verified === true || info.email_verified === 'true';
+      expSec = Number(info.exp || 0);
+    }
+
+    if (!email || !emailVerified) {
+      const driveRes = await fetch('https://www.googleapis.com/drive/v3/about?fields=user(emailAddress)', {
+        headers: { Authorization: `Bearer ${token}` }
+      });
+      if (driveRes.ok) {
+        const driveInfo = await driveRes.json();
+        const driveEmail = String(driveInfo?.user?.emailAddress || '').trim().toLowerCase();
+        if (driveEmail) {
+          email = driveEmail;
+          emailVerified = true;
+        }
+      }
+    }
+
+    if (!email || !emailVerified) return null;
+
+    const ttlMs = expSec ? Math.min(Math.max(expSec * 1000 - Date.now(), 0), 5 * 60 * 1000) : 5 * 60 * 1000;
+    const data = { email, publicId: computePublicUserId(email) };
+    if (ttlMs > 5000) {
+      googleAccessTokenCache.set(cacheKey, { data, expiresAt: Date.now() + ttlMs });
+    }
+    return data;
+  } catch {
+    return null;
+  }
+}
+
+async function requireVerifiedGoogleUser(req, res, next) {
+  const auth = String(req.headers.authorization || '').trim();
+  const token = auth.toLowerCase().startsWith('bearer ') ? auth.slice(7).trim() : '';
+  if (!token) {
+    return res.status(401).json({ ok: false, error: 'Se requiere sesión de Google conectada (token)' });
+  }
+  const verified = await verifyGoogleAccessToken(token);
+  if (!verified) {
+    return res.status(401).json({ ok: false, error: 'Token de Google inválido o caducado. Reconecta Drive.' });
+  }
+  req.verifiedEmail = verified.email;
+  req.publicId = verified.publicId;
+  next();
+}
+
+function loadSocialMailbox() {
+  try {
+    if (!fs.existsSync(SOCIAL_MAILBOX_PATH)) {
+      return { friendRequests: [], friendResolutions: [] };
+    }
+    const parsed = JSON.parse(fs.readFileSync(SOCIAL_MAILBOX_PATH, 'utf8'));
+    return {
+      friendRequests: Array.isArray(parsed?.friendRequests) ? parsed.friendRequests : [],
+      friendResolutions: Array.isArray(parsed?.friendResolutions) ? parsed.friendResolutions : []
+    };
+  } catch {
+    return { friendRequests: [], friendResolutions: [] };
+  }
+}
+
+function saveSocialMailbox(data) {
+  if (!fs.existsSync(DATA_DIR)) {
+    fs.mkdirSync(DATA_DIR, { recursive: true });
+  }
+  fs.writeFileSync(SOCIAL_MAILBOX_PATH, JSON.stringify(data, null, 2), 'utf8');
+  scheduleGitHubSync('social_mailbox.json', 300);
+}
+
+app.get('/api/social/inbox', requireVerifiedGoogleUser, (req, res) => {
+  const box = loadSocialMailbox();
+  const myId = req.publicId;
+  const incomingRequests = box.friendRequests.filter(r => r.toId === myId);
+  const outgoingRequestIds = box.friendRequests.filter(r => r.fromId === myId).map(r => r.toId);
+  const resolutions = box.friendResolutions.filter(r => r.forId === myId);
+  res.json({
+    ok: true,
+    publicId: myId,
+    incomingRequests,
+    outgoingRequestIds,
+    resolutions
+  });
+});
+
+app.post('/api/social/friend-request', requireVerifiedGoogleUser, (req, res) => {
+  const fromId = req.publicId;
+  const toId = String(req.body?.toId || '').trim();
+  if (!toId || !toId.startsWith('u_')) {
+    return res.status(400).json({ ok: false, error: 'Destinatario inválido' });
+  }
+  if (toId === fromId) {
+    return res.status(400).json({ ok: false, error: 'No puedes enviarte solicitud a ti mismo' });
+  }
+
+  const box = loadSocialMailbox();
+  const existing = box.friendRequests.find(r => r.fromId === fromId && r.toId === toId);
+  if (existing) {
+    return res.json({ ok: true, alreadySent: true, request: existing });
+  }
+
+  const request = {
+    id: `fr_${crypto.randomBytes(8).toString('hex')}`,
+    fromId,
+    toId,
+    fromAlias: String(req.body?.fromAlias || 'Usuario').trim().slice(0, 60),
+    fromAvatar: String(req.body?.fromAvatar || '😎').trim().slice(0, 12),
+    fromAvatarImage: String(req.body?.fromAvatarImage || '').trim().slice(0, 500),
+    fromProfilePreview: req.body?.fromProfilePreview && typeof req.body.fromProfilePreview === 'object'
+      ? req.body.fromProfilePreview
+      : {},
+    eventKey: String(req.body?.eventKey || '').trim().slice(0, 180),
+    eventTitle: String(req.body?.eventTitle || '').trim().slice(0, 140),
+    createdAt: new Date().toISOString()
+  };
+
+  box.friendRequests.push(request);
+  saveSocialMailbox(box);
+  res.json({ ok: true, request });
+});
+
+app.post('/api/social/friend-cancel', requireVerifiedGoogleUser, (req, res) => {
+  const fromId = req.publicId;
+  const toId = String(req.body?.toId || '').trim();
+  if (!toId) {
+    return res.status(400).json({ ok: false, error: 'toId es obligatorio' });
+  }
+  const box = loadSocialMailbox();
+  box.friendRequests = box.friendRequests.filter(r => !(r.fromId === fromId && r.toId === toId));
+  saveSocialMailbox(box);
+  res.json({ ok: true });
+});
+
+app.post('/api/social/friend-respond', requireVerifiedGoogleUser, (req, res) => {
+  const myId = req.publicId;
+  const requestId = String(req.body?.requestId || '').trim();
+  const action = String(req.body?.action || '').trim();
+  if (!requestId || !['accept', 'reject'].includes(action)) {
+    return res.status(400).json({ ok: false, error: 'requestId y action (accept/reject) son obligatorios' });
+  }
+
+  const box = loadSocialMailbox();
+  const idx = box.friendRequests.findIndex(r => r.id === requestId && r.toId === myId);
+  if (idx < 0) {
+    return res.status(404).json({ ok: false, error: 'Solicitud no encontrada' });
+  }
+
+  const reqItem = box.friendRequests[idx];
+  box.friendRequests.splice(idx, 1);
+  // Limpiar si hubiera una solicitud cruzada inversa
+  box.friendRequests = box.friendRequests.filter(r => !(r.fromId === myId && r.toId === reqItem.fromId));
+
+  let acceptedFriend = null;
+  const responderAlias = String(req.body?.responderAlias || 'Usuario').trim().slice(0, 60);
+  const responderAvatar = String(req.body?.responderAvatar || '😎').trim().slice(0, 12);
+  const responderAvatarImage = String(req.body?.responderAvatarImage || '').trim().slice(0, 500);
+  const responderProfilePreview = req.body?.responderProfilePreview && typeof req.body.responderProfilePreview === 'object'
+    ? req.body.responderProfilePreview
+    : {};
+
+  const nowIso = new Date().toISOString();
+  if (action === 'accept') {
+    acceptedFriend = {
+      friendId: reqItem.fromId,
+      alias: reqItem.fromAlias,
+      avatar: reqItem.fromAvatar,
+      avatarImage: reqItem.fromAvatarImage || '',
+      profilePreview: reqItem.fromProfilePreview || {},
+      eventTitle: reqItem.eventTitle || '',
+      connectedAt: nowIso
+    };
+  }
+
+  // Dejar resolución temporal para que quien envió la solicitud la recoja (y se borre del servidor)
+  box.friendResolutions.push({
+    id: `fres_${crypto.randomBytes(8).toString('hex')}`,
+    forId: reqItem.fromId,
+    fromId: myId,
+    action,
+    friendData: {
+      friendId: myId,
+      alias: responderAlias,
+      avatar: responderAvatar,
+      avatarImage: responderAvatarImage,
+      profilePreview: action === 'accept' ? responderProfilePreview : {},
+      eventTitle: reqItem.eventTitle || '',
+      connectedAt: nowIso
+    },
+    createdAt: nowIso
+  });
+
+  saveSocialMailbox(box);
+  res.json({ ok: true, action, acceptedFriend });
+});
+
+app.post('/api/social/resolutions-ack', requireVerifiedGoogleUser, (req, res) => {
+  const myId = req.publicId;
+  const ids = Array.isArray(req.body?.resolutionIds) ? req.body.resolutionIds : [];
+  if (ids.length === 0) return res.json({ ok: true });
+  const idSet = new Set(ids.map(String));
+  const box = loadSocialMailbox();
+  box.friendResolutions = box.friendResolutions.filter(r => !(r.forId === myId && idSet.has(r.id)));
+  saveSocialMailbox(box);
+  res.json({ ok: true });
 });
 
 function getMadridCutoffYMD(daysAgo = 30) {
