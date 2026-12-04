@@ -1,5 +1,15 @@
 [
   {
+    "timestamp": "2026-12-04T09:56:45.765Z",
+    "madridTime": "2026-12-04 10:56:45",
+    "type": "admin_login",
+    "email": "gaudiramone@gmail.com",
+    "city": "",
+    "ip": "93.156.203.229",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36 Edg/157.",
+    "detail": "Acceso al panel de administración"
+  },
+  {
     "timestamp": "2026-12-04T09:56:30.425Z",
     "madridTime": "2026-12-04 10:56:30",
     "type": "profile_save",
@@ -2985,16 +2995,6 @@
     "type": "profile_save",
     "email": "arturo.ordobas@gmail.com",
     "city": "Madrid",
-    "ip": "93.156.203.229",
-    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36 Edg/157.",
-    "detail": "Perfil actualizado (4 apuntes)"
-  },
-  {
-    "timestamp": "2026-11-27T10:33:16.989Z",
-    "madridTime": "2026-11-27 11:33:16",
-    "type": "profile_save",
-    "email": "arturo.ordobas@gmail.com",
-    "city": "Zaragoza",
     "ip": "93.156.203.229",
     "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36 Edg/157.",
     "detail": "Perfil actualizado (4 apuntes)"
