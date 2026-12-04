@@ -51,7 +51,7 @@
         "color": "#f43f5e",
         "shareConfig": {
           "isPublic": true,
-          "alias": false,
+          "alias": true,
           "email": false,
           "politicalPhrase": false,
           "politicalScale": false,
