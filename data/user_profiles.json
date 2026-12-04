@@ -143,8 +143,8 @@
         "actionLabel": "Ir a Más info",
         "color": "#f43f5e",
         "shareConfig": {
-          "isPublic": true,
-          "alias": true,
+          "isPublic": false,
+          "alias": false,
           "email": false,
           "politicalPhrase": false,
           "politicalScale": false,
