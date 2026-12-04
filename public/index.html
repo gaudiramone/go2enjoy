@@ -2071,11 +2071,11 @@
       modal.classList.remove('flex');
     }
 
-    const DRIVE_CACHE_FILENAME = 'go2enjoy_cache.json';
     const DRIVE_PROFILE_FILENAME = 'go2enjoy_profile.json';
+    const DRIVE_CALENDAR_FILENAME = 'go2enjoy_calendar.json';
     let driveAccessToken = '';
-    let driveFileId = '';
     let driveProfileFileId = '';
+    let driveCalendarFileId = '';
 
     function getTodayYMD() {
       const d = new Date();
@@ -2144,8 +2144,8 @@
         else alert('Google Identity Services aún está cargando. Inténtalo en 1 segundo.');
         return;
       }
-      driveFileId = '';
       driveProfileFileId = '';
+      driveCalendarFileId = '';
       const activeEmail = (options.hintEmail || localStorage.getItem('go2enjoy_user_email') || '').trim().toLowerCase();
       const tokenClient = window.google.accounts.oauth2.initTokenClient({
         client_id: clientId,
@@ -2158,26 +2158,28 @@
             return;
           }
           driveAccessToken = resp.access_token;
-          driveFileId = '';
           driveProfileFileId = '';
+          driveCalendarFileId = '';
           setDriveStatus('☁️ Drive conectado', true);
 
           try {
             const localBeforeConnect = getUserProfileSettings();
-            const [profileJson, cacheJson] = await Promise.all([
-              readProfileFromDrive().catch(() => null),
-              readSingleDriveCache().catch(() => null)
+            const [calendarJson, profileJson] = await Promise.all([
+              readCalendarFromDrive().catch(() => null),
+              readProfileFromDrive().catch(() => null)
             ]);
-            const driveProf = profileJson?.userProfile || cacheJson?.userProfile || null;
+            const driveProf = profileJson?.userProfile || null;
             const restored = driveProf
               ? { ...getEmptyUserProfile(activeEmail), ...driveProf, email: activeEmail || driveProf.email || '' }
               : { ...getEmptyUserProfile(activeEmail), ...localBeforeConnect, email: activeEmail || localBeforeConnect.email || '' };
 
-            // Fusionar eventos del calendario local con los de Drive y eliminar fechas pasadas
-            const driveCal = Array.isArray(driveProf?.profileCalendar) ? driveProf.profileCalendar : [];
+            // Fusionar apuntes de go2enjoy_calendar.json (o migración previa) con los locales, quitando fechas pasadas
+            const driveCalRaw = Array.isArray(calendarJson?.profileCalendar)
+              ? calendarJson.profileCalendar
+              : (Array.isArray(driveProf?.profileCalendar) ? driveProf.profileCalendar : []);
             const localCal = Array.isArray(localBeforeConnect?.profileCalendar) ? localBeforeConnect.profileCalendar : [];
             const mergedCalMap = new Map();
-            [...driveCal, ...localCal].forEach(ev => {
+            [...driveCalRaw, ...localCal].forEach(ev => {
               if (ev && !isEventDatePast(ev)) mergedCalMap.set(getProfileEventKey(ev), ev);
             });
             restored.profileCalendar = Array.from(mergedCalMap.values());
@@ -2188,8 +2190,11 @@
             if (appState) {
               appState.userProfile = { ...(appState.userProfile || {}), ...restored };
             }
-            // Si aún no existía go2enjoy_profile.json o hubo cambios/limpieza de fechas pasadas, guardarlo ligero
-            if (!profileJson?.userProfile || restored.profileCalendar.length !== driveCal.length) {
+            // Guardar go2enjoy_calendar.json (solo apuntes) si aún no existía o cambió la lista
+            if (!Array.isArray(calendarJson?.profileCalendar) || restored.profileCalendar.length !== driveCalRaw.length) {
+              await writeCalendarToDrive(restored.profileCalendar).catch(() => {});
+            }
+            if (!profileJson?.userProfile) {
               await writeProfileToDrive(restored).catch(() => {});
             }
             if (activeEmail) {
@@ -2265,6 +2270,24 @@
       return saved.id || fId;
     }
 
+    async function readCalendarFromDrive() {
+      const { fId, data } = await readDriveJsonFile(DRIVE_CALENDAR_FILENAME, driveCalendarFileId);
+      if (fId) driveCalendarFileId = fId;
+      return data;
+    }
+
+    async function writeCalendarToDrive(eventsList = null) {
+      if (!driveAccessToken) return;
+      const rawList = Array.isArray(eventsList) ? eventsList : getProfileCalendarEvents();
+      const cleanCal = rawList.filter(ev => ev && !isEventDatePast(ev));
+      const savedId = await writeDriveJsonFile(DRIVE_CALENDAR_FILENAME, driveCalendarFileId, {
+        updatedAt: new Date().toISOString(),
+        date: getTodayYMD(),
+        profileCalendar: cleanCal
+      });
+      if (savedId) driveCalendarFileId = savedId;
+    }
+
     async function readProfileFromDrive() {
       const { fId, data } = await readDriveJsonFile(DRIVE_PROFILE_FILENAME, driveProfileFileId);
       if (fId) driveProfileFileId = fId;
@@ -2274,44 +2297,13 @@
     async function writeProfileToDrive(profileObj = null) {
       if (!driveAccessToken) return;
       const base = profileObj || getUserProfileSettings();
-      const cleanCal = Array.isArray(base.profileCalendar)
-        ? base.profileCalendar.filter(ev => ev && !isEventDatePast(ev))
-        : [];
-      const cleanProfile = { ...base, profileCalendar: cleanCal };
+      const { profileCalendar: _omitCal, ...profileOnly } = base;
       const savedId = await writeDriveJsonFile(DRIVE_PROFILE_FILENAME, driveProfileFileId, {
         updatedAt: new Date().toISOString(),
         date: getTodayYMD(),
-        userProfile: cleanProfile
+        userProfile: profileOnly
       });
       if (savedId) driveProfileFileId = savedId;
-    }
-
-    async function findSingleDriveFileId() {
-      driveFileId = await findDriveJsonFileId(DRIVE_CACHE_FILENAME, driveFileId);
-      return driveFileId;
-    }
-
-    async function readSingleDriveCache() {
-      const { fId, data } = await readDriveJsonFile(DRIVE_CACHE_FILENAME, driveFileId);
-      if (fId) driveFileId = fId;
-      return data;
-    }
-
-    async function writeSingleDriveCache(cityCache) {
-      if (!driveAccessToken || !cityCache) return;
-      const todayYMD = getTodayYMD();
-      const cleanCities = {};
-      for (const [k, v] of Object.entries(cityCache)) {
-        if (v && v.date === todayYMD) {
-          cleanCities[k] = v;
-        }
-      }
-      const savedId = await writeDriveJsonFile(DRIVE_CACHE_FILENAME, driveFileId, {
-        updatedAt: new Date().toISOString(),
-        date: todayYMD,
-        cities: cleanCities
-      });
-      if (savedId) driveFileId = savedId;
     }
 
     async function triggerCalendarUpdate(forceRefresh = false) {
@@ -2991,7 +2983,7 @@
       renderProfileCalendarTab();
       syncNoDataCheckboxes();
       setDriveStatus(
-        driveAccessToken ? 'Drive conectado (go2enjoy_cache.json)' : 'Drive no conectado',
+        driveAccessToken ? '☁️ Drive conectado' : 'Drive no conectado',
         Boolean(driveAccessToken)
       );
     }
@@ -3156,7 +3148,7 @@
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ email: current.email, profileCalendar: cleanList })
         }).catch(() => {}),
-        driveAccessToken ? writeProfileToDrive(updated).catch(() => {}) : Promise.resolve()
+        driveAccessToken ? writeCalendarToDrive(cleanList).catch(() => {}) : Promise.resolve()
       ]);
     }
 
@@ -4337,8 +4329,9 @@
 
     function resetUserSessionData(newEmail = '') {
       driveAccessToken = '';
-      driveFileId = '';
       driveProfileFileId = '';
+      driveCalendarFileId = '';
+      driveCalendarFileId = '';
       currentModalEvent = null;
       const blank = getEmptyUserProfile(newEmail);
       if (appState) {
