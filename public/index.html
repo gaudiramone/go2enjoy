@@ -2159,16 +2159,30 @@
           setDriveStatus('☁️ Drive conectado (go2enjoy_cache.json)', true);
 
           try {
+            const localBeforeConnect = getUserProfileSettings();
             const driveJson = await readSingleDriveCache();
-            const restored = driveJson?.userProfile
-              ? { ...getEmptyUserProfile(activeEmail), ...driveJson.userProfile, email: activeEmail || driveJson.userProfile.email || '' }
-              : getEmptyUserProfile(activeEmail);
+            const driveProf = driveJson?.userProfile || null;
+            const restored = driveProf
+              ? { ...getEmptyUserProfile(activeEmail), ...driveProf, email: activeEmail || driveProf.email || '' }
+              : { ...getEmptyUserProfile(activeEmail), ...localBeforeConnect, email: activeEmail || localBeforeConnect.email || '' };
+
+            // Fusionar eventos del calendario local con los de Drive para no perder apuntes hechos antes de conectar Drive
+            const driveCal = Array.isArray(driveProf?.profileCalendar) ? driveProf.profileCalendar : [];
+            const localCal = Array.isArray(localBeforeConnect?.profileCalendar) ? localBeforeConnect.profileCalendar : [];
+            const mergedCalMap = new Map();
+            [...driveCal, ...localCal].forEach(ev => {
+              if (ev && !isEventDatePast(ev)) mergedCalMap.set(getProfileEventKey(ev), ev);
+            });
+            restored.profileCalendar = Array.from(mergedCalMap.values());
 
             if (activeEmail) {
               setLocalUserProfile(restored);
             }
             if (appState) {
               appState.userProfile = { ...(appState.userProfile || {}), ...restored };
+            }
+            if (restored.profileCalendar.length > driveCal.length) {
+              await writeSingleDriveCache(appState?.cityCache || {}).catch(() => {});
             }
             if (activeEmail) {
               await fetch('/api/user-profile', {
@@ -2179,6 +2193,9 @@
             }
             updateHeaderUserUI(restored.email);
             hydrateProfilePageUI();
+            if (!document.getElementById('profileTabPanelFriends')?.classList.contains('hidden')) {
+              await renderFriendsTab();
+            }
             await syncPublicAttendancesToServer(restored.profileCalendar || []);
           } catch {}
 
@@ -3455,6 +3472,10 @@
         }
 
         const userId = getCurrentUserId();
+        if (shareConfig.isPublic && (!userId || userId.startsWith('anon_'))) {
+          alert('Inicia sesión con tu Gmail antes de apuntarte en público.');
+          return;
+        }
         if (shareConfig.isPublic) {
           const profile = getUserProfileSettings();
           const sharedPhotos = [];
