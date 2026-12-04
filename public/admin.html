@@ -69,6 +69,16 @@
         </div>
       </div>
 
+      <!-- Pestañas de Administración -->
+      <div class="flex items-center gap-2 bg-slate-900 p-1.5 rounded-xl border border-slate-800 w-fit">
+        <button id="adminTabBtnGeneral" type="button" onclick="switchAdminTab('general')" class="px-4 py-2 rounded-lg text-xs font-extrabold transition bg-indigo-600 text-white shadow-sm">📊 General</button>
+        <button id="adminTabBtnShared" type="button" onclick="switchAdminTab('shared')" class="px-4 py-2 rounded-lg text-xs font-extrabold transition text-slate-300 hover:text-white flex items-center gap-1.5">
+          <span>👥 Datos compartidos</span>
+          <span id="adminSharedTabBadge" class="px-1.5 py-0.5 rounded-full bg-slate-800 text-indigo-300 text-[10px]">0</span>
+        </button>
+      </div>
+
+      <div id="adminTabGeneral" class="space-y-6">
       <!-- KPIs -->
       <div id="adminKpiGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3"></div>
 
@@ -173,6 +183,30 @@
       <div id="adminErrorsCard" class="hidden rounded-2xl bg-rose-950/30 border border-rose-500/40 p-5 space-y-2">
         <h3 class="text-sm font-extrabold text-rose-300">⚠️ Errores recientes del servidor</h3>
         <div id="adminErrorsList" class="text-xs text-rose-200 space-y-1 font-mono"></div>
+      </div>
+      </div>
+
+      <!-- TAB: Datos compartidos (data/shared_attendance.json) -->
+      <div id="adminTabShared" class="hidden space-y-5">
+        <div class="rounded-2xl bg-slate-900 border border-slate-800 p-5 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 pb-3">
+            <div>
+              <h3 class="text-sm font-extrabold text-white">👥 Datos compartidos (<code class="text-pink-300 font-mono">data/shared_attendance.json</code>)</h3>
+              <p class="text-[11px] text-slate-400 mt-0.5">Eventos públicos y tarjetas que cada usuario ha compartido voluntariamente.</p>
+            </div>
+            <div class="flex items-center gap-2 text-xs">
+              <span id="adminSharedSummaryBadge" class="px-2.5 py-1 rounded-lg bg-slate-950 border border-slate-700 text-indigo-300 font-bold">0 eventos · 0 apuntados</span>
+              <button type="button" onclick="loadAdminOverview()" class="px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white font-bold transition">🔄 Actualizar</button>
+            </div>
+          </div>
+
+          <div id="adminSharedEventsList" class="space-y-3"></div>
+
+          <details class="rounded-xl bg-slate-950/70 border border-slate-800 p-3 text-xs">
+            <summary class="cursor-pointer font-bold text-slate-300">📄 Ver JSON completo (shared_attendance.json)</summary>
+            <pre id="adminSharedRawJson" class="mt-3 max-h-96 overflow-auto text-[11px] font-mono text-indigo-200 whitespace-pre-wrap break-all"></pre>
+          </details>
+        </div>
       </div>
     </main>
   </div>
@@ -324,6 +358,95 @@
       }
     }
 
+    function switchAdminTab(tab) {
+      const isGeneral = tab !== 'shared';
+      const genEl = document.getElementById('adminTabGeneral');
+      const shrEl = document.getElementById('adminTabShared');
+      const btnGen = document.getElementById('adminTabBtnGeneral');
+      const btnShr = document.getElementById('adminTabBtnShared');
+      if (genEl) genEl.classList.toggle('hidden', !isGeneral);
+      if (shrEl) shrEl.classList.toggle('hidden', isGeneral);
+      if (btnGen) {
+        btnGen.className = isGeneral
+          ? 'px-4 py-2 rounded-lg text-xs font-extrabold transition bg-indigo-600 text-white shadow-sm'
+          : 'px-4 py-2 rounded-lg text-xs font-extrabold transition text-slate-300 hover:text-white';
+      }
+      if (btnShr) {
+        btnShr.className = !isGeneral
+          ? 'px-4 py-2 rounded-lg text-xs font-extrabold transition bg-indigo-600 text-white shadow-sm flex items-center gap-1.5'
+          : 'px-4 py-2 rounded-lg text-xs font-extrabold transition text-slate-300 hover:text-white flex items-center gap-1.5';
+      }
+    }
+
+    function renderAdminSharedData(sharedAttendance) {
+      const eventsObj = sharedAttendance?.events && typeof sharedAttendance.events === 'object' ? sharedAttendance.events : {};
+      const entries = Object.entries(eventsObj);
+      const totalAttendees = entries.reduce((sum, [, arr]) => sum + (Array.isArray(arr) ? arr.length : 0), 0);
+
+      const tabBadge = document.getElementById('adminSharedTabBadge');
+      if (tabBadge) tabBadge.textContent = String(totalAttendees);
+      const sumBadge = document.getElementById('adminSharedSummaryBadge');
+      if (sumBadge) sumBadge.textContent = `${entries.length} eventos · ${totalAttendees} apuntados`;
+
+      const listEl = document.getElementById('adminSharedEventsList');
+      if (listEl) {
+        if (entries.length === 0) {
+          listEl.innerHTML = `<div class="rounded-xl border border-slate-800 bg-slate-950/60 p-4 text-xs text-slate-400">No hay datos compartidos en shared_attendance.json todavía.</div>`;
+        } else {
+          listEl.innerHTML = entries.map(([eventKey, arr]) => {
+            const list = Array.isArray(arr) ? arr : [];
+            return `
+              <div class="rounded-xl border border-slate-800 bg-slate-950/70 p-3.5 space-y-2">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span class="text-xs font-mono font-bold text-pink-300 break-all">${esc(eventKey)}</span>
+                  <span class="px-2 py-0.5 rounded-full bg-indigo-500/20 text-indigo-200 text-[10px] font-bold">${list.length} apuntado(s)</span>
+                </div>
+                <div class="space-y-1.5">
+                  ${list.map(att => {
+                    const p = att?.profile || {};
+                    const fields = Object.entries(p)
+                      .filter(([k, v]) => k !== 'avatar' && k !== 'avatarImage' && v && (!Array.isArray(v) || v.length > 0))
+                      .map(([k, v]) => {
+                        if (k === 'photos') return `photos: ${Array.isArray(v) ? v.length : 0}`;
+                        if (k === 'socialLinks') return `socialLinks: ${Object.keys(v || {}).join(', ')}`;
+                        return `${k}: ${typeof v === 'object' ? JSON.stringify(v) : v}`;
+                      });
+                    return `
+                      <div class="rounded-lg bg-slate-900 border border-slate-800 px-3 py-2 text-[11px] space-y-1">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                          <span class="font-bold text-white">${esc(p.avatar || '😎')} ${esc(p.alias || '(sin alias)')} <span class="font-mono text-slate-400 font-normal">(${esc(att.userId || '')})</span></span>
+                          <span class="font-mono text-[10px] text-slate-400">Fecha: ${esc(att.chosenDate || '—')} · ${esc(att.updatedAt ? new Date(att.updatedAt).toLocaleString('es-ES') : '')}</span>
+                        </div>
+                        <div class="text-[10px] text-slate-300 font-mono break-all">${esc(fields.join(' | ') || 'Solo avatar')}</div>
+                      </div>
+                    `;
+                  }).join('')}
+                </div>
+              </div>
+            `;
+          }).join('');
+        }
+      }
+
+      const rawEl = document.getElementById('adminSharedRawJson');
+      if (rawEl) {
+        const sanitized = {
+          events: Object.fromEntries(entries.map(([k, arr]) => [
+            k,
+            (Array.isArray(arr) ? arr : []).map(a => ({
+              ...a,
+              profile: a?.profile ? {
+                ...a.profile,
+                avatarImage: a.profile.avatarImage ? '[image data]' : '',
+                photos: Array.isArray(a.profile.photos) ? a.profile.photos.map(ph => typeof ph === 'string' ? '[photo]' : ({ ...ph, thumb: ph?.thumb ? '[thumb]' : '' })) : undefined
+              } : undefined
+            }))
+          ]))
+        };
+        rawEl.textContent = JSON.stringify(sanitized, null, 2);
+      }
+    }
+
     async function adminLogout() {
       await fetch('/api/admin/logout', { method: 'POST' });
       googleIdToken = '';
@@ -342,6 +465,7 @@
       if (!d.ok) return;
 
       document.getElementById('adminLastUpdated').textContent = `Actualizado: ${new Date().toLocaleTimeString('es-ES')}`;
+      renderAdminSharedData(d.sharedAttendance);
       const gh = d.server?.githubSync;
       const ghBadge = document.getElementById('adminGithubSyncBadge');
       if (ghBadge && gh) {
