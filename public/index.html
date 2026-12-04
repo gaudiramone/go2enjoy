@@ -3368,7 +3368,7 @@
 
     async function syncPublicAttendancesToServer(eventsList, attendeesMap = null) {
       const userId = getCurrentUserId();
-      if (!userId || !Array.isArray(eventsList) || eventsList.length === 0) return;
+      if (!userId || userId.startsWith('anon_') || !Array.isArray(eventsList) || eventsList.length === 0) return;
       const profile = getUserProfileSettings();
       const publicEvents = eventsList.filter(ev => ev && !isEventDatePast(ev) && ev.shareConfig?.isPublic);
       if (publicEvents.length === 0) return;
