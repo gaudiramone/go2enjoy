@@ -67,7 +67,7 @@
             false
           ],
           "socialLinks": {
-            "instagram": false,
+            "instagram": true,
             "tiktok": false,
             "x": false,
             "facebook": false,
