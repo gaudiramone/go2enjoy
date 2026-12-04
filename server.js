@@ -794,6 +794,21 @@ function loadSharedAttendance() {
     }
     const parsed = JSON.parse(fs.readFileSync(SHARED_ATTENDANCE_PATH, 'utf8'));
     if (!parsed || typeof parsed.events !== 'object') return { events: {} };
+    let changed = false;
+    for (const [k, arr] of Object.entries(parsed.events)) {
+      if (!Array.isArray(arr) || arr.length === 0) {
+        delete parsed.events[k];
+        changed = true;
+        continue;
+      }
+      const kept = arr.filter(item => item && item.userId && !String(item.userId).startsWith('anon_'));
+      if (kept.length !== arr.length) {
+        changed = true;
+        if (kept.length === 0) delete parsed.events[k];
+        else parsed.events[k] = kept;
+      }
+    }
+    if (changed) saveSharedAttendance(parsed);
     return parsed;
   } catch {
     return { events: {} };
@@ -828,6 +843,9 @@ app.put('/api/events/attendance', (req, res) => {
 
   if (!eventKey || !userId || !profile) {
     return res.status(400).json({ ok: false, error: 'eventKey, userId y profile son obligatorios' });
+  }
+  if (userId.startsWith('anon_')) {
+    return res.status(401).json({ ok: false, error: 'Inicia sesión con tu Gmail para apuntarte en público.' });
   }
 
   const store = loadSharedAttendance();
@@ -1464,6 +1482,12 @@ app.get('/api/admin/overview', requireAdmin, (req, res) => {
     accessLogs: accessLogs.slice(0, 100),
     recentErrors: serverStats.recentErrors
   });
+});
+
+app.post('/api/admin/shared-attendance/clear', requireAdmin, (req, res) => {
+  const empty = { events: {} };
+  saveSharedAttendance(empty);
+  res.json({ ok: true, sharedAttendance: empty });
 });
 
 app.get('/api/admin/file', requireAdmin, (req, res) => {
