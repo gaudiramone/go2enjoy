@@ -2420,45 +2420,59 @@
     }
 
     async function saveFriendFileToDrive(friendObj) {
-      if (!driveAccessToken || !friendObj?.friendId) return;
-      const folderId = await ensureAmigosFolderId();
-      if (!folderId) return;
-      const fileName = `amigo_${friendObj.friendId}.json`;
-      const q = encodeURIComponent(`name='${fileName}' and '${folderId}' in parents and trashed=false`);
-      let existingId = friendObj._driveFileId || '';
-      if (!existingId) {
-        const sRes = await fetch(`https://www.googleapis.com/drive/v3/files?q=${q}&fields=files(id)&pageSize=1`, {
-          headers: { Authorization: `Bearer ${driveAccessToken}` }
-        });
-        if (sRes.ok) {
-          const sData = await sRes.json();
-          existingId = sData.files?.[0]?.id || '';
+      if (!driveAccessToken || !friendObj?.friendId) return false;
+      try {
+        const folderId = await ensureAmigosFolderId();
+        if (!folderId) return false;
+        const fileName = `amigo_${friendObj.friendId}.json`;
+        const q = encodeURIComponent(`name='${fileName}' and '${folderId}' in parents and trashed=false`);
+        let existingId = friendObj._driveFileId || '';
+        if (!existingId) {
+          const sRes = await fetch(`https://www.googleapis.com/drive/v3/files?q=${q}&fields=files(id)&pageSize=1`, {
+            headers: { Authorization: `Bearer ${driveAccessToken}` }
+          });
+          if (sRes.status === 401) {
+            driveAccessToken = '';
+            driveAmigosFolderId = '';
+            return false;
+          }
+          if (sRes.ok) {
+            const sData = await sRes.json();
+            existingId = sData.files?.[0]?.id || '';
+          }
         }
-      }
-      const { _driveFileId, ...cleanObj } = friendObj;
-      const payload = JSON.stringify(cleanObj, null, 2);
-      const boundary = 'go2enjoy_friend_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6);
-      const metadataObj = existingId
-        ? { name: fileName, mimeType: 'application/json' }
-        : { name: fileName, mimeType: 'application/json', parents: [folderId] };
-      const body = `--${boundary}\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n${JSON.stringify(metadataObj)}\r\n--${boundary}\r\nContent-Type: application/json\r\n\r\n${payload}\r\n--${boundary}--`;
-      const url = existingId
-        ? `https://www.googleapis.com/upload/drive/v3/files/${existingId}?uploadType=multipart`
-        : 'https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart';
-      const upRes = await fetch(url, {
-        method: existingId ? 'PATCH' : 'POST',
-        headers: {
-          Authorization: `Bearer ${driveAccessToken}`,
-          'Content-Type': `multipart/related; boundary=${boundary}`
-        },
-        body
-      });
-      if (upRes.ok) {
+        const { _driveFileId, ...cleanObj } = friendObj;
+        const payload = JSON.stringify(cleanObj, null, 2);
+        const boundary = 'go2enjoy_friend_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6);
+        const metadataObj = existingId
+          ? { name: fileName, mimeType: 'application/json' }
+          : { name: fileName, mimeType: 'application/json', parents: [folderId] };
+        const body = `--${boundary}\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n${JSON.stringify(metadataObj)}\r\n--${boundary}\r\nContent-Type: application/json\r\n\r\n${payload}\r\n--${boundary}--`;
+        const url = existingId
+          ? `https://www.googleapis.com/upload/drive/v3/files/${existingId}?uploadType=multipart`
+          : 'https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart';
+        const upRes = await fetch(url, {
+          method: existingId ? 'PATCH' : 'POST',
+          headers: {
+            Authorization: `Bearer ${driveAccessToken}`,
+            'Content-Type': `multipart/related; boundary=${boundary}`
+          },
+          body
+        });
+        if (upRes.status === 401) {
+          driveAccessToken = '';
+          driveAmigosFolderId = '';
+          return false;
+        }
+        if (!upRes.ok) return false;
         const saved = await upRes.json();
         const list = getCachedFriendsList().filter(f => f.friendId !== friendObj.friendId);
         list.push({ ...cleanObj, _driveFileId: saved.id || existingId });
         list.sort((a, b) => (a.alias || '').localeCompare(b.alias || '', 'es'));
         setCachedFriendsList(list);
+        return true;
+      } catch {
+        return false;
       }
     }
 
@@ -4090,52 +4104,88 @@
       }
     }
 
-    async function refreshSocialInbox() {
-      socialInboxError = '';
-      if (!driveAccessToken) {
-        renderSocialInboxUI();
-        return;
-      }
-      try {
-        const res = await fetch('/api/social/inbox', {
-          headers: { Authorization: `Bearer ${driveAccessToken}` }
-        });
-        const data = await res.json();
-        if (res.ok && data.ok) {
-          socialInboxState = {
-            publicId: data.publicId || '',
-            incomingRequests: Array.isArray(data.incomingRequests) ? data.incomingRequests : [],
-            outgoingRequestIds: Array.isArray(data.outgoingRequestIds) ? data.outgoingRequestIds : []
-          };
+    let socialInboxRefreshPromise = null;
 
-          // Apretón de manos en 2 sentidos: recoger aceptaciones/rechazos pendientes y borrarlos del servidor
-          const resolutions = Array.isArray(data.resolutions) ? data.resolutions : [];
-          if (resolutions.length > 0) {
-            const ackIds = [];
-            for (const r of resolutions) {
-              if (r.action === 'accept' && r.friendData?.friendId) {
-                await saveFriendFileToDrive(r.friendData).catch(() => {});
-              }
-              ackIds.push(r.id);
-            }
-            if (ackIds.length > 0) {
-              await fetch('/api/social/resolutions-ack', {
-                method: 'POST',
-                headers: {
-                  'Content-Type': 'application/json',
-                  Authorization: `Bearer ${driveAccessToken}`
-                },
-                body: JSON.stringify({ resolutionIds: ackIds })
-              }).catch(() => {});
-            }
-          }
-        } else {
-          socialInboxError = data.error || `Error HTTP ${res.status}`;
+    function updateFriendsTabBadge() {
+      const btn = document.getElementById('profileTabBtnFriends');
+      if (!btn) return;
+      const pending = Array.isArray(socialInboxState.incomingRequests) ? socialInboxState.incomingRequests.length : 0;
+      btn.textContent = pending > 0 ? `👥 Amigos (${pending})` : '👥 Amigos';
+    }
+
+    async function refreshSocialInbox() {
+      if (socialInboxRefreshPromise) return socialInboxRefreshPromise;
+      socialInboxRefreshPromise = (async () => {
+        socialInboxError = '';
+        if (!driveAccessToken) {
+          renderSocialInboxUI();
+          updateFriendsTabBadge();
+          return;
         }
-      } catch (err) {
-        socialInboxError = err.message || 'Error de red';
-      }
-      renderSocialInboxUI();
+        try {
+          const res = await fetch('/api/social/inbox', {
+            headers: { Authorization: `Bearer ${driveAccessToken}` }
+          });
+          if (res.status === 401) {
+            driveAccessToken = '';
+            driveAmigosFolderId = '';
+            updateHeaderUserUI(localStorage.getItem('go2enjoy_user_email') || '');
+            socialInboxError = 'Sesión de Google Drive caducada. Pulsa "Actualizar" o reconecta Drive.';
+            renderSocialInboxUI();
+            updateFriendsTabBadge();
+            return;
+          }
+          const data = await res.json();
+          if (res.ok && data.ok) {
+            socialInboxState = {
+              publicId: data.publicId || '',
+              incomingRequests: Array.isArray(data.incomingRequests) ? data.incomingRequests : [],
+              outgoingRequestIds: Array.isArray(data.outgoingRequestIds) ? data.outgoingRequestIds : []
+            };
+
+            // Apretón de manos en 2 sentidos: guardar en Drive primero y solo confirmar al servidor si se guardó bien
+            const resolutions = Array.isArray(data.resolutions) ? data.resolutions : [];
+            if (resolutions.length > 0) {
+              const ackIds = [];
+              let hadSaveFailure = false;
+              for (const r of resolutions) {
+                if (r.action === 'accept' && r.friendData?.friendId) {
+                  const savedOk = await saveFriendFileToDrive(r.friendData);
+                  if (savedOk) {
+                    ackIds.push(r.id);
+                  } else {
+                    hadSaveFailure = true;
+                  }
+                } else {
+                  ackIds.push(r.id);
+                }
+              }
+              if (hadSaveFailure && !socialInboxError) {
+                socialInboxError = 'No se pudo guardar un amigo nuevo en tu carpeta Amigos de Drive. Pulsa "Actualizar" para reintentar.';
+              }
+              if (ackIds.length > 0 && driveAccessToken) {
+                await fetch('/api/social/resolutions-ack', {
+                  method: 'POST',
+                  headers: {
+                    'Content-Type': 'application/json',
+                    Authorization: `Bearer ${driveAccessToken}`
+                  },
+                  body: JSON.stringify({ resolutionIds: ackIds })
+                }).catch(() => {});
+              }
+            }
+          } else {
+            socialInboxError = data.error || `Error HTTP ${res.status}`;
+          }
+        } catch (err) {
+          socialInboxError = err.message || 'Error de red';
+        }
+        renderSocialInboxUI();
+        updateFriendsTabBadge();
+      })().finally(() => {
+        socialInboxRefreshPromise = null;
+      });
+      return socialInboxRefreshPromise;
     }
 
     function renderSocialInboxUI() {
@@ -4279,7 +4329,21 @@
         }
       }
       renderSocialInboxUI();
-      refreshSocialInbox().catch(() => {});
+      if (driveAccessToken) {
+        await loadFriendsFromDriveFolder().catch(() => []);
+        await refreshSocialInbox().catch(() => {});
+        if (forceConnect && !driveAccessToken) {
+          const savedEmail = (localStorage.getItem('go2enjoy_user_email') || '').trim();
+          if (savedEmail) {
+            connectGoogleDrive({
+              hintEmail: savedEmail,
+              prompt: '',
+              onConnected: () => renderFriendsTab(false)
+            });
+            return;
+          }
+        }
+      }
       const listEl = document.getElementById('friendsAgendaList');
       const countEl = document.getElementById('friendsAgendaCount');
       if (!listEl) return;
@@ -5003,6 +5067,21 @@
       updateHeaderUserUI(savedEmail);
       await triggerCalendarUpdate();
     }
+
+    let lastSocialAutoSyncAt = 0;
+    function triggerAutoSocialSync(minIntervalMs = 10000) {
+      if (!driveAccessToken || document.visibilityState === 'hidden') return;
+      const now = Date.now();
+      if (now - lastSocialAutoSyncAt < minIntervalMs) return;
+      lastSocialAutoSyncAt = now;
+      refreshSocialInbox().catch(() => {});
+    }
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible') triggerAutoSocialSync(5000);
+    });
+    window.addEventListener('focus', () => triggerAutoSocialSync(5000));
+    setInterval(() => triggerAutoSocialSync(25000), 25000);
 
     window.addEventListener('DOMContentLoaded', bootstrap);
   </script>
