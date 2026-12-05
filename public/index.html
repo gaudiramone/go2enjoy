@@ -2477,30 +2477,47 @@
     }
 
     async function deleteFriendFileFromDrive(friendId) {
-      if (!friendId) return;
+      if (!friendId) return false;
       const current = getCachedFriendsList();
       const target = current.find(f => f.friendId === friendId);
-      setCachedFriendsList(current.filter(f => f.friendId !== friendId));
-      if (!driveAccessToken) return;
-      let fileId = target?._driveFileId || '';
-      if (!fileId) {
-        const folderId = await ensureAmigosFolderId();
-        if (folderId) {
-          const q = encodeURIComponent(`name='amigo_${friendId}.json' and '${folderId}' in parents and trashed=false`);
-          const sRes = await fetch(`https://www.googleapis.com/drive/v3/files?q=${q}&fields=files(id)&pageSize=1`, {
-            headers: { Authorization: `Bearer ${driveAccessToken}` }
-          });
-          if (sRes.ok) {
+      if (!driveAccessToken) return false;
+      try {
+        let fileId = target?._driveFileId || '';
+        if (!fileId) {
+          const folderId = await ensureAmigosFolderId();
+          if (folderId) {
+            const q = encodeURIComponent(`name='amigo_${friendId}.json' and '${folderId}' in parents and trashed=false`);
+            const sRes = await fetch(`https://www.googleapis.com/drive/v3/files?q=${q}&fields=files(id)&pageSize=1`, {
+              headers: { Authorization: `Bearer ${driveAccessToken}` }
+            });
+            if (sRes.status === 401) {
+              driveAccessToken = '';
+              driveAmigosFolderId = '';
+              return false;
+            }
+            if (!sRes.ok) return false;
             const sData = await sRes.json();
             fileId = sData.files?.[0]?.id || '';
+          } else {
+            return false;
           }
         }
-      }
-      if (fileId) {
-        await fetch(`https://www.googleapis.com/drive/v3/files/${fileId}`, {
-          method: 'DELETE',
-          headers: { Authorization: `Bearer ${driveAccessToken}` }
-        }).catch(() => {});
+        if (fileId) {
+          const apiDelRes = await fetch(`https://www.googleapis.com/drive/v3/files/${fileId}`, {
+            method: 'DELETE',
+            headers: { Authorization: `Bearer ${driveAccessToken}` }
+          });
+          if (apiDelRes.status === 401) {
+            driveAccessToken = '';
+            driveAmigosFolderId = '';
+            return false;
+          }
+          if (!apiDelRes.ok && apiDelRes.status !== 404) return false;
+        }
+        setCachedFriendsList(getCachedFriendsList().filter(f => f.friendId !== friendId));
+        return true;
+      } catch {
+        return false;
       }
     }
 
@@ -4143,7 +4160,7 @@
               outgoingRequestIds: Array.isArray(data.outgoingRequestIds) ? data.outgoingRequestIds : []
             };
 
-            // Apretón de manos en 2 sentidos: guardar en Drive primero y solo confirmar al servidor si se guardó bien
+            // Apretón de manos en 2 sentidos: guardar o borrar en Drive primero y solo confirmar al servidor si se aplicó bien
             const resolutions = Array.isArray(data.resolutions) ? data.resolutions : [];
             if (resolutions.length > 0) {
               const ackIds = [];
@@ -4156,12 +4173,20 @@
                   } else {
                     hadSaveFailure = true;
                   }
+                } else if (r.action === 'remove' && (r.friendData?.friendId || r.fromId)) {
+                  const removeId = r.friendData?.friendId || r.fromId;
+                  const removedOk = await deleteFriendFileFromDrive(removeId);
+                  if (removedOk) {
+                    ackIds.push(r.id);
+                  } else {
+                    hadSaveFailure = true;
+                  }
                 } else {
                   ackIds.push(r.id);
                 }
               }
               if (hadSaveFailure && !socialInboxError) {
-                socialInboxError = 'No se pudo guardar un amigo nuevo en tu carpeta Amigos de Drive. Pulsa "Actualizar" para reintentar.';
+                socialInboxError = 'No se pudo actualizar tu carpeta Amigos de Drive. Pulsa "Actualizar" para reintentar.';
               }
               if (ackIds.length > 0 && driveAccessToken) {
                 await fetch('/api/social/resolutions-ack', {
@@ -4214,7 +4239,7 @@
                   </div>
                   <div class="flex items-center gap-1.5 shrink-0">
                     <button type="button" onclick="previewAcceptedFriendProfile(${idx})" class="px-2 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-[11px] font-bold text-indigo-200">👁️ Ver</button>
-                    <button type="button" onclick="deleteFriendFileFromDrive('${f.friendId}').then(() => renderSocialInboxUI())" class="px-2 py-1 rounded-lg bg-rose-600/20 hover:bg-rose-600 text-[11px] font-bold text-rose-200 hover:text-white">🗑️</button>
+                    <button type="button" onclick="removeFriend('${f.friendId}')" class="px-2 py-1 rounded-lg bg-rose-600/20 hover:bg-rose-600 text-[11px] font-bold text-rose-200 hover:text-white">🗑️</button>
                   </div>
                 </div>
               `;
@@ -4314,6 +4339,41 @@
       } else {
         alert(data.error || 'No se pudo responder a la solicitud');
       }
+    }
+
+    async function removeFriend(friendId) {
+      if (!friendId) return;
+      if (!driveAccessToken) {
+        alert('Conecta Google Drive primero para borrar la amistad.');
+        return;
+      }
+      const target = getCachedFriendsList().find(f => f.friendId === friendId);
+      const label = target?.alias || 'este amigo';
+      if (!confirm(`¿Seguro que quieres eliminar a ${label} de tus amigos? También dejaréis de aparecer como amigos en su cuenta.`)) {
+        return;
+      }
+      const deletedLocal = await deleteFriendFileFromDrive(friendId);
+      if (!deletedLocal) {
+        alert('No se pudo borrar el fichero de Drive. Revisa tu conexión e inténtalo de nuevo.');
+        return;
+      }
+      try {
+        const res = await fetch('/api/social/friend-remove', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Authorization: `Bearer ${driveAccessToken}`
+          },
+          body: JSON.stringify({ friendId })
+        });
+        if (res.status === 401) {
+          driveAccessToken = '';
+          driveAmigosFolderId = '';
+          updateHeaderUserUI(localStorage.getItem('go2enjoy_user_email') || '');
+          alert('Tu sesión de Google Drive ha caducado. Pulsa "Actualizar" para reconectar.');
+        }
+      } catch {}
+      renderSocialInboxUI();
     }
 
     async function renderFriendsTab(forceConnect = false) {
