@@ -1168,6 +1168,40 @@ app.post('/api/social/resolutions-ack', requireVerifiedGoogleUser, (req, res) =>
   res.json({ ok: true });
 });
 
+app.post('/api/social/friend-remove', requireVerifiedGoogleUser, (req, res) => {
+  const myId = req.publicId;
+  const friendId = String(req.body?.friendId || '').trim();
+  if (!friendId || !friendId.startsWith('u_') || friendId === myId) {
+    return res.status(400).json({ ok: false, error: 'friendId inválido' });
+  }
+
+  const box = loadSocialMailbox();
+  // Limpiar solicitudes cruzadas o aceptaciones aún no recogidas entre ambos
+  box.friendRequests = box.friendRequests.filter(
+    r => !((r.fromId === myId && r.toId === friendId) || (r.fromId === friendId && r.toId === myId))
+  );
+  box.friendResolutions = box.friendResolutions.filter(
+    r => !(r.forId === friendId && r.fromId === myId && r.action === 'accept')
+  );
+
+  const alreadyQueued = box.friendResolutions.some(
+    r => r.forId === friendId && r.fromId === myId && r.action === 'remove'
+  );
+  if (!alreadyQueued) {
+    box.friendResolutions.push({
+      id: `fres_${crypto.randomBytes(8).toString('hex')}`,
+      forId: friendId,
+      fromId: myId,
+      action: 'remove',
+      friendData: { friendId: myId },
+      createdAt: new Date().toISOString()
+    });
+  }
+
+  saveSocialMailbox(box);
+  res.json({ ok: true });
+});
+
 function getMadridCutoffYMD(daysAgo = 30) {
   const cutoffDate = new Date(Date.now() - daysAgo * 24 * 60 * 60 * 1000);
   return new Intl.DateTimeFormat('sv-SE', {
