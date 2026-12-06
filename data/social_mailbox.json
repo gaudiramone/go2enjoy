@@ -1,4 +1,15 @@
 {
   "friendRequests": [],
-  "friendResolutions": []
+  "friendResolutions": [
+    {
+      "id": "fres_c4cd09d016ef3008",
+      "forId": "u_c23ec1417c4e0e8e",
+      "fromId": "u_a8c19501b76a16c1",
+      "action": "remove",
+      "friendData": {
+        "friendId": "u_a8c19501b76a16c1"
+      },
+      "createdAt": "2026-12-06T08:55:58.020Z"
+    }
+  ]
 }
