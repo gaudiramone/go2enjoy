@@ -1,5 +1,25 @@
 [
   {
+    "timestamp": "2026-12-07T06:53:19.916Z",
+    "madridTime": "2026-12-07 07:53:19",
+    "type": "login",
+    "email": "gaudiramone@gmail.com",
+    "city": "Zaragoza",
+    "ip": "93.156.203.229",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36 Edg/157.",
+    "detail": "Inicio de sesión usuario"
+  },
+  {
+    "timestamp": "2026-12-07T06:53:18.533Z",
+    "madridTime": "2026-12-07 07:53:18",
+    "type": "profile_save",
+    "email": "gaudiramone@gmail.com",
+    "city": "Zaragoza",
+    "ip": "93.156.203.229",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36 Edg/157.",
+    "detail": "Perfil actualizado (1 apuntes)"
+  },
+  {
     "timestamp": "2026-12-07T06:52:52.666Z",
     "madridTime": "2026-12-07 07:52:52",
     "type": "login",
@@ -2975,26 +2995,6 @@
     "type": "profile_save",
     "email": "arturo.ordobas@gmail.com",
     "city": "Malaga",
-    "ip": "93.156.203.229",
-    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36 Edg/157.",
-    "detail": "Perfil actualizado (2 apuntes)"
-  },
-  {
-    "timestamp": "2026-12-03T08:15:26.645Z",
-    "madridTime": "2026-12-03 09:15:26",
-    "type": "profile_save",
-    "email": "arturo.ordobas@gmail.com",
-    "city": "Pontevedra Vigo",
-    "ip": "93.156.203.229",
-    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36 Edg/157.",
-    "detail": "Perfil actualizado (2 apuntes)"
-  },
-  {
-    "timestamp": "2026-12-03T08:15:23.834Z",
-    "madridTime": "2026-12-03 09:15:23",
-    "type": "profile_save",
-    "email": "arturo.ordobas@gmail.com",
-    "city": "A Coruña",
     "ip": "93.156.203.229",
     "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36 Edg/157.",
     "detail": "Perfil actualizado (2 apuntes)"
