@@ -893,6 +893,11 @@
           </button>
           <button type="button" onclick="removeCurrentEventFromProfileCalendar()" class="w-full px-3 py-2.5 rounded-xl bg-rose-600/20 hover:bg-rose-600 text-rose-200 hover:text-white border border-rose-500/40 text-xs font-bold whitespace-nowrap text-center transition">🗑️ Quitar</button>
         </div>
+        <div id="modalSendToFriendWrap" class="hidden">
+          <button id="modalSendToFriendBtn" type="button" onclick="openShareEventToFriendModal()" class="w-full px-3 py-2 rounded-xl bg-gradient-to-r from-pink-600/25 to-indigo-600/25 hover:from-pink-600 hover:to-indigo-600 text-pink-200 hover:text-white border border-pink-500/40 text-xs font-extrabold flex items-center justify-center gap-1.5 whitespace-nowrap transition">
+            <span>📨 Enviar apunte a un amigo</span>
+          </button>
+        </div>
         <button id="modalAttendeesBtn" type="button" onclick="openEventAttendeesModal()" class="w-full px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-indigo-200 border border-slate-700 text-xs font-bold flex items-center justify-center gap-1.5 whitespace-nowrap transition">
           <span>👥 ¿Quién se ha apuntado? (0)</span>
         </button>
@@ -1089,6 +1094,26 @@
         <input id="friendChatInput" type="text" maxlength="1500" autocomplete="off" placeholder="Escribe un mensaje..." class="flex-1 min-w-0 rounded-xl bg-slate-950 border border-slate-700 px-3 py-2 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-indigo-500" />
         <button id="btnSendFriendChat" type="submit" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-extrabold transition shrink-0">Enviar</button>
       </form>
+    </div>
+  </div>
+
+  <!-- Modal para Enviar Apunte del Calendario a un Amigo -->
+  <div id="shareEventToFriendModal" class="fixed inset-0 z-[76] hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+    <div class="w-full max-w-md max-h-[82vh] flex flex-col rounded-2xl bg-slate-900 border border-slate-700 p-5 shadow-2xl">
+      <div class="flex items-start justify-between gap-3 border-b border-slate-800 pb-3 shrink-0">
+        <div class="min-w-0">
+          <h3 class="text-base font-extrabold text-white">📨 Enviar apunte a un amigo</h3>
+          <p id="shareEventToFriendTitle" class="text-xs text-indigo-300 font-semibold mt-0.5 truncate"></p>
+        </div>
+        <button type="button" onclick="closeShareEventToFriendModal()" class="text-slate-400 hover:text-white text-lg font-bold shrink-0">✕</button>
+      </div>
+      <div class="pt-3 shrink-0">
+        <input id="shareEventToFriendNote" type="text" maxlength="200" placeholder="Mensaje opcional (ej. ¿Vamos juntos?)..." class="w-full rounded-xl bg-slate-950 border border-slate-700 px-3 py-2 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-pink-500" />
+      </div>
+      <div id="shareEventToFriendList" class="flex-1 min-h-0 overflow-y-auto py-3 space-y-2 pr-1"></div>
+      <div class="pt-3 border-t border-slate-800 flex justify-end shrink-0">
+        <button type="button" onclick="closeShareEventToFriendModal()" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-bold text-slate-300 transition">Cerrar</button>
+      </div>
     </div>
   </div>
 
@@ -3536,6 +3561,7 @@
       const addWrap = document.getElementById('modalProfileAddWrap');
       const editWrap = document.getElementById('modalProfileEditWrap');
       const statusLabel = document.getElementById('modalShareStatusLabel');
+      const sendWrap = document.getElementById('modalSendToFriendWrap');
       if (!addWrap || !editWrap || !ev) return;
       const key = getProfileEventKey(ev);
       const saved = getProfileCalendarEvents().find(item => getProfileEventKey(item) === key);
@@ -3547,9 +3573,15 @@
             ? '🌐 Público · Editar privacidad'
             : '🔒 Privado · Editar privacidad';
         }
+        if (sendWrap) {
+          sendWrap.classList.toggle('hidden', !saved.shareConfig?.isPublic);
+        }
       } else {
         addWrap.classList.remove('hidden');
         editWrap.classList.add('hidden');
+        if (sendWrap) {
+          sendWrap.classList.add('hidden');
+        }
       }
     }
 
@@ -4737,16 +4769,162 @@
         const timeStr = dt && !isNaN(dt.getTime())
           ? dt.toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' })
           : '';
+        const card = m.eventCard && m.eventCard.title ? m.eventCard : null;
+        const cardHtml = card ? `
+          <div class="mt-1.5 rounded-xl bg-slate-950/60 border ${isMine ? 'border-indigo-300/30' : 'border-slate-600/70'} p-2.5 space-y-1 text-left">
+            <p class="text-xs font-extrabold text-white leading-snug">${escapeChatHtml(card.title)}</p>
+            <p class="text-[11px] text-slate-300">📅 ${escapeChatHtml(card.date || '')}${card.time ? ` · ${escapeChatHtml(card.time)}` : ''}</p>
+            ${card.venue ? `<p class="text-[11px] text-slate-300 truncate">📍 ${escapeChatHtml(card.venue)}</p>` : ''}
+            ${card.city ? `<p class="text-[10px] text-pink-300 font-semibold">🏙️ ${escapeChatHtml(card.city)}</p>` : ''}
+            <button type="button" onclick="openEventFromChatMessage('${escapeChatHtml(m.id)}')" class="mt-1 w-full py-1.5 rounded-lg bg-pink-600/30 hover:bg-pink-600 text-pink-100 hover:text-white border border-pink-400/40 text-[11px] font-extrabold transition">🔍 Ver evento</button>
+          </div>
+        ` : '';
         return `
           <div class="flex ${isMine ? 'justify-end' : 'justify-start'}">
             <div class="max-w-[82%] rounded-2xl px-3 py-2 ${isMine ? 'bg-indigo-600 text-white rounded-br-sm' : 'bg-slate-800 text-slate-100 border border-slate-700 rounded-bl-sm'} shadow-sm">
               <p class="text-xs whitespace-pre-wrap break-words">${escapeChatHtml(m.text || '')}</p>
+              ${cardHtml}
               ${timeStr ? `<p class="text-[9px] ${isMine ? 'text-indigo-200/80' : 'text-slate-400'} text-right mt-0.5">${timeStr}</p>` : ''}
             </div>
           </div>
         `;
       }).join('');
       box.scrollTop = box.scrollHeight;
+    }
+
+    function openEventFromChatMessage(msgId) {
+      if (!activeChatFriendId || !msgId) return;
+      const msg = getCachedChatMessages(activeChatFriendId).find(m => m.id === msgId);
+      const card = msg?.eventCard;
+      if (!card) return;
+      closeFriendChatModal();
+      openEventModal(card, [card]);
+    }
+
+    async function openShareEventToFriendModal() {
+      if (!currentModalEvent) return;
+      const key = getProfileEventKey(currentModalEvent);
+      const saved = getProfileCalendarEvents().find(item => getProfileEventKey(item) === key);
+      if (!saved || !saved.shareConfig?.isPublic) {
+        alert('Tienes que estar apuntado a este evento de manera pública en tu calendario para poder enviárselo a un amigo.');
+        return;
+      }
+      if (!driveAccessToken) {
+        alert('Conecta tu Google Drive arriba para poder enviar apuntes a tus amigos.');
+        return;
+      }
+      await loadFriendsFromDriveFolder().catch(() => []);
+      const friends = getCachedFriendsList();
+      const titleEl = document.getElementById('shareEventToFriendTitle');
+      const noteEl = document.getElementById('shareEventToFriendNote');
+      const listEl = document.getElementById('shareEventToFriendList');
+      if (titleEl) titleEl.textContent = currentModalEvent.title || '';
+      if (noteEl) noteEl.value = '';
+      if (listEl) {
+        listEl.innerHTML = friends.length === 0
+          ? `<p class="text-xs text-slate-400 text-center py-6">Todavía no tienes amigos en tu lista 💛 Amigos.</p>`
+          : friends.map(f => {
+              const av = f.avatarImage
+                ? `<img src="${f.avatarImage}" alt="" referrerpolicy="no-referrer" class="w-8 h-8 rounded-lg object-cover shrink-0" />`
+                : `<span class="w-8 h-8 rounded-lg bg-indigo-500/20 flex items-center justify-center text-lg shrink-0">${f.avatar || '😎'}</span>`;
+              return `
+                <div class="rounded-xl bg-slate-950/70 border border-slate-800 px-3 py-2 flex items-center justify-between gap-2">
+                  <div class="flex items-center gap-2.5 min-w-0">
+                    ${av}
+                    <div class="min-w-0">
+                      <p class="text-xs font-extrabold text-white truncate">${escapeChatHtml(f.alias || 'Amigo')}</p>
+                      <p class="text-[10px] text-slate-400 font-mono truncate">${escapeChatHtml(f.friendId || '')}</p>
+                    </div>
+                  </div>
+                  <button type="button" id="btnShareToFriend_${escapeChatHtml(f.friendId)}" onclick="sendCurrentEventToFriend('${escapeChatHtml(f.friendId)}')" class="px-3 py-1.5 rounded-lg bg-pink-600 hover:bg-pink-500 text-white text-[11px] font-extrabold transition shrink-0">📨 Enviar</button>
+                </div>
+              `;
+            }).join('');
+      }
+      const modal = document.getElementById('shareEventToFriendModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeShareEventToFriendModal() {
+      const modal = document.getElementById('shareEventToFriendModal');
+      if (modal) {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+    }
+
+    async function sendCurrentEventToFriend(friendId) {
+      if (!currentModalEvent || !friendId || !driveAccessToken) return;
+      const btn = document.getElementById(`btnShareToFriend_${friendId}`);
+      if (btn) {
+        btn.disabled = true;
+        btn.textContent = 'Enviando...';
+      }
+      try {
+        const ev = currentModalEvent;
+        const customNote = String(document.getElementById('shareEventToFriendNote')?.value || '').trim();
+        const profile = getUserProfileSettings();
+        const text = customNote
+          ? `${customNote}\n📅 ${ev.title || ''}`
+          : `📅 Te comparto este evento de mi calendario:`;
+        const eventCard = {
+          title: ev.title || '',
+          date: ev.chosenDate || ev.date || '',
+          time: ev.time || '',
+          venue: ev.venue || '',
+          price: ev.price || '',
+          city: ev.city || getSelectedCityName() || '',
+          subType: ev.subType || '',
+          url: ev.url || '',
+          notes: ev.notes || '',
+          eventKey: getProfileEventKey(ev)
+        };
+        const res = await fetch('/api/social/messages/send', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Authorization: `Bearer ${driveAccessToken}`
+          },
+          body: JSON.stringify({
+            toId: friendId,
+            text,
+            fromAlias: profile.alias || 'Usuario',
+            eventCard
+          })
+        });
+        if (res.status === 401) {
+          driveAccessToken = '';
+          driveAmigosFolderId = '';
+          updateHeaderUserUI(localStorage.getItem('go2enjoy_user_email') || '');
+          alert('Tu sesión de Google Drive ha caducado. Reconecta Drive.');
+          closeShareEventToFriendModal();
+          return;
+        }
+        const data = await res.json().catch(() => ({}));
+        if (res.ok && data.ok && data.message) {
+          const current = await loadChatFromDrive(friendId);
+          const merged = mergeChatMessages(current, [data.message]);
+          setCachedChatMessages(friendId, merged);
+          await saveChatToDrive(friendId, merged);
+          if (btn) {
+            btn.textContent = '✅ Enviado';
+            btn.className = 'px-3 py-1.5 rounded-lg bg-emerald-600/30 text-emerald-200 border border-emerald-500/40 text-[11px] font-extrabold shrink-0';
+          }
+        } else {
+          if (btn) {
+            btn.disabled = false;
+            btn.textContent = '📨 Enviar';
+          }
+          alert(data.error || 'No se pudo enviar el apunte');
+        }
+      } catch (err) {
+        if (btn) {
+          btn.disabled = false;
+          btn.textContent = '📨 Enviar';
+        }
+        alert(err?.message || 'Error de red al enviar el apunte');
+      }
     }
 
     async function sendFriendChatMessage() {
