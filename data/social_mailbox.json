@@ -1,21 +1,4 @@
 {
   "friendRequests": [],
-  "friendResolutions": [
-    {
-      "id": "fres_cba9b56665e48755",
-      "forId": "u_c23ec1417c4e0e8e",
-      "fromId": "u_a8c19501b76a16c1",
-      "action": "reject",
-      "friendData": {
-        "friendId": "u_a8c19501b76a16c1",
-        "alias": "Arturito",
-        "avatar": "😎",
-        "avatarImage": "https://drive.google.com/thumbnail?id=13CxiWefFZ2rH8nNEiD5o7WOQ1AwDQvn1&sz=w300",
-        "profilePreview": {},
-        "eventTitle": "HOVIK KEUCHKERIAN",
-        "connectedAt": "2026-12-07T07:07:59.929Z"
-      },
-      "createdAt": "2026-12-07T07:07:59.929Z"
-    }
-  ]
+  "friendResolutions": []
 }
