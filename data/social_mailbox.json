@@ -26,5 +26,15 @@
       },
       "createdAt": "2026-12-07T07:13:46.509Z"
     }
+  ],
+  "messages": [
+    {
+      "id": "msg_d61fd40f4bad16c1",
+      "fromId": "u_c23ec1417c4e0e8e",
+      "toId": "u_a8c19501b76a16c1",
+      "fromAlias": "GaudiRamone",
+      "text": "HOla esto funciona",
+      "createdAt": "2026-12-07T07:25:35.208Z"
+    }
   ]
 }
