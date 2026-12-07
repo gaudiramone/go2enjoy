@@ -602,6 +602,7 @@
                 <span>💛</span>
                 <span>Amigos</span>
                 <span id="socialAcceptedFriendsCount" class="text-[10px] px-2 py-0.5 rounded-full bg-indigo-500/20 text-indigo-200">0</span>
+                <span id="socialAcceptedFriendsUnreadBadge" class="hidden text-[10px] px-2 py-0.5 rounded-full bg-pink-600 text-white font-bold"></span>
               </h3>
               <button type="button" onclick="renderFriendsTab(true)" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-[11px] font-bold text-slate-200 border border-slate-700 transition">🔄 Actualizar</button>
             </div>
@@ -4343,12 +4344,21 @@
 
     function updateFriendsTabBadge() {
       const btn = document.getElementById('profileTabBtnFriends');
-      if (!btn) return;
-      const pendingReq = Array.isArray(socialInboxState.incomingRequests) ? socialInboxState.incomingRequests.length : 0;
-      const unreadMap = getUnreadChatMap();
-      const unreadMsgs = Object.values(unreadMap).reduce((sum, n) => sum + (Number(n) || 0), 0);
-      const total = pendingReq + unreadMsgs;
-      btn.textContent = total > 0 ? `👥 Amigos (${total})` : '👥 Amigos';
+      if (btn) {
+        btn.textContent = '👥 Amigos';
+      }
+      const unreadBadge = document.getElementById('socialAcceptedFriendsUnreadBadge');
+      if (unreadBadge) {
+        const unreadMap = getUnreadChatMap();
+        const unreadMsgs = Object.values(unreadMap).reduce((sum, n) => sum + (Number(n) || 0), 0);
+        if (unreadMsgs > 0) {
+          unreadBadge.textContent = `💬 ${unreadMsgs}`;
+          unreadBadge.classList.remove('hidden');
+        } else {
+          unreadBadge.textContent = '';
+          unreadBadge.classList.add('hidden');
+        }
+      }
     }
 
     async function refreshSocialInbox() {
