@@ -27,5 +27,14 @@
       "createdAt": "2026-12-07T08:32:04.586Z"
     }
   ],
-  "messages": []
+  "messages": [
+    {
+      "id": "msg_d88259110f228912",
+      "fromId": "u_c23ec1417c4e0e8e",
+      "toId": "u_42fc4664957ae3ad",
+      "fromAlias": "GaudiRamone",
+      "text": "hola",
+      "createdAt": "2026-12-07T08:32:13.492Z"
+    }
+  ]
 }
