@@ -9,6 +9,14 @@
       "fromAlias": "Arturito",
       "text": "estoy bien....",
       "createdAt": "2026-12-07T07:26:51.909Z"
+    },
+    {
+      "id": "msg_161ae699e2768bbe",
+      "fromId": "u_a8c19501b76a16c1",
+      "toId": "u_c23ec1417c4e0e8e",
+      "fromAlias": "Arturito",
+      "text": "parace que funciona bien",
+      "createdAt": "2026-12-07T07:27:01.409Z"
     }
   ]
 }
