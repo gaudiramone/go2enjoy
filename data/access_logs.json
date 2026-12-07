@@ -1,5 +1,25 @@
 [
   {
+    "timestamp": "2026-12-07T06:59:18.729Z",
+    "madridTime": "2026-12-07 07:59:18",
+    "type": "login",
+    "email": "arturo.ordobas@gmail.com",
+    "city": "Zaragoza",
+    "ip": "93.156.203.229",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36 Edg/157.",
+    "detail": "Inicio de sesión usuario"
+  },
+  {
+    "timestamp": "2026-12-07T06:59:17.090Z",
+    "madridTime": "2026-12-07 07:59:17",
+    "type": "profile_save",
+    "email": "arturo.ordobas@gmail.com",
+    "city": "Zaragoza",
+    "ip": "93.156.203.229",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36 Edg/157.",
+    "detail": "Perfil actualizado (1 apuntes)"
+  },
+  {
     "timestamp": "2026-12-07T06:58:53.111Z",
     "madridTime": "2026-12-07 07:58:53",
     "type": "login",
@@ -2978,25 +2998,5 @@
     "ip": "93.156.203.229",
     "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36 Edg/157.",
     "detail": "Acceso al panel de administración"
-  },
-  {
-    "timestamp": "2026-12-03T09:05:14.692Z",
-    "madridTime": "2026-12-03 10:05:14",
-    "type": "profile_save",
-    "email": "arturo.ordobas@gmail.com",
-    "city": "VALENCIA",
-    "ip": "93.156.203.229",
-    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36 Edg/157.",
-    "detail": "Perfil actualizado (2 apuntes)"
-  },
-  {
-    "timestamp": "2026-12-03T09:05:09.819Z",
-    "madridTime": "2026-12-03 10:05:09",
-    "type": "profile_save",
-    "email": "arturo.ordobas@gmail.com",
-    "city": "Barcelona",
-    "ip": "93.156.203.229",
-    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36 Edg/157.",
-    "detail": "Perfil actualizado (2 apuntes)"
   }
 ]
