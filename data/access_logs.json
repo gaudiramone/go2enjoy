@@ -1,23 +1,23 @@
 [
   {
-    "timestamp": "2026-12-07T08:33:51.871Z",
-    "madridTime": "2026-12-07 09:33:51",
+    "timestamp": "2026-12-07T08:34:40.734Z",
+    "madridTime": "2026-12-07 09:34:40",
     "type": "login",
-    "email": "gaudiramone@gmail.com",
+    "email": "pilipilipili99@gmail.com",
     "city": "Zaragoza",
     "ip": "93.156.203.229",
     "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36 Edg/157.",
     "detail": "Inicio de sesión usuario"
   },
   {
-    "timestamp": "2026-12-07T08:33:48.997Z",
-    "madridTime": "2026-12-07 09:33:48",
+    "timestamp": "2026-12-07T08:34:36.657Z",
+    "madridTime": "2026-12-07 09:34:36",
     "type": "profile_save",
-    "email": "gaudiramone@gmail.com",
+    "email": "pilipilipili99@gmail.com",
     "city": "Zaragoza",
     "ip": "93.156.203.229",
     "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36 Edg/157.",
-    "detail": "Perfil actualizado (1 apuntes)"
+    "detail": "Perfil actualizado (0 apuntes)"
   },
   {
     "timestamp": "2026-12-07T08:32:38.264Z",
