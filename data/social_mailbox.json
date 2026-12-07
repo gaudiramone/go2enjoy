@@ -1,26 +1,21 @@
 {
-  "friendRequests": [
+  "friendRequests": [],
+  "friendResolutions": [
     {
-      "id": "fr_eae3226e9d9e9266",
-      "fromId": "u_c23ec1417c4e0e8e",
-      "toId": "u_a8c19501b76a16c1",
-      "fromAlias": "GaudiRamone",
-      "fromAvatar": "😎",
-      "fromAvatarImage": "https://drive.google.com/thumbnail?id=1jvPuST3nD8foA7BYbHoKgZSnM0k9D8A2&sz=w300",
-      "fromProfilePreview": {
-        "photos": [
-          "https://drive.google.com/thumbnail?id=1LMFCUFSmFUO6-OD5DghO_8YEp-09y25t&sz=w800",
-          "https://drive.google.com/thumbnail?id=1HetRNYuLd14tkjEC4B5O-Peh7ZnvBxwf&sz=w800",
-          "https://drive.google.com/thumbnail?id=16eRtN4hi0o-jBst5J1_KoSita5gLtk6s&sz=w800"
-        ],
-        "socialLinks": {
-          "instagram": "gaudiramone"
-        }
+      "id": "fres_cba9b56665e48755",
+      "forId": "u_c23ec1417c4e0e8e",
+      "fromId": "u_a8c19501b76a16c1",
+      "action": "reject",
+      "friendData": {
+        "friendId": "u_a8c19501b76a16c1",
+        "alias": "Arturito",
+        "avatar": "😎",
+        "avatarImage": "https://drive.google.com/thumbnail?id=13CxiWefFZ2rH8nNEiD5o7WOQ1AwDQvn1&sz=w300",
+        "profilePreview": {},
+        "eventTitle": "HOVIK KEUCHKERIAN",
+        "connectedAt": "2026-12-07T07:07:59.929Z"
       },
-      "eventKey": "2027-03-04||19:30||HOVIK KEUCHKERIAN||https://vivezaragoza.es/hoy/evento/hovik-keuchkerian-2027-03-04",
-      "eventTitle": "HOVIK KEUCHKERIAN",
-      "createdAt": "2026-12-07T07:07:37.087Z"
+      "createdAt": "2026-12-07T07:07:59.929Z"
     }
-  ],
-  "friendResolutions": []
+  ]
 }
