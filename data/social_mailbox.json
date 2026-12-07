@@ -1,4 +1,26 @@
 {
-  "friendRequests": [],
+  "friendRequests": [
+    {
+      "id": "fr_797525d72c8a4880",
+      "fromId": "u_c23ec1417c4e0e8e",
+      "toId": "u_a8c19501b76a16c1",
+      "fromAlias": "GaudiRamone",
+      "fromAvatar": "😎",
+      "fromAvatarImage": "https://drive.google.com/thumbnail?id=1jvPuST3nD8foA7BYbHoKgZSnM0k9D8A2&sz=w300",
+      "fromProfilePreview": {
+        "photos": [
+          "https://drive.google.com/thumbnail?id=1LMFCUFSmFUO6-OD5DghO_8YEp-09y25t&sz=w800",
+          "https://drive.google.com/thumbnail?id=1HetRNYuLd14tkjEC4B5O-Peh7ZnvBxwf&sz=w800",
+          "https://drive.google.com/thumbnail?id=16eRtN4hi0o-jBst5J1_KoSita5gLtk6s&sz=w800"
+        ],
+        "socialLinks": {
+          "instagram": "gaudiramone"
+        }
+      },
+      "eventKey": "2027-03-04||19:30||HOVIK KEUCHKERIAN||https://vivezaragoza.es/hoy/evento/hovik-keuchkerian-2027-03-04",
+      "eventTitle": "HOVIK KEUCHKERIAN",
+      "createdAt": "2026-12-07T06:53:30.902Z"
+    }
+  ],
   "friendResolutions": []
 }
