@@ -1,21 +1,4 @@
 {
   "friendRequests": [],
-  "friendResolutions": [
-    {
-      "id": "fres_a09ddcc91603f3a9",
-      "forId": "u_a8c19501b76a16c1",
-      "fromId": "u_c23ec1417c4e0e8e",
-      "action": "reject",
-      "friendData": {
-        "friendId": "u_c23ec1417c4e0e8e",
-        "alias": "GaudiRamone",
-        "avatar": "😎",
-        "avatarImage": "https://drive.google.com/thumbnail?id=1jvPuST3nD8foA7BYbHoKgZSnM0k9D8A2&sz=w300",
-        "profilePreview": {},
-        "eventTitle": "HOVIK KEUCHKERIAN",
-        "connectedAt": "2026-12-07T06:52:30.256Z"
-      },
-      "createdAt": "2026-12-07T06:52:30.256Z"
-    }
-  ]
+  "friendResolutions": []
 }
