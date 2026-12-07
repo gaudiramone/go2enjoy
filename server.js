@@ -1012,15 +1012,16 @@ async function requireVerifiedGoogleUser(req, res, next) {
 function loadSocialMailbox() {
   try {
     if (!fs.existsSync(SOCIAL_MAILBOX_PATH)) {
-      return { friendRequests: [], friendResolutions: [] };
+      return { friendRequests: [], friendResolutions: [], messages: [] };
     }
     const parsed = JSON.parse(fs.readFileSync(SOCIAL_MAILBOX_PATH, 'utf8'));
     return {
       friendRequests: Array.isArray(parsed?.friendRequests) ? parsed.friendRequests : [],
-      friendResolutions: Array.isArray(parsed?.friendResolutions) ? parsed.friendResolutions : []
+      friendResolutions: Array.isArray(parsed?.friendResolutions) ? parsed.friendResolutions : [],
+      messages: Array.isArray(parsed?.messages) ? parsed.messages : []
     };
   } catch {
-    return { friendRequests: [], friendResolutions: [] };
+    return { friendRequests: [], friendResolutions: [], messages: [] };
   }
 }
 
@@ -1038,12 +1039,14 @@ app.get('/api/social/inbox', requireVerifiedGoogleUser, (req, res) => {
   const incomingRequests = box.friendRequests.filter(r => r.toId === myId);
   const outgoingRequestIds = box.friendRequests.filter(r => r.fromId === myId).map(r => r.toId);
   const resolutions = box.friendResolutions.filter(r => r.forId === myId);
+  const messages = box.messages.filter(m => m.toId === myId);
   res.json({
     ok: true,
     publicId: myId,
     incomingRequests,
     outgoingRequestIds,
-    resolutions
+    resolutions,
+    messages
   });
 });
 
@@ -1183,6 +1186,9 @@ app.post('/api/social/friend-remove', requireVerifiedGoogleUser, (req, res) => {
   box.friendResolutions = box.friendResolutions.filter(
     r => !(r.forId === friendId && r.fromId === myId && r.action === 'accept')
   );
+  box.messages = box.messages.filter(
+    m => !((m.fromId === myId && m.toId === friendId) || (m.fromId === friendId && m.toId === myId))
+  );
 
   const alreadyQueued = box.friendResolutions.some(
     r => r.forId === friendId && r.fromId === myId && r.action === 'remove'
@@ -1198,6 +1204,43 @@ app.post('/api/social/friend-remove', requireVerifiedGoogleUser, (req, res) => {
     });
   }
 
+  saveSocialMailbox(box);
+  res.json({ ok: true });
+});
+
+app.post('/api/social/messages/send', requireVerifiedGoogleUser, (req, res) => {
+  const fromId = req.publicId;
+  const toId = String(req.body?.toId || '').trim();
+  const text = String(req.body?.text || '').trim().slice(0, 1500);
+  if (!toId || !toId.startsWith('u_') || toId === fromId) {
+    return res.status(400).json({ ok: false, error: 'Destinatario inválido' });
+  }
+  if (!text) {
+    return res.status(400).json({ ok: false, error: 'El mensaje no puede estar vacío' });
+  }
+
+  const box = loadSocialMailbox();
+  const message = {
+    id: `msg_${crypto.randomBytes(8).toString('hex')}`,
+    fromId,
+    toId,
+    fromAlias: String(req.body?.fromAlias || 'Usuario').trim().slice(0, 60),
+    text,
+    createdAt: new Date().toISOString()
+  };
+
+  box.messages.push(message);
+  saveSocialMailbox(box);
+  res.json({ ok: true, message });
+});
+
+app.post('/api/social/messages/ack', requireVerifiedGoogleUser, (req, res) => {
+  const myId = req.publicId;
+  const ids = Array.isArray(req.body?.messageIds) ? req.body.messageIds : [];
+  if (ids.length === 0) return res.json({ ok: true });
+  const idSet = new Set(ids.map(String));
+  const box = loadSocialMailbox();
+  box.messages = box.messages.filter(m => !(m.toId === myId && idSet.has(m.id)));
   saveSocialMailbox(box);
   res.json({ ok: true });
 });
