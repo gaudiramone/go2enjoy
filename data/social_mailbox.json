@@ -1,38 +1,5 @@
 {
   "friendRequests": [],
   "friendResolutions": [],
-  "messages": [
-    {
-      "id": "msg_d61fd40f4bad16c1",
-      "fromId": "u_c23ec1417c4e0e8e",
-      "toId": "u_a8c19501b76a16c1",
-      "fromAlias": "GaudiRamone",
-      "text": "HOla esto funciona",
-      "createdAt": "2026-12-07T07:25:35.208Z"
-    },
-    {
-      "id": "msg_8069bb045e1d2387",
-      "fromId": "u_c23ec1417c4e0e8e",
-      "toId": "u_a8c19501b76a16c1",
-      "fromAlias": "GaudiRamone",
-      "text": "puedo hacer mas lineas",
-      "createdAt": "2026-12-07T07:25:50.963Z"
-    },
-    {
-      "id": "msg_bd8124f1dca9666f",
-      "fromId": "u_c23ec1417c4e0e8e",
-      "toId": "u_a8c19501b76a16c1",
-      "fromAlias": "GaudiRamone",
-      "text": "3",
-      "createdAt": "2026-12-07T07:25:54.935Z"
-    },
-    {
-      "id": "msg_02cd61db59511a08",
-      "fromId": "u_c23ec1417c4e0e8e",
-      "toId": "u_a8c19501b76a16c1",
-      "fromAlias": "GaudiRamone",
-      "text": "4",
-      "createdAt": "2026-12-07T07:25:57.343Z"
-    }
-  ]
+  "messages": []
 }
