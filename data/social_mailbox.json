@@ -9,6 +9,14 @@
       "fromAlias": "GaudiRamone",
       "text": "hola",
       "createdAt": "2026-12-07T08:32:13.492Z"
+    },
+    {
+      "id": "msg_505747ef4512919d",
+      "fromId": "u_c23ec1417c4e0e8e",
+      "toId": "u_42fc4664957ae3ad",
+      "fromAlias": "GaudiRamone",
+      "text": "hola2222",
+      "createdAt": "2026-12-07T08:34:10.095Z"
     }
   ]
 }
