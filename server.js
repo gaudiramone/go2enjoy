@@ -1219,6 +1219,22 @@ app.post('/api/social/messages/send', requireVerifiedGoogleUser, (req, res) => {
     return res.status(400).json({ ok: false, error: 'El mensaje no puede estar vacío' });
   }
 
+  const rawCard = req.body?.eventCard && typeof req.body.eventCard === 'object' ? req.body.eventCard : null;
+  const eventCard = rawCard && String(rawCard.title || '').trim()
+    ? {
+        title: String(rawCard.title || '').trim().slice(0, 180),
+        date: String(rawCard.date || '').trim().slice(0, 30),
+        time: String(rawCard.time || '').trim().slice(0, 20),
+        venue: String(rawCard.venue || '').trim().slice(0, 140),
+        price: String(rawCard.price || '').trim().slice(0, 60),
+        city: String(rawCard.city || '').trim().slice(0, 60),
+        subType: String(rawCard.subType || '').trim().slice(0, 40),
+        url: String(rawCard.url || '').trim().slice(0, 500),
+        notes: String(rawCard.notes || '').trim().slice(0, 400),
+        eventKey: String(rawCard.eventKey || '').trim().slice(0, 180)
+      }
+    : null;
+
   const box = loadSocialMailbox();
   const message = {
     id: `msg_${crypto.randomBytes(8).toString('hex')}`,
@@ -1226,6 +1242,7 @@ app.post('/api/social/messages/send', requireVerifiedGoogleUser, (req, res) => {
     toId,
     fromAlias: String(req.body?.fromAlias || 'Usuario').trim().slice(0, 60),
     text,
+    ...(eventCard ? { eventCard } : {}),
     createdAt: new Date().toISOString()
   };
 
