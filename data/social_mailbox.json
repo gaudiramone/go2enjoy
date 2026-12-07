@@ -51,6 +51,26 @@
       "fromAlias": "GaudiRamone",
       "text": "te voy a invitar a un concierto a ver si te vienes",
       "createdAt": "2026-12-07T08:51:36.700Z"
+    },
+    {
+      "id": "msg_50097928dd530ad7",
+      "fromId": "u_c23ec1417c4e0e8e",
+      "toId": "u_42fc4664957ae3ad",
+      "fromAlias": "GaudiRamone",
+      "text": "te apuntas\n📅 HOVIK KEUCHKERIAN",
+      "eventCard": {
+        "title": "HOVIK KEUCHKERIAN",
+        "date": "2027-03-04",
+        "time": "19:30",
+        "venue": "Teatro de las Esquinas",
+        "price": "30€",
+        "city": "Zaragoza",
+        "subType": "Teatro",
+        "url": "https://vivezaragoza.es/hoy/evento/hovik-keuchkerian-2027-03-04",
+        "notes": "",
+        "eventKey": "2027-03-04||19:30||HOVIK KEUCHKERIAN||https://vivezaragoza.es/hoy/evento/hovik-keuchkerian-2027-03-04"
+      },
+      "createdAt": "2026-12-07T08:56:07.552Z"
     }
   ]
 }
