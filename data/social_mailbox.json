@@ -1,5 +1,18 @@
 {
-  "friendRequests": [],
+  "friendRequests": [
+    {
+      "id": "fr_3733dbe3070a0bfc",
+      "fromId": "u_42fc4664957ae3ad",
+      "toId": "u_c23ec1417c4e0e8e",
+      "fromAlias": "Pili99",
+      "fromAvatar": "😎",
+      "fromAvatarImage": "",
+      "fromProfilePreview": {},
+      "eventKey": "2027-03-04||19:30||HOVIK KEUCHKERIAN||https://vivezaragoza.es/hoy/evento/hovik-keuchkerian-2027-03-04",
+      "eventTitle": "HOVIK KEUCHKERIAN",
+      "createdAt": "2026-12-07T08:29:54.049Z"
+    }
+  ],
   "friendResolutions": [],
   "messages": []
 }
