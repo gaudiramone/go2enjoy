@@ -43,6 +43,14 @@
       "fromAlias": "GaudiRamone",
       "text": "bien y tu?",
       "createdAt": "2026-12-07T08:39:51.596Z"
+    },
+    {
+      "id": "msg_a4fce24b1925b300",
+      "fromId": "u_c23ec1417c4e0e8e",
+      "toId": "u_42fc4664957ae3ad",
+      "fromAlias": "GaudiRamone",
+      "text": "te voy a invitar a un concierto a ver si te vienes",
+      "createdAt": "2026-12-07T08:51:36.700Z"
     }
   ]
 }
