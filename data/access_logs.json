@@ -1,5 +1,15 @@
 [
   {
+    "timestamp": "2026-12-07T06:55:44.564Z",
+    "madridTime": "2026-12-07 07:55:44",
+    "type": "profile_save",
+    "email": "gaudiramone@gmail.com",
+    "city": "Zaragoza",
+    "ip": "93.156.203.229",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36 Edg/157.",
+    "detail": "Perfil actualizado (1 apuntes)"
+  },
+  {
     "timestamp": "2026-12-07T06:55:27.932Z",
     "madridTime": "2026-12-07 07:55:27",
     "type": "login",
@@ -2988,15 +2998,5 @@
     "ip": "93.156.203.229",
     "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36 Edg/157.",
     "detail": "Perfil actualizado (2 apuntes)"
-  },
-  {
-    "timestamp": "2026-12-03T08:54:36.001Z",
-    "madridTime": "2026-12-03 09:54:36",
-    "type": "admin_login",
-    "email": "gaudiramone@gmail.com",
-    "city": "",
-    "ip": "93.156.203.229",
-    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36 Edg/157.",
-    "detail": "Acceso al panel de administración"
   }
 ]
