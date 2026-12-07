@@ -4023,6 +4023,18 @@
       if (getCachedFriendsList().some(f => f.friendId === targetId)) {
         return `<div class="pt-2 border-t border-slate-800"><span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 text-xs font-extrabold">✅ Ya sois amigos</span></div>`;
       }
+      const incomingFromTarget = (socialInboxState.incomingRequests || []).find(r => r.fromId === targetId);
+      if (incomingFromTarget) {
+        return `
+          <div class="pt-2 border-t border-slate-800 flex flex-wrap items-center justify-between gap-2">
+            <span class="text-xs font-bold text-pink-300">📩 ¡Te ha enviado solicitud de amistad!</span>
+            <div class="flex items-center gap-1.5">
+              <button type="button" onclick="respondFriendRequest('${incomingFromTarget.id}', 'accept').then(() => openAttendeeDetailModal(${idx}))" class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition">✅ Aceptar</button>
+              <button type="button" onclick="respondFriendRequest('${incomingFromTarget.id}', 'reject').then(() => openAttendeeDetailModal(${idx}))" class="px-3 py-1.5 rounded-xl bg-rose-600/20 hover:bg-rose-600 text-rose-200 hover:text-white text-xs font-bold transition">❌ Rechazar</button>
+            </div>
+          </div>
+        `;
+      }
       if (socialInboxState.outgoingRequestIds.includes(targetId)) {
         return `
           <div class="pt-2 border-t border-slate-800 flex items-center justify-between gap-2">
@@ -4057,6 +4069,7 @@
       if (!att) return;
       if (!driveAccessToken) {
         alert('Conecta primero tu Google Drive.');
+        await openAttendeeDetailModal(idx);
         return;
       }
       const toId = String(att.publicId || att.userId || '').trim();
@@ -4068,36 +4081,52 @@
         btn.textContent = 'Enviando solicitud...';
       }
 
-      const profile = getUserProfileSettings();
-      const avatarImgRef = profile.avatarImage && !String(profile.avatarImage).startsWith('data:') ? profile.avatarImage : '';
-      const res = await fetch('/api/social/friend-request', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          Authorization: `Bearer ${driveAccessToken}`
-        },
-        body: JSON.stringify({
-          toId,
-          fromAlias: profile.alias || 'Usuario',
-          fromAvatar: profile.avatar || '😎',
-          fromAvatarImage: avatarImgRef,
-          fromProfilePreview: buildMyProfilePreviewForFriend(),
-          eventKey: currentModalEvent ? getProfileEventKey(currentModalEvent) : '',
-          eventTitle: currentModalEvent?.title || ''
-        })
-      });
-      const data = await res.json();
-      if (data.ok) {
-        if (!socialInboxState.outgoingRequestIds.includes(toId)) {
-          socialInboxState.outgoingRequestIds.push(toId);
+      try {
+        const profile = getUserProfileSettings();
+        const avatarImgRef = profile.avatarImage && !String(profile.avatarImage).startsWith('data:') ? profile.avatarImage : '';
+        const res = await fetch('/api/social/friend-request', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Authorization: `Bearer ${driveAccessToken}`
+          },
+          body: JSON.stringify({
+            toId,
+            fromAlias: profile.alias || 'Usuario',
+            fromAvatar: profile.avatar || '😎',
+            fromAvatarImage: avatarImgRef,
+            fromProfilePreview: buildMyProfilePreviewForFriend(),
+            eventKey: currentModalEvent ? getProfileEventKey(currentModalEvent) : '',
+            eventTitle: currentModalEvent?.title || ''
+          })
+        });
+        if (res.status === 401) {
+          driveAccessToken = '';
+          driveAmigosFolderId = '';
+          updateHeaderUserUI(localStorage.getItem('go2enjoy_user_email') || '');
+          alert('Tu sesión de Google Drive ha caducado. Pulsa "Conectar Drive" para reconectar.');
+          await openAttendeeDetailModal(idx);
+          return;
         }
-        await openAttendeeDetailModal(idx);
-      } else {
+        const data = await res.json().catch(() => ({}));
+        if (res.ok && data.ok) {
+          if (!socialInboxState.outgoingRequestIds.includes(toId)) {
+            socialInboxState.outgoingRequestIds.push(toId);
+          }
+          await openAttendeeDetailModal(idx);
+        } else {
+          if (btn) {
+            btn.disabled = false;
+            btn.textContent = '🤝 Solicitar amistad';
+          }
+          alert(data.error || `No se pudo enviar la solicitud (HTTP ${res.status})`);
+        }
+      } catch (err) {
         if (btn) {
           btn.disabled = false;
           btn.textContent = '🤝 Solicitar amistad';
         }
-        alert(data.error || 'No se pudo enviar la solicitud');
+        alert(err?.message || 'Error de red al enviar la solicitud');
       }
     }
 
@@ -4106,18 +4135,32 @@
       if (!att || !driveAccessToken) return;
       const toId = String(att.publicId || att.userId || '').trim();
       if (!toId) return;
-      const res = await fetch('/api/social/friend-cancel', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          Authorization: `Bearer ${driveAccessToken}`
-        },
-        body: JSON.stringify({ toId })
-      });
-      const data = await res.json();
-      if (data.ok) {
-        socialInboxState.outgoingRequestIds = socialInboxState.outgoingRequestIds.filter(id => id !== toId);
-        await openAttendeeDetailModal(idx);
+      try {
+        const res = await fetch('/api/social/friend-cancel', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Authorization: `Bearer ${driveAccessToken}`
+          },
+          body: JSON.stringify({ toId })
+        });
+        if (res.status === 401) {
+          driveAccessToken = '';
+          driveAmigosFolderId = '';
+          updateHeaderUserUI(localStorage.getItem('go2enjoy_user_email') || '');
+          alert('Tu sesión de Google Drive ha caducado. Reconecta Drive.');
+          await openAttendeeDetailModal(idx);
+          return;
+        }
+        const data = await res.json().catch(() => ({}));
+        if (res.ok && data.ok) {
+          socialInboxState.outgoingRequestIds = socialInboxState.outgoingRequestIds.filter(id => id !== toId);
+          await openAttendeeDetailModal(idx);
+        } else {
+          alert(data.error || 'No se pudo cancelar la solicitud');
+        }
+      } catch (err) {
+        alert(err?.message || 'Error de red al cancelar la solicitud');
       }
     }
 
