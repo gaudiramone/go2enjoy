@@ -1073,6 +1073,24 @@
     </div>
   </div>
 
+  <!-- Modal de Chat con un Amigo -->
+  <div id="friendChatModal" class="fixed inset-0 z-[75] hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+    <div class="w-full max-w-md h-[82vh] max-h-[640px] flex flex-col rounded-2xl bg-slate-900 border border-slate-700 shadow-2xl overflow-hidden">
+      <div class="flex items-center justify-between gap-2 px-4 py-3 border-b border-slate-800 bg-slate-950/60 shrink-0">
+        <div id="friendChatHeaderInfo" class="flex items-center gap-2.5 min-w-0"></div>
+        <div class="flex items-center gap-2 shrink-0">
+          <button type="button" onclick="refreshSocialInbox()" title="Actualizar mensajes" class="px-2 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-bold text-slate-200 border border-slate-700 transition">🔄</button>
+          <button type="button" onclick="closeFriendChatModal()" class="text-slate-400 hover:text-white text-lg font-bold px-1">✕</button>
+        </div>
+      </div>
+      <div id="friendChatMessages" class="flex-1 min-h-0 overflow-y-auto p-4 space-y-2.5 bg-slate-950/40"></div>
+      <form onsubmit="event.preventDefault(); sendFriendChatMessage();" class="p-3 border-t border-slate-800 bg-slate-900 flex items-center gap-2 shrink-0">
+        <input id="friendChatInput" type="text" maxlength="1500" autocomplete="off" placeholder="Escribe un mensaje..." class="flex-1 min-w-0 rounded-xl bg-slate-950 border border-slate-700 px-3 py-2 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-indigo-500" />
+        <button id="btnSendFriendChat" type="submit" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-extrabold transition shrink-0">Enviar</button>
+      </form>
+    </div>
+  </div>
+
   <!-- Bloqueo de pantalla mientras se guarda -->
   <div id="savingBlockingOverlay" class="fixed inset-0 z-[100] hidden items-center justify-center bg-black/75 backdrop-blur-sm select-none cursor-wait">
     <div class="rounded-2xl bg-slate-900 border border-indigo-500/50 px-8 py-6 shadow-2xl flex flex-col items-center gap-3 text-center">
@@ -2401,7 +2419,9 @@
       });
       if (!listRes.ok) return getCachedFriendsList();
       const listData = await listRes.json();
-      const files = Array.isArray(listData.files) ? listData.files.filter(f => f.name && f.name.endsWith('.json')) : [];
+      const files = Array.isArray(listData.files)
+        ? listData.files.filter(f => f.name && f.name.startsWith('amigo_') && f.name.endsWith('.json'))
+        : [];
       const loaded = await Promise.all(files.map(async f => {
         try {
           const r = await fetch(`https://www.googleapis.com/drive/v3/files/${f.id}?alt=media`, {
@@ -2515,6 +2535,150 @@
           if (!apiDelRes.ok && apiDelRes.status !== 404) return false;
         }
         setCachedFriendsList(getCachedFriendsList().filter(f => f.friendId !== friendId));
+        return true;
+      } catch {
+        return false;
+      }
+    }
+
+    const chatDriveFileIds = {};
+
+    function getChatLocalStorageKey(friendId) {
+      const norm = String(localStorage.getItem('go2enjoy_user_email') || '').trim().toLowerCase() || 'local';
+      return `go2enjoy_chat_${norm}_${friendId}`;
+    }
+
+    function getCachedChatMessages(friendId) {
+      if (!friendId) return [];
+      try {
+        const parsed = JSON.parse(localStorage.getItem(getChatLocalStorageKey(friendId)) || '[]');
+        return Array.isArray(parsed) ? parsed : [];
+      } catch {
+        return [];
+      }
+    }
+
+    function setCachedChatMessages(friendId, messages) {
+      if (!friendId) return;
+      const list = Array.isArray(messages) ? messages : [];
+      localStorage.setItem(getChatLocalStorageKey(friendId), JSON.stringify(list));
+    }
+
+    function mergeChatMessages(existing, incoming) {
+      const map = new Map();
+      for (const m of (Array.isArray(existing) ? existing : [])) {
+        if (m && m.id) map.set(m.id, m);
+      }
+      for (const m of (Array.isArray(incoming) ? incoming : [])) {
+        if (m && m.id) map.set(m.id, m);
+      }
+      return Array.from(map.values()).sort((a, b) => String(a.createdAt || '').localeCompare(String(b.createdAt || '')));
+    }
+
+    function getUnreadChatMap() {
+      const norm = String(localStorage.getItem('go2enjoy_user_email') || '').trim().toLowerCase() || 'local';
+      try {
+        const parsed = JSON.parse(localStorage.getItem(`go2enjoy_unread_chat_${norm}`) || '{}');
+        return parsed && typeof parsed === 'object' ? parsed : {};
+      } catch {
+        return {};
+      }
+    }
+
+    function setUnreadChatMap(map) {
+      const norm = String(localStorage.getItem('go2enjoy_user_email') || '').trim().toLowerCase() || 'local';
+      localStorage.setItem(`go2enjoy_unread_chat_${norm}`, JSON.stringify(map || {}));
+    }
+
+    async function loadChatFromDrive(friendId) {
+      if (!friendId) return [];
+      const cached = getCachedChatMessages(friendId);
+      if (!driveAccessToken) return cached;
+      try {
+        const folderId = await ensureAmigosFolderId();
+        if (!folderId) return cached;
+        const fileName = `chat_${friendId}.json`;
+        let fileId = chatDriveFileIds[friendId] || '';
+        if (!fileId) {
+          const q = encodeURIComponent(`name='${fileName}' and '${folderId}' in parents and trashed=false`);
+          const sRes = await fetch(`https://www.googleapis.com/drive/v3/files?q=${q}&fields=files(id)&pageSize=1`, {
+            headers: { Authorization: `Bearer ${driveAccessToken}` }
+          });
+          if (sRes.status === 401) {
+            driveAccessToken = '';
+            driveAmigosFolderId = '';
+            return cached;
+          }
+          if (!sRes.ok) return cached;
+          const sData = await sRes.json();
+          fileId = sData.files?.[0]?.id || '';
+          if (fileId) chatDriveFileIds[friendId] = fileId;
+        }
+        if (!fileId) return cached;
+        const r = await fetch(`https://www.googleapis.com/drive/v3/files/${fileId}?alt=media`, {
+          headers: { Authorization: `Bearer ${driveAccessToken}` }
+        });
+        if (!r.ok) return cached;
+        const obj = await r.json();
+        const remoteMsgs = Array.isArray(obj?.messages) ? obj.messages : [];
+        const merged = mergeChatMessages(cached, remoteMsgs);
+        setCachedChatMessages(friendId, merged);
+        return merged;
+      } catch {
+        return cached;
+      }
+    }
+
+    async function saveChatToDrive(friendId, messages) {
+      if (!driveAccessToken || !friendId) return false;
+      try {
+        const folderId = await ensureAmigosFolderId();
+        if (!folderId) return false;
+        const fileName = `chat_${friendId}.json`;
+        let existingId = chatDriveFileIds[friendId] || '';
+        if (!existingId) {
+          const q = encodeURIComponent(`name='${fileName}' and '${folderId}' in parents and trashed=false`);
+          const sRes = await fetch(`https://www.googleapis.com/drive/v3/files?q=${q}&fields=files(id)&pageSize=1`, {
+            headers: { Authorization: `Bearer ${driveAccessToken}` }
+          });
+          if (sRes.status === 401) {
+            driveAccessToken = '';
+            driveAmigosFolderId = '';
+            return false;
+          }
+          if (sRes.ok) {
+            const sData = await sRes.json();
+            existingId = sData.files?.[0]?.id || '';
+            if (existingId) chatDriveFileIds[friendId] = existingId;
+          }
+        }
+        const cleanMessages = Array.isArray(messages) ? messages : [];
+        const payload = JSON.stringify({ friendId, updatedAt: new Date().toISOString(), messages: cleanMessages }, null, 2);
+        const boundary = 'go2enjoy_chat_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6);
+        const metadataObj = existingId
+          ? { name: fileName, mimeType: 'application/json' }
+          : { name: fileName, mimeType: 'application/json', parents: [folderId] };
+        const body = `--${boundary}\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n${JSON.stringify(metadataObj)}\r\n--${boundary}\r\nContent-Type: application/json\r\n\r\n${payload}\r\n--${boundary}--`;
+        const url = existingId
+          ? `https://www.googleapis.com/upload/drive/v3/files/${existingId}?uploadType=multipart`
+          : 'https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart';
+        const upRes = await fetch(url, {
+          method: existingId ? 'PATCH' : 'POST',
+          headers: {
+            Authorization: `Bearer ${driveAccessToken}`,
+            'Content-Type': `multipart/related; boundary=${boundary}`
+          },
+          body
+        });
+        if (upRes.status === 401) {
+          driveAccessToken = '';
+          driveAmigosFolderId = '';
+          return false;
+        }
+        if (!upRes.ok) return false;
+        const saved = await upRes.json();
+        if (saved?.id) chatDriveFileIds[friendId] = saved.id;
+        setCachedChatMessages(friendId, cleanMessages);
         return true;
       } catch {
         return false;
@@ -4165,12 +4329,26 @@
     }
 
     let socialInboxRefreshPromise = null;
+    let activeChatFriendId = '';
+    let activeChatPollTimer = null;
+
+    function escapeChatHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
 
     function updateFriendsTabBadge() {
       const btn = document.getElementById('profileTabBtnFriends');
       if (!btn) return;
-      const pending = Array.isArray(socialInboxState.incomingRequests) ? socialInboxState.incomingRequests.length : 0;
-      btn.textContent = pending > 0 ? `👥 Amigos (${pending})` : '👥 Amigos';
+      const pendingReq = Array.isArray(socialInboxState.incomingRequests) ? socialInboxState.incomingRequests.length : 0;
+      const unreadMap = getUnreadChatMap();
+      const unreadMsgs = Object.values(unreadMap).reduce((sum, n) => sum + (Number(n) || 0), 0);
+      const total = pendingReq + unreadMsgs;
+      btn.textContent = total > 0 ? `👥 Amigos (${total})` : '👥 Amigos';
     }
 
     async function refreshSocialInbox() {
@@ -4221,6 +4399,7 @@
                   const removedOk = await deleteFriendFileFromDrive(removeId);
                   if (removedOk) {
                     ackIds.push(r.id);
+                    if (activeChatFriendId === removeId) closeFriendChatModal();
                   } else {
                     hadSaveFailure = true;
                   }
@@ -4239,6 +4418,45 @@
                     Authorization: `Bearer ${driveAccessToken}`
                   },
                   body: JSON.stringify({ resolutionIds: ackIds })
+                }).catch(() => {});
+              }
+            }
+
+            // Procesar mensajes pendientes de amigos: guardar en Amigos/chat_<id>.json y luego confirmar al servidor
+            const incomingMsgs = Array.isArray(data.messages) ? data.messages : [];
+            if (incomingMsgs.length > 0) {
+              const bySender = new Map();
+              for (const m of incomingMsgs) {
+                if (!m?.fromId || !m?.id) continue;
+                if (!bySender.has(m.fromId)) bySender.set(m.fromId, []);
+                bySender.get(m.fromId).push(m);
+              }
+              const ackMsgIds = [];
+              const unreadMap = getUnreadChatMap();
+              for (const [senderId, msgs] of bySender.entries()) {
+                const currentMsgs = await loadChatFromDrive(senderId);
+                const existingIds = new Set(currentMsgs.map(x => x.id));
+                const newlyAdded = msgs.filter(m => !existingIds.has(m.id));
+                const merged = mergeChatMessages(currentMsgs, msgs);
+                const savedOk = await saveChatToDrive(senderId, merged);
+                if (savedOk) {
+                  msgs.forEach(m => ackMsgIds.push(m.id));
+                  if (activeChatFriendId === senderId) {
+                    renderFriendChatMessages();
+                  } else if (newlyAdded.length > 0) {
+                    unreadMap[senderId] = (Number(unreadMap[senderId]) || 0) + newlyAdded.length;
+                  }
+                }
+              }
+              setUnreadChatMap(unreadMap);
+              if (ackMsgIds.length > 0 && driveAccessToken) {
+                await fetch('/api/social/messages/ack', {
+                  method: 'POST',
+                  headers: {
+                    'Content-Type': 'application/json',
+                    Authorization: `Bearer ${driveAccessToken}`
+                  },
+                  body: JSON.stringify({ messageIds: ackMsgIds })
                 }).catch(() => {});
               }
             }
@@ -4263,6 +4481,7 @@
       const reqCount = document.getElementById('socialRequestsCount');
 
       const friends = getCachedFriendsList();
+      const unreadMap = getUnreadChatMap();
       if (frList && frCount) {
         frCount.textContent = String(friends.length);
         frList.innerHTML = friends.length === 0
@@ -4271,6 +4490,7 @@
               const av = f.avatarImage
                 ? `<img src="${f.avatarImage}" alt="" referrerpolicy="no-referrer" class="w-8 h-8 rounded-lg object-cover shrink-0" />`
                 : `<span class="w-8 h-8 rounded-lg bg-indigo-500/20 flex items-center justify-center text-lg shrink-0">${f.avatar || '😎'}</span>`;
+              const unread = Number(unreadMap[f.friendId]) || 0;
               return `
                 <div class="rounded-lg bg-slate-900/80 border border-slate-800 px-2.5 py-2 flex items-center justify-between gap-2">
                   <div class="flex items-center gap-2 min-w-0">
@@ -4281,6 +4501,7 @@
                     </div>
                   </div>
                   <div class="flex items-center gap-1.5 shrink-0">
+                    <button type="button" onclick="openFriendChat('${f.friendId}')" class="px-2 py-1 rounded-lg ${unread > 0 ? 'bg-pink-600 hover:bg-pink-500 text-white animate-pulse' : 'bg-indigo-600/25 hover:bg-indigo-600 text-indigo-200 hover:text-white border border-indigo-500/40'} text-[11px] font-bold transition">${unread > 0 ? `💬 Chat (${unread})` : '💬 Chat'}</button>
                     <button type="button" onclick="previewAcceptedFriendProfile(${idx})" class="px-2 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-[11px] font-bold text-indigo-200">👁️ Ver</button>
                     <button type="button" onclick="removeFriend('${f.friendId}')" class="px-2 py-1 rounded-lg bg-rose-600/20 hover:bg-rose-600 text-[11px] font-bold text-rose-200 hover:text-white">🗑️</button>
                   </div>
@@ -4416,7 +4637,171 @@
           alert('Tu sesión de Google Drive ha caducado. Pulsa "Actualizar" para reconectar.');
         }
       } catch {}
+      const unreadMap = getUnreadChatMap();
+      if (unreadMap[friendId]) {
+        delete unreadMap[friendId];
+        setUnreadChatMap(unreadMap);
+      }
+      if (activeChatFriendId === friendId) closeFriendChatModal();
       renderSocialInboxUI();
+      updateFriendsTabBadge();
+    }
+
+    async function openFriendChat(friendId) {
+      if (!friendId) return;
+      const friend = getCachedFriendsList().find(f => f.friendId === friendId);
+      if (!friend) return;
+      if (!driveAccessToken) {
+        alert('Conecta Google Drive arriba para abrir el chat.');
+        return;
+      }
+
+      activeChatFriendId = friendId;
+      const unreadMap = getUnreadChatMap();
+      if (unreadMap[friendId]) {
+        delete unreadMap[friendId];
+        setUnreadChatMap(unreadMap);
+        renderSocialInboxUI();
+        updateFriendsTabBadge();
+      }
+
+      const headerEl = document.getElementById('friendChatHeaderInfo');
+      if (headerEl) {
+        const av = friend.avatarImage
+          ? `<img src="${friend.avatarImage}" alt="" referrerpolicy="no-referrer" class="w-9 h-9 rounded-xl object-cover shrink-0" />`
+          : `<span class="w-9 h-9 rounded-xl bg-indigo-500/20 flex items-center justify-center text-xl shrink-0">${friend.avatar || '😎'}</span>`;
+        headerEl.innerHTML = `
+          ${av}
+          <div class="min-w-0">
+            <p class="text-sm font-extrabold text-white truncate">${escapeChatHtml(friend.alias || 'Amigo')}</p>
+            <p class="text-[10px] text-slate-400 font-mono truncate">${escapeChatHtml(friend.friendId || '')}</p>
+          </div>
+        `;
+      }
+
+      const modal = document.getElementById('friendChatModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+
+      renderFriendChatMessages();
+      await loadChatFromDrive(friendId);
+      renderFriendChatMessages();
+      await refreshSocialInbox().catch(() => {});
+      renderFriendChatMessages();
+
+      if (activeChatPollTimer) clearInterval(activeChatPollTimer);
+      activeChatPollTimer = setInterval(() => {
+        if (activeChatFriendId && driveAccessToken && document.visibilityState !== 'hidden') {
+          refreshSocialInbox().catch(() => {});
+        }
+      }, 4500);
+
+      setTimeout(() => document.getElementById('friendChatInput')?.focus(), 80);
+    }
+
+    function closeFriendChatModal() {
+      activeChatFriendId = '';
+      if (activeChatPollTimer) {
+        clearInterval(activeChatPollTimer);
+        activeChatPollTimer = null;
+      }
+      const modal = document.getElementById('friendChatModal');
+      if (modal) {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+    }
+
+    function renderFriendChatMessages() {
+      const box = document.getElementById('friendChatMessages');
+      if (!box || !activeChatFriendId) return;
+      const messages = getCachedChatMessages(activeChatFriendId);
+      const myId = socialInboxState.publicId || '';
+      if (messages.length === 0) {
+        box.innerHTML = `<p class="text-center text-xs text-slate-400 py-8">Todavía no hay mensajes. ¡Escribe el primero!</p>`;
+        return;
+      }
+      box.innerHTML = messages.map(m => {
+        const isMine = myId ? m.fromId === myId : m.fromId !== activeChatFriendId;
+        const dt = m.createdAt ? new Date(m.createdAt) : null;
+        const timeStr = dt && !isNaN(dt.getTime())
+          ? dt.toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' })
+          : '';
+        return `
+          <div class="flex ${isMine ? 'justify-end' : 'justify-start'}">
+            <div class="max-w-[82%] rounded-2xl px-3 py-2 ${isMine ? 'bg-indigo-600 text-white rounded-br-sm' : 'bg-slate-800 text-slate-100 border border-slate-700 rounded-bl-sm'} shadow-sm">
+              <p class="text-xs whitespace-pre-wrap break-words">${escapeChatHtml(m.text || '')}</p>
+              ${timeStr ? `<p class="text-[9px] ${isMine ? 'text-indigo-200/80' : 'text-slate-400'} text-right mt-0.5">${timeStr}</p>` : ''}
+            </div>
+          </div>
+        `;
+      }).join('');
+      box.scrollTop = box.scrollHeight;
+    }
+
+    async function sendFriendChatMessage() {
+      const friendId = activeChatFriendId;
+      if (!friendId) return;
+      if (!driveAccessToken) {
+        alert('Conecta Google Drive primero.');
+        return;
+      }
+      const input = document.getElementById('friendChatInput');
+      const btn = document.getElementById('btnSendFriendChat');
+      const text = String(input?.value || '').trim();
+      if (!text) return;
+
+      if (input) input.disabled = true;
+      if (btn) {
+        btn.disabled = true;
+        btn.textContent = '...';
+      }
+
+      try {
+        const profile = getUserProfileSettings();
+        const res = await fetch('/api/social/messages/send', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Authorization: `Bearer ${driveAccessToken}`
+          },
+          body: JSON.stringify({
+            toId: friendId,
+            text,
+            fromAlias: profile.alias || 'Usuario'
+          })
+        });
+        if (res.status === 401) {
+          driveAccessToken = '';
+          driveAmigosFolderId = '';
+          updateHeaderUserUI(localStorage.getItem('go2enjoy_user_email') || '');
+          alert('Tu sesión de Google Drive ha caducado. Reconecta Drive.');
+          closeFriendChatModal();
+          return;
+        }
+        const data = await res.json().catch(() => ({}));
+        if (res.ok && data.ok && data.message) {
+          if (input) input.value = '';
+          const current = getCachedChatMessages(friendId);
+          const merged = mergeChatMessages(current, [data.message]);
+          setCachedChatMessages(friendId, merged);
+          renderFriendChatMessages();
+          await saveChatToDrive(friendId, merged);
+        } else {
+          alert(data.error || 'No se pudo enviar el mensaje');
+        }
+      } catch (err) {
+        alert(err?.message || 'Error de red al enviar el mensaje');
+      } finally {
+        if (input) {
+          input.disabled = false;
+          input.focus();
+        }
+        if (btn) {
+          btn.disabled = false;
+          btn.textContent = 'Enviar';
+        }
+      }
     }
 
     async function renderFriendsTab(forceConnect = false) {
