@@ -1,23 +1,30 @@
 {
-  "friendRequests": [
+  "friendRequests": [],
+  "friendResolutions": [
     {
-      "id": "fr_2eb5d32c2ea8ca53",
-      "fromId": "u_a8c19501b76a16c1",
-      "toId": "u_c23ec1417c4e0e8e",
-      "fromAlias": "Arturito",
-      "fromAvatar": "😎",
-      "fromAvatarImage": "https://drive.google.com/thumbnail?id=13CxiWefFZ2rH8nNEiD5o7WOQ1AwDQvn1&sz=w300",
-      "fromProfilePreview": {
-        "photos": [
-          "https://drive.google.com/thumbnail?id=1hZ_h2X1VLft_b6aw97sKth4nZqVYazyR&sz=w800",
-          "https://drive.google.com/thumbnail?id=1Ac_xqz9YgVM5VATG96-qGjA9F4F2fPoy&sz=w800",
-          "https://drive.google.com/thumbnail?id=1OM4V2D1VKC5LafFQLQLO4NEgaV3l_5mQ&sz=w800"
-        ]
+      "id": "fres_575ac644992e0b95",
+      "forId": "u_a8c19501b76a16c1",
+      "fromId": "u_c23ec1417c4e0e8e",
+      "action": "accept",
+      "friendData": {
+        "friendId": "u_c23ec1417c4e0e8e",
+        "alias": "GaudiRamone",
+        "avatar": "😎",
+        "avatarImage": "https://drive.google.com/thumbnail?id=1jvPuST3nD8foA7BYbHoKgZSnM0k9D8A2&sz=w300",
+        "profilePreview": {
+          "photos": [
+            "https://drive.google.com/thumbnail?id=1LMFCUFSmFUO6-OD5DghO_8YEp-09y25t&sz=w800",
+            "https://drive.google.com/thumbnail?id=1HetRNYuLd14tkjEC4B5O-Peh7ZnvBxwf&sz=w800",
+            "https://drive.google.com/thumbnail?id=16eRtN4hi0o-jBst5J1_KoSita5gLtk6s&sz=w800"
+          ],
+          "socialLinks": {
+            "instagram": "gaudiramone"
+          }
+        },
+        "eventTitle": "HOVIK KEUCHKERIAN",
+        "connectedAt": "2026-12-07T07:13:46.509Z"
       },
-      "eventKey": "2027-03-04||19:30||HOVIK KEUCHKERIAN||https://vivezaragoza.es/hoy/evento/hovik-keuchkerian-2027-03-04",
-      "eventTitle": "HOVIK KEUCHKERIAN",
-      "createdAt": "2026-12-07T07:12:31.498Z"
+      "createdAt": "2026-12-07T07:13:46.509Z"
     }
-  ],
-  "friendResolutions": []
+  ]
 }
