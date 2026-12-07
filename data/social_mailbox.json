@@ -35,6 +35,14 @@
       "fromAlias": "GaudiRamone",
       "text": "HOla esto funciona",
       "createdAt": "2026-12-07T07:25:35.208Z"
+    },
+    {
+      "id": "msg_8069bb045e1d2387",
+      "fromId": "u_c23ec1417c4e0e8e",
+      "toId": "u_a8c19501b76a16c1",
+      "fromAlias": "GaudiRamone",
+      "text": "puedo hacer mas lineas",
+      "createdAt": "2026-12-07T07:25:50.963Z"
     }
   ]
 }
