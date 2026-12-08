@@ -859,18 +859,15 @@ app.get('/api/events/attendance', (req, res) => {
   res.json({ ok: true, attendees: deduplicateSanitizedAttendees(rawList) });
 });
 
-// PUT publish/update public attendance for an event
-app.put('/api/events/attendance', (req, res) => {
+// PUT publish/update public attendance for an event (requiere sesión Google verificada)
+app.put('/api/events/attendance', requireVerifiedGoogleUser, (req, res) => {
   const eventKey = String(req.body?.eventKey || '').trim();
-  const userId = String(req.body?.userId || '').trim();
+  const userId = `email:${req.verifiedEmail}`;
   const chosenDate = String(req.body?.chosenDate || '').trim();
   const profile = req.body?.profile && typeof req.body.profile === 'object' ? req.body.profile : null;
 
-  if (!eventKey || !userId || !profile) {
-    return res.status(400).json({ ok: false, error: 'eventKey, userId y profile son obligatorios' });
-  }
-  if (userId.startsWith('anon_')) {
-    return res.status(401).json({ ok: false, error: 'Inicia sesión con tu Gmail para apuntarte en público.' });
+  if (!eventKey || !profile) {
+    return res.status(400).json({ ok: false, error: 'eventKey y profile son obligatorios' });
   }
 
   const store = loadSharedAttendance();
@@ -878,7 +875,7 @@ app.put('/api/events/attendance', (req, res) => {
     store.events[eventKey] = [];
   }
   const list = store.events[eventKey];
-  const incomingPub = userId.startsWith('email:') ? computePublicUserId(userId.slice(6)) : userId;
+  const incomingPub = req.publicId;
   const entry = {
     userId,
     chosenDate,
@@ -898,16 +895,16 @@ app.put('/api/events/attendance', (req, res) => {
   res.json({ ok: true, attendees: deduplicateSanitizedAttendees(list) });
 });
 
-// DELETE remove public attendance for an event
-app.delete('/api/events/attendance', (req, res) => {
+// DELETE remove public attendance for an event (requiere sesión Google verificada)
+app.delete('/api/events/attendance', requireVerifiedGoogleUser, (req, res) => {
   const eventKey = String(req.body?.eventKey || '').trim();
-  const userId = String(req.body?.userId || '').trim();
-  if (!eventKey || !userId) {
-    return res.status(400).json({ ok: false, error: 'eventKey y userId son obligatorios' });
+  const userId = `email:${req.verifiedEmail}`;
+  if (!eventKey) {
+    return res.status(400).json({ ok: false, error: 'eventKey es obligatorio' });
   }
   const store = loadSharedAttendance();
   const list = Array.isArray(store.events[eventKey]) ? store.events[eventKey] : [];
-  const targetPub = userId.startsWith('email:') ? computePublicUserId(userId.slice(6)) : userId;
+  const targetPub = req.publicId;
   store.events[eventKey] = list.filter(item => {
     const p = sanitizeAttendeeForPublic(item)?.publicId;
     return item.userId !== userId && (!targetPub || p !== targetPub);
