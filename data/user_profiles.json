@@ -76,6 +76,54 @@
             "web": false
           }
         }
+      },
+      {
+        "id": "filmoteca-aHR0cHM6Ly9maWxtb3-2026-12-08",
+        "city": "Zaragoza",
+        "subType": "Cine",
+        "title": "Cortos Tabú. Sección Oficial",
+        "artistName": "",
+        "date": "2026-12-08",
+        "rangeStart": "",
+        "rangeEnd": "",
+        "time": "18:00",
+        "venue": "Filmoteca de Zaragoza",
+        "venueTag": "FILMOTECA",
+        "musicStyle": "",
+        "styleTag": "",
+        "styleColor": "",
+        "price": "Consultar",
+        "url": "https://filmotecazaragoza.com/cortos-tabu-seccion-oficial/",
+        "isTicketUrl": false,
+        "actionLabel": "Ir a Más info",
+        "color": "#f59e0b",
+        "shareConfig": {
+          "isPublic": true,
+          "alias": true,
+          "email": false,
+          "politicalPhrase": false,
+          "politicalScale": false,
+          "religion": false,
+          "religionPractice": false,
+          "appearance": false,
+          "sexuality": false,
+          "seekingPerson": false,
+          "seekingRelation": false,
+          "photos": [
+            true,
+            false,
+            false
+          ],
+          "socialLinks": {
+            "instagram": false,
+            "tiktok": false,
+            "x": false,
+            "facebook": false,
+            "youtube": false,
+            "linkedin": false,
+            "web": false
+          }
+        }
       }
     ],
     "selectedCountry": "España",
