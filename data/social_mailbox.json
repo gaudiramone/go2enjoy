@@ -1,14 +1,5 @@
 {
   "friendRequests": [],
   "friendResolutions": [],
-  "messages": [
-    {
-      "id": "msg_d221666e95ae759c",
-      "fromId": "u_c23ec1417c4e0e8e",
-      "toId": "u_42fc4664957ae3ad",
-      "fromAlias": "GaudiRamone",
-      "text": "Veo que te has apuntado",
-      "createdAt": "2026-12-07T09:04:55.644Z"
-    }
-  ]
+  "messages": []
 }
