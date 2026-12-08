@@ -632,6 +632,7 @@
                 <span>📍</span>
                 <span>Ubicación</span>
                 <span id="socialLocationStatusBadge" class="text-[10px] px-2 py-0.5 rounded-full bg-slate-800 text-slate-300">Inactivo</span>
+                <span id="socialLocationUnreadBadge" class="hidden text-[10px] px-2 py-0.5 rounded-full bg-pink-600 text-white font-bold"></span>
               </h3>
               <button type="button" onclick="refreshSocialLocation()" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-[11px] font-bold text-slate-200 border border-slate-700 transition">🔄 Actualizar</button>
             </div>
@@ -4478,16 +4479,36 @@
       if (btn) {
         btn.textContent = '👥 Amigos';
       }
+      const unreadMap = getUnreadChatMap();
+      const friendsSet = new Set(getCachedFriendsList().map(f => f.friendId));
+      let friendUnread = 0;
+      let locationUnread = 0;
+      for (const [id, count] of Object.entries(unreadMap)) {
+        const n = Number(count) || 0;
+        if (n <= 0) continue;
+        if (friendsSet.has(id)) friendUnread += n;
+        else locationUnread += n;
+      }
+
       const unreadBadge = document.getElementById('socialAcceptedFriendsUnreadBadge');
       if (unreadBadge) {
-        const unreadMap = getUnreadChatMap();
-        const unreadMsgs = Object.values(unreadMap).reduce((sum, n) => sum + (Number(n) || 0), 0);
-        if (unreadMsgs > 0) {
-          unreadBadge.textContent = `💬 ${unreadMsgs}`;
+        if (friendUnread > 0) {
+          unreadBadge.textContent = `💬 ${friendUnread}`;
           unreadBadge.classList.remove('hidden');
         } else {
           unreadBadge.textContent = '';
           unreadBadge.classList.add('hidden');
+        }
+      }
+
+      const locUnreadBadge = document.getElementById('socialLocationUnreadBadge');
+      if (locUnreadBadge) {
+        if (locationUnread > 0) {
+          locUnreadBadge.textContent = `💬 ${locationUnread}`;
+          locUnreadBadge.classList.remove('hidden');
+        } else {
+          locUnreadBadge.textContent = '';
+          locUnreadBadge.classList.add('hidden');
         }
       }
     }
@@ -4608,12 +4629,12 @@
           socialInboxError = err.message || 'Error de red';
         }
         renderSocialInboxUI();
-        updateFriendsTabBadge();
         if (driveAccessToken) {
-          refreshSocialLocation().catch(() => {});
+          await refreshSocialLocation().catch(() => {});
         } else {
           renderSocialLocationUI();
         }
+        updateFriendsTabBadge();
       })().finally(() => {
         socialInboxRefreshPromise = null;
       });
@@ -4895,6 +4916,7 @@
         const nearby = socialLocationState.nearby || [];
         const friendsSet = new Set(getCachedFriendsList().map(f => f.friendId));
         const outgoingSet = new Set(socialInboxState.outgoingRequestIds || []);
+        const unreadMap = getUnreadChatMap();
 
         const nearbyHtml = nearby.length === 0
           ? `<p class="text-[11px] text-slate-400 py-2">No hay otras personas compartiendo ubicación a 1 km o menos ahora mismo.</p>`
@@ -4904,6 +4926,7 @@
                 : `<span class="w-8 h-8 rounded-lg bg-emerald-500/20 flex items-center justify-center text-lg shrink-0">${escapeChatHtml(p.icon || '😎')}</span>`;
               const isFriend = friendsSet.has(p.publicId);
               const isOut = outgoingSet.has(p.publicId);
+              const unread = Number(unreadMap[p.publicId]) || 0;
               const friendAction = isFriend
                 ? `<span class="px-2 py-1 rounded-lg bg-emerald-500/15 text-emerald-300 text-[10px] font-bold">✅ Amigo</span>`
                 : isOut
@@ -4920,12 +4943,35 @@
                   </div>
                   <div class="flex items-center gap-1.5 shrink-0">
                     <button type="button" onclick="openNearbyPersonModal(${idx})" class="px-2 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-[11px] font-bold text-indigo-200">👁️ Ver</button>
-                    <button type="button" onclick="openFriendChat('${escapeChatHtml(p.publicId)}')" class="px-2 py-1 rounded-lg bg-indigo-600/25 hover:bg-indigo-600 text-indigo-200 hover:text-white border border-indigo-500/40 text-[11px] font-bold transition">💬 Chat</button>
+                    <button type="button" onclick="openFriendChat('${escapeChatHtml(p.publicId)}')" class="px-2 py-1 rounded-lg ${unread > 0 ? 'bg-pink-600 hover:bg-pink-500 text-white animate-pulse' : 'bg-indigo-600/25 hover:bg-indigo-600 text-indigo-200 hover:text-white border border-indigo-500/40'} text-[11px] font-bold transition">${unread > 0 ? `💬 Chat (${unread})` : '💬 Chat'}</button>
                     ${friendAction}
                   </div>
                 </div>
               `;
             }).join('');
+
+        const nearbyIds = new Set(nearby.map(n => n.publicId));
+        const extraUnreadNearby = Object.entries(unreadMap)
+          .filter(([id, count]) => (Number(count) || 0) > 0 && !friendsSet.has(id) && !nearbyIds.has(id));
+        const extraUnreadHtml = extraUnreadNearby.length === 0 ? '' : `
+          <div class="space-y-1.5 pt-1">
+            <p class="text-[11px] font-bold text-pink-300">💬 Mensajes recibidos por cercanía:</p>
+            ${extraUnreadNearby.map(([id, count]) => {
+              const cachedMsgs = getCachedChatMessages(id);
+              const lastIncoming = [...cachedMsgs].reverse().find(m => m.fromId === id);
+              const senderLabel = lastIncoming?.fromAlias || 'Usuario cercano';
+              return `
+                <div class="rounded-lg bg-slate-900/80 border border-pink-500/30 px-2.5 py-2 flex items-center justify-between gap-2">
+                  <div class="min-w-0">
+                    <p class="text-xs font-extrabold text-white truncate">${escapeChatHtml(senderLabel)}</p>
+                    <p class="text-[10px] text-slate-400 font-mono truncate">${escapeChatHtml(id)}</p>
+                  </div>
+                  <button type="button" onclick="openFriendChat('${escapeChatHtml(id)}')" class="px-2.5 py-1 rounded-lg bg-pink-600 hover:bg-pink-500 text-white text-[11px] font-bold animate-pulse shrink-0">💬 Chat (${count})</button>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        `;
 
         body.innerHTML = `
           <div class="rounded-lg bg-slate-900/90 border border-emerald-500/30 p-2.5 flex items-center justify-between gap-2">
@@ -4943,6 +4989,7 @@
             <p class="text-[11px] font-bold text-slate-300">Personas cerca ahora (≤ 1 km): ${nearby.length}</p>
             ${nearbyHtml}
           </div>
+          ${extraUnreadHtml}
         `;
         return;
       }
@@ -5179,9 +5226,17 @@
             avatar: nearby.icon || '😎',
             avatarImage: nearby.iconImage || ''
           };
+        } else {
+          const cachedMsgs = getCachedChatMessages(friendId);
+          const lastIncoming = [...cachedMsgs].reverse().find(m => m.fromId === friendId);
+          friend = {
+            friendId,
+            alias: lastIncoming?.fromAlias || 'Usuario cercano',
+            avatar: '📍',
+            avatarImage: ''
+          };
         }
       }
-      if (!friend) return;
       if (!driveAccessToken) {
         alert('Conecta Google Drive arriba para abrir el chat.');
         return;
@@ -5193,6 +5248,7 @@
         delete unreadMap[friendId];
         setUnreadChatMap(unreadMap);
         renderSocialInboxUI();
+        renderSocialLocationUI();
         updateFriendsTabBadge();
       }
 
