@@ -1,5 +1,18 @@
 {
-  "friendRequests": [],
+  "friendRequests": [
+    {
+      "id": "fr_19f40e2d8ee12f00",
+      "fromId": "u_fa103216eafc40e5",
+      "toId": "u_c23ec1417c4e0e8e",
+      "fromAlias": "Ukita Pelocha",
+      "fromAvatar": "😎",
+      "fromAvatarImage": "https://drive.google.com/thumbnail?id=1tDD9qVcDkSKSFlrcjqlze9qtDjxUhVwl&sz=w300",
+      "fromProfilePreview": {},
+      "eventKey": "",
+      "eventTitle": "Cerca por ubicación (≤ 1 km)",
+      "createdAt": "2026-12-08T17:53:31.914Z"
+    }
+  ],
   "friendResolutions": [
     {
       "id": "fres_492d9d6aa6a9d712",
