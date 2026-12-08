@@ -1,5 +1,14 @@
 {
   "friendRequests": [],
   "friendResolutions": [],
-  "messages": []
+  "messages": [
+    {
+      "id": "msg_7700e703349543bb",
+      "fromId": "u_42fc4664957ae3ad",
+      "toId": "u_c23ec1417c4e0e8e",
+      "fromAlias": "Pili99",
+      "text": "si me he auntado",
+      "createdAt": "2026-12-08T08:22:56.972Z"
+    }
+  ]
 }
