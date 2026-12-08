@@ -2240,6 +2240,21 @@
           setDriveStatus('☁️ Drive conectado', true);
 
           try {
+            let activeEmail = (options.hintEmail || localStorage.getItem('go2enjoy_user_email') || '').trim().toLowerCase();
+            try {
+              const aboutRes = await fetch('https://www.googleapis.com/drive/v3/about?fields=user(emailAddress)', {
+                headers: { Authorization: `Bearer ${driveAccessToken}` }
+              });
+              if (aboutRes.ok) {
+                const aboutData = await aboutRes.json();
+                const realGoogleEmail = String(aboutData?.user?.emailAddress || '').trim().toLowerCase();
+                if (realGoogleEmail) {
+                  activeEmail = realGoogleEmail;
+                  localStorage.setItem('go2enjoy_user_email', realGoogleEmail);
+                }
+              }
+            } catch {}
+
             const localBeforeConnect = getUserProfileSettings();
             const [calendarJson, profileJson] = await Promise.all([
               readCalendarFromDrive().catch(() => null),
@@ -3872,10 +3887,14 @@
             return;
           }
           const publicProfile = buildPublicProfileFromShareConfig(ev.shareConfig, profile);
+          if (!driveAccessToken) return;
           try {
             const res = await fetch('/api/events/attendance', {
               method: 'PUT',
-              headers: { 'Content-Type': 'application/json' },
+              headers: {
+                'Content-Type': 'application/json',
+                Authorization: `Bearer ${driveAccessToken}`
+              },
               body: JSON.stringify({
                 eventKey: key,
                 userId,
@@ -3883,6 +3902,11 @@
                 profile: publicProfile
               })
             });
+            if (res.status === 401) {
+              driveAccessToken = '';
+              driveAmigosFolderId = '';
+              return;
+            }
             const data = await res.json();
             if (attendeesMap && data?.ok && Array.isArray(data.attendees)) {
               attendeesMap[key] = data.attendees;
@@ -3951,6 +3975,10 @@
           alert('Inicia sesión con tu Gmail antes de apuntarte en público.');
           return;
         }
+        if (shareConfig.isPublic && !driveAccessToken) {
+          alert('Conecta primero tu Google Drive para apuntarte en público con tu cuenta verificada.');
+          return;
+        }
         if (shareConfig.isPublic) {
           const profile = getUserProfileSettings();
           if (driveAccessToken && profile.avatarImage && String(profile.avatarImage).startsWith('data:')) {
@@ -3979,10 +4007,13 @@
           const sharedPhotos = photoResults.filter(Boolean);
           const publicProfile = buildPublicProfileFromShareConfig(shareConfig, profile, sharedPhotos);
 
-          await Promise.all([
+          const [attRes] = await Promise.all([
             fetch('/api/events/attendance', {
               method: 'PUT',
-              headers: { 'Content-Type': 'application/json' },
+              headers: {
+                'Content-Type': 'application/json',
+                Authorization: `Bearer ${driveAccessToken}`
+              },
               body: JSON.stringify({
                 eventKey: key,
                 userId,
@@ -3992,13 +4023,25 @@
             }),
             persistProfileCalendarEvents(list)
           ]);
+          if (attRes.status === 401) {
+            driveAccessToken = '';
+            driveAmigosFolderId = '';
+            updateHeaderUserUI(localStorage.getItem('go2enjoy_user_email') || '');
+            alert('Tu sesión de Google Drive ha caducado. Reconecta Drive para apuntarte en público.');
+            return;
+          }
         } else {
           await Promise.all([
-            fetch('/api/events/attendance', {
-              method: 'DELETE',
-              headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({ eventKey: key, userId })
-            }).catch(() => {}),
+            driveAccessToken
+              ? fetch('/api/events/attendance', {
+                  method: 'DELETE',
+                  headers: {
+                    'Content-Type': 'application/json',
+                    Authorization: `Bearer ${driveAccessToken}`
+                  },
+                  body: JSON.stringify({ eventKey: key, userId })
+                }).catch(() => {})
+              : Promise.resolve(),
             persistProfileCalendarEvents(list)
           ]);
         }
@@ -4028,11 +4071,16 @@
         const ev = currentModalEvent;
         const key = getProfileEventKey(ev);
         const list = getProfileCalendarEvents().filter(item => getProfileEventKey(item) !== key);
-        await fetch('/api/events/attendance', {
-          method: 'DELETE',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ eventKey: key, userId: getCurrentUserId() })
-        }).catch(() => {});
+        if (driveAccessToken) {
+          await fetch('/api/events/attendance', {
+            method: 'DELETE',
+            headers: {
+              'Content-Type': 'application/json',
+              Authorization: `Bearer ${driveAccessToken}`
+            },
+            body: JSON.stringify({ eventKey: key, userId: getCurrentUserId() })
+          }).catch(() => {});
+        }
         await persistProfileCalendarEvents(list);
         updateModalProfileCalendarButton(ev);
         renderProfileCalendarTab();
