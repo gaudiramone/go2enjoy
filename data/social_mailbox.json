@@ -44,6 +44,14 @@
         "eventKey": "2027-03-04||19:30||HOVIK KEUCHKERIAN||https://vivezaragoza.es/hoy/evento/hovik-keuchkerian-2027-03-04"
       },
       "createdAt": "2026-12-08T11:15:57.293Z"
+    },
+    {
+      "id": "msg_4338db31b21f3fa6",
+      "fromId": "u_fa103216eafc40e5",
+      "toId": "u_c23ec1417c4e0e8e",
+      "fromAlias": "Ukita Pelocha",
+      "text": "Hellooooo",
+      "createdAt": "2026-12-08T17:49:00.771Z"
     }
   ]
 }
