@@ -543,7 +543,56 @@
       "linkedin": "",
       "web": ""
     },
-    "profileCalendar": [],
+    "profileCalendar": [
+      {
+        "id": "vz-aHR0cHM6Ly92aXZlemFyYW-2026-12-30",
+        "city": "Zaragoza",
+        "subType": "Conciertos",
+        "title": "Nice Fellas",
+        "artistName": "Nice Fellas",
+        "date": "2026-12-30",
+        "rangeStart": "",
+        "rangeEnd": "",
+        "time": "19:30",
+        "venue": "Rock & Blues Café",
+        "venueTag": "ROCK & BLUES",
+        "musicStyle": "Electrónica",
+        "styleTag": "ELECTRÓNICA",
+        "styleColor": "#06b6d4",
+        "price": "Gratis",
+        "url": "https://vivezaragoza.es/hoy/evento/nice-fellas",
+        "isTicketUrl": false,
+        "actionLabel": "Ir a Más info",
+        "color": "#f59e0b",
+        "shareConfig": {
+          "isPublic": true,
+          "alias": true,
+          "email": false,
+          "politicalPhrase": false,
+          "politicalScale": false,
+          "religion": false,
+          "religionPractice": false,
+          "appearance": false,
+          "sexuality": false,
+          "seekingPerson": false,
+          "seekingRelation": false,
+          "photos": [
+            false,
+            false,
+            false
+          ],
+          "socialLinks": {
+            "instagram": false,
+            "tiktok": false,
+            "x": false,
+            "facebook": false,
+            "youtube": false,
+            "linkedin": false,
+            "web": false
+          }
+        }
+      }
+    ],
     "selectedCountry": "España",
     "selectedCity": "Zaragoza",
     "preferences": {
