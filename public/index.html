@@ -4343,6 +4343,7 @@
         btn.textContent = 'Enviando solicitud...';
       }
 
+      showSavingOverlay('ENVIANDO SOLICITUD');
       try {
         const profile = getUserProfileSettings();
         const avatarImgRef = profile.avatarImage && !String(profile.avatarImage).startsWith('data:') ? profile.avatarImage : '';
@@ -4389,6 +4390,8 @@
           btn.textContent = '🤝 Solicitar amistad';
         }
         alert(err?.message || 'Error de red al enviar la solicitud');
+      } finally {
+        hideSavingOverlay();
       }
     }
 
@@ -4397,6 +4400,7 @@
       if (!att || !driveAccessToken) return;
       const toId = String(att.publicId || att.userId || '').trim();
       if (!toId) return;
+      showSavingOverlay('CANCELANDO SOLICITUD');
       try {
         const res = await fetch('/api/social/friend-cancel', {
           method: 'POST',
@@ -4423,6 +4427,8 @@
         }
       } catch (err) {
         alert(err?.message || 'Error de red al cancelar la solicitud');
+      } finally {
+        hideSavingOverlay();
       }
     }
 
@@ -4684,31 +4690,38 @@
 
     async function respondFriendRequest(requestId, action) {
       if (!driveAccessToken) return alert('Conecta Google Drive primero.');
-      const profile = getUserProfileSettings();
-      const avatarImgRef = profile.avatarImage && !String(profile.avatarImage).startsWith('data:') ? profile.avatarImage : '';
-      const res = await fetch('/api/social/friend-respond', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          Authorization: `Bearer ${driveAccessToken}`
-        },
-        body: JSON.stringify({
-          requestId,
-          action,
-          responderAlias: profile.alias || 'Usuario',
-          responderAvatar: profile.avatar || '😎',
-          responderAvatarImage: avatarImgRef,
-          responderProfilePreview: buildMyProfilePreviewForFriend()
-        })
-      });
-      const data = await res.json();
-      if (data.ok) {
-        if (action === 'accept' && data.acceptedFriend) {
-          await saveFriendFileToDrive(data.acceptedFriend);
+      showSavingOverlay(action === 'accept' ? 'GUARDANDO AMIGO' : 'RECHAZANDO SOLICITUD');
+      try {
+        const profile = getUserProfileSettings();
+        const avatarImgRef = profile.avatarImage && !String(profile.avatarImage).startsWith('data:') ? profile.avatarImage : '';
+        const res = await fetch('/api/social/friend-respond', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Authorization: `Bearer ${driveAccessToken}`
+          },
+          body: JSON.stringify({
+            requestId,
+            action,
+            responderAlias: profile.alias || 'Usuario',
+            responderAvatar: profile.avatar || '😎',
+            responderAvatarImage: avatarImgRef,
+            responderProfilePreview: buildMyProfilePreviewForFriend()
+          })
+        });
+        const data = await res.json();
+        if (data.ok) {
+          if (action === 'accept' && data.acceptedFriend) {
+            await saveFriendFileToDrive(data.acceptedFriend);
+          }
+          await refreshSocialInbox();
+        } else {
+          alert(data.error || 'No se pudo responder a la solicitud');
         }
-        await refreshSocialInbox();
-      } else {
-        alert(data.error || 'No se pudo responder a la solicitud');
+      } catch (err) {
+        alert(err?.message || 'Error de red al responder la solicitud');
+      } finally {
+        hideSavingOverlay();
       }
     }
 
@@ -4723,35 +4736,40 @@
       if (!confirm(`¿Seguro que quieres eliminar a ${label} de tus amigos? También dejaréis de aparecer como amigos en su cuenta.`)) {
         return;
       }
-      const deletedLocal = await deleteFriendFileFromDrive(friendId);
-      if (!deletedLocal) {
-        alert('No se pudo borrar el fichero de Drive. Revisa tu conexión e inténtalo de nuevo.');
-        return;
-      }
+      showSavingOverlay('BORRANDO AMISTAD');
       try {
-        const res = await fetch('/api/social/friend-remove', {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            Authorization: `Bearer ${driveAccessToken}`
-          },
-          body: JSON.stringify({ friendId })
-        });
-        if (res.status === 401) {
-          driveAccessToken = '';
-          driveAmigosFolderId = '';
-          updateHeaderUserUI(localStorage.getItem('go2enjoy_user_email') || '');
-          alert('Tu sesión de Google Drive ha caducado. Pulsa "Actualizar" para reconectar.');
+        const deletedLocal = await deleteFriendFileFromDrive(friendId);
+        if (!deletedLocal) {
+          alert('No se pudo borrar el fichero de Drive. Revisa tu conexión e inténtalo de nuevo.');
+          return;
         }
-      } catch {}
-      const unreadMap = getUnreadChatMap();
-      if (unreadMap[friendId]) {
-        delete unreadMap[friendId];
-        setUnreadChatMap(unreadMap);
+        try {
+          const res = await fetch('/api/social/friend-remove', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              Authorization: `Bearer ${driveAccessToken}`
+            },
+            body: JSON.stringify({ friendId })
+          });
+          if (res.status === 401) {
+            driveAccessToken = '';
+            driveAmigosFolderId = '';
+            updateHeaderUserUI(localStorage.getItem('go2enjoy_user_email') || '');
+            alert('Tu sesión de Google Drive ha caducado. Pulsa "Actualizar" para reconectar.');
+          }
+        } catch {}
+        const unreadMap = getUnreadChatMap();
+        if (unreadMap[friendId]) {
+          delete unreadMap[friendId];
+          setUnreadChatMap(unreadMap);
+        }
+        if (activeChatFriendId === friendId) closeFriendChatModal();
+        renderSocialInboxUI();
+        updateFriendsTabBadge();
+      } finally {
+        hideSavingOverlay();
       }
-      if (activeChatFriendId === friendId) closeFriendChatModal();
-      renderSocialInboxUI();
-      updateFriendsTabBadge();
     }
 
     async function openFriendChat(friendId) {
@@ -4926,6 +4944,7 @@
         btn.disabled = true;
         btn.textContent = 'Enviando...';
       }
+      showSavingOverlay('ENVIANDO APUNTE');
       try {
         const ev = currentModalEvent;
         const customNote = String(document.getElementById('shareEventToFriendNote')?.value || '').trim();
@@ -4989,6 +5008,8 @@
           btn.textContent = '📨 Enviar';
         }
         alert(err?.message || 'Error de red al enviar el apunte');
+      } finally {
+        hideSavingOverlay();
       }
     }
 
