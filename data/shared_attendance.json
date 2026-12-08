@@ -69,6 +69,18 @@
           "avatarImage": "https://drive.google.com/thumbnail?id=1jvPuST3nD8foA7BYbHoKgZSnM0k9D8A2&sz=w300"
         }
       }
+    ],
+    "2026-12-30||19:30||Nice Fellas||https://vivezaragoza.es/hoy/evento/nice-fellas": [
+      {
+        "userId": "email:pilarcirezpueyo@gmail.com",
+        "chosenDate": "2026-12-30",
+        "updatedAt": "2026-12-08T17:44:27.742Z",
+        "profile": {
+          "avatar": "😎",
+          "avatarImage": "https://drive.google.com/thumbnail?id=1tDD9qVcDkSKSFlrcjqlze9qtDjxUhVwl&sz=w300",
+          "alias": "Ukita Pelocha"
+        }
+      }
     ]
   }
 }
