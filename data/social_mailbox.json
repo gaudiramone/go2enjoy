@@ -22,6 +22,16 @@
         "connectedAt": "2026-12-08T11:15:11.616Z"
       },
       "createdAt": "2026-12-08T11:15:11.616Z"
+    },
+    {
+      "id": "fres_818673ecf704a7dc",
+      "forId": "u_fa103216eafc40e5",
+      "fromId": "u_c23ec1417c4e0e8e",
+      "action": "remove",
+      "friendData": {
+        "friendId": "u_c23ec1417c4e0e8e"
+      },
+      "createdAt": "2026-12-08T17:52:13.289Z"
     }
   ],
   "messages": [
