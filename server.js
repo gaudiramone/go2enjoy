@@ -14,6 +14,7 @@ const DB_PATH = path.join(DATA_DIR, 'db.json');
 const USER_PROFILES_PATH = path.join(DATA_DIR, 'user_profiles.json');
 const SHARED_ATTENDANCE_PATH = path.join(DATA_DIR, 'shared_attendance.json');
 const SOCIAL_MAILBOX_PATH = path.join(DATA_DIR, 'social_mailbox.json');
+const SOCIAL_LOCATIONS_PATH = path.join(DATA_DIR, 'social_locations.json');
 const COMMUNITY_EVENTS_PATH = path.join(DATA_DIR, 'community_events.json');
 const ACCESS_LOGS_PATH = path.join(DATA_DIR, 'access_logs.json');
 const DEFAULT_GOOGLE_CLIENT_ID =
@@ -1257,6 +1258,141 @@ app.post('/api/social/messages/ack', requireVerifiedGoogleUser, (req, res) => {
   box.messages = box.messages.filter(m => !(m.toId === myId && idSet.has(m.id)));
   saveSocialMailbox(box);
   res.json({ ok: true });
+});
+
+function loadSocialLocations() {
+  try {
+    if (!fs.existsSync(SOCIAL_LOCATIONS_PATH)) return [];
+    const parsed = JSON.parse(fs.readFileSync(SOCIAL_LOCATIONS_PATH, 'utf8'));
+    const raw = Array.isArray(parsed?.locations) ? parsed.locations : [];
+    const now = Date.now();
+    const active = raw.filter(item => item && item.publicId && Number(item.expiresAt) > now);
+    if (active.length !== raw.length) {
+      saveSocialLocations(active);
+    }
+    return active;
+  } catch {
+    return [];
+  }
+}
+
+function saveSocialLocations(locations) {
+  if (!fs.existsSync(DATA_DIR)) {
+    fs.mkdirSync(DATA_DIR, { recursive: true });
+  }
+  fs.writeFileSync(SOCIAL_LOCATIONS_PATH, JSON.stringify({ locations }, null, 2), 'utf8');
+}
+
+function haversineKm(lat1, lng1, lat2, lng2) {
+  const toRad = d => (d * Math.PI) / 180;
+  const R = 6371;
+  const dLat = toRad(lat2 - lat1);
+  const dLng = toRad(lng2 - lng1);
+  const a =
+    Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+    Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) *
+    Math.sin(dLng / 2) * Math.sin(dLng / 2);
+  return 2 * R * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+}
+
+function buildNearbySnapshot(mine, allActive) {
+  return allActive
+    .filter(item => item.publicId !== mine.publicId)
+    .map(item => {
+      const distKm = haversineKm(mine.lat, mine.lng, item.lat, item.lng);
+      return {
+        publicId: item.publicId,
+        icon: item.icon || '😎',
+        iconImage: item.iconImage || '',
+        alias: item.alias || '',
+        phrase: item.phrase || '',
+        distanceKm: Math.round(distKm * 100) / 100,
+        expiresAt: item.expiresAt
+      };
+    })
+    .filter(item => item.distanceKm <= 1.0)
+    .sort((a, b) => a.distanceKm - b.distanceKm);
+}
+
+app.post('/api/social/location/share', requireVerifiedGoogleUser, (req, res) => {
+  const myId = req.publicId;
+  const lat = Number(req.body?.lat);
+  const lng = Number(req.body?.lng);
+  const icon = String(req.body?.icon || '').trim().slice(0, 12);
+  const iconImage = String(req.body?.iconImage || '').trim().slice(0, 500);
+  const alias = String(req.body?.alias || '').trim().slice(0, 60);
+  const phrase = String(req.body?.phrase || '').trim().slice(0, 100);
+  const durationHours = Number(req.body?.durationHours) === 2 ? 2 : 1;
+
+  if (!Number.isFinite(lat) || !Number.isFinite(lng) || lat < -90 || lat > 90 || lng < -180 || lng > 180) {
+    return res.status(400).json({ ok: false, error: 'Coordenadas de ubicación inválidas' });
+  }
+  if (!icon && !iconImage) {
+    return res.status(400).json({ ok: false, error: 'El icono es obligatorio para compartir ubicación' });
+  }
+
+  const now = Date.now();
+  const mine = {
+    publicId: myId,
+    icon: icon || '😎',
+    iconImage,
+    alias,
+    phrase,
+    lat,
+    lng,
+    durationHours,
+    createdAt: now,
+    expiresAt: now + durationHours * 60 * 60 * 1000
+  };
+
+  const list = loadSocialLocations().filter(item => item.publicId !== myId);
+  list.push(mine);
+  saveSocialLocations(list);
+
+  res.json({
+    ok: true,
+    active: true,
+    myLocation: {
+      publicId: mine.publicId,
+      icon: mine.icon,
+      iconImage: mine.iconImage,
+      alias: mine.alias,
+      phrase: mine.phrase,
+      durationHours: mine.durationHours,
+      expiresAt: mine.expiresAt
+    },
+    nearby: buildNearbySnapshot(mine, list)
+  });
+});
+
+app.delete('/api/social/location/share', requireVerifiedGoogleUser, (req, res) => {
+  const myId = req.publicId;
+  const list = loadSocialLocations().filter(item => item.publicId !== myId);
+  saveSocialLocations(list);
+  res.json({ ok: true, active: false, myLocation: null, nearby: [] });
+});
+
+app.get('/api/social/location/nearby', requireVerifiedGoogleUser, (req, res) => {
+  const myId = req.publicId;
+  const list = loadSocialLocations();
+  const mine = list.find(item => item.publicId === myId);
+  if (!mine) {
+    return res.json({ ok: true, active: false, myLocation: null, nearby: [] });
+  }
+  res.json({
+    ok: true,
+    active: true,
+    myLocation: {
+      publicId: mine.publicId,
+      icon: mine.icon,
+      iconImage: mine.iconImage,
+      alias: mine.alias,
+      phrase: mine.phrase,
+      durationHours: mine.durationHours,
+      expiresAt: mine.expiresAt
+    },
+    nearby: buildNearbySnapshot(mine, list)
+  });
 });
 
 function getMadridCutoffYMD(daysAgo = 30) {
