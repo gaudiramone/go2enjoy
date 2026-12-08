@@ -1,27 +1,5 @@
 {
-  "friendRequests": [
-    {
-      "id": "fr_7cfb11fbe4ccaa69",
-      "fromId": "u_c23ec1417c4e0e8e",
-      "toId": "u_fa103216eafc40e5",
-      "fromAlias": "GaudiRamone",
-      "fromAvatar": "😎",
-      "fromAvatarImage": "https://drive.google.com/thumbnail?id=1jvPuST3nD8foA7BYbHoKgZSnM0k9D8A2&sz=w300",
-      "fromProfilePreview": {
-        "photos": [
-          "https://drive.google.com/thumbnail?id=1LMFCUFSmFUO6-OD5DghO_8YEp-09y25t&sz=w800",
-          "https://drive.google.com/thumbnail?id=1HetRNYuLd14tkjEC4B5O-Peh7ZnvBxwf&sz=w800",
-          "https://drive.google.com/thumbnail?id=16eRtN4hi0o-jBst5J1_KoSita5gLtk6s&sz=w800"
-        ],
-        "socialLinks": {
-          "instagram": "gaudiramone"
-        }
-      },
-      "eventKey": "",
-      "eventTitle": "Cerca por ubicación (≤ 1 km)",
-      "createdAt": "2026-12-08T17:50:45.303Z"
-    }
-  ],
+  "friendRequests": [],
   "friendResolutions": [
     {
       "id": "fres_492d9d6aa6a9d712",
@@ -44,6 +22,22 @@
         "connectedAt": "2026-12-08T11:15:11.616Z"
       },
       "createdAt": "2026-12-08T11:15:11.616Z"
+    },
+    {
+      "id": "fres_921943d92ab80e0b",
+      "forId": "u_c23ec1417c4e0e8e",
+      "fromId": "u_fa103216eafc40e5",
+      "action": "accept",
+      "friendData": {
+        "friendId": "u_fa103216eafc40e5",
+        "alias": "Ukita Pelocha",
+        "avatar": "😎",
+        "avatarImage": "https://drive.google.com/thumbnail?id=1tDD9qVcDkSKSFlrcjqlze9qtDjxUhVwl&sz=w300",
+        "profilePreview": {},
+        "eventTitle": "Cerca por ubicación (≤ 1 km)",
+        "connectedAt": "2026-12-08T17:51:14.813Z"
+      },
+      "createdAt": "2026-12-08T17:51:14.813Z"
     }
   ],
   "messages": [
