@@ -563,9 +563,9 @@
         "url": "https://vivezaragoza.es/hoy/evento/nice-fellas",
         "isTicketUrl": false,
         "actionLabel": "Ir a Más info",
-        "color": "#f59e0b",
+        "color": "#6366f1",
         "shareConfig": {
-          "isPublic": true,
+          "isPublic": false,
           "alias": true,
           "email": false,
           "politicalPhrase": false,
