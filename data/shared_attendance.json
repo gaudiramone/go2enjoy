@@ -27,17 +27,11 @@
       {
         "userId": "email:arturo.ordobas@gmail.com",
         "chosenDate": "2027-03-04",
-        "updatedAt": "2026-12-08T08:24:33.607Z",
+        "updatedAt": "2026-12-08T08:24:45.190Z",
         "profile": {
           "avatar": "😎",
           "avatarImage": "https://drive.google.com/thumbnail?id=13CxiWefFZ2rH8nNEiD5o7WOQ1AwDQvn1&sz=w300",
-          "alias": "Arturito",
-          "photos": [
-            {
-              "thumb": "https://drive.google.com/thumbnail?id=1hZ_h2X1VLft_b6aw97sKth4nZqVYazyR&sz=w800",
-              "url": "https://drive.google.com/thumbnail?id=1hZ_h2X1VLft_b6aw97sKth4nZqVYazyR&sz=w800"
-            }
-          ]
+          "alias": "Arturito"
         }
       }
     ]
