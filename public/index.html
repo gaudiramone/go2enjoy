@@ -569,7 +569,7 @@
             <!-- Google Drive estado + botón si está en rojo -->
             <div class="flex flex-wrap items-center gap-1.5 pt-0.5">
               <span id="driveStatusBadge" class="text-[10px] sm:text-[11px] px-2 py-0.5 rounded-full bg-rose-500/15 text-rose-300 border border-rose-500/40 font-bold">🔴 Drive no conectado</span>
-              <button id="btnProfileConnectDrive" type="button" onclick="connectGoogleDrive()" class="px-2.5 py-0.5 sm:py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-[10px] sm:text-[11px] font-bold transition shadow-md shadow-emerald-600/25">☁️ Conectar Drive</button>
+              <button id="btnProfileConnectDrive" type="button" onclick="connectGoogleDrive({ prompt: 'select_account' })" class="px-2.5 py-0.5 sm:py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-[10px] sm:text-[11px] font-bold transition shadow-md shadow-emerald-600/25">☁️ Conectar Drive</button>
             </div>
           </div>
         </div>
@@ -2298,7 +2298,9 @@
           }
         }
       });
-      tokenClient.requestAccessToken({ prompt: 'select_account' });
+      tokenClient.requestAccessToken({
+        prompt: options.prompt !== undefined ? options.prompt : (activeEmail ? '' : 'select_account')
+      });
     }
 
     async function findDriveJsonFileId(fileName, cachedId) {
@@ -3399,6 +3401,21 @@
       const view = document.getElementById('profileFullScreenView');
       if (view) view.classList.remove('hidden');
       document.body.classList.add('overflow-hidden');
+      if (!driveAccessToken) {
+        const savedEmail = (localStorage.getItem('go2enjoy_user_email') || '').trim();
+        connectGoogleDrive({
+          hintEmail: savedEmail,
+          prompt: savedEmail ? '' : 'select_account',
+          onConnected: async () => {
+            hydrateProfilePageUI();
+            if (!document.getElementById('profileTabPanelFriends')?.classList.contains('hidden')) {
+              await renderFriendsTab(false);
+            } else {
+              renderProfileCalendarTab();
+            }
+          }
+        });
+      }
     }
 
     function closeProfileModal() {
