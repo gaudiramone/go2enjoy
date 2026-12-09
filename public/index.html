@@ -1712,8 +1712,8 @@
               titleSpan.className = 'truncate text-[11px] sm:text-xs font-semibold text-slate-100';
               titleSpan.textContent = arg.event.title || '';
               const iconSpan = document.createElement('span');
-              iconSpan.className = 'shrink-0 text-slate-200 flex items-center';
-              iconSpan.innerHTML = getCategoryIconHtml(st, 'w-3.5 h-3.5');
+              iconSpan.className = 'shrink-0 text-slate-100 text-base flex items-center';
+              iconSpan.innerHTML = getCategoryIconHtml(st, 'w-5 h-5');
               wrap.appendChild(titleSpan);
               wrap.appendChild(iconSpan);
               return { domNodes: [wrap] };
