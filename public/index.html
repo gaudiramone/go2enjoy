@@ -1671,6 +1671,26 @@
 
     function createCalendarWidget(el, onEventClick) {
       let lastViewType = 'dayGridMonth';
+      const listViewConfig = {
+        listDayFormat: { weekday: 'long', day: 'numeric', month: 'short' },
+        listDaySideFormat: false,
+        displayEventEnd: false,
+        eventTimeFormat: { hour: '2-digit', minute: '2-digit', hour12: false },
+        eventContent: function(arg) {
+          const st = arg.event.extendedProps?.subType || '';
+          const wrap = document.createElement('div');
+          wrap.className = 'flex items-center justify-between gap-2 min-w-0 w-full';
+          const titleSpan = document.createElement('span');
+          titleSpan.className = 'truncate text-[11px] sm:text-xs font-semibold text-slate-100';
+          titleSpan.textContent = arg.event.title || '';
+          const iconSpan = document.createElement('span');
+          iconSpan.className = 'shrink-0 text-slate-100 text-lg flex items-center';
+          iconSpan.innerHTML = getCategoryIconHtml(st, 'w-6 h-6');
+          wrap.appendChild(titleSpan);
+          wrap.appendChild(iconSpan);
+          return { domNodes: [wrap] };
+        }
+      };
       const instance = new FullCalendar.Calendar(el, {
         initialView: 'dayGridMonth',
         locale: 'es',
@@ -1682,12 +1702,13 @@
         headerToolbar: {
           left: 'prev,next today',
           center: 'title',
-          right: 'dayGridMonth,dayGridWeek,listDay'
+          right: 'dayGridMonth,listWeek,listDay'
         },
         buttonText: {
           today: 'Hoy',
           month: 'Mes',
           week: 'Semana',
+          listWeek: 'Semana',
           listDay: 'Día'
         },
         views: {
@@ -1695,30 +1716,8 @@
             dayHeaderFormat: { weekday: 'short' },
             displayEventTime: false
           },
-          dayGridWeek: {
-            dayHeaderFormat: { weekday: 'short', day: 'numeric' },
-            displayEventTime: false
-          },
-          listDay: {
-            listDayFormat: { weekday: 'long', day: 'numeric', month: 'short' },
-            listDaySideFormat: false,
-            displayEventEnd: false,
-            eventTimeFormat: { hour: '2-digit', minute: '2-digit', hour12: false },
-            eventContent: function(arg) {
-              const st = arg.event.extendedProps?.subType || '';
-              const wrap = document.createElement('div');
-              wrap.className = 'flex items-center justify-between gap-2 min-w-0 w-full';
-              const titleSpan = document.createElement('span');
-              titleSpan.className = 'truncate text-[11px] sm:text-xs font-semibold text-slate-100';
-              titleSpan.textContent = arg.event.title || '';
-              const iconSpan = document.createElement('span');
-              iconSpan.className = 'shrink-0 text-slate-100 text-lg flex items-center';
-              iconSpan.innerHTML = getCategoryIconHtml(st, 'w-6 h-6');
-              wrap.appendChild(titleSpan);
-              wrap.appendChild(iconSpan);
-              return { domNodes: [wrap] };
-            }
-          }
+          listWeek: listViewConfig,
+          listDay: listViewConfig
         },
         datesSet: function(info) {
           const viewType = info?.view?.type || '';
@@ -1743,7 +1742,7 @@
           onEventClick(info.event.extendedProps);
         },
         eventDidMount: function(info) {
-          if (info.view.type === 'listDay') {
+          if (info.view.type === 'listDay' || info.view.type === 'listWeek') {
             info.el.style.cursor = 'pointer';
             info.el.addEventListener('click', function(e) {
               e.preventDefault();
