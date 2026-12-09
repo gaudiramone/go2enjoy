@@ -108,6 +108,16 @@
       font-size: 0.72rem !important;
       padding: 2px 4px !important;
     }
+    .fc-dayGridMonth-view .fc-daygrid-day-events {
+      display: none !important;
+    }
+    .fc-dayGridMonth-view .fc-daygrid-day-frame {
+      cursor: pointer;
+      min-height: 54px;
+    }
+    .fc-dayGridMonth-view .fc-daygrid-day-frame:hover {
+      background-color: rgba(99, 102, 241, 0.08);
+    }
     .fc .fc-list-day-cushion {
       background-color: #1e293b !important;
       font-size: 0.78rem !important;
@@ -1669,8 +1679,57 @@
     let profileCalendarInstance = null;
     let orderedProfileEvents = [];
 
+    const MONTH_SUMMARY_CATEGORIES = [
+      { key: 'Conciertos', cls: 'bg-indigo-500/20 text-indigo-200 border-indigo-500/40' },
+      { key: 'Teatro', cls: 'bg-rose-500/20 text-rose-200 border-rose-500/40' },
+      { key: 'Cine', cls: 'bg-amber-500/20 text-amber-200 border-amber-500/40' },
+      { key: 'Exposiciones', cls: 'bg-emerald-500/20 text-emerald-200 border-emerald-500/40' },
+      { key: 'EVENTO', cls: 'bg-pink-500/20 text-pink-200 border-pink-500/40' }
+    ];
+
+    function renderMonthCategorySummaries(el, instance) {
+      if (!el || !instance || instance.view?.type !== 'dayGridMonth') return;
+      const countsByDate = new Map();
+      for (const fcEv of instance.getEvents()) {
+        const dateStr = (fcEv.startStr || '').slice(0, 10);
+        if (!dateStr) continue;
+        const rawSt = fcEv.extendedProps?.subType || 'Conciertos';
+        const st = MONTH_SUMMARY_CATEGORIES.some(c => c.key === rawSt) ? rawSt : 'Conciertos';
+        if (!countsByDate.has(dateStr)) countsByDate.set(dateStr, {});
+        const map = countsByDate.get(dateStr);
+        map[st] = (map[st] || 0) + 1;
+      }
+
+      el.querySelectorAll('.fc-daygrid-day[data-date]').forEach(cell => {
+        const dateStr = cell.getAttribute('data-date');
+        const frame = cell.querySelector('.fc-daygrid-day-frame');
+        if (!frame || !dateStr) return;
+        let box = frame.querySelector('.fc-month-cat-summary');
+        if (!box) {
+          box = document.createElement('div');
+          box.className = 'fc-month-cat-summary flex flex-wrap items-center justify-center gap-0.5 px-0.5 pb-1 pt-0.5';
+          frame.appendChild(box);
+        }
+        const dayCounts = countsByDate.get(dateStr);
+        if (!dayCounts) {
+          box.innerHTML = '';
+          return;
+        }
+        box.innerHTML = MONTH_SUMMARY_CATEGORIES
+          .filter(cat => (dayCounts[cat.key] || 0) > 0)
+          .map(cat => `
+            <span class="inline-flex items-center gap-0.5 px-1 py-0.5 rounded border text-[9px] sm:text-[10px] font-extrabold leading-none ${cat.cls}">
+              ${getCategoryIconHtml(cat.key, 'w-3 h-3 sm:w-3.5 sm:h-3.5')}
+              <span>${dayCounts[cat.key]}</span>
+            </span>
+          `).join('');
+      });
+    }
+
     function createCalendarWidget(el, onEventClick) {
+      if (!el) return null;
       let lastViewType = 'dayGridMonth';
+      let skipNextListDayTodayJump = false;
       const listViewConfig = {
         listDayFormat: { weekday: 'long', day: 'numeric', month: 'short' },
         listDaySideFormat: false,
@@ -1719,23 +1778,42 @@
           listWeek: listViewConfig,
           listDay: listViewConfig
         },
+        dateClick: function(info) {
+          if (info?.view?.type === 'dayGridMonth' && info.dateStr) {
+            info.jsEvent?.preventDefault?.();
+            skipNextListDayTodayJump = true;
+            instance.changeView('listDay', info.dateStr);
+          }
+        },
+        eventsSet: function() {
+          requestAnimationFrame(() => renderMonthCategorySummaries(el, instance));
+        },
         datesSet: function(info) {
           const viewType = info?.view?.type || '';
           const d = info?.view?.currentStart || new Date();
           if (viewType === 'listDay' && lastViewType !== 'listDay') {
             lastViewType = viewType;
-            const todayStart = new Date();
-            todayStart.setHours(0, 0, 0, 0);
-            if (d < todayStart) {
-              setTimeout(() => instance.today(), 0);
-              return;
+            if (skipNextListDayTodayJump) {
+              skipNextListDayTodayJump = false;
+            } else {
+              const todayStart = new Date();
+              todayStart.setHours(0, 0, 0, 0);
+              if (d < todayStart) {
+                setTimeout(() => instance.today(), 0);
+                return;
+              }
             }
           }
+          skipNextListDayTodayJump = false;
           lastViewType = viewType;
           const titleEl = el.querySelector('.fc-toolbar-title');
-          if (!titleEl) return;
-          const mes = d.toLocaleDateString('es-ES', { month: 'long' });
-          titleEl.textContent = `${mes} ${d.getFullYear()}`;
+          if (titleEl) {
+            const mes = d.toLocaleDateString('es-ES', { month: 'long' });
+            titleEl.textContent = `${mes} ${d.getFullYear()}`;
+          }
+          if (viewType === 'dayGridMonth') {
+            requestAnimationFrame(() => renderMonthCategorySummaries(el, instance));
+          }
         },
         eventClick: function(info) {
           info.jsEvent.preventDefault();
