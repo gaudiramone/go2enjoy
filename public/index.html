@@ -1712,8 +1712,8 @@
               titleSpan.className = 'truncate text-[11px] sm:text-xs font-semibold text-slate-100';
               titleSpan.textContent = arg.event.title || '';
               const iconSpan = document.createElement('span');
-              iconSpan.className = 'shrink-0 text-slate-100 text-base flex items-center';
-              iconSpan.innerHTML = getCategoryIconHtml(st, 'w-5 h-5');
+              iconSpan.className = 'shrink-0 text-slate-100 text-lg flex items-center';
+              iconSpan.innerHTML = getCategoryIconHtml(st, 'w-6 h-6');
               wrap.appendChild(titleSpan);
               wrap.appendChild(iconSpan);
               return { domNodes: [wrap] };
@@ -4699,11 +4699,6 @@
       renderSocialLocationUI();
     }
 
-    function selectLocationIcon(icon) {
-      draftLocationIcon = icon;
-      renderSocialLocationUI();
-    }
-
     function selectLocationDuration(hours) {
       draftLocationDuration = hours === 2 ? 2 : 1;
       renderSocialLocationUI();
@@ -4719,18 +4714,23 @@
         return;
       }
       const profile = getUserProfileSettings();
-      const icon = (draftLocationIcon || profile.avatar || '😎').trim();
-      if (!icon) {
-        alert('El icono es obligatorio.');
-        return;
-      }
-      const alias = String(document.getElementById('locationAliasInput')?.value ?? '').trim().slice(0, 60);
+      const icon = (profile.avatar || '😎').trim();
+      const alias = String(profile.alias || '').trim().slice(0, 60);
       const phrase = String(document.getElementById('locationPhraseInput')?.value ?? '').trim().slice(0, 100);
       const durationHours = draftLocationDuration === 2 ? 2 : 1;
-      const iconImage = profile.avatarImage && !String(profile.avatarImage).startsWith('data:') ? profile.avatarImage : '';
 
       showSavingOverlay('OBTENIENDO UBICACIÓN');
       try {
+        if (profile.avatarImage && String(profile.avatarImage).startsWith('data:')) {
+          const avatarRef = await uploadPhotoToDriveForShare('avatar', profile.avatarImage, 'go2enjoy_profile_avatar.jpg').catch(() => '');
+          if (avatarRef) {
+            profile.avatarImage = avatarRef;
+            setLocalUserProfile(profile);
+            if (appState?.userProfile) appState.userProfile.avatarImage = avatarRef;
+          }
+        }
+        const iconImage = profile.avatarImage && !String(profile.avatarImage).startsWith('data:') ? profile.avatarImage : '';
+
         const pos = await new Promise((resolve, reject) => {
           navigator.geolocation.getCurrentPosition(resolve, reject, {
             enableHighAccuracy: true,
@@ -4998,24 +4998,12 @@
       badge.className = 'text-[10px] px-2 py-0.5 rounded-full bg-slate-800 text-slate-300';
 
       const profile = getUserProfileSettings();
-      const selectedIcon = (draftLocationIcon || profile.avatar || '😎').trim();
-      const prevAlias = document.getElementById('locationAliasInput')?.value ?? (profile.alias || '');
       const prevPhrase = document.getElementById('locationPhraseInput')?.value ?? '';
-      const iconBtns = (PROFILE_AVATAR_ICONS || ['😎', '🎸', '🎭', '🎬', '🍸', '🦊', '🦉', '🚀', '⚡', '🌟', '🎧', '👑']).map(ic => `
-        <button type="button" onclick="selectLocationIcon('${ic}')" class="w-7 h-7 rounded-lg flex items-center justify-center text-sm border transition ${selectedIcon === ic ? 'bg-emerald-600/30 border-emerald-400 ring-1 ring-emerald-400' : 'bg-slate-900 border-slate-700 hover:border-slate-500'}">${ic}</button>
-      `).join('');
 
       body.innerHTML = `
         ${socialLocationState.error ? `<p class="text-[11px] text-rose-300">⚠️ ${escapeChatHtml(socialLocationState.error)}</p>` : ''}
         <div class="space-y-2 rounded-lg bg-slate-900/70 border border-slate-800 p-2.5">
-          <div>
-            <p class="text-[11px] font-bold text-slate-300 mb-1">Icono (obligatorio): <span class="text-base ml-1">${escapeChatHtml(selectedIcon)}</span></p>
-            <div class="flex flex-wrap gap-1">${iconBtns}</div>
-          </div>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-            <input id="locationAliasInput" type="text" maxlength="60" value="${escapeChatHtml(prevAlias)}" placeholder="Alias (opcional)" class="rounded-lg bg-slate-950 border border-slate-700 px-2.5 py-1.5 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500" />
-            <input id="locationPhraseInput" type="text" maxlength="100" value="${escapeChatHtml(prevPhrase)}" placeholder="Frase opcional (máx. 100 caracteres)" class="rounded-lg bg-slate-950 border border-slate-700 px-2.5 py-1.5 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500" />
-          </div>
+          <input id="locationPhraseInput" type="text" maxlength="100" value="${escapeChatHtml(prevPhrase)}" placeholder="Frase opcional (máx. 100 caracteres)" class="w-full rounded-lg bg-slate-950 border border-slate-700 px-2.5 py-1.5 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500" />
           <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
             <div class="flex items-center gap-1.5">
               <span class="text-[11px] font-bold text-slate-300">Duración:</span>
@@ -5025,7 +5013,7 @@
             <button type="button" onclick="shareMyLocationNow()" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold shadow-md transition">📍 Compartir ubicación ahora</button>
           </div>
         </div>
-        <p class="text-[10px] text-slate-400">Solo verás a personas cercanas (≤ 1 km) mientras compartas tu ubicación. Se guarda una única vez al pulsar.</p>
+        <p class="text-[10px] text-slate-400">Se mostrará tu foto/icono y nombre de perfil (${escapeChatHtml(profile.alias || 'Sin alias')}). Solo verás personas a ≤ 1 km mientras compartas.</p>
       `;
     }
 
