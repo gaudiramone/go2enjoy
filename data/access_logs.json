@@ -1,5 +1,35 @@
 [
   {
+    "timestamp": "2026-12-12T10:04:51.172Z",
+    "madridTime": "2026-12-12 11:04:51",
+    "type": "profile_save",
+    "email": "gaudiramone@gmail.com",
+    "city": "Berlin",
+    "ip": "46.222.139.101",
+    "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E1",
+    "detail": "Perfil actualizado (3 apuntes)"
+  },
+  {
+    "timestamp": "2026-12-12T10:04:39.281Z",
+    "madridTime": "2026-12-12 11:04:39",
+    "type": "profile_save",
+    "email": "gaudiramone@gmail.com",
+    "city": "New York",
+    "ip": "46.222.139.101",
+    "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E1",
+    "detail": "Perfil actualizado (3 apuntes)"
+  },
+  {
+    "timestamp": "2026-12-12T10:04:35.031Z",
+    "madridTime": "2026-12-12 11:04:35",
+    "type": "profile_save",
+    "email": "gaudiramone@gmail.com",
+    "city": "Los Angeles",
+    "ip": "46.222.139.101",
+    "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E1",
+    "detail": "Perfil actualizado (3 apuntes)"
+  },
+  {
     "timestamp": "2026-12-12T09:57:43.099Z",
     "madridTime": "2026-12-12 10:57:43",
     "type": "profile_save",
@@ -2962,36 +2992,6 @@
   {
     "timestamp": "2026-12-04T08:19:42.042Z",
     "madridTime": "2026-12-04 09:19:42",
-    "type": "admin_login",
-    "email": "gaudiramone@gmail.com",
-    "city": "",
-    "ip": "93.156.203.229",
-    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36 Edg/157.",
-    "detail": "Acceso al panel de administración"
-  },
-  {
-    "timestamp": "2026-12-04T08:18:56.769Z",
-    "madridTime": "2026-12-04 09:18:56",
-    "type": "login",
-    "email": "gaudiramone@gmail.com",
-    "city": "Zaragoza",
-    "ip": "93.156.203.229",
-    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36 Edg/157.",
-    "detail": "Inicio de sesión usuario"
-  },
-  {
-    "timestamp": "2026-12-04T08:18:56.576Z",
-    "madridTime": "2026-12-04 09:18:56",
-    "type": "profile_save",
-    "email": "gaudiramone@gmail.com",
-    "city": "Zaragoza",
-    "ip": "93.156.203.229",
-    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36 Edg/157.",
-    "detail": "Perfil actualizado (0 apuntes)"
-  },
-  {
-    "timestamp": "2026-12-04T08:18:00.306Z",
-    "madridTime": "2026-12-04 09:18:00",
     "type": "admin_login",
     "email": "gaudiramone@gmail.com",
     "city": "",
