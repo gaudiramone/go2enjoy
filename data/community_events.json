@@ -40,6 +40,26 @@
         "creatorAvatar": "😎",
         "paid": true,
         "createdAt": "2026-12-12T10:09:39.092Z"
+      },
+      {
+        "id": "ce_mxkauajr_np3be",
+        "city": "Zaragoza",
+        "title": "Reunión Calasancios",
+        "date": "2026-12-14",
+        "time": "21:10",
+        "venue": "En los espumosos de sagasta",
+        "venueTag": "GASTRO & WINE",
+        "venueColor": "#ec4899",
+        "price": "Gratis",
+        "subType": "EVENTO",
+        "description": "Calasancions\nMal que os pese venid! Cabrones\nFelipe y yo saldremos del boxeo y vamos alli",
+        "url": "",
+        "actionLabel": "Ir a Más info",
+        "creatorEmail": "gaudiramone@gmail.com",
+        "creatorAlias": "GaudiRamone",
+        "creatorAvatar": "😎",
+        "paid": true,
+        "createdAt": "2026-12-12T10:56:00.231Z"
       }
     ],
     "Madrid": [
