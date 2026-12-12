@@ -1,5 +1,18 @@
 {
-  "friendRequests": [],
+  "friendRequests": [
+    {
+      "id": "fr_2f99f3c8338fa5f8",
+      "fromId": "u_b2a2e8c1a1bd272c",
+      "toId": "u_c23ec1417c4e0e8e",
+      "fromAlias": "Usuario",
+      "fromAvatar": "😎",
+      "fromAvatarImage": "",
+      "fromProfilePreview": {},
+      "eventKey": "2026-12-14||21:10||Reunión Calasancios||",
+      "eventTitle": "Reunión Calasancios",
+      "createdAt": "2026-12-12T12:12:06.666Z"
+    }
+  ],
   "friendResolutions": [
     {
       "id": "fres_492d9d6aa6a9d712",
