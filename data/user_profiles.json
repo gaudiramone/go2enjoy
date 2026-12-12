@@ -123,6 +123,54 @@
             "web": false
           }
         }
+      },
+      {
+        "id": "ce_mxk96olw_0l7vu",
+        "city": "Zaragoza",
+        "subType": "EVENTO",
+        "title": "Cervecica y viejos Mac",
+        "artistName": "",
+        "date": "2026-12-17",
+        "rangeStart": "",
+        "rangeEnd": "",
+        "time": "19:00",
+        "venue": "Cervecería universitaria",
+        "venueTag": "NETWORKING",
+        "musicStyle": "",
+        "styleTag": "",
+        "styleColor": "",
+        "price": "Gratis",
+        "url": "",
+        "isTicketUrl": false,
+        "actionLabel": "Ir a Más info",
+        "color": "#6366f1",
+        "shareConfig": {
+          "isPublic": true,
+          "alias": true,
+          "email": false,
+          "politicalPhrase": false,
+          "politicalScale": false,
+          "religion": false,
+          "religionPractice": false,
+          "appearance": false,
+          "sexuality": false,
+          "seekingPerson": false,
+          "seekingRelation": false,
+          "photos": [
+            true,
+            false,
+            true
+          ],
+          "socialLinks": {
+            "instagram": false,
+            "tiktok": false,
+            "x": false,
+            "facebook": false,
+            "youtube": false,
+            "linkedin": false,
+            "web": false
+          }
+        }
       }
     ],
     "selectedCountry": "España",
