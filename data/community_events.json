@@ -60,6 +60,26 @@
         "creatorAvatar": "😎",
         "paid": true,
         "createdAt": "2026-12-12T10:56:00.231Z"
+      },
+      {
+        "id": "ce_mxkb12hw_zykyv",
+        "city": "Zaragoza",
+        "title": "Lacilla y su pandilla",
+        "date": "2026-12-15",
+        "time": "21:30",
+        "venue": "Dónde vamos siempre y chupito de guiski",
+        "venueTag": "AFTERWORK",
+        "venueColor": "#ec4899",
+        "price": "Gratis",
+        "subType": "EVENTO",
+        "description": "Venga a celebrar la navidad",
+        "url": "",
+        "actionLabel": "Ir a Más info",
+        "creatorEmail": "gaudiramone@gmail.com",
+        "creatorAlias": "GaudiRamone",
+        "creatorAvatar": "😎",
+        "paid": true,
+        "createdAt": "2026-12-12T11:01:16.388Z"
       }
     ],
     "Madrid": [
