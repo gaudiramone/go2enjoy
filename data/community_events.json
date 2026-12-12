@@ -20,6 +20,26 @@
         "creatorAvatar": "🎭",
         "paid": true,
         "createdAt": "2026-11-25T19:01:15.616Z"
+      },
+      {
+        "id": "ce_mxk96olw_0l7vu",
+        "city": "Zaragoza",
+        "title": "Cervecica y viejos Mac",
+        "date": "2026-12-17",
+        "time": "19:00",
+        "venue": "Cervecería universitaria",
+        "venueTag": "NETWORKING",
+        "venueColor": "#ec4899",
+        "price": "Gratis",
+        "subType": "EVENTO",
+        "description": "Pongo, le pongo el evento a ver si se animan los viejos mackeros",
+        "url": "",
+        "actionLabel": "Ir a Más info",
+        "creatorEmail": "pachipj@gmail.com",
+        "creatorAlias": "",
+        "creatorAvatar": "😎",
+        "paid": true,
+        "createdAt": "2026-12-12T10:09:39.092Z"
       }
     ],
     "Madrid": [
