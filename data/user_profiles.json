@@ -772,7 +772,56 @@
       "linkedin": "",
       "web": ""
     },
-    "profileCalendar": [],
+    "profileCalendar": [
+      {
+        "id": "ce_mxkauajr_np3be",
+        "city": "Zaragoza",
+        "subType": "EVENTO",
+        "title": "Reunión Calasancios",
+        "artistName": "",
+        "date": "2026-12-14",
+        "rangeStart": "",
+        "rangeEnd": "",
+        "time": "21:10",
+        "venue": "En los espumosos de sagasta",
+        "venueTag": "GASTRO & WINE",
+        "musicStyle": "",
+        "styleTag": "",
+        "styleColor": "",
+        "price": "Gratis",
+        "url": "",
+        "isTicketUrl": false,
+        "actionLabel": "Ir a Más info",
+        "color": "#6366f1",
+        "shareConfig": {
+          "isPublic": true,
+          "alias": false,
+          "email": false,
+          "politicalPhrase": false,
+          "politicalScale": false,
+          "religion": false,
+          "religionPractice": false,
+          "appearance": false,
+          "sexuality": false,
+          "seekingPerson": false,
+          "seekingRelation": false,
+          "photos": [
+            false,
+            false,
+            false
+          ],
+          "socialLinks": {
+            "instagram": false,
+            "tiktok": false,
+            "x": false,
+            "facebook": false,
+            "youtube": false,
+            "linkedin": false,
+            "web": false
+          }
+        }
+      }
+    ],
     "selectedCountry": "España",
     "selectedCity": "Zaragoza",
     "preferences": {
