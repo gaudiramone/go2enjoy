@@ -1,5 +1,15 @@
 [
   {
+    "timestamp": "2026-12-12T11:20:06.058Z",
+    "madridTime": "2026-12-12 12:20:06",
+    "type": "profile_save",
+    "email": "albertomongec@gmail.com",
+    "city": "Zaragoza",
+    "ip": "188.26.214.97",
+    "userAgent": "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Mobile Safari/537.36",
+    "detail": "Perfil actualizado (0 apuntes)"
+  },
+  {
     "timestamp": "2026-12-12T11:13:36.752Z",
     "madridTime": "2026-12-12 12:13:36",
     "type": "login",
@@ -2988,15 +2998,5 @@
     "ip": "93.156.203.229",
     "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36 Edg/157.",
     "detail": "Acceso al panel de administración"
-  },
-  {
-    "timestamp": "2026-12-04T09:46:22.366Z",
-    "madridTime": "2026-12-04 10:46:22",
-    "type": "profile_save",
-    "email": "gaudiramone@gmail.com",
-    "city": "Zaragoza",
-    "ip": "93.156.203.229",
-    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36 Edg/157.",
-    "detail": "Perfil actualizado (0 apuntes)"
   }
 ]
