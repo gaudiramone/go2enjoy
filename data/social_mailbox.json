@@ -22,31 +22,6 @@
         "connectedAt": "2026-12-08T11:15:11.616Z"
       },
       "createdAt": "2026-12-08T11:15:11.616Z"
-    },
-    {
-      "id": "fres_df83ffc3b3d44fa5",
-      "forId": "u_b2a2e8c1a1bd272c",
-      "fromId": "u_c23ec1417c4e0e8e",
-      "action": "accept",
-      "friendData": {
-        "friendId": "u_c23ec1417c4e0e8e",
-        "alias": "GaudiRamone",
-        "avatar": "😎",
-        "avatarImage": "https://drive.google.com/thumbnail?id=1jvPuST3nD8foA7BYbHoKgZSnM0k9D8A2&sz=w300",
-        "profilePreview": {
-          "photos": [
-            "https://drive.google.com/thumbnail?id=1LMFCUFSmFUO6-OD5DghO_8YEp-09y25t&sz=w800",
-            "https://drive.google.com/thumbnail?id=1HetRNYuLd14tkjEC4B5O-Peh7ZnvBxwf&sz=w800",
-            "https://drive.google.com/thumbnail?id=16eRtN4hi0o-jBst5J1_KoSita5gLtk6s&sz=w800"
-          ],
-          "socialLinks": {
-            "instagram": "gaudiramone"
-          }
-        },
-        "eventTitle": "Reunión Calasancios",
-        "connectedAt": "2026-12-12T13:03:46.091Z"
-      },
-      "createdAt": "2026-12-12T13:03:46.091Z"
     }
   ],
   "messages": [
