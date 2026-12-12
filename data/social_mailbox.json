@@ -69,6 +69,14 @@
         "eventKey": "2027-03-04||19:30||HOVIK KEUCHKERIAN||https://vivezaragoza.es/hoy/evento/hovik-keuchkerian-2027-03-04"
       },
       "createdAt": "2026-12-08T11:15:57.293Z"
+    },
+    {
+      "id": "msg_7ff7bd60e1092d5a",
+      "fromId": "u_c23ec1417c4e0e8e",
+      "toId": "u_b2a2e8c1a1bd272c",
+      "fromAlias": "GaudiRamone",
+      "text": "Hola eres tu alberto?",
+      "createdAt": "2026-12-12T13:04:32.600Z"
     }
   ]
 }
