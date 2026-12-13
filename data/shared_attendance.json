@@ -114,6 +114,32 @@
           "alias": "GaudiRamone"
         }
       }
+    ],
+    "2027-02-26||19:30||Ginebras||https://vivezaragoza.es/hoy/evento/ginebras": [
+      {
+        "userId": "email:gaudiramone@gmail.com",
+        "chosenDate": "2027-02-26",
+        "updatedAt": "2026-12-13T08:54:32.374Z",
+        "profile": {
+          "avatar": "😎",
+          "avatarImage": "https://drive.google.com/thumbnail?id=1jvPuST3nD8foA7BYbHoKgZSnM0k9D8A2&sz=w300",
+          "alias": "GaudiRamone",
+          "photos": [
+            {
+              "thumb": "https://drive.google.com/thumbnail?id=1LMFCUFSmFUO6-OD5DghO_8YEp-09y25t&sz=w800",
+              "url": "https://drive.google.com/thumbnail?id=1LMFCUFSmFUO6-OD5DghO_8YEp-09y25t&sz=w800"
+            },
+            {
+              "thumb": "https://drive.google.com/thumbnail?id=1HetRNYuLd14tkjEC4B5O-Peh7ZnvBxwf&sz=w800",
+              "url": "https://drive.google.com/thumbnail?id=1HetRNYuLd14tkjEC4B5O-Peh7ZnvBxwf&sz=w800"
+            },
+            {
+              "thumb": "https://drive.google.com/thumbnail?id=16eRtN4hi0o-jBst5J1_KoSita5gLtk6s&sz=w800",
+              "url": "https://drive.google.com/thumbnail?id=16eRtN4hi0o-jBst5J1_KoSita5gLtk6s&sz=w800"
+            }
+          ]
+        }
+      }
     ]
   }
 }
