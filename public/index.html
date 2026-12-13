@@ -508,6 +508,11 @@
             <div id="exhibitionVenuesTagsContainer" class="flex flex-wrap gap-1.5"></div>
           </div>
         </details>
+
+        <div class="pt-3 border-t border-slate-800/80 flex flex-wrap items-center justify-between gap-2">
+          <span id="filterPrefsSaveStatus" class="text-[11px] text-slate-400">Guarda tu selección para cargarla automáticamente al conectarte.</span>
+          <button id="btnSaveFilterPrefs" type="button" onclick="saveFilterPreferencesFromUI()" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-extrabold shadow-md shadow-indigo-600/25 transition shrink-0">💾 Guardar Filtro</button>
+        </div>
       </div>
     </section>
 
@@ -2252,10 +2257,12 @@
 
     const DRIVE_PROFILE_FILENAME = 'go2enjoy_profile.json';
     const DRIVE_CALENDAR_FILENAME = 'go2enjoy_calendar.json';
+    const DRIVE_FILTER_PREFS_FILENAME = 'Preferencias de Filtro.json';
     const DRIVE_AMIGOS_FOLDER_NAME = 'Amigos';
     let driveAccessToken = '';
     let driveProfileFileId = '';
     let driveCalendarFileId = '';
+    let driveFilterPrefsFileId = '';
     let driveAmigosFolderId = '';
 
     function getTodayYMD() {
@@ -2362,10 +2369,14 @@
             } catch {}
 
             const localBeforeConnect = getUserProfileSettings();
-            const [calendarJson, profileJson] = await Promise.all([
+            const [calendarJson, profileJson, filterPrefsJson] = await Promise.all([
               readCalendarFromDrive().catch(() => null),
-              readProfileFromDrive().catch(() => null)
+              readProfileFromDrive().catch(() => null),
+              readFilterPrefsFromDrive().catch(() => null)
             ]);
+            if (filterPrefsJson && typeof filterPrefsJson === 'object') {
+              setLocalFilterPrefs(filterPrefsJson, activeEmail);
+            }
             const driveProf = profileJson?.userProfile || null;
             const restored = driveProf
               ? { ...getEmptyUserProfile(activeEmail), ...driveProf, email: activeEmail || driveProf.email || '' }
@@ -2410,6 +2421,9 @@
               await renderFriendsTab();
             }
             await syncPublicAttendancesToServer(restored.profileCalendar || []);
+            if (filterPrefsJson && applySavedFilterPreferencesForCity()) {
+              refreshAllFilterPanelsAndCalendar();
+            }
           } catch {}
 
           if (options.onConnected) {
@@ -2506,6 +2520,137 @@
         userProfile: profileOnly
       });
       if (savedId) driveProfileFileId = savedId;
+    }
+
+    function getFilterPrefsStorageKey(email = '') {
+      const norm = String(email || localStorage.getItem('go2enjoy_user_email') || '').trim().toLowerCase();
+      return norm ? `go2enjoy_filter_prefs_${norm}` : 'go2enjoy_filter_prefs_local';
+    }
+
+    function getLocalFilterPrefs(email = '') {
+      try {
+        const parsed = JSON.parse(localStorage.getItem(getFilterPrefsStorageKey(email)) || 'null');
+        return parsed && typeof parsed === 'object' ? parsed : null;
+      } catch {
+        return null;
+      }
+    }
+
+    function setLocalFilterPrefs(prefs, email = '') {
+      if (!prefs || typeof prefs !== 'object') return;
+      localStorage.setItem(getFilterPrefsStorageKey(email), JSON.stringify(prefs));
+    }
+
+    async function readFilterPrefsFromDrive() {
+      const { fId, data } = await readDriveJsonFile(DRIVE_FILTER_PREFS_FILENAME, driveFilterPrefsFileId);
+      if (fId) driveFilterPrefsFileId = fId;
+      return data;
+    }
+
+    async function writeFilterPrefsToDrive(prefsObj) {
+      if (!driveAccessToken) return '';
+      const savedId = await writeDriveJsonFile(DRIVE_FILTER_PREFS_FILENAME, driveFilterPrefsFileId, prefsObj);
+      if (savedId) driveFilterPrefsFileId = savedId;
+      return savedId;
+    }
+
+    function applySavedFilterPreferencesForCity(cityName = '') {
+      const prefs = getLocalFilterPrefs();
+      if (!prefs) return false;
+
+      if (Array.isArray(prefs.showTypes) && prefs.showTypes.length > 0) {
+        renderShowTypeSelectors(prefs.showTypes);
+        onShowTypeCheckboxChange();
+      }
+
+      const city = cityName || document.getElementById('userCitySelect')?.value || getUserProfileSettings().selectedCity || 'Zaragoza';
+      const cityPrefs = prefs.byCity?.[city];
+      if (!cityPrefs || typeof cityPrefs !== 'object') return false;
+
+      const validVenues = new Set((appState?.concertVenues || []).map(v => v.tag));
+      const validStyles = new Set((appState?.concertStyles || []).map(s => s.tag));
+      const validFests = new Set((appState?.concertFestivals || []).map(f => f.tag));
+      const validTheaters = new Set((appState?.theaterVenues || []).map(v => v.tag));
+      const validExpos = new Set((appState?.exhibitionVenues || []).map(v => v.tag));
+
+      activeVenueTags = new Set((cityPrefs.venueTags || []).filter(t => validVenues.has(t)));
+      activeStyleTags = new Set((cityPrefs.styleTags || []).filter(t => validStyles.has(t)));
+      activeFestivalTags = new Set((cityPrefs.festivalTags || []).filter(t => validFests.has(t)));
+      activeTheaterVenueTags = new Set((cityPrefs.theaterVenueTags || []).filter(t => validTheaters.has(t)));
+      activeExhibitionVenueTags = new Set((cityPrefs.exhibitionVenueTags || []).filter(t => validExpos.has(t)));
+      return true;
+    }
+
+    function refreshAllFilterPanelsAndCalendar() {
+      renderConcertVenueTags();
+      renderConcertStyleTags();
+      renderConcertFestivalTags();
+      renderTheaterVenueTags();
+      renderExhibitionVenueTags();
+      refreshCalendarAndStats();
+    }
+
+    async function saveFilterPreferencesFromUI() {
+      const statusEl = document.getElementById('filterPrefsSaveStatus');
+      const btn = document.getElementById('btnSaveFilterPrefs');
+      const city = document.getElementById('userCitySelect')?.value || getUserProfileSettings().selectedCity || 'Zaragoza';
+      const showTypes = Array.from(document.querySelectorAll('#part1Container input[name="showTypes"]:checked')).map(el => el.value);
+
+      const prevPrefs = getLocalFilterPrefs() || {};
+      const nextPrefs = {
+        updatedAt: new Date().toISOString(),
+        showTypes,
+        byCity: {
+          ...(prevPrefs.byCity && typeof prevPrefs.byCity === 'object' ? prevPrefs.byCity : {}),
+          [city]: {
+            venueTags: Array.from(activeVenueTags),
+            styleTags: Array.from(activeStyleTags),
+            festivalTags: Array.from(activeFestivalTags),
+            theaterVenueTags: Array.from(activeTheaterVenueTags),
+            exhibitionVenueTags: Array.from(activeExhibitionVenueTags)
+          }
+        }
+      };
+
+      setLocalFilterPrefs(nextPrefs);
+
+      if (!driveAccessToken) {
+        const savedEmail = (localStorage.getItem('go2enjoy_user_email') || '').trim();
+        if (savedEmail) {
+          connectGoogleDrive({
+            hintEmail: savedEmail,
+            prompt: '',
+            onConnected: async () => {
+              await writeFilterPrefsToDrive(nextPrefs);
+              if (statusEl) {
+                statusEl.textContent = '✅ Preferencias de Filtro guardadas en Drive.';
+                statusEl.className = 'text-[11px] text-emerald-300 font-semibold';
+              }
+            }
+          });
+          return;
+        }
+        alert('Conecta Google Drive para guardar el fichero Preferencias de Filtro en tu Drive.');
+        return;
+      }
+
+      if (btn) btn.disabled = true;
+      showSavingOverlay('GUARDANDO FILTRO');
+      try {
+        const savedId = await writeFilterPrefsToDrive(nextPrefs);
+        if (statusEl) {
+          if (savedId) {
+            statusEl.textContent = '✅ Guardado en "Preferencias de Filtro.json" en tu Drive.';
+            statusEl.className = 'text-[11px] text-emerald-300 font-semibold';
+          } else {
+            statusEl.textContent = '⚠️ Guardado localmente; revisa la conexión con Drive.';
+            statusEl.className = 'text-[11px] text-amber-300 font-semibold';
+          }
+        }
+      } finally {
+        hideSavingOverlay();
+        if (btn) btn.disabled = false;
+      }
     }
 
     function getFriendsLocalStorageKey(email = '') {
@@ -2862,6 +3007,7 @@
           activeFestivalTags.clear();
           activeTheaterVenueTags.clear();
           activeExhibitionVenueTags.clear();
+          applySavedFilterPreferencesForCity(selectedCity);
           renderConcertVenueTags();
           renderConcertStyleTags();
           renderConcertFestivalTags();
@@ -6243,6 +6389,7 @@
       driveAccessToken = '';
       driveProfileFileId = '';
       driveCalendarFileId = '';
+      driveFilterPrefsFileId = '';
       driveAmigosFolderId = '';
       socialInboxState = { publicId: '', incomingRequests: [], outgoingRequestIds: [] };
       socialLocationState = { active: false, myLocation: null, nearby: [], error: '' };
