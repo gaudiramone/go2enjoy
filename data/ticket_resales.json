@@ -1,6 +1,30 @@
 {
   "listings": [
     {
+      "id": "res_1c6f4bed95b7084b",
+      "eventKey": "2026-12-30||19:30||Nice Fellas||https://vivezaragoza.es/hoy/evento/nice-fellas",
+      "eventTitle": "Nice Fellas",
+      "eventDate": "2026-12-30",
+      "eventTime": "19:30",
+      "eventVenue": "Rock & Blues Café",
+      "city": "Zaragoza",
+      "sellerPublicId": "u_a8c19501b76a16c1",
+      "sellerAlias": "Arturito",
+      "sellerAvatar": "😎",
+      "sellerAvatarImage": "https://drive.google.com/thumbnail?id=13CxiWefFZ2rH8nNEiD5o7WOQ1AwDQvn1&sz=w300",
+      "quantity": 1,
+      "originalPriceEur": 12,
+      "resalePriceEur": 10,
+      "hasReceiptConfirmed": true,
+      "notes": "no me gustan",
+      "status": "active",
+      "feeEur": 1,
+      "paymentStatus": "free_beta",
+      "paymentProvider": "",
+      "paymentRef": "",
+      "createdAt": "2026-12-14T11:20:59.616Z"
+    },
+    {
       "id": "res_0b270dbba6f55a93",
       "eventKey": "2027-04-24||21:00||FUET!||https://zgzenvivo.es/concierto/fuet-la-casa-del-loco-2027-04-24/",
       "eventTitle": "FUET!",
