@@ -11,6 +11,16 @@
       "resaleListingId": "res_1c6f4bed95b7084b",
       "resaleEventTitle": "Nice Fellas",
       "createdAt": "2026-12-14T12:56:31.125Z"
+    },
+    {
+      "id": "msg_3871c6bc3ee69c02",
+      "fromId": "u_a8c19501b76a16c1",
+      "toId": "u_42fc4664957ae3ad",
+      "fromAlias": "Arturito",
+      "text": "ramos el trato",
+      "resaleListingId": "res_1c6f4bed95b7084b",
+      "resaleEventTitle": "Nice Fellas",
+      "createdAt": "2026-12-14T12:56:35.373Z"
     }
   ]
 }
