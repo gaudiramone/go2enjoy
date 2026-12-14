@@ -1040,13 +1040,16 @@ app.get('/api/social/inbox', requireVerifiedGoogleUser, (req, res) => {
   const outgoingRequestIds = box.friendRequests.filter(r => r.fromId === myId).map(r => r.toId);
   const resolutions = box.friendResolutions.filter(r => r.forId === myId);
   const messages = box.messages.filter(m => m.toId === myId);
+  const resaleStore = loadTicketResales();
+  const activeResaleIds = (resaleStore.listings || []).filter(l => l.status === 'active').map(l => l.id);
   res.json({
     ok: true,
     publicId: myId,
     incomingRequests,
     outgoingRequestIds,
     resolutions,
-    messages
+    messages,
+    activeResaleIds
   });
 });
 
@@ -1249,6 +1252,20 @@ app.post('/api/social/messages/send', requireVerifiedGoogleUser, (req, res) => {
       }
     : null;
 
+  const resaleListingId = String(req.body?.resaleListingId || '').trim().slice(0, 60);
+  const resaleEventTitle = String(req.body?.resaleEventTitle || '').trim().slice(0, 180);
+  if (resaleListingId) {
+    const resaleStore = loadTicketResales();
+    const listing = (resaleStore.listings || []).find(l => l.id === resaleListingId);
+    if (!listing || listing.status !== 'active') {
+      return res.status(403).json({
+        ok: false,
+        resaleClosed: true,
+        error: 'Esta negociación de reventa ya se ha cerrado. Solo podéis seguir hablando si os hacéis amigos.'
+      });
+    }
+  }
+
   const box = loadSocialMailbox();
   const message = {
     id: `msg_${crypto.randomBytes(8).toString('hex')}`,
@@ -1258,6 +1275,7 @@ app.post('/api/social/messages/send', requireVerifiedGoogleUser, (req, res) => {
     text,
     ...(eventCard ? { eventCard } : {}),
     ...(filterCard ? { filterCard } : {}),
+    ...(resaleListingId ? { resaleListingId, resaleEventTitle } : {}),
     createdAt: new Date().toISOString()
   };
 
