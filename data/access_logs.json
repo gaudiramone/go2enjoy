@@ -1,5 +1,15 @@
 [
   {
+    "timestamp": "2026-12-14T17:47:45.919Z",
+    "madridTime": "2026-12-14 18:47:45",
+    "type": "profile_save",
+    "email": "personal.vicente@gmail.com",
+    "city": "Zaragoza",
+    "ip": "79.113.3.41",
+    "userAgent": "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36",
+    "detail": "Perfil actualizado (0 apuntes)"
+  },
+  {
     "timestamp": "2026-12-14T17:42:39.078Z",
     "madridTime": "2026-12-14 18:42:39",
     "type": "profile_save",
@@ -2988,15 +2998,5 @@
     "ip": "93.156.203.229",
     "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36 Edg/157.",
     "detail": "Perfil actualizado (1 apuntes)"
-  },
-  {
-    "timestamp": "2026-12-07T06:52:17.118Z",
-    "madridTime": "2026-12-07 07:52:17",
-    "type": "login",
-    "email": "gaudiramone@gmail.com",
-    "city": "Zaragoza",
-    "ip": "93.156.203.229",
-    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36 Edg/157.",
-    "detail": "Inicio de sesión usuario"
   }
 ]
