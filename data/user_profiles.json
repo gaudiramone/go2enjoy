@@ -1027,5 +1027,49 @@
         "selectedVenues": []
       }
     }
+  },
+  "alcber1979@gmail.con": {
+    "email": "alcber1979@gmail.con",
+    "alias": "",
+    "avatar": "😎",
+    "avatarImage": "",
+    "hideAlias": false,
+    "hideEmail": false,
+    "politicalPhrase": "",
+    "politicalScale": null,
+    "religion": "",
+    "religionPractice": "",
+    "appearance": "",
+    "sexuality": "",
+    "seekingPerson": "",
+    "seekingRelation": "",
+    "photos": [
+      "",
+      "",
+      ""
+    ],
+    "socialLinks": {
+      "instagram": "",
+      "tiktok": "",
+      "x": "",
+      "facebook": "",
+      "youtube": "",
+      "linkedin": "",
+      "web": ""
+    },
+    "profileCalendar": [],
+    "selectedCountry": "España",
+    "selectedCity": "Zaragoza",
+    "preferences": {
+      "A": {
+        "showTypes": [
+          "Conciertos",
+          "Teatro",
+          "Cine",
+          "Exposiciones"
+        ],
+        "selectedVenues": []
+      }
+    }
   }
 }
