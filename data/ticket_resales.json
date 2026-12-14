@@ -1,6 +1,30 @@
 {
   "listings": [
     {
+      "id": "res_0b270dbba6f55a93",
+      "eventKey": "2027-04-24||21:00||FUET!||https://zgzenvivo.es/concierto/fuet-la-casa-del-loco-2027-04-24/",
+      "eventTitle": "FUET!",
+      "eventDate": "2027-04-24",
+      "eventTime": "21:00",
+      "eventVenue": "La Casa del Loco (Loco Zaragoza)",
+      "city": "Zaragoza",
+      "sellerPublicId": "u_a8c19501b76a16c1",
+      "sellerAlias": "Arturito",
+      "sellerAvatar": "😎",
+      "sellerAvatarImage": "https://drive.google.com/thumbnail?id=13CxiWefFZ2rH8nNEiD5o7WOQ1AwDQvn1&sz=w300",
+      "quantity": 1,
+      "originalPriceEur": 19,
+      "resalePriceEur": 10,
+      "hasReceiptConfirmed": true,
+      "notes": "no me gustan",
+      "status": "active",
+      "feeEur": 1,
+      "paymentStatus": "free_beta",
+      "paymentProvider": "",
+      "paymentRef": "",
+      "createdAt": "2026-12-14T10:43:27.380Z"
+    },
+    {
       "id": "res_e71ed55588ea8ffc",
       "eventKey": "2026-12-30||19:30||Nice Fellas||https://vivezaragoza.es/hoy/evento/nice-fellas",
       "eventTitle": "Nice Fellas",
