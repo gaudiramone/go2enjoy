@@ -2002,6 +2002,15 @@
       openEventModal(ev, lastFilteredSearchEvents);
     }
 
+    function addSearchEventToProfileCalendar(idx) {
+      const ev = lastFilteredSearchEvents[idx];
+      if (!ev) return;
+      currentModalEvent = ev;
+      modalNavigationList = lastFilteredSearchEvents;
+      currentModalEventIndex = idx;
+      openEventShareModal();
+    }
+
     function renderEventsList(visibleEvents) {
       const events = visibleEvents || getVisibleEvents();
       const q = (document.getElementById('searchEventsInput').value || '').toLowerCase().trim();
@@ -2018,7 +2027,9 @@
         return;
       }
 
+      const savedProfileKeys = new Set(getProfileCalendarEvents().map(item => getProfileEventKey(item)));
       container.innerHTML = filtered.map((ev, idx) => {
+        const isInProfileCal = savedProfileKeys.has(getProfileEventKey(ev));
         const color = getEventColor(ev);
         const venueTagHtml = ev.venueTag
           ? `<span class="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded text-white shadow-sm" style="background-color: ${color};">
@@ -2052,6 +2063,9 @@
               <a href="${buildGoogleCalendarUrl(ev)}" target="_blank" rel="noopener noreferrer" class="px-2 py-1 rounded-md bg-emerald-600/20 hover:bg-emerald-600 text-emerald-200 hover:text-white border border-emerald-500/40 text-[11px] font-bold transition flex items-center gap-1 whitespace-nowrap">
                 <span class="sm:hidden">📅</span><span class="hidden sm:inline">📅 Añadir al calendario</span>
               </a>
+              <button type="button" onclick="addSearchEventToProfileCalendar(${idx})" title="${isInProfileCal ? 'Editar en calendario de Perfil' : 'Añadir al calendario de Perfil'}" class="px-2 py-1 rounded-md ${isInProfileCal ? 'bg-amber-600 text-white border-amber-400' : 'bg-amber-600/20 hover:bg-amber-600 text-amber-200 hover:text-white border-amber-500/40'} border text-[11px] font-bold transition flex items-center gap-1 whitespace-nowrap">
+                <span class="sm:hidden">${isInProfileCal ? '✅' : '👤'}</span><span class="hidden sm:inline">${isInProfileCal ? '✅ En Perfil' : '👤 Calendario Perfil'}</span>
+              </button>
               <a href="${ev.url}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-md bg-indigo-600/20 hover:bg-indigo-600 text-indigo-200 hover:text-white border border-indigo-500/40 text-[11px] font-bold transition flex items-center gap-1 whitespace-nowrap">
                 <span>${ev.actionLabel || (ev.isTicketUrl ? 'Entradas' : 'Más info')}</span>
                 <span>↗</span>
@@ -4299,6 +4313,9 @@
         }
         updateModalProfileCalendarButton(ev);
         renderProfileCalendarTab();
+        if (!document.getElementById('part3Container')?.classList.contains('hidden')) {
+          renderEventsList();
+        }
         await fetchEventAttendees(ev);
         if (!document.getElementById('part5Container')?.classList.contains('hidden')) {
           renderCommunityEventsTab();
@@ -4336,6 +4353,9 @@
         await persistProfileCalendarEvents(list);
         updateModalProfileCalendarButton(ev);
         renderProfileCalendarTab();
+        if (!document.getElementById('part3Container')?.classList.contains('hidden')) {
+          renderEventsList();
+        }
         await fetchEventAttendees(ev);
         if (!document.getElementById('part5Container')?.classList.contains('hidden')) {
           renderCommunityEventsTab();
