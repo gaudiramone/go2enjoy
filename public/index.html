@@ -972,7 +972,7 @@
           </button>
           <button type="button" onclick="removeCurrentEventFromProfileCalendar()" class="w-full px-3 py-2.5 rounded-xl bg-rose-600/20 hover:bg-rose-600 text-rose-200 hover:text-white border border-rose-500/40 text-xs font-bold whitespace-nowrap text-center transition">🗑️ Quitar</button>
         </div>
-        <div id="modalSendToFriendWrap" class="hidden">
+        <div id="modalSendToFriendWrap">
           <button id="modalSendToFriendBtn" type="button" onclick="openShareEventToFriendModal()" class="w-full px-3 py-2 rounded-xl bg-gradient-to-r from-pink-600/25 to-indigo-600/25 hover:from-pink-600 hover:to-indigo-600 text-pink-200 hover:text-white border border-pink-500/40 text-xs font-extrabold flex items-center justify-center gap-1.5 whitespace-nowrap transition">
             <span>📨 Enviar apunte a un amigo</span>
           </button>
@@ -4240,13 +4240,13 @@
             : '🔒 Privado · Editar privacidad';
         }
         if (sendWrap) {
-          sendWrap.classList.toggle('hidden', !saved.shareConfig?.isPublic);
+          sendWrap.classList.remove('hidden');
         }
       } else {
         addWrap.classList.remove('hidden');
         editWrap.classList.add('hidden');
         if (sendWrap) {
-          sendWrap.classList.add('hidden');
+          sendWrap.classList.remove('hidden');
         }
       }
     }
@@ -6460,13 +6460,16 @@
 
     async function openShareEventToFriendModal() {
       if (!currentModalEvent) return;
-      const key = getProfileEventKey(currentModalEvent);
-      const saved = getProfileCalendarEvents().find(item => getProfileEventKey(item) === key);
-      if (!saved || !saved.shareConfig?.isPublic) {
-        alert('Tienes que estar apuntado a este evento de manera pública en tu calendario para poder enviárselo a un amigo.');
-        return;
-      }
       if (!driveAccessToken) {
+        const savedEmail = (localStorage.getItem('go2enjoy_user_email') || '').trim();
+        if (savedEmail) {
+          connectGoogleDrive({
+            hintEmail: savedEmail,
+            prompt: '',
+            onConnected: () => openShareEventToFriendModal()
+          });
+          return;
+        }
         alert('Conecta tu Google Drive arriba para poder enviar apuntes a tus amigos.');
         return;
       }
