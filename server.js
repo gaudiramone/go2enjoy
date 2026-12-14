@@ -1756,6 +1756,128 @@ app.post('/api/community-events', (req, res) => {
   res.json({ ok: true, event: newEv });
 });
 
+// =========================================================================
+// BÚSQUEDA EN TIEMPO REAL DE PLAYLISTS / CANCIONES DE GRUPOS (DEEZER + ITUNES)
+// =========================================================================
+const musicSearchCache = new Map();
+const MUSIC_CACHE_TTL_MS = 6 * 60 * 60 * 1000;
+
+app.get('/api/music/artist', async (req, res) => {
+  const query = String(req.query.q || '').trim().slice(0, 120);
+  if (!query) {
+    return res.status(400).json({ ok: false, error: 'Indica el nombre del grupo o artista.' });
+  }
+
+  const cacheKey = query.toLowerCase();
+  const cached = musicSearchCache.get(cacheKey);
+  if (cached && cached.expiresAt > Date.now()) {
+    return res.json({ ok: true, cached: true, ...cached.data });
+  }
+
+  const spotifySearchUrl = `https://open.spotify.com/search/${encodeURIComponent(query)}`;
+  const youtubeSearchUrl = `https://www.youtube.com/results?search_query=${encodeURIComponent(query + ' playlist')}`;
+
+  let artistName = query;
+  let artistImage = '';
+  let artistUrl = '';
+  let source = 'search';
+  let tracks = [];
+
+  try {
+    const aRes = await fetch(`https://api.deezer.com/search/artist?q=${encodeURIComponent(query)}&limit=3`);
+    if (aRes.ok) {
+      const aJson = await aRes.json();
+      const artist = Array.isArray(aJson?.data) && aJson.data[0] ? aJson.data[0] : null;
+      if (artist?.id) {
+        artistName = artist.name || query;
+        artistImage = artist.picture_medium || artist.picture || '';
+        artistUrl = artist.link || '';
+        const tRes = await fetch(`https://api.deezer.com/artist/${artist.id}/top?limit=10`);
+        if (tRes.ok) {
+          const tJson = await tRes.json();
+          tracks = (Array.isArray(tJson?.data) ? tJson.data : [])
+            .filter(t => t && t.title)
+            .map(t => ({
+              id: String(t.id),
+              title: t.title,
+              album: t.album?.title || '',
+              cover: t.album?.cover_small || artistImage,
+              previewUrl: t.preview || '',
+              durationSec: Number(t.duration) || 0,
+              link: t.link || artistUrl
+            }));
+          if (tracks.length > 0) source = 'deezer';
+        }
+      }
+    }
+
+    if (tracks.length === 0) {
+      const trRes = await fetch(`https://api.deezer.com/search/track?q=${encodeURIComponent(query)}&limit=10`);
+      if (trRes.ok) {
+        const trJson = await trRes.json();
+        const rawTracks = Array.isArray(trJson?.data) ? trJson.data : [];
+        if (rawTracks.length > 0) {
+          artistName = rawTracks[0].artist?.name || query;
+          artistImage = artistImage || rawTracks[0].artist?.picture_medium || rawTracks[0].album?.cover_medium || '';
+          artistUrl = artistUrl || rawTracks[0].artist?.link || rawTracks[0].link || '';
+          tracks = rawTracks.map(t => ({
+            id: String(t.id),
+            title: t.title,
+            album: t.album?.title || '',
+            cover: t.album?.cover_small || artistImage,
+            previewUrl: t.preview || '',
+            durationSec: Number(t.duration) || 0,
+            link: t.link || artistUrl
+          }));
+          source = 'deezer';
+        }
+      }
+    }
+  } catch {}
+
+  if (tracks.length === 0) {
+    try {
+      const itRes = await fetch(`https://itunes.apple.com/search?term=${encodeURIComponent(query)}&entity=song&limit=10`);
+      if (itRes.ok) {
+        const itJson = await itRes.json();
+        const rawIt = Array.isArray(itJson?.results) ? itJson.results : [];
+        if (rawIt.length > 0) {
+          artistName = rawIt[0].artistName || query;
+          artistImage = artistImage || rawIt[0].artworkUrl100 || '';
+          artistUrl = artistUrl || rawIt[0].artistViewUrl || rawIt[0].trackViewUrl || '';
+          tracks = rawIt.map(t => ({
+            id: String(t.trackId || Math.random()),
+            title: t.trackName || '',
+            album: t.collectionName || '',
+            cover: t.artworkUrl60 || artistImage,
+            previewUrl: t.previewUrl || '',
+            durationSec: Math.round((Number(t.trackTimeMillis) || 0) / 1000),
+            link: t.trackViewUrl || artistUrl
+          })).filter(t => t.title);
+          if (tracks.length > 0) source = 'itunes';
+        }
+      }
+    } catch {}
+  }
+
+  const payload = {
+    query,
+    artistName,
+    artistImage,
+    artistUrl: artistUrl || youtubeSearchUrl,
+    spotifySearchUrl,
+    youtubeSearchUrl,
+    source,
+    tracks
+  };
+
+  if (musicSearchCache.size > 300) {
+    musicSearchCache.clear();
+  }
+  musicSearchCache.set(cacheKey, { data: payload, expiresAt: Date.now() + MUSIC_CACHE_TTL_MS });
+  res.json({ ok: true, cached: false, ...payload });
+});
+
 // GET read-only cached events for a city (usuarios normales, sin scraping)
 app.get('/api/city-events', (req, res) => {
   const appConfig = loadAppConfig();
