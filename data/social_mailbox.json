@@ -25,6 +25,57 @@
       "eventKey": "2026-12-14||21:10||Reunión Calasancios||",
       "eventTitle": "Reunión Calasancios",
       "createdAt": "2026-12-14T12:59:08.585Z"
+    },
+    {
+      "id": "fr_7fb29c00a1ce65f4",
+      "fromId": "u_c23ec1417c4e0e8e",
+      "toId": "u_44e544eab83c4f91",
+      "fromAlias": "GaudiRamone",
+      "fromAvatar": "😎",
+      "fromAvatarImage": "https://drive.google.com/thumbnail?id=1jvPuST3nD8foA7BYbHoKgZSnM0k9D8A2&sz=w300",
+      "fromProfilePreview": {
+        "filterPrefs": {
+          "city": "Zaragoza",
+          "showTypes": [
+            "Conciertos",
+            "Teatro",
+            "Cine",
+            "Exposiciones"
+          ],
+          "venueTags": [],
+          "styleTags": [
+            "SIN ESPECIFICAR",
+            "ROCK",
+            "POP",
+            "ELECTRÓNICA",
+            "URBANO / RAP",
+            "INDIE / ALT",
+            "METAL / HEAVY",
+            "PUNK",
+            "LATINO / SKA"
+          ],
+          "festivalTags": [],
+          "theaterVenueTags": [],
+          "exhibitionVenueTags": []
+        },
+        "photos": [
+          "https://drive.google.com/thumbnail?id=1LMFCUFSmFUO6-OD5DghO_8YEp-09y25t&sz=w800",
+          "https://drive.google.com/thumbnail?id=1HetRNYuLd14tkjEC4B5O-Peh7ZnvBxwf&sz=w800",
+          "https://drive.google.com/thumbnail?id=16eRtN4hi0o-jBst5J1_KoSita5gLtk6s&sz=w800"
+        ],
+        "socialLinks": {
+          "instagram": "gaudiramone",
+          "tiktok": "gaudiramone",
+          "x": "gaudiramone",
+          "facebook": "gaudiramone",
+          "youtube": "gaudiramone",
+          "linkedin": "gaudiramone",
+          "web": "gaudiramone"
+        }
+      },
+      "eventKey": "",
+      "eventTitle": "Reventa: Nice Fellas",
+      "createdAt": "2026-12-14T17:50:45.891Z"
     }
   ],
   "friendResolutions": [],
