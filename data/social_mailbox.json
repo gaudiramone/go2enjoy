@@ -28,5 +28,14 @@
     }
   ],
   "friendResolutions": [],
-  "messages": []
+  "messages": [
+    {
+      "id": "msg_430ae70e0aed8711",
+      "fromId": "u_c23ec1417c4e0e8e",
+      "toId": "u_b2a2e8c1a1bd272c",
+      "fromAlias": "GaudiRamone",
+      "text": "Esta tarde lo terminamos de probar!",
+      "createdAt": "2026-12-14T13:00:18.892Z"
+    }
+  ]
 }
