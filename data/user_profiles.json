@@ -363,6 +363,54 @@
             "web": false
           }
         }
+      },
+      {
+        "id": "zgz-aHR0cHM6Ly96Z3plbnZp-2027-04-24",
+        "city": "Zaragoza",
+        "subType": "Conciertos",
+        "title": "L'entourloop",
+        "artistName": "L'entourloop",
+        "date": "2027-04-24",
+        "rangeStart": "",
+        "rangeEnd": "",
+        "time": "19:30",
+        "venue": "Otros Escenarios (Zaragoza)",
+        "venueTag": "OTROS ESCENARIOS",
+        "musicStyle": "Latino / Mestizaje",
+        "styleTag": "LATINO / SKA",
+        "styleColor": "#14b8a6",
+        "price": "Ver web",
+        "url": "https://zgzenvivo.es/concierto/l-entourloop-lagata-reggae-festival-spring-edition-zaragoza-2027-2027-04-24/",
+        "isTicketUrl": false,
+        "actionLabel": "Ir a Más info",
+        "color": "#64748b",
+        "shareConfig": {
+          "isPublic": true,
+          "alias": true,
+          "email": false,
+          "politicalPhrase": false,
+          "politicalScale": false,
+          "religion": false,
+          "religionPractice": false,
+          "appearance": false,
+          "sexuality": false,
+          "seekingPerson": false,
+          "seekingRelation": false,
+          "photos": [
+            true,
+            true,
+            true
+          ],
+          "socialLinks": {
+            "instagram": false,
+            "tiktok": false,
+            "x": false,
+            "facebook": false,
+            "youtube": false,
+            "linkedin": false,
+            "web": false
+          }
+        }
       }
     ],
     "selectedCountry": "España",
