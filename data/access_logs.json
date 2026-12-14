@@ -1,5 +1,25 @@
 [
   {
+    "timestamp": "2026-12-14T08:37:24.223Z",
+    "madridTime": "2026-12-14 09:37:24",
+    "type": "login",
+    "email": "412519@unizar.es",
+    "city": "Zaragoza",
+    "ip": "77.209.29.190",
+    "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 27_2_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) CriOS/158.0.8127.86 Mo",
+    "detail": "Inicio de sesión usuario"
+  },
+  {
+    "timestamp": "2026-12-14T08:37:22.961Z",
+    "madridTime": "2026-12-14 09:37:22",
+    "type": "profile_save",
+    "email": "412519@unizar.es",
+    "city": "Zaragoza",
+    "ip": "77.209.29.190",
+    "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 27_2_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) CriOS/158.0.8127.86 Mo",
+    "detail": "Perfil actualizado (0 apuntes)"
+  },
+  {
     "timestamp": "2026-12-14T08:23:57.877Z",
     "madridTime": "2026-12-14 09:23:57",
     "type": "profile_save",
@@ -2972,26 +2992,6 @@
   {
     "timestamp": "2026-12-04T10:21:42.873Z",
     "madridTime": "2026-12-04 11:21:42",
-    "type": "profile_save",
-    "email": "arturo.ordobas@gmail.com",
-    "city": "Zaragoza",
-    "ip": "93.156.203.229",
-    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36 Edg/157.",
-    "detail": "Perfil actualizado (1 apuntes)"
-  },
-  {
-    "timestamp": "2026-12-04T09:57:07.713Z",
-    "madridTime": "2026-12-04 10:57:07",
-    "type": "login",
-    "email": "arturo.ordobas@gmail.com",
-    "city": "Zaragoza",
-    "ip": "93.156.203.229",
-    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36 Edg/157.",
-    "detail": "Inicio de sesión usuario"
-  },
-  {
-    "timestamp": "2026-12-04T09:57:07.521Z",
-    "madridTime": "2026-12-04 10:57:07",
     "type": "profile_save",
     "email": "arturo.ordobas@gmail.com",
     "city": "Zaragoza",
