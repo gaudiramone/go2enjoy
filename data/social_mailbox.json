@@ -44,6 +44,14 @@
         "eventKey": "2027-03-04||19:30||HOVIK KEUCHKERIAN||https://vivezaragoza.es/hoy/evento/hovik-keuchkerian-2027-03-04"
       },
       "createdAt": "2026-12-08T11:15:57.293Z"
+    },
+    {
+      "id": "msg_ac52648805c27f37",
+      "fromId": "u_a8c19501b76a16c1",
+      "toId": "u_c23ec1417c4e0e8e",
+      "fromAlias": "Arturito",
+      "text": "yo te la compro",
+      "createdAt": "2026-12-14T10:41:36.977Z"
     }
   ]
 }
