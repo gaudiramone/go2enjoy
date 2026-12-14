@@ -1,0 +1,30 @@
+{
+  "listings": [
+    {
+      "id": "res_e71ed55588ea8ffc",
+      "eventKey": "2026-12-30||19:30||Nice Fellas||https://vivezaragoza.es/hoy/evento/nice-fellas",
+      "eventTitle": "Nice Fellas",
+      "eventDate": "2026-12-30",
+      "eventTime": "19:30",
+      "eventVenue": "Rock & Blues Café",
+      "city": "Zaragoza",
+      "sellerPublicId": "u_c23ec1417c4e0e8e",
+      "sellerAlias": "GaudiRamone",
+      "sellerAvatar": "😎",
+      "sellerAvatarImage": "https://drive.google.com/thumbnail?id=1jvPuST3nD8foA7BYbHoKgZSnM0k9D8A2&sz=w300",
+      "quantity": 1,
+      "originalPriceEur": 20,
+      "resalePriceEur": 10,
+      "hasReceiptConfirmed": true,
+      "notes": "No puedo ir",
+      "status": "active",
+      "feeEur": 1,
+      "paymentStatus": "free_beta",
+      "paymentProvider": "",
+      "paymentRef": "",
+      "createdAt": "2026-12-14T10:40:15.694Z"
+    }
+  ],
+  "reports": [],
+  "blockedSellers": []
+}
