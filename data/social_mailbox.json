@@ -76,26 +76,6 @@
         "eventKey": "2027-04-24||19:30||Mala Gestión||https://zgzenvivo.es/concierto/mala-gestion-sala-oasis-2027-04-24/"
       },
       "createdAt": "2026-12-14T13:53:18.270Z"
-    },
-    {
-      "id": "msg_6a3b92dccf509a7a",
-      "fromId": "u_c23ec1417c4e0e8e",
-      "toId": "u_a8c19501b76a16c1",
-      "fromAlias": "GaudiRamone",
-      "text": "📅 Te comparto este evento de mi calendario:",
-      "eventCard": {
-        "title": "FUET!",
-        "date": "2027-04-24",
-        "time": "21:00",
-        "venue": "La Casa del Loco (Loco Zaragoza)",
-        "price": "Ver web",
-        "city": "Zaragoza",
-        "subType": "Conciertos",
-        "url": "https://zgzenvivo.es/concierto/fuet-la-casa-del-loco-2027-04-24/",
-        "notes": "",
-        "eventKey": "2027-04-24||21:00||FUET!||https://zgzenvivo.es/concierto/fuet-la-casa-del-loco-2027-04-24/"
-      },
-      "createdAt": "2026-12-14T14:02:57.825Z"
     }
   ]
 }
