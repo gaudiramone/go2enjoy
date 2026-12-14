@@ -4763,7 +4763,7 @@
           <button type="button" onclick="markResaleStatus('${escapeChatHtml(item.id)}', 'removed')" class="px-2 py-1 rounded-lg bg-rose-600/20 hover:bg-rose-600 text-rose-200 hover:text-white text-[11px] font-bold transition">🗑️ Retirar</button>
         `
         : `
-          <button type="button" onclick="openResaleSellerChat('${escapeChatHtml(item.sellerPublicId)}', '${escapeChatHtml(item.sellerAlias || 'Vendedor')}', '${escapeChatHtml(item.sellerAvatar || '😎')}', '${escapeChatHtml(item.sellerAvatarImage || '')}', '${escapeChatHtml(item.id)}', '${escapeChatHtml(item.eventTitle || '')}')" class="px-2.5 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-[11px] font-bold transition">💬 Chat</button>
+          <button type="button" onclick="openResaleSellerChat('${escapeAttrJs(item.sellerPublicId)}', '${escapeAttrJs(item.sellerAlias || 'Vendedor')}', '${escapeAttrJs(item.sellerAvatar || '😎')}', '${escapeAttrJs(item.sellerAvatarImage || '')}', '${escapeAttrJs(item.id)}', '${escapeAttrJs(item.eventTitle || '')}')" class="px-2.5 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-[11px] font-bold transition">💬 Chat</button>
           <button type="button" onclick="reportResaleListing('${escapeChatHtml(item.id)}')" title="Denunciar precio o anuncio sospechoso" class="px-2 py-1 rounded-lg bg-amber-600/20 hover:bg-amber-600 text-amber-200 hover:text-white border border-amber-500/40 text-[11px] font-bold transition">🚩 Denunciar</button>
         `;
       return `
@@ -5368,6 +5368,15 @@
         .replace(/'/g, '&#39;');
     }
 
+    function escapeAttrJs(str) {
+      return escapeChatHtml(
+        String(str || '')
+          .replace(/\\/g, '\\\\')
+          .replace(/'/g, "\\'")
+          .replace(/\r?\n/g, ' ')
+      );
+    }
+
     function getResaleChatsStorageKey(email = '') {
       const norm = String(email || localStorage.getItem('go2enjoy_user_email') || '').trim().toLowerCase();
       return norm ? `go2enjoy_resale_chats_${norm}` : 'go2enjoy_resale_chats_local';
@@ -5388,8 +5397,18 @@
 
     function upsertResaleChatThread(thread) {
       if (!thread?.peerId || !thread?.listingId) return;
-      const list = getResaleChatsList().filter(t => !(t.peerId === thread.peerId && t.listingId === thread.listingId));
-      list.unshift({ ...thread, updatedAt: new Date().toISOString() });
+      const all = getResaleChatsList();
+      const existing = all.find(t => t.peerId === thread.peerId && t.listingId === thread.listingId);
+      const list = all.filter(t => !(t.peerId === thread.peerId && t.listingId === thread.listingId));
+      list.unshift({
+        ...thread,
+        role: existing?.role || thread.role || 'buyer',
+        peerAvatar: existing?.peerAvatar && existing.peerAvatar !== '🎟️' ? existing.peerAvatar : (thread.peerAvatar || '🎟️'),
+        peerAvatarImage: existing?.peerAvatarImage || thread.peerAvatarImage || '',
+        eventTitle: existing?.eventTitle || thread.eventTitle || '',
+        peerAlias: thread.peerAlias || existing?.peerAlias || 'Usuario',
+        updatedAt: new Date().toISOString()
+      });
       setResaleChatsList(list);
       renderSocialResaleChatsUI();
       updateFriendsTabBadge();
@@ -5479,7 +5498,7 @@
         const isOut = outgoingSet.has(t.peerId);
         const friendBtn = isOut
           ? `<span class="px-2 py-1 rounded-lg bg-amber-500/15 text-amber-200 text-[10px] font-bold">⏳ Enviada</span>`
-          : `<button type="button" onclick="sendFriendRequestFromResale('${escapeChatHtml(t.peerId)}', '${escapeChatHtml(t.eventTitle || '')}')" class="px-2 py-1 rounded-lg bg-pink-600/25 hover:bg-pink-600 text-pink-200 hover:text-white border border-pink-500/40 text-[11px] font-bold transition">🤝 Amistad</button>`;
+          : `<button type="button" onclick="sendFriendRequestFromResale('${escapeAttrJs(t.peerId)}', '${escapeAttrJs(t.eventTitle || '')}')" class="px-2 py-1 rounded-lg bg-pink-600/25 hover:bg-pink-600 text-pink-200 hover:text-white border border-pink-500/40 text-[11px] font-bold transition">🤝 Amistad</button>`;
         return `
           <div class="rounded-lg bg-slate-900/80 border border-amber-500/30 px-2.5 py-2 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <div class="flex items-center gap-2 min-w-0">
@@ -5490,9 +5509,9 @@
               </div>
             </div>
             <div class="flex items-center gap-1.5 shrink-0">
-              <button type="button" onclick="openFriendChat('${escapeChatHtml(t.peerId)}', '${escapeChatHtml(t.listingId)}', '${escapeChatHtml(t.eventTitle || '')}')" class="px-2 py-1 rounded-lg ${unread > 0 ? 'bg-pink-600 hover:bg-pink-500 text-white animate-pulse' : 'bg-indigo-600/25 hover:bg-indigo-600 text-indigo-200 hover:text-white border border-indigo-500/40'} text-[11px] font-bold transition">${unread > 0 ? `💬 Chat (${unread})` : '💬 Chat'}</button>
+              <button type="button" onclick="openFriendChat('${escapeAttrJs(t.peerId)}', '${escapeAttrJs(t.listingId)}', '${escapeAttrJs(t.eventTitle || '')}')" class="px-2 py-1 rounded-lg ${unread > 0 ? 'bg-pink-600 hover:bg-pink-500 text-white animate-pulse' : 'bg-indigo-600/25 hover:bg-indigo-600 text-indigo-200 hover:text-white border border-indigo-500/40'} text-[11px] font-bold transition">${unread > 0 ? `💬 Chat (${unread})` : '💬 Chat'}</button>
               ${friendBtn}
-              <button type="button" onclick="closeResaleNegotiationLocally('${escapeChatHtml(t.listingId)}', '${escapeChatHtml(t.peerId)}')" title="Cerrar chat" class="px-2 py-1 rounded-lg bg-rose-600/20 hover:bg-rose-600 text-rose-200 hover:text-white text-[11px] font-bold transition">🔒</button>
+              <button type="button" onclick="closeResaleNegotiationLocally('${escapeAttrJs(t.listingId)}', '${escapeAttrJs(t.peerId)}')" title="Cerrar chat" class="px-2 py-1 rounded-lg bg-rose-600/20 hover:bg-rose-600 text-rose-200 hover:text-white text-[11px] font-bold transition">🔒</button>
             </div>
           </div>
         `;
@@ -6085,6 +6104,7 @@
     }
 
     function renderSocialInboxUI() {
+      renderSocialResaleChatsUI();
       const frList = document.getElementById('socialAcceptedFriendsList');
       const frCount = document.getElementById('socialAcceptedFriendsCount');
       const reqList = document.getElementById('socialRequestsList');
