@@ -1,36 +1,5 @@
 {
   "friendRequests": [],
   "friendResolutions": [],
-  "messages": [
-    {
-      "id": "msg_f7b3b80b048c7523",
-      "fromId": "u_a8c19501b76a16c1",
-      "toId": "u_42fc4664957ae3ad",
-      "fromAlias": "Arturito",
-      "text": "ok",
-      "resaleListingId": "res_1c6f4bed95b7084b",
-      "resaleEventTitle": "Nice Fellas",
-      "createdAt": "2026-12-14T11:22:50.310Z"
-    },
-    {
-      "id": "msg_8db59985d14d240a",
-      "fromId": "u_a8c19501b76a16c1",
-      "toId": "u_42fc4664957ae3ad",
-      "fromAlias": "Arturito",
-      "text": "Te he dicho que bien",
-      "resaleListingId": "res_1c6f4bed95b7084b",
-      "resaleEventTitle": "Nice Fellas",
-      "createdAt": "2026-12-14T11:30:08.845Z"
-    },
-    {
-      "id": "msg_005ab70d52170455",
-      "fromId": "u_a8c19501b76a16c1",
-      "toId": "u_42fc4664957ae3ad",
-      "fromAlias": "Arturito",
-      "text": "que las compro",
-      "resaleListingId": "res_1c6f4bed95b7084b",
-      "resaleEventTitle": "Nice Fellas",
-      "createdAt": "2026-12-14T11:30:16.907Z"
-    }
-  ]
+  "messages": []
 }
