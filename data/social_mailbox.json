@@ -1,6 +1,17 @@
 {
   "friendRequests": [],
-  "friendResolutions": [],
+  "friendResolutions": [
+    {
+      "id": "fres_73ee7aa058a669ad",
+      "forId": "u_42fc4664957ae3ad",
+      "fromId": "u_a8c19501b76a16c1",
+      "action": "remove",
+      "friendData": {
+        "friendId": "u_a8c19501b76a16c1"
+      },
+      "createdAt": "2026-12-14T10:43:58.128Z"
+    }
+  ],
   "messages": [
     {
       "id": "msg_ac52648805c27f37",
