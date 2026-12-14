@@ -1776,6 +1776,8 @@ app.get('/api/music/artist', async (req, res) => {
 
   const spotifySearchUrl = `https://open.spotify.com/search/${encodeURIComponent(query)}`;
   const youtubeSearchUrl = `https://www.youtube.com/results?search_query=${encodeURIComponent(query + ' playlist')}`;
+  const amazonMusicSearchUrl = `https://music.amazon.com/search/${encodeURIComponent(query)}`;
+  const appleMusicSearchUrl = `https://music.apple.com/search?term=${encodeURIComponent(query)}`;
 
   let artistName = query;
   let artistImage = '';
@@ -1867,6 +1869,8 @@ app.get('/api/music/artist', async (req, res) => {
     artistUrl: artistUrl || youtubeSearchUrl,
     spotifySearchUrl,
     youtubeSearchUrl,
+    amazonMusicSearchUrl,
+    appleMusicSearchUrl,
     source,
     tracks
   };
