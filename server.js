@@ -1233,6 +1233,20 @@ app.post('/api/social/messages/send', requireVerifiedGoogleUser, (req, res) => {
       }
     : null;
 
+  const rawFilter = req.body?.filterCard && typeof req.body.filterCard === 'object' ? req.body.filterCard : null;
+  const cleanTagArr = arr => (Array.isArray(arr) ? arr.map(x => String(x || '').trim().slice(0, 60)).filter(Boolean).slice(0, 60) : []);
+  const filterCard = rawFilter && String(rawFilter.city || '').trim()
+    ? {
+        city: String(rawFilter.city || '').trim().slice(0, 60),
+        showTypes: cleanTagArr(rawFilter.showTypes),
+        venueTags: cleanTagArr(rawFilter.venueTags),
+        styleTags: cleanTagArr(rawFilter.styleTags),
+        festivalTags: cleanTagArr(rawFilter.festivalTags),
+        theaterVenueTags: cleanTagArr(rawFilter.theaterVenueTags),
+        exhibitionVenueTags: cleanTagArr(rawFilter.exhibitionVenueTags)
+      }
+    : null;
+
   const box = loadSocialMailbox();
   const message = {
     id: `msg_${crypto.randomBytes(8).toString('hex')}`,
@@ -1241,6 +1255,7 @@ app.post('/api/social/messages/send', requireVerifiedGoogleUser, (req, res) => {
     fromAlias: String(req.body?.fromAlias || 'Usuario').trim().slice(0, 60),
     text,
     ...(eventCard ? { eventCard } : {}),
+    ...(filterCard ? { filterCard } : {}),
     createdAt: new Date().toISOString()
   };
 
