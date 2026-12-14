@@ -148,6 +148,32 @@
           ]
         }
       }
+    ],
+    "2027-04-24||19:30||L'entourloop||https://zgzenvivo.es/concierto/l-entourloop-lagata-reggae-festival-spring-edition-zaragoza-2027-2027-04-24/": [
+      {
+        "userId": "email:gaudiramone@gmail.com",
+        "chosenDate": "2027-04-24",
+        "updatedAt": "2026-12-14T07:42:07.466Z",
+        "profile": {
+          "avatar": "😎",
+          "avatarImage": "https://drive.google.com/thumbnail?id=1jvPuST3nD8foA7BYbHoKgZSnM0k9D8A2&sz=w300",
+          "alias": "GaudiRamone",
+          "photos": [
+            {
+              "thumb": "https://drive.google.com/thumbnail?id=1LMFCUFSmFUO6-OD5DghO_8YEp-09y25t&sz=w800",
+              "url": "https://drive.google.com/thumbnail?id=1LMFCUFSmFUO6-OD5DghO_8YEp-09y25t&sz=w800"
+            },
+            {
+              "thumb": "https://drive.google.com/thumbnail?id=1HetRNYuLd14tkjEC4B5O-Peh7ZnvBxwf&sz=w800",
+              "url": "https://drive.google.com/thumbnail?id=1HetRNYuLd14tkjEC4B5O-Peh7ZnvBxwf&sz=w800"
+            },
+            {
+              "thumb": "https://drive.google.com/thumbnail?id=16eRtN4hi0o-jBst5J1_KoSita5gLtk6s&sz=w800",
+              "url": "https://drive.google.com/thumbnail?id=16eRtN4hi0o-jBst5J1_KoSita5gLtk6s&sz=w800"
+            }
+          ]
+        }
+      }
     ]
   }
 }
