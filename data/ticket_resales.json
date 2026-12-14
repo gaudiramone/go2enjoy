@@ -17,12 +17,13 @@
       "resalePriceEur": 10,
       "hasReceiptConfirmed": true,
       "notes": "no me gustan",
-      "status": "active",
+      "status": "removed",
       "feeEur": 1,
       "paymentStatus": "free_beta",
       "paymentProvider": "",
       "paymentRef": "",
-      "createdAt": "2026-12-14T10:43:27.380Z"
+      "createdAt": "2026-12-14T10:43:27.380Z",
+      "updatedAt": "2026-12-14T11:13:49.706Z"
     },
     {
       "id": "res_e71ed55588ea8ffc",
