@@ -744,6 +744,108 @@ async function scrapeConciertosClub(targetUrl, city, referenceDate) {
   }
 }
 
+
+async function scrapeZgzEnVivo(targetUrl, city, referenceDate) {
+  const events = [];
+  const seenKeys = new Set();
+
+  try {
+    const origin = new URL(targetUrl).origin;
+    const pagesToFetch = new Set([targetUrl]);
+
+    // Si es portada o raíz, descubrir páginas mensuales en /conciertos-zaragoza-por-meses/
+    try {
+      const parsed = new URL(targetUrl);
+      if (parsed.pathname === '/' || parsed.pathname === '') {
+        const monthsHtml = await fetchHtmlWithTimeout(`${origin}/conciertos-zaragoza-por-meses/`, 15000);
+        const $m = cheerio.load(monthsHtml);
+        $m('a[href]').each((_, a) => {
+          const href = String($m(a).attr('href') || '').trim();
+          if (/^\/conciertos-zaragoza-[a-z]+-\d{4}\/?$/i.test(href)) {
+            pagesToFetch.add(new URL(href, origin).toString());
+          }
+        });
+      }
+    } catch {}
+
+    const htmlPages = await Promise.all(
+      Array.from(pagesToFetch).map(async (pageUrl) => {
+        try {
+          const html = await fetchHtmlWithTimeout(pageUrl, 20000);
+          return { pageUrl, html };
+        } catch {
+          return { pageUrl, html: '' };
+        }
+      })
+    );
+
+    const todayYMD = formatDateYMD(referenceDate || new Date());
+
+    for (const { pageUrl, html } of htmlPages) {
+      if (!html) continue;
+      const $ = cheerio.load(html);
+      $('article.flyer').each((_, el) => {
+        const $el = $(el);
+        const $link = $el.find('h3 a[href]').first();
+        const href = String($link.attr('href') || '').trim();
+        if (!href) return;
+
+        const fullUrl = new URL(href, pageUrl).toString();
+        const title = $link.text().replace(/\s+/g, ' ').trim();
+        if (!title || title.length < 2) return;
+
+        const dtAttr = String($el.find('time.date').first().attr('datetime') || '').trim();
+        const dtMatch = dtAttr.match(/^(\d{4}-\d{2}-\d{2})(?:T(\d{2}:\d{2}))?/);
+        let dateStr = dtMatch ? dtMatch[1] : '';
+        let timeStr = dtMatch && dtMatch[2] ? dtMatch[2] : '';
+
+        if (!dateStr) {
+          const urlDateMatch = href.match(/(\d{4}-\d{2}-\d{2})\/?$/);
+          if (urlDateMatch) dateStr = urlDateMatch[1];
+        }
+        if (!dateStr || dateStr < todayYMD) return;
+
+        if (!timeStr) {
+          const metaTime = $el.find('p.meta time').first().text().trim();
+          timeStr = extractTimeFromText(metaTime || $el.text()) || '21:00';
+        }
+
+        const dedupKey = `${fullUrl}|${dateStr}`;
+        if (seenKeys.has(dedupKey)) return;
+        seenKeys.add(dedupKey);
+
+        const rawVenue = $el.find('p.venue').first().text().replace(/\s+/g, ' ').trim();
+        const vMeta = resolveVenueTagAndColor(rawVenue, city);
+        const musicStyle = extractStyleFromDescription(title, rawVenue);
+        const metaText = $el.find('p.meta').text().toLowerCase();
+
+        events.push({
+          id: `zgz-${Buffer.from(fullUrl).toString('base64').slice(0, 20)}-${dateStr}`,
+          title,
+          artistName: cleanArtistOrGroupName(title),
+          musicStyle,
+          date: dateStr,
+          time: timeStr,
+          venue: vMeta.venueName,
+          venueTag: vMeta.venueTag,
+          venueColor: vMeta.venueColor,
+          url: fullUrl,
+          actionLabel: 'Ir a Más info',
+          section: 'A',
+          subType: 'Conciertos',
+          hasOriginalSource: true,
+          prioritySource: 1,
+          sourceName: 'zgzenvivo.es',
+          price: metaText.includes('gratis') ? 'Gratis' : 'Ver web'
+        });
+      });
+    }
+
+    return { ok: true, targetUrl, count: events.length, events };
+  } catch (err) {
+    return { ok: false, targetUrl, error: err.message, count: 0, events: [] };
+  }
+}
 function resolveFestivalTagAndColor(rawName) {
   let clean = String(rawName || 'Festival').replace(/\s+/g, ' ').trim();
   if (clean.includes('|')) {
@@ -1261,6 +1363,10 @@ async function runCalendarUpdate({ cityConfig, festivalUrls = [], preferences, u
         const res = await scrapeSongkick(rawUrl, city, referenceDate);
         return { label: 'Songkick', res };
       }
+      if (cleanBase.includes('zgzenvivo.es')) {
+        const res = await scrapeZgzEnVivo(rawUrl, city, referenceDate);
+        return { label: 'ZGZ en vivo', res };
+      }
       if (cleanBase.includes('conciertos.club') || cleanBase.includes('escenaensevilla.es') || cleanBase.includes('conciertosengranada.es')) {
         const res = await scrapeConciertosClub(rawUrl, city, referenceDate);
         const label = cleanBase.includes('escenaensevilla.es')
@@ -1657,6 +1763,7 @@ module.exports = {
   scrapeFilmotecaZaragoza,
   scrapePlanetaCierzo,
   scrapeConciertosClub,
+  scrapeZgzEnVivo,
   scrapeSongkick,
   scrapeFestivalUrl,
   scrapeGenericUrl,
