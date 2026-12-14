@@ -1,14 +1,5 @@
 {
   "friendRequests": [],
   "friendResolutions": [],
-  "messages": [
-    {
-      "id": "msg_ac52648805c27f37",
-      "fromId": "u_a8c19501b76a16c1",
-      "toId": "u_c23ec1417c4e0e8e",
-      "fromAlias": "Arturito",
-      "text": "yo te la compro",
-      "createdAt": "2026-12-14T10:41:36.977Z"
-    }
-  ]
+  "messages": []
 }
