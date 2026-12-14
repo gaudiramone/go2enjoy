@@ -1,5 +1,16 @@
 {
   "friendRequests": [],
   "friendResolutions": [],
-  "messages": []
+  "messages": [
+    {
+      "id": "msg_5fc5f57a0093c3d6",
+      "fromId": "u_42fc4664957ae3ad",
+      "toId": "u_a8c19501b76a16c1",
+      "fromAlias": "Pili99",
+      "text": "muy bien",
+      "resaleListingId": "res_1c6f4bed95b7084b",
+      "resaleEventTitle": "Nice Fellas",
+      "createdAt": "2026-12-14T12:57:14.398Z"
+    }
+  ]
 }
