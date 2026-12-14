@@ -36,6 +36,26 @@
       "fromAlias": "GaudiRamone",
       "text": "Esta tarde lo terminamos de probar!",
       "createdAt": "2026-12-14T13:00:18.892Z"
+    },
+    {
+      "id": "msg_18898e1825f90515",
+      "fromId": "u_c23ec1417c4e0e8e",
+      "toId": "u_42fc4664957ae3ad",
+      "fromAlias": "GaudiRamone",
+      "text": "📅 Te comparto este evento de mi calendario:",
+      "eventCard": {
+        "title": "Nice Fellas",
+        "date": "2026-12-30",
+        "time": "19:30",
+        "venue": "Rock & Blues Café",
+        "price": "Gratis",
+        "city": "Zaragoza",
+        "subType": "Conciertos",
+        "url": "https://vivezaragoza.es/hoy/evento/nice-fellas",
+        "notes": "",
+        "eventKey": "2026-12-30||19:30||Nice Fellas||https://vivezaragoza.es/hoy/evento/nice-fellas"
+      },
+      "createdAt": "2026-12-14T13:41:21.554Z"
     }
   ]
 }
