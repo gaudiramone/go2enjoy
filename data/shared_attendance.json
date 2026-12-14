@@ -162,6 +162,28 @@
           "alias": "GaudiRamone"
         }
       }
+    ],
+    "2026-12-30||19:30||Nice Fellas||https://vivezaragoza.es/hoy/evento/nice-fellas": [
+      {
+        "userId": "email:gaudiramone@gmail.com",
+        "chosenDate": "2026-12-30",
+        "updatedAt": "2026-12-14T08:53:10.975Z",
+        "profile": {
+          "avatar": "😎",
+          "avatarImage": "https://drive.google.com/thumbnail?id=1jvPuST3nD8foA7BYbHoKgZSnM0k9D8A2&sz=w300",
+          "alias": "GaudiRamone",
+          "photos": [
+            {
+              "thumb": "https://drive.google.com/thumbnail?id=1LMFCUFSmFUO6-OD5DghO_8YEp-09y25t&sz=w800",
+              "url": "https://drive.google.com/thumbnail?id=1LMFCUFSmFUO6-OD5DghO_8YEp-09y25t&sz=w800"
+            }
+          ],
+          "socialLinks": {
+            "instagram": "gaudiramone",
+            "x": "gaudiramone"
+          }
+        }
+      }
     ]
   }
 }
