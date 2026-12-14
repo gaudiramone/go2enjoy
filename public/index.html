@@ -670,17 +670,17 @@
           <div id="friendsAgendaList" class="space-y-1.5"></div>
         </div>
 
-        <!-- TAB Datos (agrupa Ideología, Sexo, Fotos, Redes) -->
+        <!-- TAB Datos (Fotos, Redes; Ideología y Sexo ocultos temporalmente) -->
         <div id="profileTabPanelData" class="hidden space-y-3">
-          <div class="grid grid-cols-4 gap-1 bg-slate-800/60 p-1 rounded-xl border border-slate-700/60">
-            <button id="profileTabBtn2" type="button" onclick="switchProfileDataSubTab(2)" class="py-1.5 px-1 rounded-lg text-[10px] sm:text-[11px] font-bold transition bg-indigo-600 text-white shadow-sm whitespace-nowrap">🏛️ Ideología</button>
-            <button id="profileTabBtn3" type="button" onclick="switchProfileDataSubTab(3)" class="py-1.5 px-1 rounded-lg text-[10px] sm:text-[11px] font-bold transition text-slate-300 hover:text-white whitespace-nowrap">💞 Sexo</button>
-            <button id="profileTabBtn4" type="button" onclick="switchProfileDataSubTab(4)" class="py-1.5 px-1 rounded-lg text-[10px] sm:text-[11px] font-bold transition text-slate-300 hover:text-white whitespace-nowrap">📸 Fotos</button>
+          <div class="grid grid-cols-2 gap-1 bg-slate-800/60 p-1 rounded-xl border border-slate-700/60">
+            <button id="profileTabBtn2" type="button" onclick="switchProfileDataSubTab(2)" class="hidden py-1.5 px-1 rounded-lg text-[10px] sm:text-[11px] font-bold transition text-slate-300 hover:text-white whitespace-nowrap">🏛️ Ideología</button>
+            <button id="profileTabBtn3" type="button" onclick="switchProfileDataSubTab(3)" class="hidden py-1.5 px-1 rounded-lg text-[10px] sm:text-[11px] font-bold transition text-slate-300 hover:text-white whitespace-nowrap">💞 Sexo</button>
+            <button id="profileTabBtn4" type="button" onclick="switchProfileDataSubTab(4)" class="py-1.5 px-1 rounded-lg text-[10px] sm:text-[11px] font-bold transition bg-indigo-600 text-white shadow-sm whitespace-nowrap">📸 Fotos</button>
             <button id="profileTabBtn5" type="button" onclick="switchProfileDataSubTab(5)" class="py-1.5 px-1 rounded-lg text-[10px] sm:text-[11px] font-bold transition text-slate-300 hover:text-white whitespace-nowrap">🌐 Redes</button>
           </div>
 
-        <!-- TAB 2: Ideología (Apartado político) -->
-        <div id="profileTabPanel2" class="space-y-4">
+        <!-- TAB 2: Ideología (Apartado político - oculto temporalmente) -->
+        <div id="profileTabPanel2" class="hidden space-y-4">
           <h3 class="text-xs font-bold uppercase tracking-wider text-indigo-300">🏛️ Apartado político</h3>
           <div class="space-y-1.5">
             <div class="flex items-center justify-between gap-2">
@@ -3549,13 +3549,20 @@
       }
     }
 
-    let currentProfileDataSubTab = 2;
+    let currentProfileDataSubTab = 4;
 
     function switchProfileDataSubTab(subNum) {
+      if (subNum === 2 || subNum === 3) subNum = 4;
       currentProfileDataSubTab = subNum;
       const activeCls = 'py-2 px-1.5 rounded-lg text-[11px] font-bold transition bg-indigo-600 text-white shadow-sm whitespace-nowrap';
       const inactiveCls = 'py-2 px-1.5 rounded-lg text-[11px] font-bold transition text-slate-300 hover:text-white whitespace-nowrap';
-      [2, 3, 4, 5].forEach(n => {
+      [2, 3].forEach(n => {
+        const panel = document.getElementById(`profileTabPanel${n}`);
+        const btn = document.getElementById(`profileTabBtn${n}`);
+        if (panel) panel.classList.add('hidden');
+        if (btn) btn.classList.add('hidden');
+      });
+      [4, 5].forEach(n => {
         const panel = document.getElementById(`profileTabPanel${n}`);
         const btn = document.getElementById(`profileTabBtn${n}`);
         const active = n === subNum;
@@ -3932,24 +3939,6 @@
           ]
         },
         {
-          title: '🏛️ Ideología y Religión',
-          items: [
-            { id: 'politicalPhrase', label: `Frase${profile.politicalPhrase ? `: "${profile.politicalPhrase}"` : ' (vacía)'}`, checked: Boolean(cfg.politicalPhrase) },
-            { id: 'politicalScale', label: `Ranking (1–5)${profile.politicalScale ? `: ${profile.politicalScale}` : ' (sin elegir)'}`, checked: Boolean(cfg.politicalScale) },
-            { id: 'religion', label: `Religión${profile.religion ? `: ${profile.religion}` : ' (sin elegir)'}`, checked: Boolean(cfg.religion) },
-            { id: 'religionPractice', label: `Practicante${profile.religionPractice ? `: ${profile.religionPractice}` : ' (sin elegir)'}`, checked: Boolean(cfg.religionPractice) }
-          ]
-        },
-        {
-          title: '💞 Sexo',
-          items: [
-            { id: 'appearance', label: `Apariencia${profile.appearance ? `: ${profile.appearance}` : ''}`, checked: Boolean(cfg.appearance) },
-            { id: 'sexuality', label: `Sexo${profile.sexuality ? `: ${profile.sexuality}` : ''}`, checked: Boolean(cfg.sexuality) },
-            { id: 'seekingPerson', label: `Busco persona${profile.seekingPerson ? `: ${profile.seekingPerson}` : ''}`, checked: Boolean(cfg.seekingPerson) },
-            { id: 'seekingRelation', label: `Busco relación${profile.seekingRelation ? `: ${profile.seekingRelation}` : ''}`, checked: Boolean(cfg.seekingRelation) }
-          ]
-        },
-        {
           title: `📸 Fotos (URL en Google Drive)${driveAccessToken ? '' : ' · Conecta Drive para subir URL'}`,
           items: [0, 1, 2].map(i => {
             const hasPhoto = Boolean(profile.photos?.[i]);
@@ -4119,14 +4108,7 @@
       };
       if (shareConfig?.alias && profile.alias) publicProfile.alias = profile.alias;
       if (shareConfig?.email && profile.email) publicProfile.email = profile.email;
-      if (shareConfig?.politicalPhrase && profile.politicalPhrase) publicProfile.politicalPhrase = profile.politicalPhrase;
-      if (shareConfig?.politicalScale && profile.politicalScale) publicProfile.politicalScale = profile.politicalScale;
-      if (shareConfig?.religion && profile.religion) publicProfile.religion = profile.religion;
-      if (shareConfig?.religionPractice && profile.religionPractice) publicProfile.religionPractice = profile.religionPractice;
-      if (shareConfig?.appearance && profile.appearance) publicProfile.appearance = profile.appearance;
-      if (shareConfig?.sexuality && profile.sexuality) publicProfile.sexuality = profile.sexuality;
-      if (shareConfig?.seekingPerson && profile.seekingPerson) publicProfile.seekingPerson = profile.seekingPerson;
-      if (shareConfig?.seekingRelation && profile.seekingRelation) publicProfile.seekingRelation = profile.seekingRelation;
+      // Ideología y Sexo ocultos temporalmente
       if (sharedPhotos.length > 0) publicProfile.photos = sharedPhotos;
 
       const sharedSocials = {};
@@ -4462,7 +4444,7 @@
             return `<a href="${fullHref}" target="_blank" rel="noopener noreferrer" class="aspect-square rounded-xl overflow-hidden border border-slate-700 bg-slate-900 block"><img src="${thumbSrc}" alt="Foto ${i + 1}" referrerpolicy="no-referrer" class="w-full h-full object-cover" /></a>`;
           }).join('')}</div>`
         : '';
-      const hasExtra = Boolean(p.alias || p.email || p.politicalPhrase || p.politicalScale || p.religion || p.religionPractice || p.appearance || p.sexuality || p.seekingPerson || p.seekingRelation || photosHtml || socialsHtml);
+      const hasExtra = Boolean(p.alias || p.email || photosHtml || socialsHtml);
 
       body.innerHTML = `
         <div class="flex items-center gap-3.5">
@@ -4473,21 +4455,6 @@
             ${(currentModalEvent?.subType === 'Exposiciones' && att.chosenDate) ? `<p class="text-xs text-amber-300 font-semibold mt-0.5">📌 Día elegido: ${att.chosenDate}</p>` : ''}
           </div>
         </div>
-        ${p.politicalPhrase || p.politicalScale || p.religion || p.religionPractice ? `
-          <div class="rounded-xl border border-slate-800 bg-slate-950/70 p-3 text-xs text-slate-300 space-y-1">
-            ${p.politicalScale ? `<p>🏛️ <strong>Ideología:</strong> ${POLITICAL_SCALE_LABELS[p.politicalScale] || p.politicalScale}</p>` : ''}
-            ${p.politicalPhrase ? `<p class="italic text-slate-400">"${p.politicalPhrase}"</p>` : ''}
-            ${(p.religion || p.religionPractice) ? `<p>🙏 <strong>Religión:</strong> ${[p.religion, p.religionPractice ? `Practicante (${p.religionPractice})` : ''].filter(Boolean).join(' · ')}</p>` : ''}
-          </div>
-        ` : ''}
-        ${(p.appearance || p.sexuality || p.seekingPerson || p.seekingRelation) ? `
-          <div class="flex flex-wrap gap-1.5 text-xs">
-            ${p.appearance ? `<span class="px-2.5 py-1 rounded-lg bg-slate-800 text-slate-200 border border-slate-700">Apariencia: ${p.appearance}</span>` : ''}
-            ${p.sexuality ? `<span class="px-2.5 py-1 rounded-lg bg-slate-800 text-slate-200 border border-slate-700">Sexo: ${p.sexuality}</span>` : ''}
-            ${p.seekingPerson ? `<span class="px-2.5 py-1 rounded-lg bg-slate-800 text-slate-200 border border-slate-700">Busco: ${p.seekingPerson}</span>` : ''}
-            ${p.seekingRelation ? `<span class="px-2.5 py-1 rounded-lg bg-slate-800 text-slate-200 border border-slate-700">Relación: ${p.seekingRelation}</span>` : ''}
-          </div>
-        ` : ''}
         ${photosHtml}
         ${socialsHtml ? `<div class="flex flex-wrap gap-2 pt-1">${socialsHtml}</div>` : ''}
         ${!hasExtra ? `<p class="text-xs text-slate-400 italic">Este usuario solo comparte su icono de perfil para este evento.</p>` : ''}
@@ -4522,14 +4489,7 @@
     function buildMyProfilePreviewForFriend() {
       const profile = getUserProfileSettings();
       const preview = {};
-      if (profile.politicalPhrase) preview.politicalPhrase = profile.politicalPhrase;
-      if (profile.politicalScale) preview.politicalScale = profile.politicalScale;
-      if (profile.religion) preview.religion = profile.religion;
-      if (profile.religionPractice) preview.religionPractice = profile.religionPractice;
-      if (profile.appearance) preview.appearance = profile.appearance;
-      if (profile.sexuality) preview.sexuality = profile.sexuality;
-      if (profile.seekingPerson) preview.seekingPerson = profile.seekingPerson;
-      if (profile.seekingRelation) preview.seekingRelation = profile.seekingRelation;
+      // Ideología y Sexo ocultos temporalmente
       const photos = (profile.photos || []).filter(p => p && !String(p).startsWith('data:'));
       if (photos.length > 0) preview.photos = photos;
       const socials = {};
