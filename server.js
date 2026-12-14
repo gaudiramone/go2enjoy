@@ -15,6 +15,7 @@ const USER_PROFILES_PATH = path.join(DATA_DIR, 'user_profiles.json');
 const SHARED_ATTENDANCE_PATH = path.join(DATA_DIR, 'shared_attendance.json');
 const SOCIAL_MAILBOX_PATH = path.join(DATA_DIR, 'social_mailbox.json');
 const SOCIAL_LOCATIONS_PATH = path.join(DATA_DIR, 'social_locations.json');
+const TICKET_RESALES_PATH = path.join(DATA_DIR, 'ticket_resales.json');
 const COMMUNITY_EVENTS_PATH = path.join(DATA_DIR, 'community_events.json');
 const ACCESS_LOGS_PATH = path.join(DATA_DIR, 'access_logs.json');
 const DEFAULT_GOOGLE_CLIENT_ID =
@@ -46,6 +47,7 @@ const GITHUB_SYNC_FILES = [
   'shared_attendance.json',
   'social_mailbox.json',
   'community_events.json',
+  'ticket_resales.json',
   'access_logs.json'
 ];
 
@@ -1380,6 +1382,7 @@ app.post('/api/social/location/share', requireVerifiedGoogleUser, (req, res) => 
   });
 });
 
+
 app.delete('/api/social/location/share', requireVerifiedGoogleUser, (req, res) => {
   const myId = req.publicId;
   const list = loadSocialLocations().filter(item => item.publicId !== myId);
@@ -1408,6 +1411,171 @@ app.get('/api/social/location/nearby', requireVerifiedGoogleUser, (req, res) => 
     },
     nearby: buildNearbySnapshot(mine, list)
   });
+});
+
+// =========================================================================
+// REVENTA ÉTICA DE ENTRADAS ENTRE PARTICULARES (<= PRECIO ORIGINAL, MAX 2)
+// =========================================================================
+function loadTicketResales() {
+  try {
+    if (!fs.existsSync(TICKET_RESALES_PATH)) {
+      return { listings: [], reports: [], blockedSellers: [] };
+    }
+    const parsed = JSON.parse(fs.readFileSync(TICKET_RESALES_PATH, 'utf8'));
+    const todayYMD = getMadridCutoffYMD(0);
+    const rawListings = Array.isArray(parsed?.listings) ? parsed.listings : [];
+    const listings = rawListings.filter(l => l && l.id && (!l.eventDate || l.eventDate >= todayYMD));
+    const activeListingIds = new Set(listings.map(l => l.id));
+    const rawReports = Array.isArray(parsed?.reports) ? parsed.reports : [];
+    const reports = rawReports.filter(r => r && r.listingId && activeListingIds.has(r.listingId));
+    const blockedSellers = Array.isArray(parsed?.blockedSellers) ? parsed.blockedSellers : [];
+    if (listings.length !== rawListings.length || reports.length !== rawReports.length) {
+      saveTicketResales({ listings, reports, blockedSellers });
+    }
+    return { listings, reports, blockedSellers };
+  } catch {
+    return { listings: [], reports: [], blockedSellers: [] };
+  }
+}
+
+function saveTicketResales(data) {
+  if (!fs.existsSync(DATA_DIR)) {
+    fs.mkdirSync(DATA_DIR, { recursive: true });
+  }
+  fs.writeFileSync(TICKET_RESALES_PATH, JSON.stringify(data, null, 2), 'utf8');
+  scheduleGitHubSync('ticket_resales.json', 300);
+}
+
+app.get('/api/resales', (req, res) => {
+  const cityFilter = String(req.query.city || '').trim().toLowerCase();
+  const eventKeyFilter = String(req.query.eventKey || '').trim();
+  const store = loadTicketResales();
+  const blocked = new Set(store.blockedSellers || []);
+  const list = store.listings.filter(l => {
+    if (l.status !== 'active' || blocked.has(l.sellerPublicId)) return false;
+    if (cityFilter && String(l.city || '').trim().toLowerCase() !== cityFilter) return false;
+    if (eventKeyFilter && l.eventKey !== eventKeyFilter) return false;
+    return true;
+  });
+  res.json({ ok: true, listings: list });
+});
+
+app.post('/api/resales', requireVerifiedGoogleUser, (req, res) => {
+  const myId = req.publicId;
+  const store = loadTicketResales();
+  if ((store.blockedSellers || []).includes(myId)) {
+    return res.status(403).json({ ok: false, error: 'Tu cuenta ha sido bloqueada para publicar entradas de reventa.' });
+  }
+
+  const eventKey = String(req.body?.eventKey || '').trim().slice(0, 220);
+  const eventTitle = String(req.body?.eventTitle || '').trim().slice(0, 180);
+  const eventDate = String(req.body?.eventDate || '').trim().slice(0, 20);
+  const eventTime = String(req.body?.eventTime || '').trim().slice(0, 20);
+  const eventVenue = String(req.body?.eventVenue || '').trim().slice(0, 140);
+  const city = String(req.body?.city || '').trim().slice(0, 60);
+  const quantity = Number(req.body?.quantity);
+  const originalPriceEur = Number(req.body?.originalPriceEur);
+  const resalePriceEur = Number(req.body?.resalePriceEur);
+  const hasReceiptConfirmed = req.body?.hasReceiptConfirmed === true;
+  const notes = String(req.body?.notes || '').trim().slice(0, 220);
+
+  if (!eventKey || !eventTitle || !eventDate) {
+    return res.status(400).json({ ok: false, error: 'Faltan datos del evento.' });
+  }
+  if (!hasReceiptConfirmed) {
+    return res.status(400).json({ ok: false, error: 'Debes confirmar que dispones del comprobante de compra.' });
+  }
+  if (![1, 2].includes(quantity)) {
+    return res.status(400).json({ ok: false, error: 'Solo puedes vender 1 o 2 entradas como máximo.' });
+  }
+  if (!Number.isFinite(originalPriceEur) || originalPriceEur <= 0) {
+    return res.status(400).json({ ok: false, error: 'El precio original debe ser mayor que 0 €.' });
+  }
+  if (!Number.isFinite(resalePriceEur) || resalePriceEur < 0 || resalePriceEur > originalPriceEur) {
+    return res.status(400).json({ ok: false, error: 'El precio de reventa debe ser menor o igual que el precio original.' });
+  }
+
+  const activeForSameEvent = store.listings
+    .filter(l => l.status === 'active' && l.sellerPublicId === myId && l.eventKey === eventKey)
+    .reduce((sum, l) => sum + (Number(l.quantity) || 0), 0);
+  if (activeForSameEvent + quantity > 2) {
+    return res.status(400).json({ ok: false, error: 'Solo puedes publicar un máximo de 2 entradas en total para este evento.' });
+  }
+
+  const listing = {
+    id: `res_${crypto.randomBytes(8).toString('hex')}`,
+    eventKey,
+    eventTitle,
+    eventDate,
+    eventTime,
+    eventVenue,
+    city,
+    sellerPublicId: myId,
+    sellerAlias: String(req.body?.sellerAlias || 'Usuario').trim().slice(0, 60),
+    sellerAvatar: String(req.body?.sellerAvatar || '😎').trim().slice(0, 12),
+    sellerAvatarImage: String(req.body?.sellerAvatarImage || '').trim().slice(0, 500),
+    quantity,
+    originalPriceEur: Math.round(originalPriceEur * 100) / 100,
+    resalePriceEur: Math.round(resalePriceEur * 100) / 100,
+    hasReceiptConfirmed: true,
+    notes,
+    status: 'active',
+    // Campos preparados para cobro futuro de 1 € por anuncio
+    feeEur: 1,
+    paymentStatus: 'free_beta',
+    paymentProvider: '',
+    paymentRef: '',
+    createdAt: new Date().toISOString()
+  };
+
+  store.listings.unshift(listing);
+  saveTicketResales(store);
+  res.json({ ok: true, listing });
+});
+
+app.patch('/api/resales/:id', requireVerifiedGoogleUser, (req, res) => {
+  const myId = req.publicId;
+  const id = String(req.params.id || '').trim();
+  const nextStatus = String(req.body?.status || '').trim();
+  if (!['sold', 'removed'].includes(nextStatus)) {
+    return res.status(400).json({ ok: false, error: 'Estado inválido (sold/removed)' });
+  }
+  const store = loadTicketResales();
+  const item = store.listings.find(l => l.id === id);
+  if (!item) return res.status(404).json({ ok: false, error: 'Anuncio no encontrado' });
+  if (item.sellerPublicId !== myId) {
+    return res.status(403).json({ ok: false, error: 'Solo el vendedor puede modificar este anuncio' });
+  }
+  item.status = nextStatus;
+  item.updatedAt = new Date().toISOString();
+  saveTicketResales(store);
+  res.json({ ok: true, listing: item });
+});
+
+app.post('/api/resales/:id/report', requireVerifiedGoogleUser, (req, res) => {
+  const myId = req.publicId;
+  const id = String(req.params.id || '').trim();
+  const reason = String(req.body?.reason || '').trim().slice(0, 200);
+  if (!reason) {
+    return res.status(400).json({ ok: false, error: 'Indica el motivo de la denuncia.' });
+  }
+  const store = loadTicketResales();
+  const item = store.listings.find(l => l.id === id && l.status === 'active');
+  if (!item) return res.status(404).json({ ok: false, error: 'Anuncio no encontrado' });
+
+  const alreadyReported = store.reports.some(r => r.listingId === id && r.reporterPublicId === myId);
+  if (alreadyReported) {
+    return res.json({ ok: true, alreadyReported: true });
+  }
+  store.reports.unshift({
+    id: `rep_${crypto.randomBytes(8).toString('hex')}`,
+    listingId: id,
+    reporterPublicId: myId,
+    reason,
+    createdAt: new Date().toISOString()
+  });
+  saveTicketResales(store);
+  res.json({ ok: true });
 });
 
 function getMadridCutoffYMD(daysAgo = 30) {
@@ -2012,6 +2180,44 @@ app.post('/api/admin/shared-attendance/clear', requireAdmin, (req, res) => {
   const empty = { events: {} };
   saveSharedAttendance(empty);
   res.json({ ok: true, sharedAttendance: empty });
+});
+
+app.get('/api/admin/resales', requireAdmin, (req, res) => {
+  const store = loadTicketResales();
+  res.json({ ok: true, ...store });
+});
+
+app.post('/api/admin/resales/:id/remove', requireAdmin, (req, res) => {
+  const id = String(req.params.id || '').trim();
+  const store = loadTicketResales();
+  const item = store.listings.find(l => l.id === id);
+  if (!item) return res.status(404).json({ ok: false, error: 'Anuncio no encontrado' });
+  item.status = 'removed';
+  item.removedByAdminAt = new Date().toISOString();
+  saveTicketResales(store);
+  res.json({ ok: true });
+});
+
+app.post('/api/admin/resales/block-seller', requireAdmin, (req, res) => {
+  const sellerPublicId = String(req.body?.sellerPublicId || '').trim();
+  const block = req.body?.block !== false;
+  if (!sellerPublicId) return res.status(400).json({ ok: false, error: 'sellerPublicId obligatorio' });
+  const store = loadTicketResales();
+  const set = new Set(store.blockedSellers || []);
+  if (block) {
+    set.add(sellerPublicId);
+    store.listings.forEach(l => {
+      if (l.sellerPublicId === sellerPublicId && l.status === 'active') {
+        l.status = 'removed';
+        l.removedByAdminAt = new Date().toISOString();
+      }
+    });
+  } else {
+    set.delete(sellerPublicId);
+  }
+  store.blockedSellers = Array.from(set);
+  saveTicketResales(store);
+  res.json({ ok: true, blockedSellers: store.blockedSellers });
 });
 
 app.get('/api/admin/file', requireAdmin, (req, res) => {
