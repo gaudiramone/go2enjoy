@@ -2897,10 +2897,15 @@
         alert('Conecta Google Drive arriba para enviar tus preferencias de filtro a un amigo.');
         return;
       }
-      await Promise.all([
-        loadFriendsFromDriveFolder().catch(() => []),
-        refreshSocialLocation().catch(() => {})
-      ]);
+      showSavingOverlay('CARGANDO AMIGOS');
+      try {
+        await Promise.all([
+          loadFriendsFromDriveFolder().catch(() => []),
+          refreshSocialLocation().catch(() => {})
+        ]);
+      } finally {
+        hideSavingOverlay();
+      }
       const friends = getCachedFriendsList();
       const friendIdsSet = new Set(friends.map(f => f.friendId));
       const nearby = (socialLocationState.active ? (socialLocationState.nearby || []) : [])
@@ -6473,10 +6478,15 @@
         alert('Conecta tu Google Drive arriba para poder enviar apuntes a tus amigos.');
         return;
       }
-      await Promise.all([
-        loadFriendsFromDriveFolder().catch(() => []),
-        refreshSocialLocation().catch(() => {})
-      ]);
+      showSavingOverlay('CARGANDO AMIGOS');
+      try {
+        await Promise.all([
+          loadFriendsFromDriveFolder().catch(() => []),
+          refreshSocialLocation().catch(() => {})
+        ]);
+      } finally {
+        hideSavingOverlay();
+      }
       const friends = getCachedFriendsList();
       const friendIdsSet = new Set(friends.map(f => f.friendId));
       const nearby = (socialLocationState.active ? (socialLocationState.nearby || []) : [])
