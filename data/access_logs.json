@@ -1,5 +1,25 @@
 [
   {
+    "timestamp": "2026-12-14T11:29:10.797Z",
+    "madridTime": "2026-12-14 12:29:10",
+    "type": "login",
+    "email": "suingasl@gmail.com",
+    "city": "Zaragoza",
+    "ip": "85.87.216.134",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/109.0.0.0 Safari/537.36",
+    "detail": "Inicio de sesión usuario"
+  },
+  {
+    "timestamp": "2026-12-14T11:29:09.816Z",
+    "madridTime": "2026-12-14 12:29:09",
+    "type": "profile_save",
+    "email": "suingasl@gmail.com",
+    "city": "Zaragoza",
+    "ip": "85.87.216.134",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/109.0.0.0 Safari/537.36",
+    "detail": "Perfil actualizado (0 apuntes)"
+  },
+  {
     "timestamp": "2026-12-14T11:28:40.572Z",
     "madridTime": "2026-12-14 12:28:40",
     "type": "login",
@@ -2974,26 +2994,6 @@
     "madridTime": "2026-12-05 15:57:15",
     "type": "profile_save",
     "email": "gaudiramone@gmail.com",
-    "city": "Zaragoza",
-    "ip": "93.156.203.229",
-    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36 Edg/157.",
-    "detail": "Perfil actualizado (1 apuntes)"
-  },
-  {
-    "timestamp": "2026-12-05T14:56:22.040Z",
-    "madridTime": "2026-12-05 15:56:22",
-    "type": "admin_login",
-    "email": "gaudiramone@gmail.com",
-    "city": "",
-    "ip": "93.156.203.229",
-    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36 Edg/157.",
-    "detail": "Acceso al panel de administración"
-  },
-  {
-    "timestamp": "2026-12-05T14:55:28.227Z",
-    "madridTime": "2026-12-05 15:55:28",
-    "type": "profile_save",
-    "email": "arturo.ordobas@gmail.com",
     "city": "Zaragoza",
     "ip": "93.156.203.229",
     "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36 Edg/157.",
