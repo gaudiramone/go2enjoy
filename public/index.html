@@ -675,7 +675,22 @@
             </div>
           </div>
 
-          <!-- 4. Amigos · Apuntados (lo existente) -->
+          <!-- 4. Reventa (Chats de negociación sin necesidad de ser amigos) -->
+          <div id="socialResaleChatsPanel" class="rounded-xl border border-amber-500/30 bg-amber-500/5 p-3 space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="text-xs sm:text-sm font-extrabold text-amber-300 flex items-center gap-1.5">
+                <span>🎟️</span>
+                <span>Reventa</span>
+                <span id="socialResaleChatsCount" class="text-[10px] px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-200">0</span>
+                <span id="socialResaleUnreadBadge" class="hidden text-[10px] px-2 py-0.5 rounded-full bg-pink-600 text-white font-bold"></span>
+              </h3>
+            </div>
+            <div id="socialResaleChatsList" class="space-y-1.5">
+              <p class="text-[11px] text-slate-400">No tienes chats de reventa activos.</p>
+            </div>
+          </div>
+
+          <!-- 5. Amigos · Apuntados (lo existente) -->
           <div class="flex items-center justify-between gap-2 border-b border-slate-800 pb-2 pt-1">
             <div class="min-w-0">
               <h3 class="text-xs sm:text-sm font-extrabold text-white flex items-center gap-1.5 truncate">
@@ -4748,7 +4763,7 @@
           <button type="button" onclick="markResaleStatus('${escapeChatHtml(item.id)}', 'removed')" class="px-2 py-1 rounded-lg bg-rose-600/20 hover:bg-rose-600 text-rose-200 hover:text-white text-[11px] font-bold transition">🗑️ Retirar</button>
         `
         : `
-          <button type="button" onclick="openResaleSellerChat('${escapeChatHtml(item.sellerPublicId)}', '${escapeChatHtml(item.sellerAlias || 'Vendedor')}', '${escapeChatHtml(item.sellerAvatar || '😎')}', '${escapeChatHtml(item.sellerAvatarImage || '')}')" class="px-2.5 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-[11px] font-bold transition">💬 Chat</button>
+          <button type="button" onclick="openResaleSellerChat('${escapeChatHtml(item.sellerPublicId)}', '${escapeChatHtml(item.sellerAlias || 'Vendedor')}', '${escapeChatHtml(item.sellerAvatar || '😎')}', '${escapeChatHtml(item.sellerAvatarImage || '')}', '${escapeChatHtml(item.id)}', '${escapeChatHtml(item.eventTitle || '')}')" class="px-2.5 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-[11px] font-bold transition">💬 Chat</button>
           <button type="button" onclick="reportResaleListing('${escapeChatHtml(item.id)}')" title="Denunciar precio o anuncio sospechoso" class="px-2 py-1 rounded-lg bg-amber-600/20 hover:bg-amber-600 text-amber-200 hover:text-white border border-amber-500/40 text-[11px] font-bold transition">🚩 Denunciar</button>
         `;
       return `
@@ -4991,7 +5006,7 @@
       }
     }
 
-    function openResaleSellerChat(sellerPublicId, sellerAlias, sellerAvatar, sellerAvatarImage) {
+    function openResaleSellerChat(sellerPublicId, sellerAlias, sellerAvatar, sellerAvatarImage, listingId = '', eventTitle = '') {
       if (!sellerPublicId) return;
       if (!driveAccessToken) {
         const savedEmail = (localStorage.getItem('go2enjoy_user_email') || '').trim();
@@ -4999,24 +5014,26 @@
           connectGoogleDrive({
             hintEmail: savedEmail,
             prompt: '',
-            onConnected: () => openResaleSellerChat(sellerPublicId, sellerAlias, sellerAvatar, sellerAvatarImage)
+            onConnected: () => openResaleSellerChat(sellerPublicId, sellerAlias, sellerAvatar, sellerAvatarImage, listingId, eventTitle)
           });
           return;
         }
         alert('Conecta Google Drive arriba para chatear con el vendedor.');
         return;
       }
-      // Reutilizar el chat directo existente sin requerir amistad previa
-      if (!socialLocationState.nearby.some(n => n.publicId === sellerPublicId)) {
-        socialLocationState.nearby.push({
-          publicId: sellerPublicId,
-          alias: sellerAlias || 'Vendedor',
-          icon: sellerAvatar || '🎟️',
-          iconImage: sellerAvatarImage || ''
+      if (listingId) {
+        upsertResaleChatThread({
+          listingId,
+          peerId: sellerPublicId,
+          peerAlias: sellerAlias || 'Vendedor',
+          peerAvatar: sellerAvatar || '🎟️',
+          peerAvatarImage: sellerAvatarImage || '',
+          eventTitle: eventTitle || '',
+          role: 'buyer'
         });
       }
       closeEventResalesModal();
-      openFriendChat(sellerPublicId);
+      openFriendChat(sellerPublicId, listingId, eventTitle);
     }
 
     async function openEventAttendeesModal() {
@@ -5338,6 +5355,8 @@
 
     let socialInboxRefreshPromise = null;
     let activeChatFriendId = '';
+    let activeChatResaleListingId = '';
+    let activeChatResaleEventTitle = '';
     let activeChatPollTimer = null;
 
     function escapeChatHtml(str) {
@@ -5349,6 +5368,137 @@
         .replace(/'/g, '&#39;');
     }
 
+    function getResaleChatsStorageKey(email = '') {
+      const norm = String(email || localStorage.getItem('go2enjoy_user_email') || '').trim().toLowerCase();
+      return norm ? `go2enjoy_resale_chats_${norm}` : 'go2enjoy_resale_chats_local';
+    }
+
+    function getResaleChatsList() {
+      try {
+        const parsed = JSON.parse(localStorage.getItem(getResaleChatsStorageKey()) || '[]');
+        return Array.isArray(parsed) ? parsed : [];
+      } catch {
+        return [];
+      }
+    }
+
+    function setResaleChatsList(list) {
+      localStorage.setItem(getResaleChatsStorageKey(), JSON.stringify(Array.isArray(list) ? list : []));
+    }
+
+    function upsertResaleChatThread(thread) {
+      if (!thread?.peerId || !thread?.listingId) return;
+      const list = getResaleChatsList().filter(t => !(t.peerId === thread.peerId && t.listingId === thread.listingId));
+      list.unshift({ ...thread, updatedAt: new Date().toISOString() });
+      setResaleChatsList(list);
+      renderSocialResaleChatsUI();
+      updateFriendsTabBadge();
+    }
+
+    function removeResaleChatThread(listingId, peerId = '') {
+      const next = getResaleChatsList().filter(t => {
+        if (peerId) return !(t.listingId === listingId && t.peerId === peerId);
+        return t.listingId !== listingId;
+      });
+      setResaleChatsList(next);
+      renderSocialResaleChatsUI();
+      updateFriendsTabBadge();
+    }
+
+    function closeResaleNegotiationLocally(listingId, peerId) {
+      if (!confirm('¿Cerrar este chat de negociación? No podréis seguir hablando por reventa salvo que os hagáis amigos.')) return;
+      removeResaleChatThread(listingId, peerId);
+      const unreadMap = getUnreadChatMap();
+      if (unreadMap[peerId]) {
+        delete unreadMap[peerId];
+        setUnreadChatMap(unreadMap);
+      }
+      if (activeChatFriendId === peerId && activeChatResaleListingId === listingId) {
+        closeFriendChatModal();
+      }
+      updateFriendsTabBadge();
+    }
+
+    async function sendFriendRequestFromResale(peerId, eventTitle = '') {
+      if (!peerId || !driveAccessToken) return;
+      showSavingOverlay('ENVIANDO SOLICITUD');
+      try {
+        const profile = getUserProfileSettings();
+        const avatarImgRef = profile.avatarImage && !String(profile.avatarImage).startsWith('data:') ? profile.avatarImage : '';
+        const res = await fetch('/api/social/friend-request', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Authorization: `Bearer ${driveAccessToken}`
+          },
+          body: JSON.stringify({
+            toId: peerId,
+            fromAlias: profile.alias || 'Usuario',
+            fromAvatar: profile.avatar || '😎',
+            fromAvatarImage: avatarImgRef,
+            fromProfilePreview: buildMyProfilePreviewForFriend(),
+            eventKey: '',
+            eventTitle: eventTitle ? `Reventa: ${eventTitle}` : 'Negociación de reventa'
+          })
+        });
+        const data = await res.json().catch(() => ({}));
+        if (res.ok && data.ok) {
+          if (!socialInboxState.outgoingRequestIds.includes(peerId)) {
+            socialInboxState.outgoingRequestIds.push(peerId);
+          }
+          renderSocialResaleChatsUI();
+        } else {
+          alert(data.error || 'No se pudo enviar la solicitud');
+        }
+      } finally {
+        hideSavingOverlay();
+      }
+    }
+
+    function renderSocialResaleChatsUI() {
+      const listEl = document.getElementById('socialResaleChatsList');
+      const countEl = document.getElementById('socialResaleChatsCount');
+      if (!listEl || !countEl) return;
+
+      const friendsSet = new Set(getCachedFriendsList().map(f => f.friendId));
+      const outgoingSet = new Set(socialInboxState.outgoingRequestIds || []);
+      const unreadMap = getUnreadChatMap();
+      const threads = getResaleChatsList().filter(t => t && t.peerId && !friendsSet.has(t.peerId));
+      countEl.textContent = String(threads.length);
+
+      if (threads.length === 0) {
+        listEl.innerHTML = `<p class="text-[11px] text-slate-400">No tienes chats de reventa activos.</p>`;
+        return;
+      }
+
+      listEl.innerHTML = threads.map(t => {
+        const av = t.peerAvatarImage
+          ? `<img src="${escapeChatHtml(t.peerAvatarImage)}" alt="" referrerpolicy="no-referrer" class="w-8 h-8 rounded-lg object-cover shrink-0" />`
+          : `<span class="w-8 h-8 rounded-lg bg-amber-500/20 flex items-center justify-center text-lg shrink-0">${escapeChatHtml(t.peerAvatar || '🎟️')}</span>`;
+        const unread = Number(unreadMap[t.peerId]) || 0;
+        const isOut = outgoingSet.has(t.peerId);
+        const friendBtn = isOut
+          ? `<span class="px-2 py-1 rounded-lg bg-amber-500/15 text-amber-200 text-[10px] font-bold">⏳ Enviada</span>`
+          : `<button type="button" onclick="sendFriendRequestFromResale('${escapeChatHtml(t.peerId)}', '${escapeChatHtml(t.eventTitle || '')}')" class="px-2 py-1 rounded-lg bg-pink-600/25 hover:bg-pink-600 text-pink-200 hover:text-white border border-pink-500/40 text-[11px] font-bold transition">🤝 Amistad</button>`;
+        return `
+          <div class="rounded-lg bg-slate-900/80 border border-amber-500/30 px-2.5 py-2 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div class="flex items-center gap-2 min-w-0">
+              ${av}
+              <div class="min-w-0">
+                <p class="text-xs font-extrabold text-white truncate">${escapeChatHtml(t.peerAlias || 'Usuario')} <span class="text-[10px] font-semibold text-amber-300">· ${t.role === 'seller' ? 'Comprador' : 'Vendedor'}</span></p>
+                <p class="text-[10px] text-slate-400 truncate">${t.eventTitle ? `🎟️ ${escapeChatHtml(t.eventTitle)}` : 'Negociación de entrada'}</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button type="button" onclick="openFriendChat('${escapeChatHtml(t.peerId)}', '${escapeChatHtml(t.listingId)}', '${escapeChatHtml(t.eventTitle || '')}')" class="px-2 py-1 rounded-lg ${unread > 0 ? 'bg-pink-600 hover:bg-pink-500 text-white animate-pulse' : 'bg-indigo-600/25 hover:bg-indigo-600 text-indigo-200 hover:text-white border border-indigo-500/40'} text-[11px] font-bold transition">${unread > 0 ? `💬 Chat (${unread})` : '💬 Chat'}</button>
+              ${friendBtn}
+              <button type="button" onclick="closeResaleNegotiationLocally('${escapeChatHtml(t.listingId)}', '${escapeChatHtml(t.peerId)}')" title="Cerrar chat" class="px-2 py-1 rounded-lg bg-rose-600/20 hover:bg-rose-600 text-rose-200 hover:text-white text-[11px] font-bold transition">🔒</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
     function updateFriendsTabBadge() {
       const btn = document.getElementById('profileTabBtnFriends');
       if (btn) {
@@ -5356,12 +5506,15 @@
       }
       const unreadMap = getUnreadChatMap();
       const friendsSet = new Set(getCachedFriendsList().map(f => f.friendId));
+      const resaleSet = new Set(getResaleChatsList().filter(t => !friendsSet.has(t.peerId)).map(t => t.peerId));
       let friendUnread = 0;
+      let resaleUnread = 0;
       let locationUnread = 0;
       for (const [id, count] of Object.entries(unreadMap)) {
         const n = Number(count) || 0;
         if (n <= 0) continue;
         if (friendsSet.has(id)) friendUnread += n;
+        else if (resaleSet.has(id)) resaleUnread += n;
         else locationUnread += n;
       }
 
@@ -5373,6 +5526,17 @@
         } else {
           unreadBadge.textContent = '';
           unreadBadge.classList.add('hidden');
+        }
+      }
+
+      const resaleBadge = document.getElementById('socialResaleUnreadBadge');
+      if (resaleBadge) {
+        if (resaleUnread > 0) {
+          resaleBadge.textContent = `💬 ${resaleUnread}`;
+          resaleBadge.classList.remove('hidden');
+        } else {
+          resaleBadge.textContent = '';
+          resaleBadge.classList.add('hidden');
         }
       }
 
@@ -5459,12 +5623,39 @@
               }
             }
 
-            // Procesar mensajes pendientes de amigos: guardar en Amigos/chat_<id>.json y luego confirmar al servidor
+            // Sincronizar cierres de negociaciones de reventa
+            if (Array.isArray(data.activeResaleIds)) {
+              const activeSet = new Set(data.activeResaleIds);
+              const prevThreads = getResaleChatsList();
+              const nextThreads = prevThreads.filter(t => activeSet.has(t.listingId));
+              if (nextThreads.length !== prevThreads.length) {
+                setResaleChatsList(nextThreads);
+                if (activeChatResaleListingId && !activeSet.has(activeChatResaleListingId)) {
+                  closeFriendChatModal();
+                  alert('La negociación de reventa ha finalizado. Si queréis seguir hablando, enviad una solicitud de amistad.');
+                }
+              }
+            }
+
+            // Procesar mensajes pendientes: guardar en Amigos/chat_<id>.json y luego confirmar al servidor
             const incomingMsgs = Array.isArray(data.messages) ? data.messages : [];
             if (incomingMsgs.length > 0) {
+              const friendsSet = new Set(getCachedFriendsList().map(f => f.friendId));
+              const activeResaleSet = Array.isArray(data.activeResaleIds) ? new Set(data.activeResaleIds) : null;
               const bySender = new Map();
               for (const m of incomingMsgs) {
                 if (!m?.fromId || !m?.id) continue;
+                if (m.resaleListingId && !friendsSet.has(m.fromId) && (!activeResaleSet || activeResaleSet.has(m.resaleListingId))) {
+                  upsertResaleChatThread({
+                    listingId: m.resaleListingId,
+                    peerId: m.fromId,
+                    peerAlias: m.fromAlias || 'Comprador',
+                    peerAvatar: '🎟️',
+                    peerAvatarImage: '',
+                    eventTitle: m.resaleEventTitle || '',
+                    role: 'seller'
+                  });
+                }
                 if (!bySender.has(m.fromId)) bySender.set(m.fromId, []);
                 bySender.get(m.fromId).push(m);
               }
@@ -5504,6 +5695,7 @@
           socialInboxError = err.message || 'Error de red';
         }
         renderSocialInboxUI();
+        renderSocialResaleChatsUI();
         if (driveAccessToken) {
           await refreshSocialLocation().catch(() => {});
         } else {
@@ -6077,9 +6269,25 @@
       }
     }
 
-    async function openFriendChat(friendId) {
+    async function openFriendChat(friendId, resaleListingId = '', resaleEventTitle = '') {
       if (!friendId) return;
       let friend = getCachedFriendsList().find(f => f.friendId === friendId);
+      const isConsolidatedFriend = Boolean(friend);
+      let resolvedResaleId = resaleListingId || '';
+      let resolvedResaleTitle = resaleEventTitle || '';
+      if (!friend) {
+        const resaleThread = getResaleChatsList().find(t => t.peerId === friendId && (!resolvedResaleId || t.listingId === resolvedResaleId));
+        if (resaleThread) {
+          resolvedResaleId = resolvedResaleId || resaleThread.listingId;
+          resolvedResaleTitle = resolvedResaleTitle || resaleThread.eventTitle || '';
+          friend = {
+            friendId: resaleThread.peerId,
+            alias: resaleThread.peerAlias || 'Reventa',
+            avatar: resaleThread.peerAvatar || '🎟️',
+            avatarImage: resaleThread.peerAvatarImage || ''
+          };
+        }
+      }
       if (!friend) {
         const nearby = (socialLocationState.nearby || []).find(n => n.publicId === friendId);
         if (nearby) {
@@ -6094,8 +6302,8 @@
           const lastIncoming = [...cachedMsgs].reverse().find(m => m.fromId === friendId);
           friend = {
             friendId,
-            alias: lastIncoming?.fromAlias || 'Usuario cercano',
-            avatar: '📍',
+            alias: lastIncoming?.fromAlias || 'Usuario',
+            avatar: '💬',
             avatarImage: ''
           };
         }
@@ -6106,11 +6314,14 @@
       }
 
       activeChatFriendId = friendId;
+      activeChatResaleListingId = isConsolidatedFriend ? '' : resolvedResaleId;
+      activeChatResaleEventTitle = isConsolidatedFriend ? '' : resolvedResaleTitle;
       const unreadMap = getUnreadChatMap();
       if (unreadMap[friendId]) {
         delete unreadMap[friendId];
         setUnreadChatMap(unreadMap);
         renderSocialInboxUI();
+        renderSocialResaleChatsUI();
         renderSocialLocationUI();
         updateFriendsTabBadge();
       }
@@ -6151,6 +6362,8 @@
 
     function closeFriendChatModal() {
       activeChatFriendId = '';
+      activeChatResaleListingId = '';
+      activeChatResaleEventTitle = '';
       if (activeChatPollTimer) {
         clearInterval(activeChatPollTimer);
         activeChatPollTimer = null;
@@ -6412,7 +6625,11 @@
           body: JSON.stringify({
             toId: friendId,
             text,
-            fromAlias: profile.alias || 'Usuario'
+            fromAlias: profile.alias || 'Usuario',
+            ...(activeChatResaleListingId ? {
+              resaleListingId: activeChatResaleListingId,
+              resaleEventTitle: activeChatResaleEventTitle
+            } : {})
           })
         });
         if (res.status === 401) {
@@ -6424,6 +6641,12 @@
           return;
         }
         const data = await res.json().catch(() => ({}));
+        if (res.status === 403 && data.resaleClosed) {
+          if (activeChatResaleListingId) removeResaleChatThread(activeChatResaleListingId, friendId);
+          closeFriendChatModal();
+          alert(data.error || 'La negociación de reventa ha finalizado.');
+          return;
+        }
         if (res.ok && data.ok && data.message) {
           if (input) input.value = '';
           const current = getCachedChatMessages(friendId);
