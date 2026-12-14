@@ -670,12 +670,13 @@
           <div id="friendsAgendaList" class="space-y-1.5"></div>
         </div>
 
-        <!-- TAB Datos (Fotos, Redes; Ideología y Sexo ocultos temporalmente) -->
+        <!-- TAB Datos (Fotos, Filtros, Redes; Ideología y Sexo ocultos temporalmente) -->
         <div id="profileTabPanelData" class="hidden space-y-3">
-          <div class="grid grid-cols-2 gap-1 bg-slate-800/60 p-1 rounded-xl border border-slate-700/60">
+          <div class="grid grid-cols-3 gap-1 bg-slate-800/60 p-1 rounded-xl border border-slate-700/60">
             <button id="profileTabBtn2" type="button" onclick="switchProfileDataSubTab(2)" class="hidden py-1.5 px-1 rounded-lg text-[10px] sm:text-[11px] font-bold transition text-slate-300 hover:text-white whitespace-nowrap">🏛️ Ideología</button>
             <button id="profileTabBtn3" type="button" onclick="switchProfileDataSubTab(3)" class="hidden py-1.5 px-1 rounded-lg text-[10px] sm:text-[11px] font-bold transition text-slate-300 hover:text-white whitespace-nowrap">💞 Sexo</button>
             <button id="profileTabBtn4" type="button" onclick="switchProfileDataSubTab(4)" class="py-1.5 px-1 rounded-lg text-[10px] sm:text-[11px] font-bold transition bg-indigo-600 text-white shadow-sm whitespace-nowrap">📸 Fotos</button>
+            <button id="profileTabBtn7" type="button" onclick="switchProfileDataSubTab(7)" class="py-1.5 px-1 rounded-lg text-[10px] sm:text-[11px] font-bold transition text-slate-300 hover:text-white whitespace-nowrap">🎛️ Filtros</button>
             <button id="profileTabBtn5" type="button" onclick="switchProfileDataSubTab(5)" class="py-1.5 px-1 rounded-lg text-[10px] sm:text-[11px] font-bold transition text-slate-300 hover:text-white whitespace-nowrap">🌐 Redes</button>
           </div>
 
@@ -787,6 +788,19 @@
             <h3 class="text-xs font-bold uppercase tracking-wider text-indigo-300">📸 Mis Fotos (hasta 3)</h3>
           </div>
           <div id="profilePhotosSlotsGrid" class="grid grid-cols-1 sm:grid-cols-3 gap-3"></div>
+        </div>
+
+        <!-- TAB 7: Preferencias de Filtros de búsqueda -->
+        <div id="profileTabPanel7" class="hidden space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-indigo-300">🎛️ Preferencias de Filtros</h3>
+            <button type="button" onclick="openShareFilterPrefsToFriendModal()" class="px-3 py-1.5 rounded-lg bg-gradient-to-r from-pink-600 to-indigo-600 hover:from-pink-500 hover:to-indigo-500 text-white text-[11px] font-extrabold shadow transition">📨 Enviar mis filtros a un amigo</button>
+          </div>
+          <label class="flex items-center gap-2 rounded-xl border border-slate-800 bg-slate-950/60 px-3 py-2 cursor-pointer">
+            <input id="profileShareFilterPrefsCheck" type="checkbox" onchange="onShareFilterPrefsToggle(this.checked)" class="rounded border-slate-600 bg-slate-950 text-indigo-500 focus:ring-indigo-500" />
+            <span class="text-xs text-slate-200 font-semibold">Compartir mis preferencias de filtro en mi ficha de amigo</span>
+          </label>
+          <div id="profileFilterPrefsSummary" class="rounded-xl border border-slate-800 bg-slate-950/60 p-3 space-y-2 text-xs text-slate-300"></div>
         </div>
 
         <!-- TAB 5: Redes sociales -->
@@ -2667,6 +2681,232 @@
       }
     }
 
+    function getCurrentFilterPrefsSnapshot() {
+      const city = document.getElementById('userCitySelect')?.value || getUserProfileSettings().selectedCity || 'Zaragoza';
+      const saved = getLocalFilterPrefs();
+      const citySaved = saved?.byCity?.[city];
+      if (citySaved) {
+        return {
+          city,
+          showTypes: Array.isArray(saved.showTypes) && saved.showTypes.length > 0 ? saved.showTypes : ['Conciertos', 'Teatro', 'Cine', 'Exposiciones'],
+          venueTags: citySaved.venueTags || [],
+          styleTags: citySaved.styleTags || [],
+          festivalTags: citySaved.festivalTags || [],
+          theaterVenueTags: citySaved.theaterVenueTags || [],
+          exhibitionVenueTags: citySaved.exhibitionVenueTags || []
+        };
+      }
+      return {
+        city,
+        showTypes: Array.from(document.querySelectorAll('#part1Container input[name="showTypes"]:checked')).map(el => el.value),
+        venueTags: Array.from(activeVenueTags),
+        styleTags: Array.from(activeStyleTags),
+        festivalTags: Array.from(activeFestivalTags),
+        theaterVenueTags: Array.from(activeTheaterVenueTags),
+        exhibitionVenueTags: Array.from(activeExhibitionVenueTags)
+      };
+    }
+
+    function formatFilterPrefsSummaryHtml(fp) {
+      if (!fp || typeof fp !== 'object') return '<p class="text-slate-400">Sin preferencias configuradas.</p>';
+      const row = (label, arr, allLabel = 'Todas') => {
+        const list = Array.isArray(arr) ? arr : [];
+        const val = list.length > 0 ? list.map(x => escapeChatHtml(x)).join(', ') : `<span class="text-slate-400 italic">${allLabel}</span>`;
+        return `<p><strong class="text-slate-200">${label}:</strong> ${val}</p>`;
+      };
+      return `
+        <p><strong class="text-indigo-300">🏙️ Ciudad:</strong> ${escapeChatHtml(fp.city || 'Zaragoza')}</p>
+        ${row('🎭 Categorías', fp.showTypes, 'Todas')}
+        ${row('🎸 Salas Conciertos', fp.venueTags, 'Todas')}
+        ${row('🎶 Estilos', fp.styleTags, 'Todos')}
+        ${row('🎪 Festivales', fp.festivalTags, 'Todos')}
+        ${row('🎭 Salas Teatro', fp.theaterVenueTags, 'Todas')}
+        ${row('🏛️ Salas y Museos', fp.exhibitionVenueTags, 'Todas')}
+      `;
+    }
+
+    function onShareFilterPrefsToggle(checked) {
+      const profile = getUserProfileSettings();
+      const updated = { ...profile, shareFilterPrefs: Boolean(checked) };
+      setLocalUserProfile(updated);
+      if (appState?.userProfile) appState.userProfile.shareFilterPrefs = Boolean(checked);
+      setProfileDirty(true);
+    }
+
+    function renderProfileFilterPrefsPanel() {
+      const chk = document.getElementById('profileShareFilterPrefsCheck');
+      const box = document.getElementById('profileFilterPrefsSummary');
+      const profile = getUserProfileSettings();
+      if (chk) chk.checked = profile.shareFilterPrefs !== false;
+      if (!box) return;
+      const fp = getCurrentFilterPrefsSnapshot();
+      const hasSavedFile = Boolean(getLocalFilterPrefs()?.byCity?.[fp.city]);
+      box.innerHTML = `
+        <div class="flex items-center justify-between gap-2 pb-1.5 border-b border-slate-800">
+          <span class="text-[11px] font-bold ${hasSavedFile ? 'text-emerald-300' : 'text-amber-300'}">${hasSavedFile ? '✅ Cargado de "Preferencias de Filtro.json"' : 'ℹ️ Usando selección actual (pulsa Guardar Filtro en la pestaña Filtro para guardarlo en Drive)'}</span>
+        </div>
+        <div class="space-y-1">${formatFilterPrefsSummaryHtml(fp)}</div>
+      `;
+    }
+
+    async function applySharedFilterCardData(fp) {
+      if (!fp || typeof fp !== 'object') return;
+      const targetCity = String(fp.city || '').trim();
+      const citySelect = document.getElementById('userCitySelect');
+      if (targetCity && citySelect && Array.from(citySelect.options).some(o => o.value === targetCity) && citySelect.value !== targetCity) {
+        citySelect.value = targetCity;
+        await triggerCalendarUpdate(false);
+      }
+      if (Array.isArray(fp.showTypes) && fp.showTypes.length > 0) {
+        renderShowTypeSelectors(fp.showTypes);
+        onShowTypeCheckboxChange();
+      }
+      const validVenues = new Set((appState?.concertVenues || []).map(v => v.tag));
+      const validStyles = new Set((appState?.concertStyles || []).map(s => s.tag));
+      const validFests = new Set((appState?.concertFestivals || []).map(f => f.tag));
+      const validTheaters = new Set((appState?.theaterVenues || []).map(v => v.tag));
+      const validExpos = new Set((appState?.exhibitionVenues || []).map(v => v.tag));
+
+      activeVenueTags = new Set((fp.venueTags || []).filter(t => validVenues.has(t)));
+      activeStyleTags = new Set((fp.styleTags || []).filter(t => validStyles.has(t)));
+      activeFestivalTags = new Set((fp.festivalTags || []).filter(t => validFests.has(t)));
+      activeTheaterVenueTags = new Set((fp.theaterVenueTags || []).filter(t => validTheaters.has(t)));
+      activeExhibitionVenueTags = new Set((fp.exhibitionVenueTags || []).filter(t => validExpos.has(t)));
+      refreshAllFilterPanelsAndCalendar();
+      alert('✅ Filtros aplicados a tu calendario y búsqueda.');
+    }
+
+    async function openShareFilterPrefsToFriendModal() {
+      if (!driveAccessToken) {
+        alert('Conecta Google Drive arriba para enviar tus preferencias de filtro a un amigo.');
+        return;
+      }
+      await Promise.all([
+        loadFriendsFromDriveFolder().catch(() => []),
+        refreshSocialLocation().catch(() => {})
+      ]);
+      const friends = getCachedFriendsList();
+      const friendIdsSet = new Set(friends.map(f => f.friendId));
+      const nearby = (socialLocationState.active ? (socialLocationState.nearby || []) : [])
+        .filter(n => n.publicId && !friendIdsSet.has(n.publicId));
+      const fp = getCurrentFilterPrefsSnapshot();
+
+      const titleEl = document.getElementById('shareEventToFriendTitle');
+      const noteEl = document.getElementById('shareEventToFriendNote');
+      const listEl = document.getElementById('shareEventToFriendList');
+      if (titleEl) titleEl.textContent = `🎛️ Preferencias de Filtro (${fp.city})`;
+      if (noteEl) noteEl.value = '';
+      if (listEl) {
+        if (friends.length === 0 && nearby.length === 0) {
+          listEl.innerHTML = `<p class="text-xs text-slate-400 text-center py-6">Todavía no tienes amigos ni personas cercanas compartiendo ubicación.</p>`;
+        } else {
+          const friendsRows = friends.map(f => {
+            const av = f.avatarImage
+              ? `<img src="${f.avatarImage}" alt="" referrerpolicy="no-referrer" class="w-8 h-8 rounded-lg object-cover shrink-0" />`
+              : `<span class="w-8 h-8 rounded-lg bg-indigo-500/20 flex items-center justify-center text-lg shrink-0">${f.avatar || '😎'}</span>`;
+            return `
+              <div class="rounded-xl bg-slate-950/70 border border-slate-800 px-3 py-2 flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2.5 min-w-0">
+                  ${av}
+                  <div class="min-w-0">
+                    <p class="text-xs font-extrabold text-white truncate">${escapeChatHtml(f.alias || 'Amigo')}</p>
+                    <p class="text-[10px] text-slate-400 font-mono truncate">${escapeChatHtml(f.friendId || '')}</p>
+                  </div>
+                </div>
+                <button type="button" id="btnShareFilter_${escapeChatHtml(f.friendId)}" onclick="sendFilterPrefsToFriend('${escapeChatHtml(f.friendId)}')" class="px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-[11px] font-extrabold transition shrink-0">📨 Enviar</button>
+              </div>
+            `;
+          }).join('');
+          const nearbyRows = nearby.map(n => {
+            const av = n.iconImage
+              ? `<img src="${escapeChatHtml(n.iconImage)}" alt="" referrerpolicy="no-referrer" class="w-8 h-8 rounded-lg object-cover shrink-0" />`
+              : `<span class="w-8 h-8 rounded-lg bg-emerald-500/20 flex items-center justify-center text-lg shrink-0">${escapeChatHtml(n.icon || '😎')}</span>`;
+            return `
+              <div class="rounded-xl bg-slate-950/70 border border-emerald-500/30 px-3 py-2 flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2.5 min-w-0">
+                  ${av}
+                  <div class="min-w-0">
+                    <p class="text-xs font-extrabold text-white truncate">${n.alias ? escapeChatHtml(n.alias) : 'Usuario cercano'}</p>
+                    <p class="text-[10px] text-emerald-300 truncate">📍 ${formatNearbyDistance(n.distanceKm)}</p>
+                  </div>
+                </div>
+                <button type="button" id="btnShareFilter_${escapeChatHtml(n.publicId)}" onclick="sendFilterPrefsToFriend('${escapeChatHtml(n.publicId)}')" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-extrabold transition shrink-0">📨 Enviar</button>
+              </div>
+            `;
+          }).join('');
+          listEl.innerHTML = [
+            friends.length > 0 ? `<p class="text-[11px] font-extrabold text-indigo-300">💛 Amigos</p>${friendsRows}` : '',
+            nearby.length > 0 ? `<p class="text-[11px] font-extrabold text-emerald-300 pt-2">📍 Cerca ahora (≤ 1 km)</p>${nearbyRows}` : ''
+          ].filter(Boolean).join('');
+        }
+      }
+      const modal = document.getElementById('shareEventToFriendModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    async function sendFilterPrefsToFriend(friendId) {
+      if (!friendId || !driveAccessToken) return;
+      const btn = document.getElementById(`btnShareFilter_${friendId}`);
+      if (btn) {
+        btn.disabled = true;
+        btn.textContent = 'Enviando...';
+      }
+      showSavingOverlay('ENVIANDO FILTROS');
+      try {
+        const filterCard = getCurrentFilterPrefsSnapshot();
+        const customNote = String(document.getElementById('shareEventToFriendNote')?.value || '').trim();
+        const profile = getUserProfileSettings();
+        const text = customNote || `🎛️ Te comparto mis preferencias de filtro (${filterCard.city}):`;
+        const res = await fetch('/api/social/messages/send', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Authorization: `Bearer ${driveAccessToken}`
+          },
+          body: JSON.stringify({
+            toId: friendId,
+            text,
+            fromAlias: profile.alias || 'Usuario',
+            filterCard
+          })
+        });
+        if (res.status === 401) {
+          driveAccessToken = '';
+          driveAmigosFolderId = '';
+          updateHeaderUserUI(localStorage.getItem('go2enjoy_user_email') || '');
+          alert('Tu sesión de Google Drive ha caducado. Reconecta Drive.');
+          closeShareEventToFriendModal();
+          return;
+        }
+        const data = await res.json().catch(() => ({}));
+        if (res.ok && data.ok && data.message) {
+          const current = await loadChatFromDrive(friendId);
+          const merged = mergeChatMessages(current, [data.message]);
+          setCachedChatMessages(friendId, merged);
+          await saveChatToDrive(friendId, merged);
+          if (btn) {
+            btn.textContent = '✅ Enviado';
+            btn.className = 'px-3 py-1.5 rounded-lg bg-emerald-600/30 text-emerald-200 border border-emerald-500/40 text-[11px] font-extrabold shrink-0';
+          }
+        } else {
+          if (btn) {
+            btn.disabled = false;
+            btn.textContent = '📨 Enviar';
+          }
+          alert(data.error || 'No se pudieron enviar los filtros');
+        }
+      } catch (err) {
+        if (btn) {
+          btn.disabled = false;
+          btn.textContent = '📨 Enviar';
+        }
+        alert(err?.message || 'Error de red al enviar los filtros');
+      } finally {
+        hideSavingOverlay();
+      }
+    }
+
     function getFriendsLocalStorageKey(email = '') {
       const norm = String(email || localStorage.getItem('go2enjoy_user_email') || '').trim().toLowerCase();
       return norm ? `go2enjoy_friends_${norm}` : 'go2enjoy_friends_local';
@@ -3562,13 +3802,16 @@
         if (panel) panel.classList.add('hidden');
         if (btn) btn.classList.add('hidden');
       });
-      [4, 5].forEach(n => {
+      [4, 7, 5].forEach(n => {
         const panel = document.getElementById(`profileTabPanel${n}`);
         const btn = document.getElementById(`profileTabBtn${n}`);
         const active = n === subNum;
         if (panel) panel.classList.toggle('hidden', !active);
         if (btn) btn.className = active ? activeCls : inactiveCls;
       });
+      if (subNum === 7) {
+        renderProfileFilterPrefsPanel();
+      }
     }
 
     function switchProfileTab(tabNum) {
@@ -3674,6 +3917,7 @@
       renderPoliticalScaleButtons();
       renderProfileSexTabGrids();
       renderProfilePhotosTab();
+      renderProfileFilterPrefsPanel();
       renderProfileSocialInputs(profile.socialLinks || {});
       renderProfileCalendarTab();
       syncNoDataCheckboxes();
@@ -3764,6 +4008,7 @@
           seekingPerson: draftSeekingPerson,
           seekingRelation: draftSeekingRelation,
           photos: [...draftProfilePhotos],
+          shareFilterPrefs: document.getElementById('profileShareFilterPrefsCheck')?.checked !== false,
           socialLinks: collectProfileSocialLinks(),
           profileCalendar: getProfileCalendarEvents()
         };
@@ -4444,7 +4689,16 @@
             return `<a href="${fullHref}" target="_blank" rel="noopener noreferrer" class="aspect-square rounded-xl overflow-hidden border border-slate-700 bg-slate-900 block"><img src="${thumbSrc}" alt="Foto ${i + 1}" referrerpolicy="no-referrer" class="w-full h-full object-cover" /></a>`;
           }).join('')}</div>`
         : '';
-      const hasExtra = Boolean(p.alias || p.email || photosHtml || socialsHtml);
+      const filterPrefsHtml = p.filterPrefs && typeof p.filterPrefs === 'object' ? `
+        <div class="rounded-xl border border-indigo-500/30 bg-indigo-500/5 p-3 text-xs text-slate-300 space-y-1.5">
+          <div class="flex items-center justify-between gap-2">
+            <p class="font-extrabold text-indigo-300">🎛️ Preferencias de Filtros</p>
+            <button type="button" onclick="applyFriendDetailFilters(${idx})" class="px-2.5 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-[11px] font-extrabold transition">✨ Aplicar filtros</button>
+          </div>
+          <div class="space-y-0.5 text-[11px]">${formatFilterPrefsSummaryHtml(p.filterPrefs)}</div>
+        </div>
+      ` : '';
+      const hasExtra = Boolean(p.alias || p.email || photosHtml || socialsHtml || filterPrefsHtml);
 
       body.innerHTML = `
         <div class="flex items-center gap-3.5">
@@ -4456,6 +4710,7 @@
           </div>
         </div>
         ${photosHtml}
+        ${filterPrefsHtml}
         ${socialsHtml ? `<div class="flex flex-wrap gap-2 pt-1">${socialsHtml}</div>` : ''}
         ${!hasExtra ? `<p class="text-xs text-slate-400 italic">Este usuario solo comparte su icono de perfil para este evento.</p>` : ''}
         ${renderAttendeeFriendActionHtml(att, idx)}
@@ -4486,10 +4741,21 @@
     };
     let socialInboxError = '';
 
+    function applyFriendDetailFilters(idx) {
+      const att = currentEventAttendees?.[idx];
+      const fp = att?.profile?.filterPrefs;
+      if (!fp) return;
+      closeAttendeeDetailModal();
+      applySharedFilterCardData(fp);
+    }
+
     function buildMyProfilePreviewForFriend() {
       const profile = getUserProfileSettings();
       const preview = {};
       // Ideología y Sexo ocultos temporalmente
+      if (profile.shareFilterPrefs !== false) {
+        preview.filterPrefs = getCurrentFilterPrefsSnapshot();
+      }
       const photos = (profile.photos || []).filter(p => p && !String(p).startsWith('data:'));
       if (photos.length > 0) preview.photos = photos;
       const socials = {};
@@ -5515,17 +5781,33 @@
             <button type="button" onclick="openEventFromChatMessage('${escapeChatHtml(m.id)}')" class="mt-1 w-full py-1.5 rounded-lg bg-pink-600/30 hover:bg-pink-600 text-pink-100 hover:text-white border border-pink-400/40 text-[11px] font-extrabold transition">🔍 Ver evento</button>
           </div>
         ` : '';
+        const filterCard = m.filterCard && m.filterCard.city ? m.filterCard : null;
+        const filterHtml = filterCard ? `
+          <div class="mt-1.5 rounded-xl bg-slate-950/60 border ${isMine ? 'border-indigo-300/30' : 'border-slate-600/70'} p-2.5 space-y-1 text-left text-[11px]">
+            ${formatFilterPrefsSummaryHtml(filterCard)}
+            <button type="button" onclick="applySharedFilterCardFromChat('${escapeChatHtml(m.id)}')" class="mt-1.5 w-full py-1.5 rounded-lg bg-indigo-600/40 hover:bg-indigo-600 text-indigo-100 hover:text-white border border-indigo-400/40 text-[11px] font-extrabold transition">✨ Aplicar estos filtros</button>
+          </div>
+        ` : '';
         return `
           <div class="flex ${isMine ? 'justify-end' : 'justify-start'}">
             <div class="max-w-[82%] rounded-2xl px-3 py-2 ${isMine ? 'bg-indigo-600 text-white rounded-br-sm' : 'bg-slate-800 text-slate-100 border border-slate-700 rounded-bl-sm'} shadow-sm">
               <p class="text-xs whitespace-pre-wrap break-words">${escapeChatHtml(m.text || '')}</p>
               ${cardHtml}
+              ${filterHtml}
               ${timeStr ? `<p class="text-[9px] ${isMine ? 'text-indigo-200/80' : 'text-slate-400'} text-right mt-0.5">${timeStr}</p>` : ''}
             </div>
           </div>
         `;
       }).join('');
       box.scrollTop = box.scrollHeight;
+    }
+
+    function applySharedFilterCardFromChat(msgId) {
+      if (!activeChatFriendId || !msgId) return;
+      const msg = getCachedChatMessages(activeChatFriendId).find(m => m.id === msgId);
+      if (!msg?.filterCard) return;
+      closeFriendChatModal();
+      applySharedFilterCardData(msg.filterCard);
     }
 
     function openEventFromChatMessage(msgId) {
