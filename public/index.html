@@ -549,6 +549,25 @@
           ✨ Crea tu evento
         </button>
       </div>
+
+      <!-- Reventa ética de entradas en tu ciudad -->
+      <div id="cityResalesPanel" class="rounded-2xl bg-slate-900/90 border border-emerald-500/30 p-3 sm:p-5 shadow-xl space-y-2.5 sm:space-y-3">
+        <div class="flex items-center justify-between gap-2 border-b border-slate-800 pb-2">
+          <div class="min-w-0">
+            <h2 class="text-sm sm:text-lg font-extrabold text-emerald-300 flex items-center gap-1.5 truncate">
+              <span>🎟️</span>
+              <span class="truncate">Reventa en <span id="cityResalesCityLabel" class="text-white">tu ciudad</span></span>
+              <span id="cityResalesCount" class="text-[10px] sm:text-[11px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-200 border border-emerald-500/40 shrink-0">0</span>
+            </h2>
+            <p class="hidden sm:block text-xs text-slate-400 mt-0.5">Entradas entre particulares a precio igual o menor al original (máx. 2 por persona).</p>
+          </div>
+          <button type="button" onclick="renderCityResalesPanel()" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-[11px] sm:text-xs font-bold text-slate-200 border border-slate-700 transition shrink-0">🔄 Actualizar</button>
+        </div>
+        <div class="rounded-xl border border-amber-500/30 bg-amber-500/10 px-3 py-2 text-[11px] text-amber-200">
+          ⚠️ <strong>Consejo antifraude:</strong> Go2Enjoy no intermedia en el pago. Chatea antes, queda en persona en la puerta del recinto o comparte tu teléfono para verificar identidad antes de pagar.
+        </div>
+        <div id="cityResalesList" class="space-y-2"></div>
+      </div>
     </section>
   </main>
 
@@ -946,6 +965,87 @@
         <button id="modalAttendeesBtn" type="button" onclick="openEventAttendeesModal()" class="w-full px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-indigo-200 border border-slate-700 text-xs font-bold flex items-center justify-center gap-1.5 whitespace-nowrap transition">
           <span>👥 ¿Quién se ha apuntado? (0)</span>
         </button>
+        <div class="grid grid-cols-2 items-center gap-2">
+          <button id="modalResalesBtn" type="button" onclick="openEventResalesModal()" class="w-full px-2.5 py-2 rounded-xl bg-emerald-600/15 hover:bg-emerald-600 text-emerald-200 hover:text-white border border-emerald-500/40 text-[11px] sm:text-xs font-bold flex items-center justify-center gap-1 whitespace-nowrap transition">
+            <span>🎟️ Reventa (0)</span>
+          </button>
+          <button id="modalSellTicketBtn" type="button" onclick="openPublishResaleModal()" class="w-full px-2.5 py-2 rounded-xl bg-pink-600/20 hover:bg-pink-600 text-pink-200 hover:text-white border border-pink-500/40 text-[11px] sm:text-xs font-bold flex items-center justify-center gap-1 whitespace-nowrap transition">
+            <span>🎟️ Vender entrada</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Publicar Entrada en Reventa -->
+  <div id="publishResaleModal" class="fixed inset-0 z-[72] hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+    <div class="w-full max-w-md max-h-[90vh] flex flex-col rounded-2xl bg-slate-900 border border-slate-700 p-5 shadow-2xl">
+      <div class="flex items-start justify-between gap-3 border-b border-slate-800 pb-3 shrink-0">
+        <div class="min-w-0">
+          <h3 class="text-base font-extrabold text-white">🎟️ Vender entrada</h3>
+          <p id="publishResaleEventTitle" class="text-xs text-emerald-300 font-semibold mt-0.5 truncate"></p>
+          <p id="publishResaleEventMeta" class="text-[11px] text-slate-400 truncate"></p>
+        </div>
+        <button type="button" onclick="closePublishResaleModal()" class="text-slate-400 hover:text-white text-lg font-bold shrink-0">✕</button>
+      </div>
+      <form onsubmit="event.preventDefault(); submitPublishResale();" class="flex-1 min-h-0 overflow-y-auto py-3 space-y-3 pr-1">
+        <div class="rounded-xl border border-indigo-500/30 bg-indigo-500/10 p-2.5 text-[11px] text-indigo-200 space-y-1">
+          <p>💡 <strong>Si las has comprado en Ticketmaster, DICE o SeeTickets</strong>, puedes utilizar el botón allí de <strong>traspasar entrada</strong>.</p>
+        </div>
+        <div class="grid grid-cols-3 gap-2">
+          <div>
+            <label class="block text-[11px] font-bold text-slate-300 mb-1">Entradas (máx. 2)</label>
+            <select id="resaleQtyInput" class="w-full rounded-lg bg-slate-950 border border-slate-700 px-2.5 py-2 text-xs text-white focus:outline-none focus:border-emerald-500">
+              <option value="1">1 entrada</option>
+              <option value="2">2 entradas</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold text-slate-300 mb-1">Precio orig. (€)</label>
+            <input id="resaleOrigPriceInput" type="number" min="1" step="0.01" required placeholder="25" class="w-full rounded-lg bg-slate-950 border border-slate-700 px-2.5 py-2 text-xs text-white focus:outline-none focus:border-emerald-500" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold text-slate-300 mb-1">Precio venta (€)</label>
+            <input id="resalePriceInput" type="number" min="0" step="0.01" required placeholder="25" class="w-full rounded-lg bg-slate-950 border border-slate-700 px-2.5 py-2 text-xs text-white focus:outline-none focus:border-emerald-500" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-[11px] font-bold text-slate-300 mb-1">Nota opcional (zona, entrega en mano...)</label>
+          <input id="resaleNotesInput" type="text" maxlength="220" placeholder="Ej. Pista, podemos quedar en la puerta..." class="w-full rounded-lg bg-slate-950 border border-slate-700 px-3 py-2 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500" />
+        </div>
+        <label class="flex items-start gap-2 rounded-xl border border-slate-800 bg-slate-950/70 p-2.5 cursor-pointer">
+          <input id="resaleReceiptCheck" type="checkbox" required class="mt-0.5 rounded border-slate-600 bg-slate-950 text-emerald-500 focus:ring-emerald-500" />
+          <span class="text-xs text-slate-200 font-semibold">¿Tienes el comprobante de venta? Confirmo que dispongo del justificante de compra y vendo a precio igual o menor al original.</span>
+        </label>
+        <div class="rounded-xl border border-amber-500/30 bg-amber-500/10 px-3 py-2 text-[11px] text-amber-200">
+          ⚠️ <strong>Aviso antifraude:</strong> el intercambio es entre particulares. Chatea, queda en persona o comparte teléfono para verificar identidad.
+        </div>
+        <p class="text-[10px] text-slate-400 text-center">🎟️ En fase de pruebas publicar es gratuito (0 € · preparado para 1 € en el futuro).</p>
+        <div class="pt-1 flex justify-end gap-2">
+          <button type="button" onclick="closePublishResaleModal()" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-bold text-slate-300 transition">Cancelar</button>
+          <button id="btnSubmitPublishResale" type="submit" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold shadow-lg transition">🎟️ Publicar anuncio</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Ver Entradas en Reventa del Evento -->
+  <div id="eventResalesModal" class="fixed inset-0 z-[68] hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+    <div class="w-full max-w-lg max-h-[88vh] flex flex-col rounded-2xl bg-slate-900 border border-slate-700 p-5 shadow-2xl">
+      <div class="flex items-start justify-between gap-3 border-b border-slate-800 pb-3 shrink-0">
+        <div class="min-w-0">
+          <h3 class="text-base font-extrabold text-emerald-300">🎟️ Entradas en reventa</h3>
+          <p id="eventResalesModalTitle" class="text-xs text-slate-300 font-semibold mt-0.5 truncate"></p>
+        </div>
+        <button type="button" onclick="closeEventResalesModal()" class="text-slate-400 hover:text-white text-lg font-bold shrink-0">✕</button>
+      </div>
+      <div class="mt-3 rounded-xl border border-amber-500/30 bg-amber-500/10 px-3 py-2 text-[11px] text-amber-200 shrink-0">
+        ⚠️ <strong>Consejo antifraude:</strong> Go2Enjoy no intermedia en el pago. Chatea, queda en persona o comparte tu teléfono para verificar la identidad antes de pagar.
+      </div>
+      <div id="eventResalesList" class="flex-1 min-h-0 overflow-y-auto py-3 space-y-2 pr-1"></div>
+      <div class="pt-3 border-t border-slate-800 flex items-center justify-between gap-2 shrink-0">
+        <button type="button" onclick="closeEventResalesModal(); openPublishResaleModal();" class="px-3.5 py-2 rounded-xl bg-pink-600/25 hover:bg-pink-600 text-pink-200 hover:text-white border border-pink-500/40 text-xs font-extrabold transition">🎟️ Vender mi entrada</button>
+        <button type="button" onclick="closeEventResalesModal()" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-bold text-slate-300 transition">Cerrar</button>
       </div>
     </div>
   </div>
@@ -2262,6 +2362,7 @@
 
       updateModalProfileCalendarButton(ev);
       fetchEventAttendees(ev);
+      fetchEventResales(ev);
 
       const modal = document.getElementById('eventModal');
       modal.classList.remove('hidden');
@@ -4613,6 +4714,311 @@
       }
     }
 
+    let currentEventResales = [];
+    let currentCityResales = [];
+
+    async function fetchEventResales(ev) {
+      const btn = document.getElementById('modalResalesBtn');
+      if (!ev) return;
+      const key = getProfileEventKey(ev);
+      try {
+        const res = await fetch(`/api/resales?eventKey=${encodeURIComponent(key)}`);
+        const data = await res.json();
+        currentEventResales = Array.isArray(data.listings) ? data.listings : [];
+      } catch {
+        currentEventResales = [];
+      }
+      if (btn) {
+        btn.innerHTML = `<span>🎟️ Reventa (${currentEventResales.length})</span>`;
+        btn.className = currentEventResales.length > 0
+          ? 'w-full px-2.5 py-2 rounded-xl bg-emerald-600/30 hover:bg-emerald-600 text-emerald-100 hover:text-white border border-emerald-400 text-[11px] sm:text-xs font-extrabold flex items-center justify-center gap-1 whitespace-nowrap transition shadow-sm'
+          : 'w-full px-2.5 py-2 rounded-xl bg-emerald-600/15 hover:bg-emerald-600 text-emerald-200 hover:text-white border border-emerald-500/40 text-[11px] sm:text-xs font-bold flex items-center justify-center gap-1 whitespace-nowrap transition';
+      }
+    }
+
+    function renderResaleListingCardHtml(item, showEventMeta = false) {
+      const myId = socialInboxState.publicId || '';
+      const isMine = Boolean(myId && item.sellerPublicId === myId);
+      const av = item.sellerAvatarImage
+        ? `<img src="${escapeChatHtml(item.sellerAvatarImage)}" alt="" referrerpolicy="no-referrer" class="w-8 h-8 rounded-lg object-cover shrink-0" />`
+        : `<span class="w-8 h-8 rounded-lg bg-emerald-500/20 flex items-center justify-center text-lg shrink-0">${escapeChatHtml(item.sellerAvatar || '😎')}</span>`;
+      const actionsHtml = isMine
+        ? `
+          <button type="button" onclick="markResaleStatus('${escapeChatHtml(item.id)}', 'sold')" class="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-bold transition">✅ Vendida</button>
+          <button type="button" onclick="markResaleStatus('${escapeChatHtml(item.id)}', 'removed')" class="px-2 py-1 rounded-lg bg-rose-600/20 hover:bg-rose-600 text-rose-200 hover:text-white text-[11px] font-bold transition">🗑️ Retirar</button>
+        `
+        : `
+          <button type="button" onclick="openResaleSellerChat('${escapeChatHtml(item.sellerPublicId)}', '${escapeChatHtml(item.sellerAlias || 'Vendedor')}', '${escapeChatHtml(item.sellerAvatar || '😎')}', '${escapeChatHtml(item.sellerAvatarImage || '')}')" class="px-2.5 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-[11px] font-bold transition">💬 Chat</button>
+          <button type="button" onclick="reportResaleListing('${escapeChatHtml(item.id)}')" title="Denunciar precio o anuncio sospechoso" class="px-2 py-1 rounded-lg bg-amber-600/20 hover:bg-amber-600 text-amber-200 hover:text-white border border-amber-500/40 text-[11px] font-bold transition">🚩 Denunciar</button>
+        `;
+      return `
+        <div class="rounded-xl bg-slate-950/75 border ${isMine ? 'border-emerald-500/50' : 'border-slate-800'} p-3 space-y-2">
+          ${showEventMeta ? `
+            <div class="border-b border-slate-800/80 pb-1.5">
+              <p class="text-xs sm:text-sm font-extrabold text-white truncate">${escapeChatHtml(item.eventTitle || '')}</p>
+              <p class="text-[11px] text-slate-400 truncate">📅 ${escapeChatHtml(item.eventDate || '')}${item.eventTime ? ` · ${escapeChatHtml(item.eventTime)}` : ''}${item.eventVenue ? ` · 📍 ${escapeChatHtml(item.eventVenue)}` : ''}</p>
+            </div>
+          ` : ''}
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5 min-w-0">
+              ${av}
+              <div class="min-w-0">
+                <p class="text-xs font-extrabold text-white truncate">${escapeChatHtml(item.sellerAlias || 'Usuario')}${isMine ? ' <span class="text-emerald-300">(Tú)</span>' : ''}</p>
+                <p class="text-[11px] text-emerald-300 font-bold">🎟️ ${item.quantity} ${item.quantity === 1 ? 'entrada' : 'entradas'} · ${item.resalePriceEur} € <span class="text-slate-400 font-normal line-through ml-1">${item.originalPriceEur} €</span></p>
+                ${item.notes ? `<p class="text-[11px] text-slate-300 italic mt-0.5 break-words">"${escapeChatHtml(item.notes)}"</p>` : ''}
+              </div>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              ${actionsHtml}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    async function renderCityResalesPanel() {
+      const city = (document.getElementById('userCitySelect')?.value || appState?.userProfile?.selectedCity || 'Zaragoza').trim();
+      const cityLabel = document.getElementById('cityResalesCityLabel');
+      const countEl = document.getElementById('cityResalesCount');
+      const listEl = document.getElementById('cityResalesList');
+      if (cityLabel) cityLabel.textContent = city;
+      if (!listEl) return;
+
+      try {
+        const res = await fetch(`/api/resales?city=${encodeURIComponent(city)}`);
+        const data = await res.json();
+        currentCityResales = Array.isArray(data.listings) ? data.listings : [];
+      } catch {
+        currentCityResales = [];
+      }
+      if (countEl) countEl.textContent = String(currentCityResales.length);
+      listEl.innerHTML = currentCityResales.length === 0
+        ? `<p class="text-xs text-slate-400 text-center py-4">No hay entradas en reventa publicadas en ${escapeChatHtml(city)} ahora mismo.</p>`
+        : currentCityResales.map(item => renderResaleListingCardHtml(item, true)).join('');
+    }
+
+    function openEventResalesModal() {
+      if (!currentModalEvent) return;
+      const titleEl = document.getElementById('eventResalesModalTitle');
+      const listEl = document.getElementById('eventResalesList');
+      if (titleEl) titleEl.textContent = currentModalEvent.title || '';
+      if (listEl) {
+        listEl.innerHTML = currentEventResales.length === 0
+          ? `<p class="text-xs text-slate-400 text-center py-6">Todavía no hay entradas en reventa para este evento.</p>`
+          : currentEventResales.map(item => renderResaleListingCardHtml(item, false)).join('');
+      }
+      const modal = document.getElementById('eventResalesModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeEventResalesModal() {
+      const modal = document.getElementById('eventResalesModal');
+      if (modal) {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+    }
+
+    function openPublishResaleModal() {
+      if (!currentModalEvent) return;
+      if (!driveAccessToken) {
+        const savedEmail = (localStorage.getItem('go2enjoy_user_email') || '').trim();
+        if (savedEmail) {
+          connectGoogleDrive({
+            hintEmail: savedEmail,
+            prompt: '',
+            onConnected: () => openPublishResaleModal()
+          });
+          return;
+        }
+        alert('Conecta Google Drive primero para publicar una entrada.');
+        return;
+      }
+      const ev = currentModalEvent;
+      document.getElementById('publishResaleEventTitle').textContent = ev.title || '';
+      document.getElementById('publishResaleEventMeta').textContent = `📅 ${ev.chosenDate || ev.date || ''}${ev.time ? ` · ${ev.time}` : ''}${ev.venue ? ` · 📍 ${ev.venue}` : ''}`;
+      document.getElementById('resaleQtyInput').value = '1';
+      document.getElementById('resaleOrigPriceInput').value = '';
+      document.getElementById('resalePriceInput').value = '';
+      document.getElementById('resaleNotesInput').value = '';
+      document.getElementById('resaleReceiptCheck').checked = false;
+
+      const modal = document.getElementById('publishResaleModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closePublishResaleModal() {
+      const modal = document.getElementById('publishResaleModal');
+      if (modal) {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+    }
+
+    async function submitPublishResale() {
+      if (!currentModalEvent || !driveAccessToken) return;
+      const ev = currentModalEvent;
+      const quantity = Number(document.getElementById('resaleQtyInput').value);
+      const originalPriceEur = Number(document.getElementById('resaleOrigPriceInput').value);
+      const resalePriceEur = Number(document.getElementById('resalePriceInput').value);
+      const notes = String(document.getElementById('resaleNotesInput').value || '').trim();
+      const hasReceiptConfirmed = document.getElementById('resaleReceiptCheck').checked;
+
+      if (!hasReceiptConfirmed) {
+        alert('Debes confirmar que tienes el comprobante de venta.');
+        return;
+      }
+      if (!Number.isFinite(originalPriceEur) || originalPriceEur <= 0) {
+        alert('Introduce un precio original válido mayor que 0 €.');
+        return;
+      }
+      if (!Number.isFinite(resalePriceEur) || resalePriceEur < 0 || resalePriceEur > originalPriceEur) {
+        alert('El precio de reventa debe ser menor o igual que el precio original.');
+        return;
+      }
+
+      showSavingOverlay('PUBLICANDO ENTRADA');
+      try {
+        const profile = getUserProfileSettings();
+        const avatarImgRef = profile.avatarImage && !String(profile.avatarImage).startsWith('data:') ? profile.avatarImage : '';
+        const res = await fetch('/api/resales', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Authorization: `Bearer ${driveAccessToken}`
+          },
+          body: JSON.stringify({
+            eventKey: getProfileEventKey(ev),
+            eventTitle: ev.title || '',
+            eventDate: ev.chosenDate || ev.date || '',
+            eventTime: ev.time || '',
+            eventVenue: ev.venue || '',
+            city: ev.city || document.getElementById('userCitySelect')?.value || profile.selectedCity || 'Zaragoza',
+            sellerAlias: profile.alias || 'Usuario',
+            sellerAvatar: profile.avatar || '😎',
+            sellerAvatarImage: avatarImgRef,
+            quantity,
+            originalPriceEur,
+            resalePriceEur,
+            hasReceiptConfirmed,
+            notes
+          })
+        });
+        if (res.status === 401) {
+          driveAccessToken = '';
+          driveAmigosFolderId = '';
+          updateHeaderUserUI(localStorage.getItem('go2enjoy_user_email') || '');
+          alert('Tu sesión de Google Drive ha caducado. Reconecta Drive.');
+          return;
+        }
+        const data = await res.json().catch(() => ({}));
+        if (res.ok && data.ok) {
+          closePublishResaleModal();
+          await fetchEventResales(ev);
+          if (!document.getElementById('part5Container')?.classList.contains('hidden')) {
+            await renderCityResalesPanel();
+          }
+          alert('✅ Anuncio de reventa publicado.');
+        } else {
+          alert(data.error || 'No se pudo publicar el anuncio');
+        }
+      } catch (err) {
+        alert(err?.message || 'Error de red al publicar el anuncio');
+      } finally {
+        hideSavingOverlay();
+      }
+    }
+
+    async function markResaleStatus(listingId, status) {
+      if (!listingId || !driveAccessToken) return;
+      const msg = status === 'sold' ? '¿Marcar estas entradas como vendidas?' : '¿Retirar este anuncio de reventa?';
+      if (!confirm(msg)) return;
+      showSavingOverlay('ACTUALIZANDO ANUNCIO');
+      try {
+        const res = await fetch(`/api/resales/${encodeURIComponent(listingId)}`, {
+          method: 'PATCH',
+          headers: {
+            'Content-Type': 'application/json',
+            Authorization: `Bearer ${driveAccessToken}`
+          },
+          body: JSON.stringify({ status })
+        });
+        const data = await res.json().catch(() => ({}));
+        if (res.ok && data.ok) {
+          if (currentModalEvent) {
+            await fetchEventResales(currentModalEvent);
+            if (!document.getElementById('eventResalesModal')?.classList.contains('hidden')) {
+              openEventResalesModal();
+            }
+          }
+          await renderCityResalesPanel();
+        } else {
+          alert(data.error || 'No se pudo actualizar el anuncio');
+        }
+      } finally {
+        hideSavingOverlay();
+      }
+    }
+
+    async function reportResaleListing(listingId) {
+      if (!listingId) return;
+      if (!driveAccessToken) {
+        alert('Conecta Google Drive arriba para poder denunciar un anuncio.');
+        return;
+      }
+      const reason = prompt('Motivo de la denuncia (ej. "Precio superior al oficial", "Anuncio sospechoso"):');
+      if (!reason || !reason.trim()) return;
+      showSavingOverlay('ENVIANDO DENUNCIA');
+      try {
+        const res = await fetch(`/api/resales/${encodeURIComponent(listingId)}/report`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Authorization: `Bearer ${driveAccessToken}`
+          },
+          body: JSON.stringify({ reason: reason.trim() })
+        });
+        const data = await res.json().catch(() => ({}));
+        if (res.ok && data.ok) {
+          alert('✅ Denuncia enviada al administrador para su revisión.');
+        } else {
+          alert(data.error || 'No se pudo enviar la denuncia');
+        }
+      } finally {
+        hideSavingOverlay();
+      }
+    }
+
+    function openResaleSellerChat(sellerPublicId, sellerAlias, sellerAvatar, sellerAvatarImage) {
+      if (!sellerPublicId) return;
+      if (!driveAccessToken) {
+        const savedEmail = (localStorage.getItem('go2enjoy_user_email') || '').trim();
+        if (savedEmail) {
+          connectGoogleDrive({
+            hintEmail: savedEmail,
+            prompt: '',
+            onConnected: () => openResaleSellerChat(sellerPublicId, sellerAlias, sellerAvatar, sellerAvatarImage)
+          });
+          return;
+        }
+        alert('Conecta Google Drive arriba para chatear con el vendedor.');
+        return;
+      }
+      // Reutilizar el chat directo existente sin requerir amistad previa
+      if (!socialLocationState.nearby.some(n => n.publicId === sellerPublicId)) {
+        socialLocationState.nearby.push({
+          publicId: sellerPublicId,
+          alias: sellerAlias || 'Vendedor',
+          icon: sellerAvatar || '🎟️',
+          iconImage: sellerAvatarImage || ''
+        });
+      }
+      closeEventResalesModal();
+      openFriendChat(sellerPublicId);
+    }
+
     async function openEventAttendeesModal() {
       if (!currentModalEvent) return;
       if (driveAccessToken) {
@@ -6194,6 +6600,7 @@
       const countEl = document.getElementById('communityEventsCount');
       const listEl = document.getElementById('communityEventsList');
       if (cityLabel) cityLabel.textContent = city;
+      renderCityResalesPanel();
       if (!listEl) return;
 
       listEl.innerHTML = `<div class="text-xs text-slate-400 py-4 text-center">Cargando eventos de ${city}...</div>`;
