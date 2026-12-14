@@ -6564,7 +6564,7 @@
           time: ev.time || '',
           venue: ev.venue || '',
           price: ev.price || '',
-          city: ev.city || getSelectedCityName() || '',
+          city: ev.city || document.getElementById('userCitySelect')?.value || getUserProfileSettings().selectedCity || 'Zaragoza',
           subType: ev.subType || '',
           url: ev.url || '',
           notes: ev.notes || '',
