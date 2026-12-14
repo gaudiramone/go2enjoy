@@ -2811,6 +2811,8 @@
         sourceUrl: resultObj.artistUrl || resultObj.youtubeSearchUrl || '',
         spotifySearchUrl: resultObj.spotifySearchUrl || '',
         youtubeSearchUrl: resultObj.youtubeSearchUrl || '',
+        amazonMusicSearchUrl: resultObj.amazonMusicSearchUrl || `https://music.amazon.com/search/${encodeURIComponent(resultObj.artistName)}`,
+        appleMusicSearchUrl: resultObj.appleMusicSearchUrl || `https://music.apple.com/search?term=${encodeURIComponent(resultObj.artistName)}`,
         source: resultObj.source || 'search',
         tracks: Array.isArray(resultObj.tracks) ? resultObj.tracks.slice(0, 10) : [],
         eventTitle: eventObj?.title || '',
@@ -2923,6 +2925,8 @@
             <div class="flex flex-wrap gap-1.5 pt-0.5">
               ${p.spotifySearchUrl ? `<a href="${escapeChatHtml(p.spotifySearchUrl)}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg bg-emerald-600/20 hover:bg-emerald-600 text-emerald-200 hover:text-white border border-emerald-500/40 text-[10px] font-bold transition">Spotify ↗</a>` : ''}
               ${p.youtubeSearchUrl ? `<a href="${escapeChatHtml(p.youtubeSearchUrl)}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg bg-rose-600/20 hover:bg-rose-600 text-rose-200 hover:text-white border border-rose-500/40 text-[10px] font-bold transition">YouTube ↗</a>` : ''}
+              <a href="${escapeChatHtml(p.amazonMusicSearchUrl || `https://music.amazon.com/search/${encodeURIComponent(p.artistName || '')}`)}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg bg-sky-600/20 hover:bg-sky-600 text-sky-200 hover:text-white border border-sky-500/40 text-[10px] font-bold transition">Amazon Music ↗</a>
+              <a href="${escapeChatHtml(p.appleMusicSearchUrl || `https://music.apple.com/search?term=${encodeURIComponent(p.artistName || '')}`)}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg bg-pink-600/20 hover:bg-pink-600 text-pink-200 hover:text-white border border-pink-500/40 text-[10px] font-bold transition">Apple Music ↗</a>
             </div>
             ${tracksHtml}
           </div>
@@ -3011,9 +3015,11 @@
                 <p class="text-[10px] text-slate-400">Fuente: ${escapeChatHtml(data.source || 'web')}</p>
               </div>
             </div>
-            <div class="flex flex-col gap-1 shrink-0">
+            <div class="grid grid-cols-2 gap-1 shrink-0">
               <a href="${escapeChatHtml(data.spotifySearchUrl)}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg bg-emerald-600/25 hover:bg-emerald-600 text-emerald-200 hover:text-white border border-emerald-500/40 text-[10px] font-bold text-center transition">Spotify ↗</a>
               <a href="${escapeChatHtml(data.youtubeSearchUrl)}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg bg-rose-600/25 hover:bg-rose-600 text-rose-200 hover:text-white border border-rose-500/40 text-[10px] font-bold text-center transition">YouTube ↗</a>
+              <a href="${escapeChatHtml(data.amazonMusicSearchUrl || `https://music.amazon.com/search/${encodeURIComponent(data.artistName || q)}`)}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg bg-sky-600/25 hover:bg-sky-600 text-sky-200 hover:text-white border border-sky-500/40 text-[10px] font-bold text-center transition">Amazon Music ↗</a>
+              <a href="${escapeChatHtml(data.appleMusicSearchUrl || `https://music.apple.com/search?term=${encodeURIComponent(data.artistName || q)}`)}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg bg-pink-600/25 hover:bg-pink-600 text-pink-200 hover:text-white border border-pink-500/40 text-[10px] font-bold text-center transition">Apple Music ↗</a>
             </div>
           </div>
           ${tracksHtml}
