@@ -2528,8 +2528,15 @@ app.get('/api/artist-promotions/active', (req, res) => {
   try {
     const { list, changed } = normalizeArtistPromotionsExpiration(loadArtistPromotions());
     if (changed) saveArtistPromotions(list);
+    const cityFilter = String(req.query.city || '').trim().toLowerCase();
     const active = list
-      .filter(p => p && p.status === 'active' && p.bannerUrl && p.targetUrl)
+      .filter(p => {
+        if (!p || p.status !== 'active' || !p.bannerUrl || !p.targetUrl) return false;
+        if (cityFilter) {
+          return String(p.performanceCity || '').trim().toLowerCase() === cityFilter;
+        }
+        return true;
+      })
       .map(p => ({
         id: p.id,
         artistCategory: p.artistCategory || '',
@@ -2671,6 +2678,9 @@ app.post('/api/artist-promotions', async (req, res) => {
     }
     if (!performanceDate) {
       return res.status(400).json({ ok: false, error: 'Selecciona una fecha de actuación.' });
+    }
+    if (!performanceCity) {
+      return res.status(400).json({ ok: false, error: 'Indica la ciudad donde es el evento.' });
     }
     if (!/^https?:\/\/\S+/i.test(targetUrl)) {
       return res.status(400).json({ ok: false, error: 'Introduce una URL de destino válida (http:// o https://).' });
