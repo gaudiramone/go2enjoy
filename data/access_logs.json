@@ -1,5 +1,15 @@
 [
   {
+    "timestamp": "2026-12-15T08:02:09.547Z",
+    "madridTime": "2026-12-15 09:02:09",
+    "type": "profile_save",
+    "email": "gaudiramone@gmail.com",
+    "city": "Berlin",
+    "ip": "93.156.203.229",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.",
+    "detail": "Perfil actualizado (10 apuntes)"
+  },
+  {
     "timestamp": "2026-12-15T07:08:02.643Z",
     "madridTime": "2026-12-15 08:08:02",
     "type": "profile_save",
@@ -2988,15 +2998,5 @@
     "ip": "93.156.203.229",
     "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36 Edg/157.",
     "detail": "Inicio de sesión usuario"
-  },
-  {
-    "timestamp": "2026-12-07T07:05:48.108Z",
-    "madridTime": "2026-12-07 08:05:48",
-    "type": "profile_save",
-    "email": "gaudiramone@gmail.com",
-    "city": "Zaragoza",
-    "ip": "93.156.203.229",
-    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36 Edg/157.",
-    "detail": "Perfil actualizado (1 apuntes)"
   }
 ]
