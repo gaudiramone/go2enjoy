@@ -179,7 +179,8 @@
   <!-- Top Navigation Header -->
   <header class="sticky top-0 z-30 border-b border-slate-800 bg-slate-900/90 backdrop-blur-md">
     <div id="artistPromoBannerBar" class="hidden border-b border-slate-800/80 bg-slate-950/95 px-3 py-2">
-      <div class="max-w-2xl mx-auto">
+      <div class="max-w-md mx-auto relative">
+        <button type="button" onclick="dismissArtistPromoBanner()" title="Cerrar publicidad" aria-label="Cerrar publicidad" class="absolute top-2 left-2 z-10 w-6 h-6 rounded-full bg-black/75 hover:bg-rose-600 border border-white/25 text-white text-xs font-extrabold flex items-center justify-center backdrop-blur-sm transition shadow">✕</button>
         <a id="artistPromoBannerLink" href="#" target="_blank" rel="noopener noreferrer" class="block relative rounded-xl overflow-hidden border border-indigo-500/40 hover:border-indigo-400 shadow-lg shadow-indigo-500/15 transition group">
           <img id="artistPromoBannerImg" src="" alt="Promoción de artista" class="w-full aspect-[16/9] max-h-40 sm:max-h-52 object-cover bg-slate-900" />
           <div class="absolute top-2 right-2 px-2 py-0.5 rounded-full bg-black/70 border border-white/20 text-[10px] font-bold text-slate-200 backdrop-blur-sm">📢 Promoción</div>
@@ -1013,8 +1014,8 @@
           </div>
           <div class="space-y-1">
             <div class="text-[11px] font-bold text-slate-300">💻 Vista Ordenador (cabecera)</div>
-            <div class="relative rounded-xl overflow-hidden border border-indigo-500/40 bg-slate-900">
-              <img id="promoPreviewDesktopImg" src="" alt="Vista ordenador" class="w-full aspect-[672/208] object-cover bg-slate-900" />
+            <div class="w-96 max-w-full mx-auto relative rounded-xl overflow-hidden border border-indigo-500/40 bg-slate-900">
+              <img id="promoPreviewDesktopImg" src="" alt="Vista ordenador" class="w-full aspect-[448/208] object-cover bg-slate-900" />
               <div class="absolute top-1.5 right-1.5 px-2 py-0.5 rounded-full bg-black/70 border border-white/20 text-[9px] font-bold text-slate-200">📢 Promoción</div>
               <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 via-black/55 to-transparent px-2.5 py-1.5 flex items-center justify-between gap-2 text-[11px]">
                 <div class="min-w-0">
@@ -8612,7 +8613,26 @@
       bar.classList.remove('hidden');
     }
 
+    function dismissArtistPromoBanner() {
+      const bar = document.getElementById('artistPromoBannerBar');
+      if (bar) bar.classList.add('hidden');
+      if (activeArtistPromoTimer) {
+        clearInterval(activeArtistPromoTimer);
+        activeArtistPromoTimer = null;
+      }
+      try {
+        sessionStorage.setItem('go2enjoy_promo_dismissed', '1');
+      } catch {}
+    }
+
     async function loadActiveArtistPromotionsBanner(cityOverride = '') {
+      try {
+        if (sessionStorage.getItem('go2enjoy_promo_dismissed') === '1') {
+          const bar = document.getElementById('artistPromoBannerBar');
+          if (bar) bar.classList.add('hidden');
+          return;
+        }
+      } catch {}
       try {
         const activeCity = String(cityOverride || document.getElementById('userCitySelect')?.value || getUserProfileSettings().selectedCity || '').trim();
         const url = activeCity
