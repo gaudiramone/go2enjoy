@@ -626,6 +626,14 @@
         </div>
       </div>
 
+      <label class="flex items-start gap-2.5 rounded-xl border border-slate-800 bg-slate-950/70 hover:border-indigo-500/40 px-3.5 py-2.5 cursor-pointer transition">
+        <input id="profileIsArtistCheck" type="checkbox" class="mt-0.5 rounded border-slate-600 bg-slate-950 text-indigo-500 focus:ring-indigo-500" />
+        <div class="min-w-0">
+          <div class="text-xs sm:text-sm font-bold text-slate-100">🎭 Artista (Música, Cine, Teatro, otros)</div>
+          <p class="text-[11px] text-slate-400 leading-snug mt-0.5">Esta opción habilita opciones para la promoción de tus eventos (las definiremos más adelante).</p>
+        </div>
+      </label>
+
       <!-- 4 Tabs principales dentro del Perfil: Calendario, Amigos, Playlists y Datos -->
       <div class="grid grid-cols-4 gap-1 bg-slate-800/80 p-1 rounded-xl border border-slate-700/70 my-2 sm:my-4 shrink-0">
         <button id="profileTabBtn6" type="button" onclick="switchProfileTab(6)" class="py-1.5 sm:py-2.5 px-1.5 rounded-lg text-[10px] sm:text-xs font-extrabold transition bg-indigo-600 text-white shadow-sm whitespace-nowrap">📅 Calendario</button>
@@ -3799,6 +3807,7 @@
         alias: '',
         avatar: '😎',
         avatarImage: '',
+        isArtist: false,
         politicalPhrase: '',
         politicalScale: null,
         religion: '',
@@ -4446,6 +4455,8 @@
       toggleProfileAliasEdit(false);
       document.getElementById('profileEmailDisplay').textContent = profile.email ? `🔒 ${profile.email}` : '🔒 Sin sesión iniciada';
       document.getElementById('profilePoliticalPhrase').value = profile.politicalPhrase || '';
+      const isArtistChk = document.getElementById('profileIsArtistCheck');
+      if (isArtistChk) isArtistChk.checked = Boolean(profile.isArtist);
       renderProfileAvatarGrid();
       updateProfileIdentityBanners(profile);
       renderPoliticalScaleButtons();
@@ -4552,6 +4563,7 @@
           seekingPerson: draftSeekingPerson,
           seekingRelation: draftSeekingRelation,
           photos: [...draftProfilePhotos],
+          isArtist: Boolean(document.getElementById('profileIsArtistCheck')?.checked),
           shareFilterPrefs: document.getElementById('profileShareFilterPrefsCheck')?.checked !== false,
           socialLinks: collectProfileSocialLinks(),
           profileCalendar: getProfileCalendarEvents()
