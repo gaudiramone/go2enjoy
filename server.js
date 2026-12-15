@@ -2485,7 +2485,7 @@ app.get('/api/admin/export-month', requireAdmin, (req, res) => {
 const ARTIST_PROMOTIONS_FILE = path.join(DATA_DIR, 'artist_promotions.json');
 
 function loadArtistPromotions() {
-  ensureDataDir();
+  if (!fs.existsSync(DATA_DIR)) fs.mkdirSync(DATA_DIR, { recursive: true });
   if (!fs.existsSync(ARTIST_PROMOTIONS_FILE)) return [];
   try {
     const parsed = JSON.parse(fs.readFileSync(ARTIST_PROMOTIONS_FILE, 'utf8'));
@@ -2496,7 +2496,7 @@ function loadArtistPromotions() {
 }
 
 function saveArtistPromotions(promotions) {
-  ensureDataDir();
+  if (!fs.existsSync(DATA_DIR)) fs.mkdirSync(DATA_DIR, { recursive: true });
   fs.writeFileSync(
     ARTIST_PROMOTIONS_FILE,
     JSON.stringify({ updatedAt: new Date().toISOString(), promotions: Array.isArray(promotions) ? promotions : [] }, null, 2),
