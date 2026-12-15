@@ -1,5 +1,45 @@
 [
   {
+    "timestamp": "2026-12-15T22:48:56.114Z",
+    "madridTime": "2026-12-15 23:48:56",
+    "type": "profile_save",
+    "email": "gaudiramone@gmail.com",
+    "city": "Zaragoza",
+    "ip": "93.156.203.229",
+    "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E1",
+    "detail": "Perfil actualizado (10 apuntes)"
+  },
+  {
+    "timestamp": "2026-12-15T22:48:54.261Z",
+    "madridTime": "2026-12-15 23:48:54",
+    "type": "profile_save",
+    "email": "gaudiramone@gmail.com",
+    "city": "Zaragoza",
+    "ip": "93.156.203.229",
+    "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E1",
+    "detail": "Perfil actualizado (10 apuntes)"
+  },
+  {
+    "timestamp": "2026-12-15T22:48:47.224Z",
+    "madridTime": "2026-12-15 23:48:47",
+    "type": "profile_save",
+    "email": "gaudiramone@gmail.com",
+    "city": "Zaragoza",
+    "ip": "93.156.203.229",
+    "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E1",
+    "detail": "Perfil actualizado (10 apuntes)"
+  },
+  {
+    "timestamp": "2026-12-15T22:48:44.054Z",
+    "madridTime": "2026-12-15 23:48:44",
+    "type": "profile_save",
+    "email": "gaudiramone@gmail.com",
+    "city": "A Coruña",
+    "ip": "93.156.203.229",
+    "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E1",
+    "detail": "Perfil actualizado (10 apuntes)"
+  },
+  {
     "timestamp": "2026-12-15T20:15:41.312Z",
     "madridTime": "2026-12-15 21:15:41",
     "type": "profile_save",
@@ -2954,46 +2994,6 @@
     "madridTime": "2026-12-07 10:24:00",
     "type": "profile_save",
     "email": "arturo.ordobas@gmail.com",
-    "city": "Zaragoza",
-    "ip": "46.222.177.134",
-    "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E1",
-    "detail": "Perfil actualizado (1 apuntes)"
-  },
-  {
-    "timestamp": "2026-12-07T09:20:30.848Z",
-    "madridTime": "2026-12-07 10:20:30",
-    "type": "login",
-    "email": "gaudiramone@gmail.com",
-    "city": "Zaragoza",
-    "ip": "46.222.177.134",
-    "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E1",
-    "detail": "Inicio de sesión usuario"
-  },
-  {
-    "timestamp": "2026-12-07T09:20:27.761Z",
-    "madridTime": "2026-12-07 10:20:27",
-    "type": "profile_save",
-    "email": "gaudiramone@gmail.com",
-    "city": "Zaragoza",
-    "ip": "46.222.177.134",
-    "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E1",
-    "detail": "Perfil actualizado (1 apuntes)"
-  },
-  {
-    "timestamp": "2026-12-07T09:06:20.125Z",
-    "madridTime": "2026-12-07 10:06:20",
-    "type": "login",
-    "email": "artur.ordobas@gmail.com",
-    "city": "Zaragoza",
-    "ip": "46.222.177.134",
-    "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E1",
-    "detail": "Inicio de sesión usuario"
-  },
-  {
-    "timestamp": "2026-12-07T09:06:18.325Z",
-    "madridTime": "2026-12-07 10:06:18",
-    "type": "profile_save",
-    "email": "artur.ordobas@gmail.com",
     "city": "Zaragoza",
     "ip": "46.222.177.134",
     "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E1",
