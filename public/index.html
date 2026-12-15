@@ -3891,7 +3891,11 @@
 
     function setLocalUserProfile(profileObj) {
       const key = getProfileStorageKey(profileObj?.email);
-      localStorage.setItem(key, JSON.stringify(profileObj));
+      try {
+        localStorage.setItem(key, JSON.stringify(profileObj));
+      } catch (err) {
+        console.warn('No se pudo guardar en localStorage:', err);
+      }
     }
 
     function getUserProfileSettings() {
@@ -3924,6 +3928,23 @@
         seekingPerson: typeof local.seekingPerson === 'string' ? local.seekingPerson : (Array.isArray(local.seekingPerson) ? (local.seekingPerson[0] || '') : (typeof srv.seekingPerson === 'string' ? srv.seekingPerson : (Array.isArray(srv.seekingPerson) ? (srv.seekingPerson[0] || '') : ''))),
         seekingRelation: typeof local.seekingRelation === 'string' ? local.seekingRelation : (Array.isArray(local.seekingRelation) ? (local.seekingRelation[0] || '') : (typeof srv.seekingRelation === 'string' ? srv.seekingRelation : (Array.isArray(srv.seekingRelation) ? (srv.seekingRelation[0] || '') : ''))),
         photos: [0, 1, 2].map(i => (Array.isArray(local.photos) && typeof local.photos[i] === 'string') ? local.photos[i] : ((Array.isArray(srv.photos) && typeof srv.photos[i] === 'string') ? srv.photos[i] : '')),
+        isArtist: typeof local.isArtist === 'boolean' ? local.isArtist : Boolean(srv.isArtist),
+        artistProfile: (() => {
+          const srcA = (local.artistProfile && typeof local.artistProfile === 'object') ? local.artistProfile : ((srv.artistProfile && typeof srv.artistProfile === 'object') ? srv.artistProfile : {});
+          const rawB = Array.isArray(srcA.banners) ? srcA.banners : [];
+          const rawP = Array.isArray(srcA.performances) ? srcA.performances : [];
+          return {
+            category: typeof srcA.category === 'string' ? srcA.category : '',
+            name: typeof srcA.name === 'string' ? srcA.name : '',
+            banners: [0, 1, 2].map(i => (typeof rawB[i] === 'string' ? rawB[i] : '')),
+            performances: rawP.map(p => ({
+              date: String(p?.date || ''),
+              time: String(p?.time || ''),
+              city: String(p?.city || ''),
+              venue: String(p?.venue || '')
+            }))
+          };
+        })(),
         socialLinks: {
           instagram: local.socialLinks?.instagram ?? srv.socialLinks?.instagram ?? '',
           tiktok: local.socialLinks?.tiktok ?? srv.socialLinks?.tiktok ?? '',
@@ -4819,6 +4840,9 @@
         updateHeaderUserUI(email);
         updateProfileIdentityBanners(payload);
         closeProfileModal();
+      } catch (err) {
+        console.error('Error guardando perfil:', err);
+        alert('Error al guardar el perfil: ' + (err?.message || 'Error desconocido'));
       } finally {
         hideSavingOverlay();
         if (btn) {
