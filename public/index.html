@@ -1973,6 +1973,7 @@
         writeProfileToDrive(updated).catch(() => {});
       }
 
+      loadActiveArtistPromotionsBanner(selectedCity).catch(() => {});
       await triggerCalendarUpdate(false);
     }
 
@@ -2000,6 +2001,7 @@
         writeProfileToDrive(updated).catch(() => {});
       }
 
+      loadActiveArtistPromotionsBanner(selectedCity).catch(() => {});
       await triggerCalendarUpdate(false);
     }
 
@@ -2781,7 +2783,8 @@
           if (options.onConnected) {
             await options.onConnected();
           } else {
-            await triggerCalendarUpdate(false);
+            loadActiveArtistPromotionsBanner(selectedCity).catch(() => {});
+      await triggerCalendarUpdate(false);
           }
         }
       });
@@ -3353,7 +3356,8 @@
       const citySelect = document.getElementById('userCitySelect');
       if (targetCity && citySelect && Array.from(citySelect.options).some(o => o.value === targetCity) && citySelect.value !== targetCity) {
         citySelect.value = targetCity;
-        await triggerCalendarUpdate(false);
+        loadActiveArtistPromotionsBanner(selectedCity).catch(() => {});
+      await triggerCalendarUpdate(false);
       }
       if (Array.isArray(fp.showTypes) && fp.showTypes.length > 0) {
         renderShowTypeSelectors(fp.showTypes);
@@ -4645,6 +4649,11 @@
         alert('Selecciona una fecha de actuación válida.');
         return;
       }
+      const promoCity = String(perf.city || '').trim();
+      if (!promoCity) {
+        alert('La actuación seleccionada no tiene ciudad. Añádela primero en «Fechas de actuaciones».');
+        return;
+      }
       const targetUrl = (document.getElementById('promoTargetUrlInput')?.value || '').trim();
       if (!/^https?:\/\/\S+/i.test(targetUrl)) {
         alert('Introduce una URL válida que empiece por http:// o https://');
@@ -4691,7 +4700,7 @@
             bannerSlot: selectedPromoBannerSlot,
             performanceDate: String(perf.date || '').trim(),
             performanceTime: String(perf.time || '').trim(),
-            performanceCity: String(perf.city || '').trim(),
+            performanceCity: promoCity,
             performanceVenue: String(perf.venue || '').trim(),
             targetUrl
           })
@@ -8428,7 +8437,8 @@
             updateHeaderUserUI(finalEmail);
             hydrateProfilePageUI();
             hideGoogleLoginModal();
-            await triggerCalendarUpdate(false);
+            loadActiveArtistPromotionsBanner(selectedCity).catch(() => {});
+      await triggerCalendarUpdate(false);
           } finally {
             if (submitBtn) {
               submitBtn.disabled = false;
@@ -8545,9 +8555,13 @@
       bar.classList.remove('hidden');
     }
 
-    async function loadActiveArtistPromotionsBanner() {
+    async function loadActiveArtistPromotionsBanner(cityOverride = '') {
       try {
-        const res = await fetch('/api/artist-promotions/active');
+        const activeCity = String(cityOverride || document.getElementById('userCitySelect')?.value || getUserProfileSettings().selectedCity || '').trim();
+        const url = activeCity
+          ? `/api/artist-promotions/active?city=${encodeURIComponent(activeCity)}`
+          : '/api/artist-promotions/active';
+        const res = await fetch(url);
         if (!res.ok) return;
         const data = await res.json();
         activeArtistPromotions = Array.isArray(data?.promotions) ? data.promotions : [];
