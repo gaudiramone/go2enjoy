@@ -2633,7 +2633,8 @@ app.get('/api/artist-promotions', async (req, res) => {
       return res.status(401).json({ ok: false, error: 'Conecta Google Drive primero.' });
     }
     const email = verified.email.toLowerCase();
-    const all = loadArtistPromotions();
+    const { list: all, changed } = normalizeArtistPromotionsExpiration(loadArtistPromotions());
+    if (changed) saveArtistPromotions(all);
     const mine = all.filter(p => String(p.userEmail || '').toLowerCase() === email);
     res.json({ ok: true, promotions: mine });
   } catch (err) {
