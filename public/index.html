@@ -626,13 +626,57 @@
         </div>
       </div>
 
-      <label class="flex items-start gap-2.5 rounded-xl border border-slate-800 bg-slate-950/70 hover:border-indigo-500/40 px-3.5 py-2.5 cursor-pointer transition">
-        <input id="profileIsArtistCheck" type="checkbox" class="mt-0.5 rounded border-slate-600 bg-slate-950 text-indigo-500 focus:ring-indigo-500" />
-        <div class="min-w-0">
-          <div class="text-xs sm:text-sm font-bold text-slate-100">🎭 Artista (Música, Cine, Teatro, otros)</div>
-          <p class="text-[11px] text-slate-400 leading-snug mt-0.5">Esta opción habilita opciones para la promoción de tus eventos (las definiremos más adelante).</p>
+      <div class="rounded-xl border border-slate-800 bg-slate-950/70 px-3.5 py-2.5 space-y-3">
+        <label class="flex items-start gap-2.5 cursor-pointer">
+          <input id="profileIsArtistCheck" type="checkbox" onchange="toggleArtistSectionVisibility(this.checked)" class="mt-0.5 rounded border-slate-600 bg-slate-950 text-indigo-500 focus:ring-indigo-500" />
+          <div class="min-w-0 flex-1">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="text-xs sm:text-sm font-bold text-slate-100">🎭 Artista (Música, Cine, Teatro, otros)</span>
+              <span class="text-[10px] px-2 py-0.5 rounded-full bg-indigo-500/20 text-indigo-200 border border-indigo-500/30 font-bold">Promoción de eventos</span>
+            </div>
+            <p class="text-[11px] text-slate-400 leading-snug mt-0.5">Esta opción habilita opciones para la promoción de tus eventos (las definiremos más adelante).</p>
+          </div>
+        </label>
+
+        <div id="profileArtistSection" class="hidden pt-3 border-t border-slate-800/90 space-y-4">
+          <div class="rounded-lg bg-indigo-500/10 border border-indigo-500/30 px-3 py-2 text-[11px] text-indigo-200">
+            📢 <strong>Ficha de promoción artística:</strong> Guarda aquí tu categoría, nombre artístico, hasta 3 banners publicitarios y tus fechas de actuaciones en tu perfil de Google Drive. La opción de pago para publicitarse estará disponible próximamente.
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div class="space-y-1">
+              <label for="profileArtistCategorySelect" class="block text-xs font-semibold text-slate-300">Categoría artística</label>
+              <select id="profileArtistCategorySelect" class="w-full rounded-xl bg-slate-900 border border-slate-700 px-3 py-2 text-xs sm:text-sm text-white focus:outline-none focus:border-indigo-500">
+                <option value="">Selecciona categoría...</option>
+                <option value="Conciertos">🎸 Conciertos</option>
+                <option value="Teatro">🎭 Teatro</option>
+                <option value="Cine">🎬 Cine</option>
+                <option value="Exposiciones">🖼️ Exposiciones</option>
+              </select>
+            </div>
+            <div class="space-y-1">
+              <label for="profileArtistNameInput" class="block text-xs font-semibold text-slate-300">Nombre artístico / grupo</label>
+              <input id="profileArtistNameInput" type="text" maxlength="80" placeholder="Ej: Los Eléctricos, Compañía..." class="w-full rounded-xl bg-slate-900 border border-slate-700 px-3 py-2 text-xs sm:text-sm text-white focus:outline-none focus:border-indigo-500" />
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-semibold text-slate-300">🖼️ Banners publicitarios (máximo 3)</span>
+              <span class="text-[11px] text-slate-400">Se guardan en tu Drive</span>
+            </div>
+            <div id="profileArtistBannersGrid" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5"></div>
+          </div>
+
+          <div class="space-y-2">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="text-xs font-semibold text-slate-300">📅 Fechas de actuaciones</span>
+              <button type="button" onclick="addArtistPerformanceRow()" class="px-2.5 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-[11px] font-bold transition">+ Añadir actuación</button>
+            </div>
+            <div id="profileArtistPerformancesList" class="space-y-2"></div>
+          </div>
         </div>
-      </label>
+      </div>
 
       <!-- 4 Tabs principales dentro del Perfil: Calendario, Amigos, Playlists y Datos -->
       <div class="grid grid-cols-4 gap-1 bg-slate-800/80 p-1 rounded-xl border border-slate-700/70 my-2 sm:my-4 shrink-0">
@@ -3781,6 +3825,8 @@
     let draftSeekingPerson = '';
     let draftSeekingRelation = '';
     let draftProfilePhotos = ['', '', ''];
+    let draftArtistBanners = ['', '', ''];
+    let draftArtistPerformances = [];
 
     const PROFILE_SOCIAL_FIELDS = [
       { key: 'instagram', label: 'Instagram', icon: '📷', placeholder: '@usuario o https://instagram.com/...' },
@@ -3808,6 +3854,12 @@
         avatar: '😎',
         avatarImage: '',
         isArtist: false,
+        artistProfile: {
+          category: '',
+          name: '',
+          banners: ['', '', ''],
+          performances: []
+        },
         politicalPhrase: '',
         politicalScale: null,
         religion: '',
@@ -4153,20 +4205,17 @@
       });
     }
 
-    function onProfileExtraPhotoSelected(slotIdx, event) {
-      const file = event.target?.files?.[0];
+    function readAndCompressImageFile(file, onDone, maxSide = 1280) {
       if (!file) return;
       const reader = new FileReader();
       reader.onload = () => {
         const rawDataUrl = reader.result;
         if (file.size <= 900 * 1024) {
-          draftProfilePhotos[slotIdx] = rawDataUrl;
-          renderProfilePhotosTab();
+          onDone(rawDataUrl);
           return;
         }
         const img = new Image();
         img.onload = () => {
-          const maxSide = 1280;
           const scale = Math.min(1, maxSide / Math.max(img.width, img.height));
           const canvas = document.createElement('canvas');
           canvas.width = Math.max(1, Math.round(img.width * scale));
@@ -4174,17 +4223,114 @@
           const ctx = canvas.getContext('2d');
           ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
           const mime = (file.type === 'image/png' || file.type === 'image/webp') ? file.type : 'image/jpeg';
-          draftProfilePhotos[slotIdx] = canvas.toDataURL(mime, 0.9);
-          renderProfilePhotosTab();
+          onDone(canvas.toDataURL(mime, 0.9));
         };
         img.src = rawDataUrl;
       };
       reader.readAsDataURL(file);
     }
 
+    function onProfileExtraPhotoSelected(slotIdx, event) {
+      const file = event.target?.files?.[0];
+      readAndCompressImageFile(file, (dataUrl) => {
+        draftProfilePhotos[slotIdx] = dataUrl;
+        renderProfilePhotosTab();
+      });
+    }
+
     function clearProfileExtraPhoto(slotIdx) {
       draftProfilePhotos[slotIdx] = '';
       renderProfilePhotosTab();
+    }
+
+    function toggleArtistSectionVisibility(show) {
+      const sec = document.getElementById('profileArtistSection');
+      if (sec) sec.classList.toggle('hidden', !show);
+    }
+
+    function renderArtistBannersGrid() {
+      const grid = document.getElementById('profileArtistBannersGrid');
+      if (!grid) return;
+      grid.innerHTML = [0, 1, 2].map(idx => {
+        const src = draftArtistBanners[idx] || '';
+        return `
+          <div class="rounded-xl border border-slate-700 bg-slate-900/70 p-2 flex flex-col gap-2">
+            <div class="aspect-[16/9] rounded-lg bg-slate-950 border border-slate-800 overflow-hidden flex items-center justify-center">
+              ${src
+                ? `<img src="${src}" alt="Banner ${idx + 1}" class="w-full h-full object-cover" />`
+                : `<span class="text-[11px] text-slate-500 font-semibold">Banner ${idx + 1}</span>`}
+            </div>
+            <div class="flex items-center gap-1.5">
+              <label class="flex-1 cursor-pointer text-center py-1 px-2 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-[11px] font-bold text-indigo-300 transition">
+                ${src ? 'Cambiar' : '+ Añadir'}
+                <input type="file" accept="image/*" onchange="onArtistBannerSelected(${idx}, event)" class="hidden" />
+              </label>
+              ${src ? `<button type="button" onclick="clearArtistBanner(${idx})" class="py-1 px-2 rounded-lg bg-rose-500/15 hover:bg-rose-500/30 border border-rose-500/30 text-[11px] font-bold text-rose-300 transition">✕</button>` : ''}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function onArtistBannerSelected(slotIdx, event) {
+      const file = event.target?.files?.[0];
+      readAndCompressImageFile(file, (dataUrl) => {
+        draftArtistBanners[slotIdx] = dataUrl;
+        renderArtistBannersGrid();
+      });
+    }
+
+    function clearArtistBanner(slotIdx) {
+      draftArtistBanners[slotIdx] = '';
+      renderArtistBannersGrid();
+    }
+
+    function renderArtistPerformancesList() {
+      const container = document.getElementById('profileArtistPerformancesList');
+      if (!container) return;
+      if (!draftArtistPerformances.length) {
+        container.innerHTML = `<p class="text-[11px] text-slate-500 italic">Aún no has añadido fechas de actuaciones. Pulsa «+ Añadir actuación» para agregar una.</p>`;
+        return;
+      }
+      container.innerHTML = draftArtistPerformances.map((item, idx) => `
+        <div class="grid grid-cols-1 sm:grid-cols-12 gap-2 items-center rounded-xl border border-slate-800 bg-slate-900/70 p-2.5">
+          <div class="sm:col-span-3">
+            <label class="block text-[10px] text-slate-400 mb-0.5">Fecha</label>
+            <input type="date" value="${escapeHtml(item.date || '')}" onchange="updateArtistPerformanceField(${idx}, 'date', this.value)" class="w-full rounded-lg bg-slate-950 border border-slate-700 px-2 py-1 text-xs text-white focus:outline-none focus:border-indigo-500" />
+          </div>
+          <div class="sm:col-span-2">
+            <label class="block text-[10px] text-slate-400 mb-0.5">Hora</label>
+            <input type="time" value="${escapeHtml(item.time || '')}" onchange="updateArtistPerformanceField(${idx}, 'time', this.value)" class="w-full rounded-lg bg-slate-950 border border-slate-700 px-2 py-1 text-xs text-white focus:outline-none focus:border-indigo-500" />
+          </div>
+          <div class="sm:col-span-3">
+            <label class="block text-[10px] text-slate-400 mb-0.5">Ciudad</label>
+            <input type="text" maxlength="60" placeholder="Ciudad" value="${escapeHtml(item.city || '')}" oninput="updateArtistPerformanceField(${idx}, 'city', this.value)" class="w-full rounded-lg bg-slate-950 border border-slate-700 px-2 py-1 text-xs text-white focus:outline-none focus:border-indigo-500" />
+          </div>
+          <div class="sm:col-span-3">
+            <label class="block text-[10px] text-slate-400 mb-0.5">Lugar / Sala</label>
+            <input type="text" maxlength="80" placeholder="Sala o recinto" value="${escapeHtml(item.venue || '')}" oninput="updateArtistPerformanceField(${idx}, 'venue', this.value)" class="w-full rounded-lg bg-slate-950 border border-slate-700 px-2 py-1 text-xs text-white focus:outline-none focus:border-indigo-500" />
+          </div>
+          <div class="sm:col-span-1 flex justify-end sm:pt-4">
+            <button type="button" onclick="removeArtistPerformanceRow(${idx})" title="Eliminar actuación" class="px-2 py-1 rounded-lg bg-rose-500/15 hover:bg-rose-500/30 border border-rose-500/30 text-xs font-bold text-rose-300 transition">✕</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function addArtistPerformanceRow() {
+      const defaultCity = document.getElementById('userCitySelect')?.value || getUserProfileSettings().selectedCity || '';
+      draftArtistPerformances.push({ date: '', time: '', city: defaultCity, venue: '' });
+      renderArtistPerformancesList();
+    }
+
+    function updateArtistPerformanceField(idx, field, value) {
+      if (!draftArtistPerformances[idx]) return;
+      draftArtistPerformances[idx][field] = String(value || '');
+    }
+
+    function removeArtistPerformanceRow(idx) {
+      draftArtistPerformances.splice(idx, 1);
+      renderArtistPerformancesList();
     }
 
     function buildSocialNetworkUrl(key, rawValue) {
@@ -4456,7 +4602,25 @@
       document.getElementById('profileEmailDisplay').textContent = profile.email ? `🔒 ${profile.email}` : '🔒 Sin sesión iniciada';
       document.getElementById('profilePoliticalPhrase').value = profile.politicalPhrase || '';
       const isArtistChk = document.getElementById('profileIsArtistCheck');
-      if (isArtistChk) isArtistChk.checked = Boolean(profile.isArtist);
+      const isArtist = Boolean(profile.isArtist);
+      if (isArtistChk) isArtistChk.checked = isArtist;
+      toggleArtistSectionVisibility(isArtist);
+      const artistProf = profile.artistProfile || {};
+      const artistCatEl = document.getElementById('profileArtistCategorySelect');
+      if (artistCatEl) artistCatEl.value = artistProf.category || '';
+      const artistNameEl = document.getElementById('profileArtistNameInput');
+      if (artistNameEl) artistNameEl.value = artistProf.name || '';
+      draftArtistBanners = [0, 1, 2].map(i => (Array.isArray(artistProf.banners) && typeof artistProf.banners[i] === 'string' ? artistProf.banners[i] : ''));
+      draftArtistPerformances = Array.isArray(artistProf.performances)
+        ? artistProf.performances.map(p => ({
+            date: String(p?.date || ''),
+            time: String(p?.time || ''),
+            city: String(p?.city || ''),
+            venue: String(p?.venue || '')
+          }))
+        : [];
+      renderArtistBannersGrid();
+      renderArtistPerformancesList();
       renderProfileAvatarGrid();
       updateProfileIdentityBanners(profile);
       renderPoliticalScaleButtons();
@@ -4534,6 +4698,21 @@
         alert('Debes subir una foto de avatar antes de guardar tu perfil.');
         return;
       }
+      const isArtistChecked = Boolean(document.getElementById('profileIsArtistCheck')?.checked);
+      const artistCategoryVal = (document.getElementById('profileArtistCategorySelect')?.value || '').trim();
+      const artistNameVal = (document.getElementById('profileArtistNameInput')?.value || '').trim();
+      if (isArtistChecked) {
+        if (!artistCategoryVal) {
+          alert('Selecciona la categoría artística (Conciertos, Teatro, Cine o Exposiciones).');
+          document.getElementById('profileArtistCategorySelect')?.focus();
+          return;
+        }
+        if (artistNameVal.length < 2) {
+          alert('Introduce el nombre artístico o del grupo (mínimo 2 caracteres).');
+          document.getElementById('profileArtistNameInput')?.focus();
+          return;
+        }
+      }
       const btn = document.getElementById('btnSaveUserProfile');
       const prevBtnText = btn ? btn.textContent : '';
       if (btn) {
@@ -4563,7 +4742,20 @@
           seekingPerson: draftSeekingPerson,
           seekingRelation: draftSeekingRelation,
           photos: [...draftProfilePhotos],
-          isArtist: Boolean(document.getElementById('profileIsArtistCheck')?.checked),
+          isArtist: isArtistChecked,
+          artistProfile: {
+            category: artistCategoryVal,
+            name: artistNameVal,
+            banners: [...draftArtistBanners],
+            performances: draftArtistPerformances
+              .map(p => ({
+                date: String(p?.date || '').trim(),
+                time: String(p?.time || '').trim(),
+                city: String(p?.city || '').trim(),
+                venue: String(p?.venue || '').trim()
+              }))
+              .filter(p => p.date || p.venue || p.city)
+          },
           shareFilterPrefs: document.getElementById('profileShareFilterPrefsCheck')?.checked !== false,
           socialLinks: collectProfileSocialLinks(),
           profileCalendar: getProfileCalendarEvents()
@@ -4579,11 +4771,14 @@
         }
 
         if (driveAccessToken) {
-          const [avatarUrl, p0, p1, p2] = await Promise.all([
+          const [avatarUrl, p0, p1, p2, b0, b1, b2] = await Promise.all([
             draftProfileAvatarImage ? uploadPhotoToDriveForShare('avatar', draftProfileAvatarImage, 'go2enjoy_profile_avatar.jpg').catch(() => '') : Promise.resolve(''),
             draftProfilePhotos[0] ? uploadPhotoToDriveForShare(0, draftProfilePhotos[0]).catch(() => '') : Promise.resolve(''),
             draftProfilePhotos[1] ? uploadPhotoToDriveForShare(1, draftProfilePhotos[1]).catch(() => '') : Promise.resolve(''),
-            draftProfilePhotos[2] ? uploadPhotoToDriveForShare(2, draftProfilePhotos[2]).catch(() => '') : Promise.resolve('')
+            draftProfilePhotos[2] ? uploadPhotoToDriveForShare(2, draftProfilePhotos[2]).catch(() => '') : Promise.resolve(''),
+            draftArtistBanners[0] ? uploadPhotoToDriveForShare('artist_banner_0', draftArtistBanners[0], 'go2enjoy_artist_banner_1.jpg').catch(() => '') : Promise.resolve(''),
+            draftArtistBanners[1] ? uploadPhotoToDriveForShare('artist_banner_1', draftArtistBanners[1], 'go2enjoy_artist_banner_2.jpg').catch(() => '') : Promise.resolve(''),
+            draftArtistBanners[2] ? uploadPhotoToDriveForShare('artist_banner_2', draftArtistBanners[2], 'go2enjoy_artist_banner_3.jpg').catch(() => '') : Promise.resolve('')
           ]);
           if (avatarUrl) {
             payload.avatarImage = avatarUrl;
@@ -4593,6 +4788,12 @@
             if (u) {
               payload.photos[idx] = u;
               draftProfilePhotos[idx] = u;
+            }
+          });
+          [b0, b1, b2].forEach((u, idx) => {
+            if (u) {
+              payload.artistProfile.banners[idx] = u;
+              draftArtistBanners[idx] = u;
             }
           });
           setLocalUserProfile(payload);
