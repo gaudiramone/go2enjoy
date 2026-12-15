@@ -2495,6 +2495,25 @@ function loadArtistPromotions() {
   }
 }
 
+function getMadridTodayYMD() {
+  return new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Madrid' });
+}
+
+function normalizeArtistPromotionsExpiration(promotions) {
+  const todayYMD = getMadridTodayYMD();
+  let changed = false;
+  const list = Array.isArray(promotions) ? promotions : [];
+  for (const p of list) {
+    if (p && p.status === 'active' && p.performanceDate && todayYMD > String(p.performanceDate).trim()) {
+      p.status = 'ended';
+      p.endedAt = new Date().toISOString();
+      p.endReason = 'expired_after_event';
+      changed = true;
+    }
+  }
+  return { list, changed };
+}
+
 function saveArtistPromotions(promotions) {
   if (!fs.existsSync(DATA_DIR)) fs.mkdirSync(DATA_DIR, { recursive: true });
   fs.writeFileSync(
@@ -2504,6 +2523,106 @@ function saveArtistPromotions(promotions) {
   );
   scheduleGitHubSync('artist_promotions.json');
 }
+
+app.get('/api/artist-promotions/active', (req, res) => {
+  try {
+    const { list, changed } = normalizeArtistPromotionsExpiration(loadArtistPromotions());
+    if (changed) saveArtistPromotions(list);
+    const active = list
+      .filter(p => p && p.status === 'active' && p.bannerUrl && p.targetUrl)
+      .map(p => ({
+        id: p.id,
+        artistCategory: p.artistCategory || '',
+        artistName: p.artistName || '',
+        bannerUrl: p.bannerUrl,
+        performanceDate: p.performanceDate || '',
+        performanceTime: p.performanceTime || '',
+        performanceCity: p.performanceCity || '',
+        performanceVenue: p.performanceVenue || '',
+        targetUrl: p.targetUrl
+      }));
+    res.json({ ok: true, promotions: active });
+  } catch (err) {
+    res.status(500).json({ ok: false, error: err?.message || 'Error leyendo promociones activas' });
+  }
+});
+
+app.get('/api/admin/artist-promotions', requireAdmin, (req, res) => {
+  try {
+    const { list, changed } = normalizeArtistPromotionsExpiration(loadArtistPromotions());
+    if (changed) saveArtistPromotions(list);
+    res.json({ ok: true, promotions: list });
+  } catch (err) {
+    res.status(500).json({ ok: false, error: err?.message || 'Error leyendo promociones' });
+  }
+});
+
+app.post('/api/admin/artist-promotions/:id/activate', requireAdmin, (req, res) => {
+  try {
+    const id = String(req.params.id || '').trim();
+    const { list } = normalizeArtistPromotionsExpiration(loadArtistPromotions());
+    const target = list.find(p => p.id === id);
+    if (!target) return res.status(404).json({ ok: false, error: 'Promoción no encontrada' });
+    const todayYMD = getMadridTodayYMD();
+    if (target.performanceDate && todayYMD > String(target.performanceDate).trim()) {
+      return res.status(400).json({ ok: false, error: 'La fecha de esta actuación ya ha pasado.' });
+    }
+    target.status = 'active';
+    target.activatedAt = new Date().toISOString();
+    target.activatedBy = req.adminSession?.email || 'admin';
+    target.endReason = '';
+    saveArtistPromotions(list);
+    recordAccessLog({
+      type: 'admin_promo_activate',
+      email: req.adminSession?.email || '',
+      city: target.performanceCity || '',
+      detail: `Promoción activada: ${target.artistName} (${target.performanceDate})`,
+      req
+    });
+    res.json({ ok: true, promotion: target });
+  } catch (err) {
+    res.status(500).json({ ok: false, error: err?.message || 'Error activando promoción' });
+  }
+});
+
+app.post('/api/admin/artist-promotions/:id/end', requireAdmin, (req, res) => {
+  try {
+    const id = String(req.params.id || '').trim();
+    const list = loadArtistPromotions();
+    const target = list.find(p => p.id === id);
+    if (!target) return res.status(404).json({ ok: false, error: 'Promoción no encontrada' });
+    target.status = 'ended';
+    target.endedAt = new Date().toISOString();
+    target.endedBy = req.adminSession?.email || 'admin';
+    target.endReason = 'manual';
+    saveArtistPromotions(list);
+    recordAccessLog({
+      type: 'admin_promo_end',
+      email: req.adminSession?.email || '',
+      city: target.performanceCity || '',
+      detail: `Promoción terminada: ${target.artistName} (${target.performanceDate})`,
+      req
+    });
+    res.json({ ok: true, promotion: target });
+  } catch (err) {
+    res.status(500).json({ ok: false, error: err?.message || 'Error terminando promoción' });
+  }
+});
+
+app.delete('/api/admin/artist-promotions/:id', requireAdmin, (req, res) => {
+  try {
+    const id = String(req.params.id || '').trim();
+    const list = loadArtistPromotions();
+    const next = list.filter(p => p.id !== id);
+    if (next.length === list.length) {
+      return res.status(404).json({ ok: false, error: 'Promoción no encontrada' });
+    }
+    saveArtistPromotions(next);
+    res.json({ ok: true });
+  } catch (err) {
+    res.status(500).json({ ok: false, error: err?.message || 'Error eliminando promoción' });
+  }
+});
 
 app.get('/api/artist-promotions', async (req, res) => {
   try {
