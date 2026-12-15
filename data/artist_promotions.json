@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-15T16:47:05.781Z",
+  "updatedAt": "2026-12-15T18:59:46.375Z",
   "promotions": [
     {
       "id": "promo_1797353195912_df56e9",
@@ -16,11 +16,13 @@
       "targetUrl": "https://pi2.neocities.org/",
       "paid": true,
       "paidNote": "Pago aceptado (simulado en pruebas)",
-      "status": "active",
+      "status": "ended",
       "createdAt": "2026-12-15T16:46:35.914Z",
       "activatedAt": "2026-12-15T16:47:05.781Z",
       "activatedBy": "gaudiramone@gmail.com",
-      "endReason": ""
+      "endReason": "manual",
+      "endedAt": "2026-12-15T18:59:46.375Z",
+      "endedBy": "gaudiramone@gmail.com"
     },
     {
       "id": "promo_1797346315216_f259ff",
