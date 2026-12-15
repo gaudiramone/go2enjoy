@@ -724,6 +724,7 @@ app.put('/api/user-profile', (req, res) => {
     seekingRelation,
     photos,
     isArtist,
+    artistProfile,
     socialLinks,
     profileCalendar
   } = req.body;
@@ -765,6 +766,26 @@ app.put('/api/user-profile', (req, res) => {
       target.photos = [0, 1, 2].map(i => (typeof photos[i] === 'string' ? photos[i] : ''));
     }
     if (typeof isArtist === 'boolean') target.isArtist = isArtist;
+    if (artistProfile && typeof artistProfile === 'object') {
+      const validCats = ['Conciertos', 'Teatro', 'Cine', 'Exposiciones'];
+      const cat = String(artistProfile.category || '').trim();
+      const rawBanners = Array.isArray(artistProfile.banners) ? artistProfile.banners : [];
+      const rawPerfs = Array.isArray(artistProfile.performances) ? artistProfile.performances : [];
+      target.artistProfile = {
+        category: validCats.includes(cat) ? cat : '',
+        name: String(artistProfile.name || '').trim().slice(0, 80),
+        banners: [0, 1, 2].map(i => (typeof rawBanners[i] === 'string' ? rawBanners[i] : '')),
+        performances: rawPerfs
+          .filter(p => p && typeof p === 'object')
+          .map(p => ({
+            date: String(p.date || '').trim().slice(0, 20),
+            time: String(p.time || '').trim().slice(0, 10),
+            city: String(p.city || '').trim().slice(0, 60),
+            venue: String(p.venue || '').trim().slice(0, 80)
+          }))
+          .filter(p => p.date || p.venue || p.city)
+      };
+    }
     if (socialLinks && typeof socialLinks === 'object') {
       target.socialLinks = {
         instagram: String(socialLinks.instagram || '').trim(),
