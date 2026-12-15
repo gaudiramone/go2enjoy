@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-15T19:53:25.168Z",
+  "updatedAt": "2026-12-15T19:53:29.702Z",
   "promotions": [
     {
       "id": "promo_1797364375798_112bc2",
@@ -18,29 +18,6 @@
       "paidNote": "Pago aceptado (simulado en pruebas)",
       "status": "pending_review",
       "createdAt": "2026-12-15T19:52:55.799Z"
-    },
-    {
-      "id": "promo_1797363050406_302013",
-      "userEmail": "arturo.ordobas@gmail.com",
-      "userAlias": "PI2",
-      "artistCategory": "Conciertos",
-      "artistName": "Pi2",
-      "bannerUrl": "https://drive.google.com/thumbnail?id=13PodWJUVVQ_E6BeO9v_fe7OD2qLRnsHv&sz=w800",
-      "bannerSlot": 1,
-      "performanceDate": "2027-01-01",
-      "performanceTime": "00:01",
-      "performanceCity": "Zaragoza",
-      "performanceVenue": "OASIS",
-      "targetUrl": "https://instagram.com/gaudiramone",
-      "paid": true,
-      "paidNote": "Pago aceptado (simulado en pruebas)",
-      "status": "ended",
-      "createdAt": "2026-12-15T19:30:50.407Z",
-      "activatedAt": "2026-12-15T19:31:29.982Z",
-      "activatedBy": "gaudiramone@gmail.com",
-      "endReason": "manual",
-      "endedAt": "2026-12-15T19:53:25.168Z",
-      "endedBy": "gaudiramone@gmail.com"
     }
   ]
 }
