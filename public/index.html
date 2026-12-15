@@ -4446,9 +4446,20 @@
         return;
       }
       box.innerHTML = myArtistPromotionsCache.map(p => {
-        const statusBadge = p.status === 'active'
-          ? '<span class="px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 text-[10px] font-bold">✅ Activa</span>'
-          : '<span class="px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-200 border border-amber-500/40 text-[10px] font-bold">⏳ Pendiente (&lt; 48h)</span>';
+        let statusBadge = '<span class="px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-200 border border-amber-500/40 text-[10px] font-bold">⏳ Pendiente (&lt; 48h)</span>';
+        let statusNote = '<div class="text-[11px] text-amber-200/80">Pendiente de revisión y activación por el administrador.</div>';
+        if (p.status === 'active') {
+          statusBadge = '<span class="px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 text-[10px] font-bold">✅ Activa</span>';
+          statusNote = '<div class="text-[11px] text-emerald-300 font-semibold">🎉 Tu promoción ha sido aceptada y ya está activa en Go2Enjoy.</div>';
+        } else if (p.status === 'ended') {
+          if (p.endReason === 'manual') {
+            statusBadge = '<span class="px-2 py-0.5 rounded-full bg-rose-500/20 text-rose-200 border border-rose-500/40 text-[10px] font-bold">🛑 Terminada</span>';
+            statusNote = '<div class="text-[11px] text-rose-300 font-semibold">🛑 Esta promoción fue terminada por el administrador antes de su fecha.</div>';
+          } else {
+            statusBadge = '<span class="px-2 py-0.5 rounded-full bg-slate-800 text-slate-300 border border-slate-700 text-[10px] font-bold">🏁 Finalizada</span>';
+            statusNote = '<div class="text-[11px] text-slate-400">Promoción finalizada tras la fecha del evento.</div>';
+          }
+        }
         const perfInfo = [p.performanceDate, p.performanceTime, p.performanceCity, p.performanceVenue].filter(Boolean).join(' · ');
         return `
           <div class="rounded-xl border border-slate-800 bg-slate-900/70 p-2.5 flex items-center gap-3">
@@ -4458,11 +4469,42 @@
                 <span class="text-xs font-bold text-white truncate">${escapeChatHtml(perfInfo || 'Actuación')}</span>
                 ${statusBadge}
               </div>
+              ${statusNote}
               <div class="text-[11px] text-indigo-300 truncate">${escapeChatHtml(p.targetUrl || '')}</div>
             </div>
           </div>
         `;
       }).join('');
+    }
+
+    function notifyArtistPromotionStatusChanges(promotions) {
+      const email = String(getUserProfileSettings().email || localStorage.getItem('go2enjoy_user_email') || '').trim().toLowerCase();
+      if (!email || !Array.isArray(promotions) || !promotions.length) return;
+      const seenKey = `go2enjoy_seen_promo_statuses_${email}`;
+      let seen = {};
+      try {
+        seen = JSON.parse(localStorage.getItem(seenKey) || '{}') || {};
+      } catch {}
+
+      const alerts = [];
+      const nextSeen = { ...seen };
+      for (const p of promotions) {
+        if (!p?.id) continue;
+        const prevStatus = seen[p.id] || '';
+        const curStatus = String(p.status || 'pending_review');
+        if (curStatus === 'active' && prevStatus !== 'active') {
+          alerts.push(`🎉 ¡Tu promoción de "${p.artistName || 'Artista'}" (${p.performanceDate || ''}) ha sido ACEPTADA y ya está ACTIVA en Go2Enjoy!`);
+        } else if (curStatus === 'ended' && p.endReason === 'manual' && prevStatus !== 'ended') {
+          alerts.push(`🛑 Tu promoción de "${p.artistName || 'Artista'}" (${p.performanceDate || ''}) ha sido TERMINADA por el administrador.`);
+        }
+        nextSeen[p.id] = curStatus;
+      }
+      try {
+        localStorage.setItem(seenKey, JSON.stringify(nextSeen));
+      } catch {}
+      if (alerts.length) {
+        alert(alerts.join('\n\n'));
+      }
     }
 
     async function loadMyArtistPromotions() {
@@ -4479,6 +4521,7 @@
         const data = await res.json();
         myArtistPromotionsCache = Array.isArray(data?.promotions) ? data.promotions : [];
         renderMyArtistPromotions();
+        notifyArtistPromotionStatusChanges(myArtistPromotionsCache);
       } catch {}
     }
 
@@ -8458,6 +8501,7 @@
       if (now - lastSocialAutoSyncAt < minIntervalMs) return;
       lastSocialAutoSyncAt = now;
       refreshSocialInbox().catch(() => {});
+      loadMyArtistPromotions().catch(() => {});
     }
 
     document.addEventListener('visibilitychange', () => {
