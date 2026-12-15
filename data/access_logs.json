@@ -1,5 +1,25 @@
 [
   {
+    "timestamp": "2026-12-15T15:43:20.619Z",
+    "madridTime": "2026-12-15 16:43:20",
+    "type": "profile_save",
+    "email": "arturo.ordobas@gmail.com",
+    "city": "Zaragoza",
+    "ip": "93.156.203.229",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.",
+    "detail": "Perfil actualizado (1 apuntes)"
+  },
+  {
+    "timestamp": "2026-12-15T15:43:09.179Z",
+    "madridTime": "2026-12-15 16:43:09",
+    "type": "admin_promo_end",
+    "email": "gaudiramone@gmail.com",
+    "city": "Zaragoza",
+    "ip": "93.156.203.229",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.",
+    "detail": "Promoción terminada: Pi2 (2027-01-01)"
+  },
+  {
     "timestamp": "2026-12-15T15:40:53.717Z",
     "madridTime": "2026-12-15 16:40:53",
     "type": "admin_promo_activate",
@@ -2974,26 +2994,6 @@
     "madridTime": "2026-12-07 08:31:48",
     "type": "profile_save",
     "email": "gaudiramone@gmail.com",
-    "city": "Zaragoza",
-    "ip": "93.156.203.229",
-    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36 Edg/157.",
-    "detail": "Perfil actualizado (1 apuntes)"
-  },
-  {
-    "timestamp": "2026-12-07T07:30:35.410Z",
-    "madridTime": "2026-12-07 08:30:35",
-    "type": "login",
-    "email": "arturo.ordobas@gmail.com",
-    "city": "Zaragoza",
-    "ip": "93.156.203.229",
-    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36 Edg/157.",
-    "detail": "Inicio de sesión usuario"
-  },
-  {
-    "timestamp": "2026-12-07T07:30:32.870Z",
-    "madridTime": "2026-12-07 08:30:32",
-    "type": "profile_save",
-    "email": "arturo.ordobas@gmail.com",
     "city": "Zaragoza",
     "ip": "93.156.203.229",
     "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36 Edg/157.",
