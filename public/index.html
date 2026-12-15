@@ -204,6 +204,15 @@
             </button>
           </div>
         </div>
+        <div id="incompleteProfileTopBanner" class="hidden mt-2.5 rounded-xl bg-amber-500/15 border border-amber-400/40 px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs text-amber-100">
+          <div class="flex items-center gap-2 min-w-0">
+            <span class="text-base shrink-0">⚠️</span>
+            <span id="incompleteProfileTopBannerText">Completa tu <strong>nickname</strong> y tu <strong>foto de avatar</strong> en Mi perfil para que te reconozcan al contactar con otras personas.</span>
+          </div>
+          <button type="button" onclick="openProfileModal(); setTimeout(() => { toggleProfileAliasEdit(true); }, 120);" class="px-3 py-1 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-[11px] transition shrink-0">
+            Completar perfil
+          </button>
+        </div>
       </div>
 
       <!-- Navigation Tabs for the Separated Parts -->
@@ -608,6 +617,13 @@
           </div>
         </div>
         <button type="button" onclick="closeProfileModal()" class="text-slate-400 hover:text-white text-lg font-bold shrink-0">✕</button>
+      </div>
+
+      <div id="profileIdentityRequiredBanner" class="hidden mx-4 sm:mx-6 mt-3 rounded-xl bg-amber-500/15 border border-amber-400/40 px-3.5 py-2.5 text-xs text-amber-100 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2 min-w-0">
+          <span class="text-base shrink-0">⚠️</span>
+          <span id="profileIdentityRequiredBannerText">Debes indicar tu <strong>nickname</strong> (mínimo 2 caracteres) y subir una <strong>foto de avatar</strong> arriba, y luego pulsar <strong>Guardar perfil</strong> para poder contactar con otras personas.</span>
+        </div>
       </div>
 
       <!-- 4 Tabs principales dentro del Perfil: Calendario, Amigos, Playlists y Datos -->
@@ -3226,6 +3242,7 @@
     }
 
     async function openShareFilterPrefsToFriendModal() {
+      if (!requireCompleteProfileIdentity('enviar tus preferencias de filtro')) return;
       if (!driveAccessToken) {
         alert('Conecta Google Drive arriba para enviar tus preferencias de filtro a un amigo.');
         return;
@@ -3880,6 +3897,7 @@
       if (logoutBtn) {
         logoutBtn.classList.toggle('hidden', !effectiveEmail);
       }
+      updateProfileIdentityBanners(profile);
     }
 
     function renderPoliticalScaleButtons() {
@@ -4079,6 +4097,7 @@
       resizeImageFileToDataUrl(file, 320, 0.94, (dataUrl) => {
         draftProfileAvatarImage = dataUrl;
         renderProfileAvatarGrid();
+      updateProfileIdentityBanners(profile);
       });
     }
 
@@ -4357,6 +4376,59 @@
       syncNoDataCheckboxes();
     }
 
+    function hasCompleteProfileIdentity(profile = getUserProfileSettings()) {
+      const alias = String(profile?.alias || '').trim();
+      const avatarImage = String(profile?.avatarImage || '').trim();
+      return alias.length >= 2 && Boolean(avatarImage);
+    }
+
+    function updateProfileIdentityBanners(profile = getUserProfileSettings()) {
+      const email = String(profile?.email || localStorage.getItem('go2enjoy_user_email') || '').trim();
+      const isSignedIn = Boolean(email);
+      const missingAlias = String(profile?.alias || '').trim().length < 2;
+      const missingAvatar = !String(profile?.avatarImage || '').trim();
+      const shouldShow = isSignedIn && (missingAlias || missingAvatar);
+
+      const missingParts = [];
+      if (missingAlias) missingParts.push('<strong>nickname</strong> (mín. 2 caracteres)');
+      if (missingAvatar) missingParts.push('<strong>foto de avatar</strong>');
+      const missingText = missingParts.join(' y tu ');
+
+      const topBanner = document.getElementById('incompleteProfileTopBanner');
+      const topBannerText = document.getElementById('incompleteProfileTopBannerText');
+      if (topBanner) {
+        topBanner.classList.toggle('hidden', !shouldShow);
+      }
+      if (topBannerText && shouldShow) {
+        topBannerText.innerHTML = `Falta completar tu ${missingText} en Mi perfil para que te reconozcan al contactar con otras personas.`;
+      }
+
+      const profileBanner = document.getElementById('profileIdentityRequiredBanner');
+      const profileBannerText = document.getElementById('profileIdentityRequiredBannerText');
+      if (profileBanner) {
+        profileBanner.classList.toggle('hidden', !shouldShow);
+      }
+      if (profileBannerText && shouldShow) {
+        profileBannerText.innerHTML = `Debes completar tu ${missingText} arriba y pulsar <strong>Guardar perfil</strong> para poder contactar con otras personas.`;
+      }
+    }
+
+    function requireCompleteProfileIdentity(actionLabel = 'contactar con otras personas') {
+      const profile = getUserProfileSettings();
+      if (hasCompleteProfileIdentity(profile)) return true;
+      const missing = [];
+      if (String(profile?.alias || '').trim().length < 2) missing.push('nickname (mínimo 2 caracteres)');
+      if (!String(profile?.avatarImage || '').trim()) missing.push('foto de avatar');
+      alert(`Para ${actionLabel}, primero debes completar tu ${missing.join(' y tu ')} en Mi perfil y guardar los cambios.`);
+      openProfileModal();
+      setTimeout(() => {
+        if (String(profile?.alias || '').trim().length < 2) {
+          toggleProfileAliasEdit(true);
+        }
+      }, 120);
+      return false;
+    }
+
     function hydrateProfilePageUI() {
       const profile = getUserProfileSettings();
       draftProfileAvatar = profile.avatar || '😎';
@@ -4375,6 +4447,7 @@
       document.getElementById('profileEmailDisplay').textContent = profile.email ? `🔒 ${profile.email}` : '🔒 Sin sesión iniciada';
       document.getElementById('profilePoliticalPhrase').value = profile.politicalPhrase || '';
       renderProfileAvatarGrid();
+      updateProfileIdentityBanners(profile);
       renderPoliticalScaleButtons();
       renderProfileSexTabGrids();
       renderProfilePhotosTab();
@@ -4438,6 +4511,16 @@
     async function saveUserProfile() {
       if (!driveAccessToken) {
         alert('Conecta primero con Google Drive para poder guardar tu perfil y tus datos.');
+        return;
+      }
+      const aliasInputVal = (document.getElementById('profileAliasInput').value || '').trim();
+      if (aliasInputVal.length < 2) {
+        alert('Debes indicar un nickname de al menos 2 caracteres antes de guardar tu perfil.');
+        toggleProfileAliasEdit(true);
+        return;
+      }
+      if (!String(draftProfileAvatarImage || '').trim()) {
+        alert('Debes subir una foto de avatar antes de guardar tu perfil.');
         return;
       }
       const btn = document.getElementById('btnSaveUserProfile');
@@ -4514,6 +4597,7 @@
         } catch {}
 
         updateHeaderUserUI(email);
+        updateProfileIdentityBanners(payload);
         closeProfileModal();
       } finally {
         hideSavingOverlay();
@@ -4933,6 +5017,9 @@
           alert('Conecta primero tu Google Drive para apuntarte en público con tu cuenta verificada.');
           return;
         }
+        if (shareConfig.isPublic && !requireCompleteProfileIdentity('apuntarte en público y que otros usuarios te vean')) {
+          return;
+        }
         if (shareConfig.isPublic) {
           const profile = getUserProfileSettings();
           if (driveAccessToken && profile.avatarImage && String(profile.avatarImage).startsWith('data:')) {
@@ -5182,6 +5269,7 @@
 
     function openPublishResaleModal() {
       if (!currentModalEvent) return;
+      if (!requireCompleteProfileIdentity('publicar una entrada en reventa')) return;
       if (!driveAccessToken) {
         const savedEmail = (localStorage.getItem('go2enjoy_user_email') || '').trim();
         if (savedEmail) {
@@ -5595,6 +5683,7 @@
     async function sendFriendRequestFromAttendee(idx) {
       const att = currentEventAttendees[idx];
       if (!att) return;
+      if (!requireCompleteProfileIdentity('enviar solicitudes de amistad')) return;
       if (!driveAccessToken) {
         alert('Conecta primero tu Google Drive.');
         await openAttendeeDetailModal(idx);
@@ -5785,6 +5874,7 @@
 
     async function sendFriendRequestFromResale(peerId, eventTitle = '') {
       if (!peerId || !driveAccessToken) return;
+      if (!requireCompleteProfileIdentity('enviar solicitudes de amistad')) return;
       showSavingOverlay('ENVIANDO SOLICITUD');
       try {
         const profile = getUserProfileSettings();
@@ -6136,6 +6226,7 @@
     }
 
     async function shareMyLocationNow() {
+      if (!requireCompleteProfileIdentity('compartir tu ubicación con personas cercanas')) return;
       if (!driveAccessToken) {
         alert('Conecta Google Drive primero para compartir tu ubicación.');
         return;
@@ -6277,6 +6368,7 @@
     async function sendFriendRequestToNearby(idx, reopenModal = false) {
       const person = socialLocationState.nearby?.[idx];
       if (!person || !driveAccessToken) return;
+      if (!requireCompleteProfileIdentity('enviar solicitudes de amistad')) return;
       showSavingOverlay('ENVIANDO SOLICITUD');
       try {
         const profile = getUserProfileSettings();
@@ -6636,6 +6728,7 @@
 
     async function openFriendChat(friendId, resaleListingId = '', resaleEventTitle = '') {
       if (!friendId) return;
+      if (!requireCompleteProfileIdentity('abrir un chat con otras personas')) return;
       let friend = getCachedFriendsList().find(f => f.friendId === friendId);
       const isConsolidatedFriend = Boolean(friend);
       let resolvedResaleId = resaleListingId || '';
@@ -6805,6 +6898,7 @@
 
     async function openShareEventToFriendModal() {
       if (!currentModalEvent) return;
+      if (!requireCompleteProfileIdentity('enviar eventos a tus amigos')) return;
       if (!driveAccessToken) {
         const savedEmail = (localStorage.getItem('go2enjoy_user_email') || '').trim();
         if (savedEmail) {
@@ -7467,6 +7561,7 @@
 
     async function submitCreateCommunityEvent(event) {
       event.preventDefault();
+      if (!requireCompleteProfileIdentity('publicar un evento para otros usuarios')) return;
       const city = (document.getElementById('userCitySelect')?.value || appState?.userProfile?.selectedCity || 'Zaragoza').trim();
       const title = (document.getElementById('newEventTitle')?.value || '').trim();
       const venue = (document.getElementById('newEventVenue')?.value || '').trim();
