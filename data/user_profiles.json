@@ -126,54 +126,6 @@
         }
       },
       {
-        "id": "vz-aHR0cHM6Ly92aXZlemFyYW-2026-12-26",
-        "city": "Zaragoza",
-        "subType": "Conciertos",
-        "title": "Múltipla",
-        "artistName": "Múltipla",
-        "date": "2026-12-26",
-        "rangeStart": "",
-        "rangeEnd": "",
-        "time": "18:30",
-        "venue": "La Lata de Bombillas",
-        "venueTag": "LATA BOMBILLAS",
-        "musicStyle": "Rock",
-        "styleTag": "ROCK",
-        "styleColor": "#ef4444",
-        "price": "99 €",
-        "url": "https://vivezaragoza.es/hoy/evento/multipla",
-        "isTicketUrl": false,
-        "actionLabel": "Ir a Más info",
-        "color": "#84cc16",
-        "shareConfig": {
-          "isPublic": true,
-          "alias": true,
-          "email": false,
-          "politicalPhrase": false,
-          "politicalScale": false,
-          "religion": false,
-          "religionPractice": false,
-          "appearance": false,
-          "sexuality": false,
-          "seekingPerson": false,
-          "seekingRelation": false,
-          "photos": [
-            true,
-            true,
-            true
-          ],
-          "socialLinks": {
-            "instagram": false,
-            "tiktok": false,
-            "x": false,
-            "facebook": false,
-            "youtube": false,
-            "linkedin": false,
-            "web": false
-          }
-        }
-      },
-      {
         "id": "vz-aHR0cHM6Ly92aXZlemFyYW-2026-12-30",
         "city": "Zaragoza",
         "subType": "Conciertos",
@@ -507,6 +459,54 @@
             "web": false
           }
         }
+      },
+      {
+        "id": "vz-aHR0cHM6Ly92aXZlemFyYW-2026-12-26",
+        "city": "Zaragoza",
+        "subType": "Conciertos",
+        "title": "Múltipla",
+        "artistName": "Múltipla",
+        "date": "2026-12-26",
+        "rangeStart": "",
+        "rangeEnd": "",
+        "time": "18:30",
+        "venue": "La Lata de Bombillas",
+        "venueTag": "LATA BOMBILLAS",
+        "musicStyle": "Rock",
+        "styleTag": "ROCK",
+        "styleColor": "#ef4444",
+        "price": "99 €",
+        "url": "https://vivezaragoza.es/hoy/evento/multipla",
+        "isTicketUrl": false,
+        "actionLabel": "Ir a Más info",
+        "color": "#84cc16",
+        "shareConfig": {
+          "isPublic": true,
+          "alias": true,
+          "email": false,
+          "politicalPhrase": false,
+          "politicalScale": false,
+          "religion": false,
+          "religionPractice": false,
+          "appearance": false,
+          "sexuality": false,
+          "seekingPerson": false,
+          "seekingRelation": false,
+          "photos": [
+            true,
+            true,
+            true
+          ],
+          "socialLinks": {
+            "instagram": false,
+            "tiktok": false,
+            "x": false,
+            "facebook": false,
+            "youtube": false,
+            "linkedin": false,
+            "web": false
+          }
+        }
       }
     ],
     "selectedCountry": "España",
@@ -521,7 +521,8 @@
         ],
         "selectedVenues": []
       }
-    }
+    },
+    "isArtist": false
   },
   "arturo.ordobas@gmail.com": {
     "email": "arturo.ordobas@gmail.com",
