@@ -531,7 +531,14 @@
         "",
         ""
       ],
-      "performances": []
+      "performances": [
+        {
+          "date": "",
+          "time": "",
+          "city": "Berlin",
+          "venue": ""
+        }
+      ]
     }
   },
   "arturo.ordobas@gmail.com": {
