@@ -644,10 +644,10 @@
       ],
       "performances": [
         {
-          "date": "",
-          "time": "",
+          "date": "2027-01-01",
+          "time": "00:01",
           "city": "Zaragoza",
-          "venue": ""
+          "venue": "OASIS"
         },
         {
           "date": "",
