@@ -1,5 +1,25 @@
 [
   {
+    "timestamp": "2026-12-15T16:47:05.782Z",
+    "madridTime": "2026-12-15 17:47:05",
+    "type": "admin_promo_activate",
+    "email": "gaudiramone@gmail.com",
+    "city": "Zaragoza",
+    "ip": "93.156.203.229",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.",
+    "detail": "Promoción activada: Pi2 (2027-01-01)"
+  },
+  {
+    "timestamp": "2026-12-15T16:46:55.051Z",
+    "madridTime": "2026-12-15 17:46:55",
+    "type": "admin_login",
+    "email": "gaudiramone@gmail.com",
+    "city": "",
+    "ip": "93.156.203.229",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.",
+    "detail": "Acceso al panel de administración"
+  },
+  {
     "timestamp": "2026-12-15T16:46:35.917Z",
     "madridTime": "2026-12-15 17:46:35",
     "type": "artist_promo_create",
@@ -2978,25 +2998,5 @@
     "ip": "93.156.203.229",
     "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36 Edg/157.",
     "detail": "Perfil actualizado (0 apuntes)"
-  },
-  {
-    "timestamp": "2026-12-07T08:29:10.124Z",
-    "madridTime": "2026-12-07 09:29:10",
-    "type": "profile_save",
-    "email": "pilipilipili99@gmail.com",
-    "city": "Zaragoza",
-    "ip": "93.156.203.229",
-    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36 Edg/157.",
-    "detail": "Perfil actualizado (0 apuntes)"
-  },
-  {
-    "timestamp": "2026-12-07T08:28:43.545Z",
-    "madridTime": "2026-12-07 09:28:43",
-    "type": "login",
-    "email": "pilipilipili99@gmail.com",
-    "city": "Zaragoza",
-    "ip": "93.156.203.229",
-    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36 Edg/157.",
-    "detail": "Inicio de sesión usuario"
   }
 ]
