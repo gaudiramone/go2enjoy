@@ -70,7 +70,7 @@
       </div>
 
       <!-- Pestañas de Administración -->
-      <div class="flex items-center gap-2 bg-slate-900 p-1.5 rounded-xl border border-slate-800 w-fit">
+      <div class="flex flex-wrap items-center gap-2 bg-slate-900 p-1.5 rounded-xl border border-slate-800 w-fit">
         <button id="adminTabBtnGeneral" type="button" onclick="switchAdminTab('general')" class="px-4 py-2 rounded-lg text-xs font-extrabold transition bg-indigo-600 text-white shadow-sm">📊 General</button>
         <button id="adminTabBtnShared" type="button" onclick="switchAdminTab('shared')" class="px-4 py-2 rounded-lg text-xs font-extrabold transition text-slate-300 hover:text-white flex items-center gap-1.5">
           <span>👥 Datos compartidos</span>
@@ -79,6 +79,10 @@
         <button id="adminTabBtnResales" type="button" onclick="switchAdminTab('resales')" class="px-4 py-2 rounded-lg text-xs font-extrabold transition text-slate-300 hover:text-white flex items-center gap-1.5">
           <span>🎟️ Reventa / Denuncias</span>
           <span id="adminResalesTabBadge" class="px-1.5 py-0.5 rounded-full bg-slate-800 text-amber-300 text-[10px]">0</span>
+        </button>
+        <button id="adminTabBtnPromotions" type="button" onclick="switchAdminTab('promotions')" class="px-4 py-2 rounded-lg text-xs font-extrabold transition text-slate-300 hover:text-white flex items-center gap-1.5">
+          <span>📢 Promociones</span>
+          <span id="adminPromotionsTabBadge" class="px-1.5 py-0.5 rounded-full bg-slate-800 text-emerald-300 text-[10px]">0</span>
         </button>
       </div>
 
@@ -225,6 +229,20 @@
             <button type="button" onclick="loadAdminResales()" class="px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold transition">🔄 Actualizar</button>
           </div>
           <div id="adminResalesList" class="space-y-3"></div>
+        </div>
+      </div>
+
+      <!-- TAB: Promociones de Artistas (data/artist_promotions.json) -->
+      <div id="adminTabPromotions" class="hidden space-y-5">
+        <div class="rounded-2xl bg-slate-900 border border-slate-800 p-5 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 pb-3">
+            <div>
+              <h3 class="text-sm font-extrabold text-white">📢 Promociones de Artistas (<code class="text-emerald-300 font-mono">data/artist_promotions.json</code>)</h3>
+              <p class="text-[11px] text-slate-400 mt-0.5">Verifica banner, fecha y URL de destino. Al aceptar, el banner se muestra encima del logotipo de Go2Enjoy hasta el día siguiente al evento (o hasta pulsar Terminar).</p>
+            </div>
+            <button type="button" onclick="loadAdminPromotions()" class="px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold transition">🔄 Actualizar</button>
+          </div>
+          <div id="adminPromotionsList" class="space-y-3"></div>
         </div>
       </div>
     </main>
@@ -381,15 +399,19 @@
       const isGeneral = tab === 'general';
       const isShared = tab === 'shared';
       const isResales = tab === 'resales';
+      const isPromotions = tab === 'promotions';
       const genEl = document.getElementById('adminTabGeneral');
       const shrEl = document.getElementById('adminTabShared');
       const resEl = document.getElementById('adminTabResales');
+      const proEl = document.getElementById('adminTabPromotions');
       const btnGen = document.getElementById('adminTabBtnGeneral');
       const btnShr = document.getElementById('adminTabBtnShared');
       const btnRes = document.getElementById('adminTabBtnResales');
+      const btnPro = document.getElementById('adminTabBtnPromotions');
       if (genEl) genEl.classList.toggle('hidden', !isGeneral);
       if (shrEl) shrEl.classList.toggle('hidden', !isShared);
       if (resEl) resEl.classList.toggle('hidden', !isResales);
+      if (proEl) proEl.classList.toggle('hidden', !isPromotions);
       if (btnGen) {
         btnGen.className = isGeneral
           ? 'px-4 py-2 rounded-lg text-xs font-extrabold transition bg-indigo-600 text-white shadow-sm'
@@ -405,7 +427,13 @@
           ? 'px-4 py-2 rounded-lg text-xs font-extrabold transition bg-indigo-600 text-white shadow-sm flex items-center gap-1.5'
           : 'px-4 py-2 rounded-lg text-xs font-extrabold transition text-slate-300 hover:text-white flex items-center gap-1.5';
       }
+      if (btnPro) {
+        btnPro.className = isPromotions
+          ? 'px-4 py-2 rounded-lg text-xs font-extrabold transition bg-indigo-600 text-white shadow-sm flex items-center gap-1.5'
+          : 'px-4 py-2 rounded-lg text-xs font-extrabold transition text-slate-300 hover:text-white flex items-center gap-1.5';
+      }
       if (isResales) loadAdminResales();
+      if (isPromotions) loadAdminPromotions();
     }
 
     function renderAdminSharedData(sharedAttendance) {
@@ -555,6 +583,84 @@
       else alert(data.error || 'Error');
     }
 
+    async function loadAdminPromotions() {
+      const listEl = document.getElementById('adminPromotionsList');
+      const badge = document.getElementById('adminPromotionsTabBadge');
+      if (!listEl) return;
+      const res = await fetch('/api/admin/artist-promotions');
+      const data = await res.json().catch(() => ({}));
+      if (!data.ok) {
+        listEl.innerHTML = `<p class="text-xs text-rose-300">No se pudo cargar artist_promotions.json</p>`;
+        return;
+      }
+      const promotions = Array.isArray(data.promotions) ? data.promotions : [];
+      const pendingOrActive = promotions.filter(p => p.status === 'pending_review' || p.status === 'active').length;
+      if (badge) badge.textContent = String(pendingOrActive);
+
+      if (promotions.length === 0) {
+        listEl.innerHTML = `<p class="text-xs text-slate-400">No hay solicitudes de promoción de artistas.</p>`;
+        return;
+      }
+
+      listEl.innerHTML = promotions.map(p => {
+        const statusHtml = p.status === 'active'
+          ? '<span class="px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 text-[10px] font-bold">✅ Activa</span>'
+          : p.status === 'ended'
+            ? `<span class="px-2 py-0.5 rounded-full bg-slate-800 text-slate-300 border border-slate-700 text-[10px] font-bold">🛑 Terminada (${p.endReason === 'expired_after_event' ? 'caducada tras fecha' : 'manual'})</span>`
+            : '<span class="px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-200 border border-amber-500/40 text-[10px] font-bold">⏳ Pendiente de revisión</span>';
+        const perfInfo = [p.performanceDate, p.performanceTime, p.performanceCity, p.performanceVenue].filter(Boolean).join(' · ');
+        return `
+          <div class="rounded-xl bg-slate-950/75 border ${p.status === 'pending_review' ? 'border-amber-500/50' : p.status === 'active' ? 'border-emerald-500/50' : 'border-slate-800'} p-3.5 flex flex-col sm:flex-row gap-4 text-xs">
+            <a href="${esc(p.bannerUrl || '#')}" target="_blank" rel="noopener noreferrer" class="sm:w-52 shrink-0 rounded-xl overflow-hidden border border-slate-700 bg-slate-900 block" title="Abrir banner completo">
+              <img src="${esc(p.bannerUrl || '')}" alt="Banner" class="w-full aspect-[16/9] object-cover" />
+            </a>
+            <div class="min-w-0 flex-1 space-y-1.5">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="text-sm font-extrabold text-white">${esc(p.artistName || '')}</span>
+                  <span class="px-2 py-0.5 rounded-full bg-indigo-500/20 text-indigo-200 border border-indigo-500/30 text-[10px] font-bold">${esc(p.artistCategory || '')}</span>
+                  ${statusHtml}
+                </div>
+                <span class="px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 text-[10px] font-bold">💳 ${p.paid ? 'Pagado' : 'No pagado'}</span>
+              </div>
+              <p class="text-[11px] text-slate-300">📅 <strong>Actuación:</strong> ${esc(perfInfo || 'Sin fecha')}</p>
+              <p class="text-[11px] text-slate-400">👤 <strong>Usuario:</strong> ${esc(p.userAlias || '')} (${esc(p.userEmail || '')}) · Creada: ${esc((p.createdAt || '').slice(0, 16).replace('T', ' '))}</p>
+              <p class="text-[11px] text-indigo-300 truncate">🔗 <strong>URL al hacer clic:</strong> <a href="${esc(p.targetUrl || '#')}" target="_blank" rel="noopener noreferrer" class="underline hover:text-white">${esc(p.targetUrl || '')}</a></p>
+              <div class="pt-1.5 flex flex-wrap items-center gap-2">
+                ${p.status === 'pending_review' ? `<button type="button" onclick="adminActivatePromotion('${esc(p.id)}')" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold transition">✅ Aceptar y activar</button>` : ''}
+                ${p.status === 'active' ? `<button type="button" onclick="adminEndPromotion('${esc(p.id)}')" class="px-3 py-1.5 rounded-lg bg-amber-600 hover:bg-amber-500 text-white font-extrabold transition">🛑 Terminar promoción</button>` : ''}
+                <button type="button" onclick="adminDeletePromotion('${esc(p.id)}')" class="px-3 py-1.5 rounded-lg bg-rose-600/20 hover:bg-rose-600 text-rose-200 hover:text-white border border-rose-500/40 font-bold transition">🗑️ Eliminar</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    async function adminActivatePromotion(id) {
+      if (!confirm('¿Aceptar y activar esta promoción para todos los usuarios?')) return;
+      const res = await fetch(`/api/admin/artist-promotions/${encodeURIComponent(id)}/activate`, { method: 'POST' });
+      const data = await res.json().catch(() => ({}));
+      if (data.ok) loadAdminPromotions();
+      else alert(data.error || 'No se pudo activar la promoción');
+    }
+
+    async function adminEndPromotion(id) {
+      if (!confirm('¿Terminar esta promoción ahora? Dejará de mostrarse en la web.')) return;
+      const res = await fetch(`/api/admin/artist-promotions/${encodeURIComponent(id)}/end`, { method: 'POST' });
+      const data = await res.json().catch(() => ({}));
+      if (data.ok) loadAdminPromotions();
+      else alert(data.error || 'No se pudo terminar la promoción');
+    }
+
+    async function adminDeletePromotion(id) {
+      if (!confirm('¿Eliminar definitivamente esta solicitud de promoción?')) return;
+      const res = await fetch(`/api/admin/artist-promotions/${encodeURIComponent(id)}`, { method: 'DELETE' });
+      const data = await res.json().catch(() => ({}));
+      if (data.ok) loadAdminPromotions();
+      else alert(data.error || 'No se pudo eliminar');
+    }
+
     async function adminLogout() {
       await fetch('/api/admin/logout', { method: 'POST' });
       googleIdToken = '';
@@ -574,6 +680,7 @@
 
       document.getElementById('adminLastUpdated').textContent = `Actualizado: ${new Date().toLocaleTimeString('es-ES')}`;
       renderAdminSharedData(d.sharedAttendance);
+      loadAdminPromotions().catch(() => {});
       const gh = d.server?.githubSync;
       const ghBadge = document.getElementById('adminGithubSyncBadge');
       if (ghBadge && gh) {
