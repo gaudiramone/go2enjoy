@@ -48,6 +48,7 @@ const GITHUB_SYNC_FILES = [
   'social_mailbox.json',
   'community_events.json',
   'ticket_resales.json',
+  'artist_promotions.json',
   'access_logs.json'
 ];
 
@@ -2479,6 +2480,118 @@ app.get('/api/admin/export-month', requireAdmin, (req, res) => {
   res.setHeader('Content-Type', 'application/json; charset=utf-8');
   res.setHeader('Content-Disposition', `attachment; filename="go2enjoy-export-${month}.json"`);
   res.send(JSON.stringify(exportPayload, null, 2));
+});
+
+const ARTIST_PROMOTIONS_FILE = path.join(DATA_DIR, 'artist_promotions.json');
+
+function loadArtistPromotions() {
+  ensureDataDir();
+  if (!fs.existsSync(ARTIST_PROMOTIONS_FILE)) return [];
+  try {
+    const parsed = JSON.parse(fs.readFileSync(ARTIST_PROMOTIONS_FILE, 'utf8'));
+    return Array.isArray(parsed?.promotions) ? parsed.promotions : [];
+  } catch {
+    return [];
+  }
+}
+
+function saveArtistPromotions(promotions) {
+  ensureDataDir();
+  fs.writeFileSync(
+    ARTIST_PROMOTIONS_FILE,
+    JSON.stringify({ updatedAt: new Date().toISOString(), promotions: Array.isArray(promotions) ? promotions : [] }, null, 2),
+    'utf8'
+  );
+  scheduleGitHubSync('artist_promotions.json');
+}
+
+app.get('/api/artist-promotions', async (req, res) => {
+  try {
+    const authHeader = String(req.headers.authorization || '');
+    const token = authHeader.startsWith('Bearer ') ? authHeader.slice(7).trim() : '';
+    const verified = await verifyGoogleAccessToken(token);
+    if (!verified?.email) {
+      return res.status(401).json({ ok: false, error: 'Conecta Google Drive primero.' });
+    }
+    const email = verified.email.toLowerCase();
+    const all = loadArtistPromotions();
+    const mine = all.filter(p => String(p.userEmail || '').toLowerCase() === email);
+    res.json({ ok: true, promotions: mine });
+  } catch (err) {
+    res.status(500).json({ ok: false, error: err?.message || 'Error leyendo promociones' });
+  }
+});
+
+app.post('/api/artist-promotions', async (req, res) => {
+  try {
+    const authHeader = String(req.headers.authorization || '');
+    const token = authHeader.startsWith('Bearer ') ? authHeader.slice(7).trim() : '';
+    const verified = await verifyGoogleAccessToken(token);
+    if (!verified?.email) {
+      return res.status(401).json({ ok: false, error: 'Conecta Google Drive primero.' });
+    }
+    const body = req.body || {};
+    const validCats = ['Conciertos', 'Teatro', 'Cine', 'Exposiciones'];
+    const artistCategory = String(body.artistCategory || '').trim();
+    const artistName = String(body.artistName || '').trim().slice(0, 80);
+    const bannerUrl = String(body.bannerUrl || '').trim();
+    const bannerSlot = Number.isInteger(Number(body.bannerSlot)) ? Number(body.bannerSlot) : 0;
+    const performanceDate = String(body.performanceDate || '').trim().slice(0, 20);
+    const performanceTime = String(body.performanceTime || '').trim().slice(0, 10);
+    const performanceCity = String(body.performanceCity || '').trim().slice(0, 60);
+    const performanceVenue = String(body.performanceVenue || '').trim().slice(0, 80);
+    const targetUrl = String(body.targetUrl || '').trim().slice(0, 500);
+    const userAlias = String(body.userAlias || '').trim().slice(0, 60);
+
+    if (!validCats.includes(artistCategory) || artistName.length < 2) {
+      return res.status(400).json({ ok: false, error: 'Falta categoría o nombre artístico válido.' });
+    }
+    if (!bannerUrl) {
+      return res.status(400).json({ ok: false, error: 'Selecciona un banner válido.' });
+    }
+    if (!performanceDate) {
+      return res.status(400).json({ ok: false, error: 'Selecciona una fecha de actuación.' });
+    }
+    if (!/^https?:\/\/\S+/i.test(targetUrl)) {
+      return res.status(400).json({ ok: false, error: 'Introduce una URL de destino válida (http:// o https://).' });
+    }
+
+    const email = verified.email.toLowerCase();
+    const promotion = {
+      id: `promo_${Date.now()}_${crypto.randomBytes(3).toString('hex')}`,
+      userEmail: email,
+      userAlias: userAlias || artistName,
+      artistCategory,
+      artistName,
+      bannerUrl,
+      bannerSlot,
+      performanceDate,
+      performanceTime,
+      performanceCity,
+      performanceVenue,
+      targetUrl,
+      paid: true,
+      paidNote: 'Pago aceptado (simulado en pruebas)',
+      status: 'pending_review',
+      createdAt: new Date().toISOString()
+    };
+
+    const all = loadArtistPromotions();
+    all.unshift(promotion);
+    saveArtistPromotions(all);
+
+    recordAccessLog({
+      type: 'artist_promo_create',
+      email,
+      city: performanceCity,
+      detail: `Promoción artista: ${artistName} (${performanceDate})`,
+      req
+    });
+
+    res.json({ ok: true, promotion });
+  } catch (err) {
+    res.status(500).json({ ok: false, error: err?.message || 'Error guardando promoción' });
+  }
 });
 
 if (require.main === module) {
