@@ -522,7 +522,17 @@
         "selectedVenues": []
       }
     },
-    "isArtist": false
+    "isArtist": false,
+    "artistProfile": {
+      "category": "",
+      "name": "",
+      "banners": [
+        "",
+        "",
+        ""
+      ],
+      "performances": []
+    }
   },
   "arturo.ordobas@gmail.com": {
     "email": "arturo.ordobas@gmail.com",
