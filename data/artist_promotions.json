@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-15T19:31:29.982Z",
+  "updatedAt": "2026-12-15T19:32:54.380Z",
   "promotions": [
     {
       "id": "promo_1797363050406_302013",
@@ -21,29 +21,6 @@
       "activatedAt": "2026-12-15T19:31:29.982Z",
       "activatedBy": "gaudiramone@gmail.com",
       "endReason": ""
-    },
-    {
-      "id": "promo_1797353195912_df56e9",
-      "userEmail": "arturo.ordobas@gmail.com",
-      "userAlias": "PI2",
-      "artistCategory": "Conciertos",
-      "artistName": "Pi2",
-      "bannerUrl": "https://drive.google.com/thumbnail?id=1PZp537PaJlBmoKj2ltd-p5hFIwlKlvuL&sz=w800",
-      "bannerSlot": 2,
-      "performanceDate": "2027-01-01",
-      "performanceTime": "00:01",
-      "performanceCity": "Zaragoza",
-      "performanceVenue": "OASIS",
-      "targetUrl": "https://pi2.neocities.org/",
-      "paid": true,
-      "paidNote": "Pago aceptado (simulado en pruebas)",
-      "status": "ended",
-      "createdAt": "2026-12-15T16:46:35.914Z",
-      "activatedAt": "2026-12-15T16:47:05.781Z",
-      "activatedBy": "gaudiramone@gmail.com",
-      "endReason": "manual",
-      "endedAt": "2026-12-15T18:59:46.375Z",
-      "endedBy": "gaudiramone@gmail.com"
     },
     {
       "id": "promo_1797346315216_f259ff",
