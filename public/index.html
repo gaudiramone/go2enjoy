@@ -4325,19 +4325,19 @@
         <div class="grid grid-cols-1 sm:grid-cols-12 gap-2 items-center rounded-xl border border-slate-800 bg-slate-900/70 p-2.5">
           <div class="sm:col-span-3">
             <label class="block text-[10px] text-slate-400 mb-0.5">Fecha</label>
-            <input type="date" value="${escapeHtml(item.date || '')}" onchange="updateArtistPerformanceField(${idx}, 'date', this.value)" class="w-full rounded-lg bg-slate-950 border border-slate-700 px-2 py-1 text-xs text-white focus:outline-none focus:border-indigo-500" />
+            <input type="date" value="${escapeChatHtml(item.date || '')}" onchange="updateArtistPerformanceField(${idx}, 'date', this.value)" class="w-full rounded-lg bg-slate-950 border border-slate-700 px-2 py-1 text-xs text-white focus:outline-none focus:border-indigo-500" />
           </div>
           <div class="sm:col-span-2">
             <label class="block text-[10px] text-slate-400 mb-0.5">Hora</label>
-            <input type="time" value="${escapeHtml(item.time || '')}" onchange="updateArtistPerformanceField(${idx}, 'time', this.value)" class="w-full rounded-lg bg-slate-950 border border-slate-700 px-2 py-1 text-xs text-white focus:outline-none focus:border-indigo-500" />
+            <input type="time" value="${escapeChatHtml(item.time || '')}" onchange="updateArtistPerformanceField(${idx}, 'time', this.value)" class="w-full rounded-lg bg-slate-950 border border-slate-700 px-2 py-1 text-xs text-white focus:outline-none focus:border-indigo-500" />
           </div>
           <div class="sm:col-span-3">
             <label class="block text-[10px] text-slate-400 mb-0.5">Ciudad</label>
-            <input type="text" maxlength="60" placeholder="Ciudad" value="${escapeHtml(item.city || '')}" oninput="updateArtistPerformanceField(${idx}, 'city', this.value)" class="w-full rounded-lg bg-slate-950 border border-slate-700 px-2 py-1 text-xs text-white focus:outline-none focus:border-indigo-500" />
+            <input type="text" maxlength="60" placeholder="Ciudad" value="${escapeChatHtml(item.city || '')}" oninput="updateArtistPerformanceField(${idx}, 'city', this.value)" class="w-full rounded-lg bg-slate-950 border border-slate-700 px-2 py-1 text-xs text-white focus:outline-none focus:border-indigo-500" />
           </div>
           <div class="sm:col-span-3">
             <label class="block text-[10px] text-slate-400 mb-0.5">Lugar / Sala</label>
-            <input type="text" maxlength="80" placeholder="Sala o recinto" value="${escapeHtml(item.venue || '')}" oninput="updateArtistPerformanceField(${idx}, 'venue', this.value)" class="w-full rounded-lg bg-slate-950 border border-slate-700 px-2 py-1 text-xs text-white focus:outline-none focus:border-indigo-500" />
+            <input type="text" maxlength="80" placeholder="Sala o recinto" value="${escapeChatHtml(item.venue || '')}" oninput="updateArtistPerformanceField(${idx}, 'venue', this.value)" class="w-full rounded-lg bg-slate-950 border border-slate-700 px-2 py-1 text-xs text-white focus:outline-none focus:border-indigo-500" />
           </div>
           <div class="sm:col-span-1 flex justify-end sm:pt-4">
             <button type="button" onclick="removeArtistPerformanceRow(${idx})" title="Eliminar actuación" class="px-2 py-1 rounded-lg bg-rose-500/15 hover:bg-rose-500/30 border border-rose-500/30 text-xs font-bold text-rose-300 transition">✕</button>
