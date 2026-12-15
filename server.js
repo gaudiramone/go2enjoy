@@ -723,6 +723,7 @@ app.put('/api/user-profile', (req, res) => {
     seekingPerson,
     seekingRelation,
     photos,
+    isArtist,
     socialLinks,
     profileCalendar
   } = req.body;
@@ -763,6 +764,7 @@ app.put('/api/user-profile', (req, res) => {
     if (Array.isArray(photos)) {
       target.photos = [0, 1, 2].map(i => (typeof photos[i] === 'string' ? photos[i] : ''));
     }
+    if (typeof isArtist === 'boolean') target.isArtist = isArtist;
     if (socialLinks && typeof socialLinks === 'object') {
       target.socialLinks = {
         instagram: String(socialLinks.instagram || '').trim(),
