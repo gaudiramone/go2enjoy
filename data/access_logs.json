@@ -1,5 +1,25 @@
 [
   {
+    "timestamp": "2026-12-15T10:31:33.442Z",
+    "madridTime": "2026-12-15 11:31:33",
+    "type": "profile_save",
+    "email": "gaudiramone@gmail.com",
+    "city": "Zaragoza",
+    "ip": "93.156.203.229",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.",
+    "detail": "Perfil actualizado (10 apuntes)"
+  },
+  {
+    "timestamp": "2026-12-15T10:31:30.180Z",
+    "madridTime": "2026-12-15 11:31:30",
+    "type": "profile_save",
+    "email": "gaudiramone@gmail.com",
+    "city": "A Coruña",
+    "ip": "93.156.203.229",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.",
+    "detail": "Perfil actualizado (10 apuntes)"
+  },
+  {
     "timestamp": "2026-12-15T09:01:35.983Z",
     "madridTime": "2026-12-15 10:01:35",
     "type": "profile_save",
@@ -2974,26 +2994,6 @@
     "madridTime": "2026-12-07 08:07:52",
     "type": "login",
     "email": "arturo.ordobas@gmail.com",
-    "city": "Zaragoza",
-    "ip": "93.156.203.229",
-    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36 Edg/157.",
-    "detail": "Inicio de sesión usuario"
-  },
-  {
-    "timestamp": "2026-12-07T07:07:51.141Z",
-    "madridTime": "2026-12-07 08:07:51",
-    "type": "profile_save",
-    "email": "arturo.ordobas@gmail.com",
-    "city": "Zaragoza",
-    "ip": "93.156.203.229",
-    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36 Edg/157.",
-    "detail": "Perfil actualizado (1 apuntes)"
-  },
-  {
-    "timestamp": "2026-12-07T07:07:16.751Z",
-    "madridTime": "2026-12-07 08:07:16",
-    "type": "login",
-    "email": "gaudiramone@gmail.com",
     "city": "Zaragoza",
     "ip": "93.156.203.229",
     "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36 Edg/157.",
