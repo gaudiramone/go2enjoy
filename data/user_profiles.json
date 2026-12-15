@@ -543,7 +543,7 @@
   },
   "arturo.ordobas@gmail.com": {
     "email": "arturo.ordobas@gmail.com",
-    "alias": "Arturito",
+    "alias": "PI2",
     "avatar": "😎",
     "avatarImage": "https://drive.google.com/thumbnail?id=13CxiWefFZ2rH8nNEiD5o7WOQ1AwDQvn1&sz=w300",
     "hideAlias": false,
@@ -632,6 +632,42 @@
         ],
         "selectedVenues": []
       }
+    },
+    "isArtist": true,
+    "artistProfile": {
+      "category": "Conciertos",
+      "name": "Pi2",
+      "banners": [
+        "https://drive.google.com/thumbnail?id=19a7EOUOsWIBpZqmPVYnVoIKNc07NN2qp&sz=w800",
+        "https://drive.google.com/thumbnail?id=13PodWJUVVQ_E6BeO9v_fe7OD2qLRnsHv&sz=w800",
+        "https://drive.google.com/thumbnail?id=1PZp537PaJlBmoKj2ltd-p5hFIwlKlvuL&sz=w800"
+      ],
+      "performances": [
+        {
+          "date": "",
+          "time": "",
+          "city": "Zaragoza",
+          "venue": ""
+        },
+        {
+          "date": "",
+          "time": "",
+          "city": "Zaragoza",
+          "venue": ""
+        },
+        {
+          "date": "",
+          "time": "",
+          "city": "Zaragoza",
+          "venue": ""
+        },
+        {
+          "date": "",
+          "time": "",
+          "city": "Zaragoza",
+          "venue": ""
+        }
+      ]
     }
   },
   "pilipilipili99@gmail.com": {
