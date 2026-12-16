@@ -1,5 +1,15 @@
 [
   {
+    "timestamp": "2026-12-16T16:44:05.106Z",
+    "madridTime": "2026-12-16 17:44:05",
+    "type": "profile_save",
+    "email": "pachipj@gmail.com",
+    "city": "Zaragoza",
+    "ip": "95.127.62.140",
+    "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E1",
+    "detail": "Perfil actualizado (0 apuntes)"
+  },
+  {
     "timestamp": "2026-12-16T16:43:14.252Z",
     "madridTime": "2026-12-16 17:43:14",
     "type": "profile_save",
@@ -2988,15 +2998,5 @@
     "ip": "46.222.139.101",
     "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E1",
     "detail": "Perfil actualizado (4 apuntes)"
-  },
-  {
-    "timestamp": "2026-12-12T10:56:00.232Z",
-    "madridTime": "2026-12-12 11:56:00",
-    "type": "community_event",
-    "email": "gaudiramone@gmail.com",
-    "city": "Zaragoza",
-    "ip": "46.222.139.101",
-    "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E1",
-    "detail": "Evento creado: Reunión Calasancios (GASTRO & WINE)"
   }
 ]
