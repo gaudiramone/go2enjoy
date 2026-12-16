@@ -1187,10 +1187,15 @@
         </div>
       </div>
       <div class="pt-3 border-t border-slate-800/80 space-y-2.5 shrink-0">
-        <div>
-          <a id="modalAddGoogleCalBtn" href="#" target="_blank" rel="noopener noreferrer" class="w-full px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold shadow-lg shadow-emerald-600/30 flex items-center justify-center gap-1 whitespace-nowrap">
-            <span>📅 Añadir Cal.</span>
+        <div class="flex items-center gap-2">
+          <a id="modalAddGoogleCalBtn" href="#" target="_blank" rel="noopener noreferrer" class="flex-1 min-w-0 px-2.5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] sm:text-xs font-extrabold shadow-lg shadow-emerald-600/30 flex items-center justify-center gap-1 whitespace-nowrap truncate">
+            <span>📅 Añadir Cal. Privado</span>
           </a>
+          <div id="modalProfileAddWrap" class="flex-1 min-w-0">
+            <button id="modalAddProfileCalBtn" type="button" onclick="openEventShareModal()" class="w-full px-2.5 py-2.5 rounded-xl bg-amber-600/20 hover:bg-amber-600 text-amber-200 hover:text-white border border-amber-500/40 text-[11px] sm:text-xs font-extrabold flex items-center justify-center gap-1 whitespace-nowrap truncate transition">
+              <span>👤 Añadir Cal. Público</span>
+            </button>
+          </div>
         </div>
         <div id="modalProfileDateRow" class="invisible pointer-events-none flex items-center justify-between gap-2 rounded-xl bg-amber-500/10 border border-amber-500/30 px-3 py-2">
           <span class="text-xs font-bold text-amber-200 whitespace-nowrap">📌 Fijar día en Perfil:</span>
@@ -1199,11 +1204,6 @@
             <span id="modalProfileDateDisplay" class="w-24 text-center text-xs font-mono font-bold tabular-nums text-white"></span>
             <button id="modalProfileDateNextBtn" type="button" onclick="stepModalProfileDate(1)" class="w-7 h-7 rounded-lg bg-slate-900 hover:bg-slate-800 disabled:opacity-35 disabled:cursor-not-allowed border border-slate-700 text-xs font-bold text-white flex items-center justify-center transition">▶</button>
           </div>
-        </div>
-        <div id="modalProfileAddWrap">
-          <button id="modalAddProfileCalBtn" type="button" onclick="openEventShareModal()" class="w-full px-3 py-2.5 rounded-xl bg-amber-600/20 hover:bg-amber-600 text-amber-200 hover:text-white border border-amber-500/40 text-xs font-extrabold flex items-center justify-center gap-1.5 whitespace-nowrap transition">
-            <span>👤 Añadir al calendario de Perfil</span>
-          </button>
         </div>
         <div id="modalProfileEditWrap" class="hidden grid grid-cols-[1fr_110px] items-center gap-2">
           <button type="button" onclick="openEventShareModal()" class="w-full px-3 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-500 text-white border border-amber-400 text-xs font-extrabold flex items-center justify-center gap-1.5 whitespace-nowrap transition">
