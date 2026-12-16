@@ -522,7 +522,7 @@
         "selectedVenues": []
       }
     },
-    "isArtist": true,
+    "isArtist": false,
     "artistProfile": {
       "category": "Conciertos",
       "name": "PI2",
