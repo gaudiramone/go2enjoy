@@ -1165,7 +1165,20 @@
           </div>
           <button onclick="closeEventModal()" class="text-slate-400 hover:text-white text-lg font-bold shrink-0">✕</button>
         </div>
-        <h3 id="modalTitle" class="text-lg font-extrabold text-white leading-snug h-[3.1rem] line-clamp-2 overflow-hidden">Título del Evento</h3>
+        <h3 id="modalTitle" class="text-lg font-extrabold text-white leading-snug truncate">Título del Evento</h3>
+        <div class="flex items-center gap-2">
+          <div id="modalSendToFriendWrap" class="shrink-0">
+            <button id="modalSendToFriendBtn" type="button" onclick="openShareEventToFriendModal()" title="Enviar apunte a un amigo" aria-label="Enviar apunte a un amigo" class="px-2.5 py-1.5 rounded-xl bg-gradient-to-r from-pink-600/25 to-indigo-600/25 hover:from-pink-600 hover:to-indigo-600 text-pink-200 hover:text-white border border-pink-500/40 text-xs font-extrabold inline-flex items-center justify-center transition">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+            </button>
+          </div>
+          <button id="modalResalesBtn" type="button" onclick="openEventResalesModal()" title="Ver entradas en reventa" class="px-2.5 py-1.5 rounded-xl bg-emerald-600/15 hover:bg-emerald-600 text-emerald-200 hover:text-white border border-emerald-500/40 text-xs font-bold inline-flex items-center justify-center gap-1 whitespace-nowrap shrink-0 transition">
+            <span>🎟️ (0)</span>
+          </button>
+          <button id="modalSellTicketBtn" type="button" onclick="openPublishResaleModal()" class="flex-1 min-w-0 px-2.5 py-1.5 rounded-xl bg-pink-600/20 hover:bg-pink-600 text-pink-200 hover:text-white border border-pink-500/40 text-xs font-bold flex items-center justify-center gap-1 whitespace-nowrap truncate transition">
+            <span>🎟️ Revender entrada</span>
+          </button>
+        </div>
         <div class="space-y-2 text-sm text-slate-300 bg-slate-800/60 p-3.5 rounded-xl border border-slate-700/60">
           <p class="truncate"><strong>📅 Fecha y Hora:</strong> <span id="modalDateTime"></span></p>
           <p id="modalExhibitionRangeRow" class="hidden truncate"><strong>🗓️ Intervalo:</strong> <span id="modalExhibitionRange" class="text-emerald-300 font-semibold"></span></p>
@@ -1213,19 +1226,6 @@
             <span id="modalShareStatusLabel">⚙️ Privacidad / Compartir</span>
           </button>
           <button type="button" onclick="removeCurrentEventFromProfileCalendar()" class="w-full px-3 py-2.5 rounded-xl bg-rose-600/20 hover:bg-rose-600 text-rose-200 hover:text-white border border-rose-500/40 text-xs font-bold whitespace-nowrap text-center transition">🗑️ Quitar</button>
-        </div>
-        <div id="modalSendToFriendWrap">
-          <button id="modalSendToFriendBtn" type="button" onclick="openShareEventToFriendModal()" class="w-full px-3 py-2 rounded-xl bg-gradient-to-r from-pink-600/25 to-indigo-600/25 hover:from-pink-600 hover:to-indigo-600 text-pink-200 hover:text-white border border-pink-500/40 text-xs font-extrabold flex items-center justify-center gap-1.5 whitespace-nowrap transition">
-            <span>📨 Enviar apunte a un amigo</span>
-          </button>
-        </div>
-        <div class="grid grid-cols-2 items-center gap-2">
-          <button id="modalResalesBtn" type="button" onclick="openEventResalesModal()" class="w-full px-2.5 py-2 rounded-xl bg-emerald-600/15 hover:bg-emerald-600 text-emerald-200 hover:text-white border border-emerald-500/40 text-[11px] sm:text-xs font-bold flex items-center justify-center gap-1 whitespace-nowrap transition">
-            <span>🎟️ Reventa (0)</span>
-          </button>
-          <button id="modalSellTicketBtn" type="button" onclick="openPublishResaleModal()" class="w-full px-2.5 py-2 rounded-xl bg-pink-600/20 hover:bg-pink-600 text-pink-200 hover:text-white border border-pink-500/40 text-[11px] sm:text-xs font-bold flex items-center justify-center gap-1 whitespace-nowrap transition">
-            <span>🎟️ Vender entrada</span>
-          </button>
         </div>
         <div id="modalPlaylistBtnWrap" class="hidden">
           <button id="modalPlaylistBtn" type="button" onclick="openMusicPlaylistModal()" class="w-full px-3 py-2 rounded-xl bg-gradient-to-r from-violet-600/30 to-indigo-600/30 hover:from-violet-600 hover:to-indigo-600 text-indigo-100 hover:text-white border border-indigo-400/50 text-xs font-extrabold flex items-center justify-center gap-1.5 whitespace-nowrap transition">
@@ -5920,10 +5920,10 @@
         currentEventResales = [];
       }
       if (btn) {
-        btn.innerHTML = `<span>🎟️ Reventa (${currentEventResales.length})</span>`;
+        btn.innerHTML = `<span>🎟️ (${currentEventResales.length})</span>`;
         btn.className = currentEventResales.length > 0
-          ? 'w-full px-2.5 py-2 rounded-xl bg-emerald-600/30 hover:bg-emerald-600 text-emerald-100 hover:text-white border border-emerald-400 text-[11px] sm:text-xs font-extrabold flex items-center justify-center gap-1 whitespace-nowrap transition shadow-sm'
-          : 'w-full px-2.5 py-2 rounded-xl bg-emerald-600/15 hover:bg-emerald-600 text-emerald-200 hover:text-white border border-emerald-500/40 text-[11px] sm:text-xs font-bold flex items-center justify-center gap-1 whitespace-nowrap transition';
+          ? 'px-2.5 py-1.5 rounded-xl bg-emerald-600/30 hover:bg-emerald-600 text-emerald-100 hover:text-white border border-emerald-400 text-xs font-extrabold inline-flex items-center justify-center gap-1 whitespace-nowrap shrink-0 transition shadow-sm'
+          : 'px-2.5 py-1.5 rounded-xl bg-emerald-600/15 hover:bg-emerald-600 text-emerald-200 hover:text-white border border-emerald-500/40 text-xs font-bold inline-flex items-center justify-center gap-1 whitespace-nowrap shrink-0 transition';
       }
     }
 
