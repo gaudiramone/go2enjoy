@@ -279,6 +279,18 @@
           "alias": "Colectivo cúbico de colores"
         }
       }
+    ],
+    "2026-12-18||21:00||LÁGRIMAS DE MERMELADA + LOS FURTIVOS||https://localentradas.entradas.plus/entradas/es/evento?idEvento=22386": [
+      {
+        "userId": "email:colectivocubicodecolores@gmail.com",
+        "chosenDate": "2026-12-18",
+        "updatedAt": "2026-12-16T16:06:05.998Z",
+        "profile": {
+          "avatar": "😎",
+          "avatarImage": "https://drive.google.com/thumbnail?id=115YUpxkhNMBbUtQ7qyuwmpg45xTZH_Gj&sz=w300",
+          "alias": "Colectivo cúbico de colores"
+        }
+      }
     ]
   }
 }
