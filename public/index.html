@@ -2089,8 +2089,40 @@
       { key: 'EVENTO', cls: 'bg-pink-500/20 text-pink-200 border-pink-500/40' }
     ];
 
+    function hidePastWeeksOnMobileMonth(el, instance) {
+      if (!el || !instance || instance.view?.type !== 'dayGridMonth') return;
+      const isMobile = window.innerWidth < 640;
+      const rows = el.querySelectorAll('.fc-daygrid-body tbody tr[role="row"]');
+      if (!rows.length) return;
+
+      const viewStart = instance.view?.currentStart || new Date();
+      const now = new Date();
+      const isCurrentMonth = viewStart.getFullYear() === now.getFullYear() && viewStart.getMonth() === now.getMonth();
+
+      if (!isMobile || !isCurrentMonth) {
+        rows.forEach(tr => { tr.style.display = ''; });
+        return;
+      }
+
+      // Lunes de la semana actual (firstDay: 1)
+      const dayOfWeek = (now.getDay() + 6) % 7; // 0 = Lunes .. 6 = Domingo
+      const monday = new Date(now.getFullYear(), now.getMonth(), now.getDate() - dayOfWeek);
+      const weekStartYMD = `${monday.getFullYear()}-${String(monday.getMonth() + 1).padStart(2, '0')}-${String(monday.getDate()).padStart(2, '0')}`;
+
+      rows.forEach(tr => {
+        const cells = tr.querySelectorAll('.fc-daygrid-day[data-date]');
+        let maxDate = '';
+        cells.forEach(c => {
+          const dt = c.getAttribute('data-date') || '';
+          if (dt > maxDate) maxDate = dt;
+        });
+        tr.style.display = (maxDate && maxDate < weekStartYMD) ? 'none' : '';
+      });
+    }
+
     function renderMonthCategorySummaries(el, instance) {
       if (!el || !instance || instance.view?.type !== 'dayGridMonth') return;
+      hidePastWeeksOnMobileMonth(el, instance);
       const countsByDate = new Map();
       for (const fcEv of instance.getEvents()) {
         const dateStr = (fcEv.startStr || '').slice(0, 10);
