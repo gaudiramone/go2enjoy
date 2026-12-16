@@ -221,6 +221,32 @@
           "alias": "GaudiRamone"
         }
       }
+    ],
+    "2026-12-17||20:00||Los Sara Fontán||https://zgzenvivo.es/concierto/los-sara-fontan-avv-arrebato-2026-12-17/": [
+      {
+        "userId": "email:gaudiramone@gmail.com",
+        "chosenDate": "2026-12-17",
+        "updatedAt": "2026-12-16T15:19:01.329Z",
+        "profile": {
+          "avatar": "😎",
+          "avatarImage": "https://drive.google.com/thumbnail?id=1jvPuST3nD8foA7BYbHoKgZSnM0k9D8A2&sz=w300",
+          "alias": "GaudiRamone",
+          "photos": [
+            {
+              "thumb": "https://drive.google.com/thumbnail?id=1LMFCUFSmFUO6-OD5DghO_8YEp-09y25t&sz=w800",
+              "url": "https://drive.google.com/thumbnail?id=1LMFCUFSmFUO6-OD5DghO_8YEp-09y25t&sz=w800"
+            },
+            {
+              "thumb": "https://drive.google.com/thumbnail?id=1HetRNYuLd14tkjEC4B5O-Peh7ZnvBxwf&sz=w800",
+              "url": "https://drive.google.com/thumbnail?id=1HetRNYuLd14tkjEC4B5O-Peh7ZnvBxwf&sz=w800"
+            },
+            {
+              "thumb": "https://drive.google.com/thumbnail?id=16eRtN4hi0o-jBst5J1_KoSita5gLtk6s&sz=w800",
+              "url": "https://drive.google.com/thumbnail?id=16eRtN4hi0o-jBst5J1_KoSita5gLtk6s&sz=w800"
+            }
+          ]
+        }
+      }
     ]
   }
 }
