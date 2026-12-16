@@ -127,6 +127,14 @@
         "eventKey": "2027-04-24||19:30||Mala Gestión||https://zgzenvivo.es/concierto/mala-gestion-sala-oasis-2027-04-24/"
       },
       "createdAt": "2026-12-14T13:53:18.270Z"
+    },
+    {
+      "id": "msg_e90c8083a8aa9c73",
+      "fromId": "u_2c93550171d9a6b5",
+      "toId": "u_c23ec1417c4e0e8e",
+      "fromAlias": "Colectivo cúbico de colores",
+      "text": "La hostia",
+      "createdAt": "2026-12-16T16:21:57.253Z"
     }
   ]
 }
