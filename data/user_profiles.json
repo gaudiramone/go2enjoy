@@ -570,6 +570,54 @@
             "web": false
           }
         }
+      },
+      {
+        "id": "vz-aHR0cHM6Ly92aXZlemFyYW-2027-01-17",
+        "city": "Zaragoza",
+        "subType": "Teatro",
+        "title": "DAVID SUÁREZ",
+        "artistName": "DAVID SUÁREZ",
+        "date": "2027-01-17",
+        "rangeStart": "",
+        "rangeEnd": "",
+        "time": "19:30",
+        "venue": "Teatro de las Esquinas",
+        "venueTag": "TEATRO ESQUINAS",
+        "musicStyle": "",
+        "styleTag": "",
+        "styleColor": "",
+        "price": "22€",
+        "url": "https://vivezaragoza.es/hoy/evento/david-suarez",
+        "isTicketUrl": false,
+        "actionLabel": "Ir a Más info",
+        "color": "#d946ef",
+        "shareConfig": {
+          "isPublic": true,
+          "alias": true,
+          "email": false,
+          "politicalPhrase": false,
+          "politicalScale": false,
+          "religion": false,
+          "religionPractice": false,
+          "appearance": false,
+          "sexuality": false,
+          "seekingPerson": false,
+          "seekingRelation": false,
+          "photos": [
+            true,
+            true,
+            true
+          ],
+          "socialLinks": {
+            "instagram": false,
+            "tiktok": false,
+            "x": false,
+            "facebook": false,
+            "youtube": false,
+            "linkedin": false,
+            "web": false
+          }
+        }
       }
     ],
     "selectedCountry": "España",
