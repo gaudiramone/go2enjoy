@@ -8,7 +8,13 @@
   <meta name="google-site-verification" content="tW2JDAZUyTSLc4j6PlTKMGjKMkuPCQBLaAm59Nz_X40" />
   <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
   <link rel="icon" type="image/png" href="/assets/favicon.png" />
-  <link rel="apple-touch-icon" href="/assets/logo-icon.jpg" />
+  <link rel="manifest" href="/manifest.json" />
+  <meta name="theme-color" content="#4f46e5" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Go2Enjoy" />
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.15/index.global.min.js"></script>
   <script src="https://accounts.google.com/gsi/client" async defer></script>
@@ -218,6 +224,13 @@
             </div>
             <button id="btnLogoutGoogle" onclick="logoutGoogleUser()" class="hidden px-2.5 py-1 rounded-md bg-rose-500/15 hover:bg-rose-500/30 text-rose-300 border border-rose-500/30 text-[11px] font-bold transition">
               Cerrar sesión
+            </button>
+            <button id="headerNotificationsBtn" type="button" onclick="toggleNotificationsModal()" title="Notificaciones" aria-label="Notificaciones" class="relative px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-bold text-slate-200 transition flex items-center gap-1">
+              <span>🔔</span>
+              <span id="headerNotificationsBadge" class="hidden min-w-[16px] h-4 px-1 rounded-full bg-rose-500 text-white text-[10px] font-extrabold items-center justify-center">0</span>
+            </button>
+            <button id="btnInstallPwa" type="button" onclick="promptInstallPwa()" class="hidden px-2.5 py-1 rounded-md bg-indigo-600/25 hover:bg-indigo-600 text-indigo-200 hover:text-white border border-indigo-500/40 text-[11px] font-bold transition">
+              📲 Instalar App
             </button>
           </div>
         </div>
@@ -1054,6 +1067,28 @@
       </div>
     </div>
   </div>
+
+  <!-- Centro de Notificaciones -->
+  <div id="notificationsCenterModal" class="fixed inset-0 z-[75] hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4" onclick="if(event.target===this) toggleNotificationsModal(false)">
+    <div class="w-full max-w-md max-h-[85vh] flex flex-col rounded-2xl bg-slate-900 border border-slate-700 p-4 sm:p-5 shadow-2xl">
+      <div class="flex items-center justify-between gap-2 border-b border-slate-800 pb-3 shrink-0">
+        <h2 class="text-base font-extrabold text-white flex items-center gap-2">
+          <span>🔔</span>
+          <span>Notificaciones</span>
+        </h2>
+        <div class="flex items-center gap-1.5">
+          <button type="button" onclick="markAllNotificationsRead()" class="px-2 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-[11px] font-bold text-indigo-300 transition">✓ Leídas</button>
+          <button type="button" onclick="clearAllAppNotifications()" class="px-2 py-1 rounded-lg bg-rose-500/15 hover:bg-rose-500/30 text-[11px] font-bold text-rose-300 transition">🗑️</button>
+          <button type="button" onclick="toggleNotificationsModal(false)" class="ml-1 text-slate-400 hover:text-white text-lg font-bold">✕</button>
+        </div>
+      </div>
+      <div id="browserNotifPermissionBar" class="mt-3 rounded-xl border border-slate-800 bg-slate-950/70 px-3 py-2 flex flex-wrap items-center justify-between gap-2 text-xs shrink-0"></div>
+      <div id="notificationsCenterList" class="flex-1 min-h-0 overflow-y-auto py-3 space-y-2 pr-1"></div>
+    </div>
+  </div>
+
+  <!-- Contenedor de avisos flotantes (Toasts) -->
+  <div id="appToastContainer" class="fixed bottom-4 right-4 z-[95] flex flex-col gap-2 max-w-sm w-[calc(100vw-2rem)] pointer-events-none"></div>
 
   <!-- Modal de Encuesta Política (10 preguntas) -->
   <div id="politicalQuizModal" class="fixed inset-0 z-[60] hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
@@ -4101,6 +4136,7 @@
         logoutBtn.classList.toggle('hidden', !effectiveEmail);
       }
       updateProfileIdentityBanners(profile);
+      updateNotificationsBadge();
     }
 
     function renderPoliticalScaleButtons() {
@@ -4534,17 +4570,28 @@
         const curStatus = String(p.status || 'pending_review');
         if (curStatus === 'active' && prevStatus !== 'active') {
           alerts.push(`🎉 ¡Tu promoción de "${p.artistName || 'Artista'}" (${p.performanceDate || ''}) ha sido ACEPTADA y ya está ACTIVA en Go2Enjoy!`);
+          pushAppNotification({
+            dedupeKey: `promo_active_${p.id}`,
+            icon: '📢',
+            title: 'Promoción aceptada',
+            body: `Tu promoción de "${p.artistName || 'Artista'}" (${p.performanceDate || ''}) ya está ACTIVA en Go2Enjoy.`,
+            actionType: 'artist_tab'
+          });
         } else if (curStatus === 'ended' && p.endReason === 'manual' && prevStatus !== 'ended') {
           alerts.push(`🛑 Tu promoción de "${p.artistName || 'Artista'}" (${p.performanceDate || ''}) ha sido TERMINADA por el administrador.`);
+          pushAppNotification({
+            dedupeKey: `promo_ended_${p.id}`,
+            icon: '🛑',
+            title: 'Promoción terminada',
+            body: `Tu promoción de "${p.artistName || 'Artista'}" (${p.performanceDate || ''}) fue terminada por el administrador.`,
+            actionType: 'artist_tab'
+          });
         }
         nextSeen[p.id] = curStatus;
       }
       try {
         localStorage.setItem(seenKey, JSON.stringify(nextSeen));
       } catch {}
-      if (alerts.length) {
-        alert(alerts.join('\n\n'));
-      }
     }
 
     async function loadMyArtistPromotions() {
@@ -6711,6 +6758,13 @@
                   const savedOk = await saveFriendFileToDrive(r.friendData);
                   if (savedOk) {
                     ackIds.push(r.id);
+                    pushAppNotification({
+                      dedupeKey: `friend_accept_${r.id}`,
+                      icon: '🤝',
+                      title: 'Solicitud aceptada',
+                      body: `${r.friendData.alias || 'Un usuario'} ha aceptado tu solicitud de amistad.`,
+                      actionType: 'friends_tab'
+                    });
                   } else {
                     hadSaveFailure = true;
                   }
@@ -6792,6 +6846,35 @@
                     renderFriendChatMessages();
                   } else if (newlyAdded.length > 0) {
                     unreadMap[senderId] = (Number(unreadMap[senderId]) || 0) + newlyAdded.length;
+                    const lastMsg = newlyAdded[newlyAdded.length - 1];
+                    const senderLabel = lastMsg.fromAlias || 'Un usuario';
+                    let notifIcon = '💬';
+                    let notifTitle = `Nuevo mensaje de ${senderLabel}`;
+                    let notifBody = lastMsg.text ? String(lastMsg.text).slice(0, 90) : 'Tienes un mensaje nuevo.';
+                    if (lastMsg.eventInvite) {
+                      notifIcon = '📅';
+                      notifTitle = `${senderLabel} te envió un evento`;
+                      notifBody = lastMsg.eventInvite.title || 'Evento compartido';
+                    } else if (lastMsg.filterPrefsInvite) {
+                      notifIcon = '🎛️';
+                      notifTitle = `${senderLabel} compartió sus filtros`;
+                      notifBody = 'Pulsa para verlo en el chat.';
+                    } else if (lastMsg.resaleListingId) {
+                      notifIcon = '🎟️';
+                      notifTitle = `Reventa · ${senderLabel}`;
+                    }
+                    pushAppNotification({
+                      dedupeKey: `msg_${lastMsg.id}`,
+                      icon: notifIcon,
+                      title: notifTitle,
+                      body: notifBody,
+                      actionType: 'open_chat',
+                      actionPayload: {
+                        friendId: senderId,
+                        resaleListingId: lastMsg.resaleListingId || '',
+                        resaleEventTitle: lastMsg.resaleEventTitle || ''
+                      }
+                    });
                   }
                 }
               }
@@ -6812,6 +6895,17 @@
           }
         } catch (err) {
           socialInboxError = err.message || 'Error de red';
+        }
+        for (const req of (socialInboxState.incomingRequests || [])) {
+          if (req?.id) {
+            pushAppNotification({
+              dedupeKey: `friend_req_${req.id}`,
+              icon: '👋',
+              title: 'Nueva solicitud de amistad',
+              body: `${req.fromAlias || 'Un usuario'} quiere añadirte como amigo.`,
+              actionType: 'friends_tab'
+            });
+          }
         }
         renderSocialInboxUI();
         renderSocialResaleChatsUI();
@@ -8651,6 +8745,271 @@
           }, 7000);
         }
       } catch {}
+    }
+
+    let deferredPwaPrompt = null;
+
+    function isStandalonePwa() {
+      return window.matchMedia?.('(display-mode: standalone)').matches || window.navigator.standalone === true;
+    }
+
+    function updateInstallPwaButton() {
+      const btn = document.getElementById('btnInstallPwa');
+      if (!btn) return;
+      const isIos = /iphone|ipad|ipod/i.test(navigator.userAgent || '');
+      if (isStandalonePwa()) {
+        btn.classList.add('hidden');
+        return;
+      }
+      if (deferredPwaPrompt || isIos) {
+        btn.classList.remove('hidden');
+      } else {
+        btn.classList.add('hidden');
+      }
+    }
+
+    async function promptInstallPwa() {
+      if (deferredPwaPrompt) {
+        deferredPwaPrompt.prompt();
+        try {
+          await deferredPwaPrompt.userChoice;
+        } catch {}
+        deferredPwaPrompt = null;
+        updateInstallPwaButton();
+        return;
+      }
+      const isIos = /iphone|ipad|ipod/i.test(navigator.userAgent || '');
+      if (isIos && !isStandalonePwa()) {
+        alert('Para instalar Go2Enjoy en iPhone/iPad:\n\n1. Pulsa el botón Compartir (cuadrado con flecha hacia arriba) en Safari.\n2. Selecciona "Añadir a pantalla de inicio".');
+      }
+    }
+
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredPwaPrompt = e;
+      updateInstallPwaButton();
+    });
+
+    window.addEventListener('appinstalled', () => {
+      deferredPwaPrompt = null;
+      updateInstallPwaButton();
+    });
+
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('/sw.js').catch(() => {});
+        updateInstallPwaButton();
+      });
+    }
+
+    function getAppNotificationsStorageKey() {
+      const email = String(localStorage.getItem('go2enjoy_user_email') || getUserProfileSettings().email || '').trim().toLowerCase();
+      return email ? `go2enjoy_notifications_${email}` : 'go2enjoy_notifications_anon';
+    }
+
+    function loadAppNotifications() {
+      try {
+        const list = JSON.parse(localStorage.getItem(getAppNotificationsStorageKey()) || '[]');
+        return Array.isArray(list) ? list : [];
+      } catch {
+        return [];
+      }
+    }
+
+    function saveAppNotifications(list) {
+      try {
+        localStorage.setItem(getAppNotificationsStorageKey(), JSON.stringify((Array.isArray(list) ? list : []).slice(0, 35)));
+      } catch {}
+    }
+
+    function updateNotificationsBadge() {
+      const badge = document.getElementById('headerNotificationsBadge');
+      if (!badge) return;
+      const unread = loadAppNotifications().filter(n => !n.read).length;
+      if (unread > 0) {
+        badge.textContent = unread > 99 ? '99+' : String(unread);
+        badge.classList.remove('hidden');
+        badge.classList.add('flex');
+      } else {
+        badge.classList.add('hidden');
+        badge.classList.remove('flex');
+      }
+    }
+
+    function renderBrowserNotifPermissionBar() {
+      const bar = document.getElementById('browserNotifPermissionBar');
+      if (!bar) return;
+      if (!('Notification' in window)) {
+        bar.innerHTML = `<span class="text-slate-400">Tu navegador no soporta notificaciones nativas; verás los avisos aquí dentro.</span>`;
+        return;
+      }
+      if (Notification.permission === 'granted') {
+        bar.innerHTML = `<span class="text-emerald-300 font-semibold">✅ Avisos del navegador/móvil activados.</span>`;
+      } else if (Notification.permission === 'denied') {
+        bar.innerHTML = `<span class="text-amber-300">⚠️ Permiso bloqueado en el navegador. Actívalo en los ajustes del sitio si quieres avisos externos.</span>`;
+      } else {
+        bar.innerHTML = `
+          <span class="text-slate-300">¿Quieres recibir avisos también en tu dispositivo?</span>
+          <button type="button" onclick="requestBrowserNotificationPermission()" class="px-2.5 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-[11px] font-bold transition">🔔 Activar avisos</button>
+        `;
+      }
+    }
+
+    async function requestBrowserNotificationPermission() {
+      if (!('Notification' in window)) return;
+      try {
+        await Notification.requestPermission();
+      } catch {}
+      renderBrowserNotifPermissionBar();
+    }
+
+    function renderNotificationsCenter() {
+      renderBrowserNotifPermissionBar();
+      const listEl = document.getElementById('notificationsCenterList');
+      if (!listEl) return;
+      const items = loadAppNotifications();
+      if (!items.length) {
+        listEl.innerHTML = `<p class="text-xs text-slate-500 italic text-center py-6">No tienes notificaciones todavía.</p>`;
+        return;
+      }
+      listEl.innerHTML = items.map(n => `
+        <button type="button" onclick="openNotificationTarget('${escapeAttrJs(n.id)}')" class="w-full text-left rounded-xl border p-3 transition ${n.read ? 'border-slate-800 bg-slate-950/60 hover:border-slate-700' : 'border-indigo-500/50 bg-indigo-500/10 hover:border-indigo-400'}">
+          <div class="flex items-start gap-2.5">
+            <span class="text-lg shrink-0">${escapeChatHtml(n.icon || '🔔')}</span>
+            <div class="min-w-0 flex-1">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-extrabold text-white truncate">${escapeChatHtml(n.title || '')}</span>
+                <span class="text-[10px] text-slate-400 shrink-0">${escapeChatHtml(n.timeLabel || '')}</span>
+              </div>
+              <p class="text-[11px] text-slate-300 mt-0.5 line-clamp-2">${escapeChatHtml(n.body || '')}</p>
+            </div>
+          </div>
+        </button>
+      `).join('');
+    }
+
+    function toggleNotificationsModal(forceState) {
+      const modal = document.getElementById('notificationsCenterModal');
+      if (!modal) return;
+      const shouldOpen = typeof forceState === 'boolean' ? forceState : modal.classList.contains('hidden');
+      if (shouldOpen) {
+        renderNotificationsCenter();
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      } else {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+    }
+
+    function markAllNotificationsRead() {
+      const items = loadAppNotifications().map(n => ({ ...n, read: true }));
+      saveAppNotifications(items);
+      updateNotificationsBadge();
+      renderNotificationsCenter();
+    }
+
+    function clearAllAppNotifications() {
+      saveAppNotifications([]);
+      updateNotificationsBadge();
+      renderNotificationsCenter();
+    }
+
+    function openNotificationTarget(id) {
+      const items = loadAppNotifications();
+      const target = items.find(n => n.id === id);
+      const next = items.map(n => (n.id === id ? { ...n, read: true } : n));
+      saveAppNotifications(next);
+      updateNotificationsBadge();
+      toggleNotificationsModal(false);
+      if (!target) return;
+      if (target.actionType === 'friends_tab') {
+        openProfileModal();
+        setTimeout(() => switchProfileTab('friends'), 80);
+      } else if (target.actionType === 'artist_tab') {
+        openProfileModal();
+        setTimeout(() => switchProfileTab(8), 80);
+      } else if (target.actionType === 'open_chat' && target.actionPayload?.friendId) {
+        openFriendChat(
+          target.actionPayload.friendId,
+          target.actionPayload.resaleListingId || '',
+          target.actionPayload.resaleEventTitle || ''
+        );
+      }
+    }
+
+    function showAppToast(notif) {
+      const container = document.getElementById('appToastContainer');
+      if (!container) return;
+      const toast = document.createElement('div');
+      toast.className = 'pointer-events-auto rounded-xl border border-indigo-500/50 bg-slate-900/95 backdrop-blur-md p-3 shadow-2xl flex items-start gap-2.5 text-xs text-white transition';
+      toast.innerHTML = `
+        <span class="text-lg shrink-0">${escapeChatHtml(notif.icon || '🔔')}</span>
+        <button type="button" class="min-w-0 flex-1 text-left">
+          <div class="font-extrabold text-white truncate">${escapeChatHtml(notif.title || '')}</div>
+          <div class="text-[11px] text-slate-300 mt-0.5 line-clamp-2">${escapeChatHtml(notif.body || '')}</div>
+        </button>
+        <button type="button" class="text-slate-400 hover:text-white text-sm font-bold shrink-0">✕</button>
+      `;
+      const [contentBtn, closeBtn] = toast.querySelectorAll('button');
+      if (contentBtn) {
+        contentBtn.onclick = () => {
+          toast.remove();
+          openNotificationTarget(notif.id);
+        };
+      }
+      if (closeBtn) {
+        closeBtn.onclick = () => toast.remove();
+      }
+      container.appendChild(toast);
+      setTimeout(() => {
+        if (toast.parentNode) toast.remove();
+      }, 6500);
+    }
+
+    function sendNativeBrowserNotification(notif) {
+      if (!('Notification' in window) || Notification.permission !== 'granted') return;
+      const opts = {
+        body: notif.body || '',
+        icon: '/assets/icon-192.png',
+        badge: '/assets/icon-192.png',
+        tag: notif.dedupeKey || notif.id,
+        data: { url: '/' }
+      };
+      if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.ready
+          .then((reg) => reg.showNotification(notif.title || 'Go2Enjoy', opts))
+          .catch(() => {
+            try { new Notification(notif.title || 'Go2Enjoy', opts); } catch {}
+          });
+      } else {
+        try { new Notification(notif.title || 'Go2Enjoy', opts); } catch {}
+      }
+    }
+
+    function pushAppNotification({ dedupeKey = '', icon = '🔔', title = '', body = '', actionType = '', actionPayload = null }) {
+      const items = loadAppNotifications();
+      if (dedupeKey && items.some(n => n.dedupeKey === dedupeKey)) {
+        return;
+      }
+      const now = new Date();
+      const notif = {
+        id: `n_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
+        dedupeKey,
+        icon,
+        title,
+        body,
+        actionType,
+        actionPayload,
+        read: false,
+        createdAt: now.toISOString(),
+        timeLabel: now.toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' })
+      };
+      items.unshift(notif);
+      saveAppNotifications(items);
+      updateNotificationsBadge();
+      showAppToast(notif);
+      sendNativeBrowserNotification(notif);
     }
 
     window.addEventListener('DOMContentLoaded', bootstrap);
