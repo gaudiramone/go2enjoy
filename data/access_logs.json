@@ -1,5 +1,15 @@
 [
   {
+    "timestamp": "2026-12-16T14:15:40.017Z",
+    "madridTime": "2026-12-16 15:15:40",
+    "type": "profile_save",
+    "email": "gaudiramone@gmail.com",
+    "city": "Zaragoza",
+    "ip": "93.156.203.229",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.",
+    "detail": "Perfil actualizado (10 apuntes)"
+  },
+  {
     "timestamp": "2026-12-16T14:15:02.398Z",
     "madridTime": "2026-12-16 15:15:02",
     "type": "login",
@@ -2982,16 +2992,6 @@
   {
     "timestamp": "2026-12-09T11:08:05.399Z",
     "madridTime": "2026-12-09 12:08:05",
-    "type": "profile_save",
-    "email": "gaudiramone@gmail.com",
-    "city": "Zaragoza",
-    "ip": "93.156.203.229",
-    "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E1",
-    "detail": "Perfil actualizado (3 apuntes)"
-  },
-  {
-    "timestamp": "2026-12-09T10:50:56.299Z",
-    "madridTime": "2026-12-09 11:50:56",
     "type": "profile_save",
     "email": "gaudiramone@gmail.com",
     "city": "Zaragoza",
