@@ -1179,6 +1179,17 @@
         ],
         "selectedVenues": []
       }
+    },
+    "isArtist": false,
+    "artistProfile": {
+      "category": "",
+      "name": "",
+      "banners": [
+        "",
+        "",
+        ""
+      ],
+      "performances": []
     }
   },
   "albertomongec@gmail.com": {
