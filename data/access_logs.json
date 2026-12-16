@@ -1,5 +1,25 @@
 [
   {
+    "timestamp": "2026-12-16T12:02:06.073Z",
+    "madridTime": "2026-12-16 13:02:06",
+    "type": "login",
+    "email": "gaudiramone@gmail.com",
+    "city": "Zaragoza",
+    "ip": "93.156.203.229",
+    "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E1",
+    "detail": "Inicio de sesión usuario"
+  },
+  {
+    "timestamp": "2026-12-16T12:02:04.106Z",
+    "madridTime": "2026-12-16 13:02:04",
+    "type": "profile_save",
+    "email": "gaudiramone@gmail.com",
+    "city": "Zaragoza",
+    "ip": "93.156.203.229",
+    "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E1",
+    "detail": "Perfil actualizado (10 apuntes)"
+  },
+  {
     "timestamp": "2026-12-16T12:00:58.501Z",
     "madridTime": "2026-12-16 13:00:58",
     "type": "profile_save",
@@ -2972,26 +2992,6 @@
   {
     "timestamp": "2026-12-08T17:53:04.412Z",
     "madridTime": "2026-12-08 18:53:04",
-    "type": "profile_save",
-    "email": "pilarcirezpueyo@gmail.com",
-    "city": "Zaragoza",
-    "ip": "77.209.10.188",
-    "userAgent": "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36",
-    "detail": "Perfil actualizado (1 apuntes)"
-  },
-  {
-    "timestamp": "2026-12-08T17:51:32.795Z",
-    "madridTime": "2026-12-08 18:51:32",
-    "type": "profile_save",
-    "email": "gaudiramone@gmail.com",
-    "city": "Zaragoza",
-    "ip": "46.222.152.212",
-    "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E1",
-    "detail": "Perfil actualizado (4 apuntes)"
-  },
-  {
-    "timestamp": "2026-12-08T17:51:10.732Z",
-    "madridTime": "2026-12-08 18:51:10",
     "type": "profile_save",
     "email": "pilarcirezpueyo@gmail.com",
     "city": "Zaragoza",
