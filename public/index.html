@@ -209,28 +209,30 @@
             <span class="text-xl font-extrabold tracking-tight text-white">Go<span class="bg-gradient-to-r from-indigo-400 via-purple-400 to-pink-400 bg-clip-text text-transparent">2</span>Enjoy</span>
             <span class="text-xs text-slate-400">Agenda cultural por ciudad</span>
           </div>
-          <div class="flex flex-wrap items-center gap-2 text-xs text-slate-400 mt-1">
-            <button id="headerProfileBtn" type="button" onclick="openProfileModal()" title="Abrir mi perfil" class="inline-flex items-center gap-2.5 pl-1 pr-3 py-1 rounded-full bg-slate-800 hover:bg-slate-700 border border-slate-700 text-indigo-200 font-bold transition">
-              <span id="headerProfileAvatar" class="w-12 h-12 rounded-full bg-indigo-500/20 flex items-center justify-center overflow-hidden text-3xl shrink-0">😎</span>
-              <span id="headerProfileLabel" class="max-w-[160px] truncate">Mi perfil</span>
+          <div class="flex flex-wrap items-center gap-1.5 sm:gap-2 text-xs text-slate-400 mt-1">
+            <button id="headerProfileBtn" type="button" onclick="openProfileModal()" title="Abrir mi perfil" class="inline-flex items-center gap-1.5 sm:gap-2.5 pl-1 pr-2.5 sm:pr-3 py-1 rounded-full bg-slate-800 hover:bg-slate-700 border border-slate-700 text-indigo-200 font-bold transition shrink-0">
+              <span id="headerProfileAvatar" class="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-indigo-500/20 flex items-center justify-center overflow-hidden text-2xl sm:text-3xl shrink-0">😎</span>
+              <span id="headerProfileLabel" class="max-w-[86px] sm:max-w-[160px] truncate text-[11px] sm:text-xs">Mi perfil</span>
             </button>
-            <div class="flex flex-col sm:flex-row sm:items-center gap-1.5 sm:gap-2 shrink-0">
-              <div class="flex items-center gap-1 bg-slate-800 px-2 py-1 rounded-lg border border-slate-700 shrink-0">
-                <span class="text-xs">🌍</span>
-                <select id="userCountrySelect" onchange="onUserCountryChange()" aria-label="País seleccionado" class="bg-transparent text-xs font-extrabold text-indigo-300 focus:outline-none cursor-pointer max-w-[110px] sm:max-w-[130px]"></select>
+            <div class="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-2 shrink-0">
+              <div class="flex items-center gap-1 bg-slate-800 px-1.5 sm:px-2 py-0.5 sm:py-1 rounded-lg border border-slate-700 shrink-0">
+                <span class="text-[11px] sm:text-xs">🌍</span>
+                <select id="userCountrySelect" onchange="onUserCountryChange()" aria-label="País seleccionado" class="bg-transparent text-[11px] sm:text-xs font-extrabold text-indigo-300 focus:outline-none cursor-pointer max-w-[70px] sm:max-w-[130px]"></select>
               </div>
-              <div class="flex items-center gap-1 bg-slate-800 px-2 py-1 rounded-lg border border-slate-700 shrink-0">
-                <span class="text-xs">📍</span>
-                <select id="userCitySelect" onchange="onUserCityChange()" aria-label="Ciudad seleccionada" class="bg-transparent text-xs font-extrabold text-pink-300 focus:outline-none cursor-pointer max-w-[110px] sm:max-w-[160px]"></select>
+              <div class="flex items-center gap-1 bg-slate-800 px-1.5 sm:px-2 py-0.5 sm:py-1 rounded-lg border border-slate-700 shrink-0">
+                <span class="text-[11px] sm:text-xs">📍</span>
+                <select id="userCitySelect" onchange="onUserCityChange()" aria-label="Ciudad seleccionada" class="bg-transparent text-[11px] sm:text-xs font-extrabold text-pink-300 focus:outline-none cursor-pointer max-w-[74px] sm:max-w-[160px]"></select>
               </div>
             </div>
-            <button id="btnLogoutGoogle" onclick="logoutGoogleUser()" class="hidden px-2.5 py-1 rounded-md bg-rose-500/15 hover:bg-rose-500/30 text-rose-300 border border-rose-500/30 text-[11px] font-bold transition">
-              Cerrar sesión
-            </button>
-            <button id="headerNotificationsBtn" type="button" onclick="toggleNotificationsModal()" title="Notificaciones" aria-label="Notificaciones" class="relative px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-bold text-slate-200 transition flex items-center gap-1">
-              <span>🔔</span>
-              <span id="headerNotificationsBadge" class="hidden min-w-[16px] h-4 px-1 rounded-full bg-rose-500 text-white text-[10px] font-extrabold items-center justify-center">0</span>
-            </button>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button id="btnLogoutGoogle" onclick="logoutGoogleUser()" class="hidden px-2 sm:px-2.5 py-1 rounded-md bg-rose-500/15 hover:bg-rose-500/30 text-rose-300 border border-rose-500/30 text-[10px] sm:text-[11px] font-bold whitespace-nowrap transition">
+                Cerrar sesión
+              </button>
+              <button id="headerNotificationsBtn" type="button" onclick="toggleNotificationsModal()" title="Notificaciones" aria-label="Notificaciones" class="relative px-2 sm:px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-bold text-slate-200 transition flex items-center gap-1 shrink-0">
+                <span>🔔</span>
+                <span id="headerNotificationsBadge" class="hidden min-w-[16px] h-4 px-1 rounded-full bg-rose-500 text-white text-[10px] font-extrabold items-center justify-center">0</span>
+              </button>
+            </div>
             <button id="btnInstallPwa" type="button" onclick="promptInstallPwa()" class="hidden px-2.5 py-1 rounded-md bg-indigo-600/25 hover:bg-indigo-600 text-indigo-200 hover:text-white border border-indigo-500/40 text-[11px] font-bold transition">
               📲 Instalar App
             </button>
@@ -346,17 +348,6 @@
         </div>
         <div id="calendarEl" class="min-h-[560px]"></div>
       </div>
-
-      <!-- Registro de Búsqueda -->
-      <details id="aiLogsAccordion" class="rounded-2xl bg-slate-900/90 border border-slate-800 p-4 text-xs">
-        <summary class="cursor-pointer font-bold text-slate-300 flex items-center justify-between">
-          <span>📋 Registro de Búsqueda, Salas y Estilos detectados</span>
-          <span class="text-indigo-400">Ver detalle ▾</span>
-        </summary>
-        <div id="aiLogsList" class="mt-3 space-y-1 font-mono text-[11px] text-slate-400 max-h-48 overflow-y-auto bg-slate-950 p-3 rounded-xl border border-slate-800">
-          Pulsa "Actualizar Calendario" para buscar espectáculos...
-        </div>
-      </details>
 
     </section>
 
@@ -2412,8 +2403,9 @@
           `Actualizado: ${dt.toLocaleDateString('es-ES')} ${dt.toLocaleTimeString('es-ES')} · Ciudad: ${appState.lastUpdateMeta.city}`;
       }
 
-      if (appState.lastUpdateMeta?.logs) {
-        document.getElementById('aiLogsList').innerHTML = appState.lastUpdateMeta.logs
+      const aiLogsEl = document.getElementById('aiLogsList');
+      if (aiLogsEl && appState.lastUpdateMeta?.logs) {
+        aiLogsEl.innerHTML = appState.lastUpdateMeta.logs
           .map(l => `<div>${l}</div>`)
           .join('');
       }
