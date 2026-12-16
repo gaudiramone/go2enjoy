@@ -2816,12 +2816,22 @@ app.get('/api/admin/download-local-scraper', requireAdmin, (req, res) => {
     });
 
     const engineSource = fs.readFileSync(path.join(__dirname, 'scraperEngine.js'), 'utf8');
+    const scrapersCitiesDir = path.join(__dirname, 'scrapers', 'cities');
+    const scraperCityModules = {};
+    if (fs.existsSync(scrapersCitiesDir)) {
+      for (const f of fs.readdirSync(scrapersCitiesDir)) {
+        if (f.endsWith('.js')) {
+          scraperCityModules[f] = fs.readFileSync(path.join(scrapersCitiesDir, f), 'utf8');
+        }
+      }
+    }
     const slug = getCitySlug(requestedCity);
     const fileName = `go2enjoy-scrape-${slug}.js`;
 
     const scriptContent = `#!/usr/bin/env node
 'use strict';
 const fs = require('fs');
+const os = require('os');
 const path = require('path');
 const { execSync } = require('child_process');
 
@@ -2831,17 +2841,24 @@ const FESTIVAL_URLS = ${JSON.stringify(effectiveFestivalUrls)};
 const SERVER_ORIGIN = ${JSON.stringify(serverOrigin)};
 const UPLOAD_TOKEN = ${JSON.stringify(uploadToken)};
 const ENGINE_SOURCE = ${JSON.stringify(engineSource)};
+const SCRAPER_CITY_MODULES = ${JSON.stringify(scraperCityModules)};
 
 async function main() {
   console.log('=== Go2Enjoy Scraper Local: ' + CITY_NAME + ' ===');
-  try {
-    require.resolve('cheerio');
-  } catch {
-    console.log('Instalando dependencia cheerio en esta carpeta...');
-    execSync('npm install cheerio --no-save --no-audit --no-fund', { cwd: __dirname, stdio: 'inherit' });
+  const workDir = path.join(os.tmpdir(), 'go2enjoy_local_runner');
+  const citiesDir = path.join(workDir, 'scrapers', 'cities');
+  fs.mkdirSync(citiesDir, { recursive: true });
+
+  const cheerioDir = path.join(workDir, 'node_modules', 'cheerio');
+  if (!fs.existsSync(cheerioDir)) {
+    console.log('Instalando dependencia cheerio (solo la primera vez)...');
+    execSync('npm install cheerio --no-save --no-audit --no-fund', { cwd: workDir, stdio: 'inherit' });
   }
 
-  const enginePath = path.join(__dirname, '_go2enjoy_engine_tmp.js');
+  for (const [fname, src] of Object.entries(SCRAPER_CITY_MODULES)) {
+    fs.writeFileSync(path.join(citiesDir, fname), src, 'utf8');
+  }
+  const enginePath = path.join(workDir, '_go2enjoy_engine_tmp.js');
   fs.writeFileSync(enginePath, ENGINE_SOURCE, 'utf8');
 
   let updateResult;
