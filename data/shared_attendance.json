@@ -243,6 +243,18 @@
           "alias": "Colectivo cúbico de colores"
         }
       }
+    ],
+    "2026-12-18||19:30||Relojes||https://vivezaragoza.es/hoy/evento/relojes": [
+      {
+        "userId": "email:colectivocubicodecolores@gmail.com",
+        "chosenDate": "2026-12-18",
+        "updatedAt": "2026-12-16T15:59:56.644Z",
+        "profile": {
+          "avatar": "😎",
+          "avatarImage": "https://drive.google.com/thumbnail?id=115YUpxkhNMBbUtQ7qyuwmpg45xTZH_Gj&sz=w300",
+          "alias": "Colectivo cúbico de colores"
+        }
+      }
     ]
   }
 }
