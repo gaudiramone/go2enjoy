@@ -106,6 +106,13 @@
           </div>
         </div>
 
+        <div class="rounded-xl bg-amber-950/30 border border-amber-500/30 px-3.5 py-2.5 text-[11px] text-amber-100 space-y-1">
+          <div class="font-extrabold text-amber-300">💻 Cómo usar el Scraper Local (si alguna web da HTTP 403 desde el servidor):</div>
+          <p><strong>1.</strong> Selecciona la ciudad arriba y pulsa <strong>💻 Descargar scraper local</strong> (descargará <code class="font-mono text-amber-200">go2enjoy-scrape-&lt;ciudad&gt;.js</code>).</p>
+          <p><strong>2.</strong> En cualquier PC con <strong>Node.js</strong>, abre una terminal en la carpeta donde lo guardaste y ejecuta: <code class="font-mono bg-slate-950 px-1.5 py-0.5 rounded text-emerald-300">node go2enjoy-scrape-&lt;ciudad&gt;.js</code></p>
+          <p><strong>3.</strong> El propio script instala <code class="font-mono">cheerio</code> si hace falta, escanea con tu IP residencial, guarda <code class="font-mono">&lt;ciudad&gt;.json</code> en esa carpeta y lo <strong>sube automáticamente</strong> a este servidor y a GitHub <code class="font-mono">data-store</code> (token válido 2 horas).</p>
+        </div>
+
         <div id="adminScrapeStatus" class="hidden rounded-xl bg-slate-950 border border-slate-800 p-3 text-xs space-y-1.5">
           <div id="adminScrapeStatusText" class="font-bold text-indigo-300"></div>
           <pre id="adminScrapeLogs" class="text-[11px] font-mono text-slate-300 max-h-40 overflow-y-auto whitespace-pre-wrap"></pre>
