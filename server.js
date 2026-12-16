@@ -2532,6 +2532,63 @@ function normalizeCityCompare(str) {
     .replace(/[\u0300-\u036f]/g, '');
 }
 
+const driveImageCache = new Map();
+
+app.get('/api/drive-image', async (req, res) => {
+  try {
+    const id = String(req.query.id || '').trim();
+    const szRaw = String(req.query.sz || 'w400').trim();
+    if (!/^[a-zA-Z0-9_-]{10,120}$/.test(id)) {
+      return res.status(400).send('Invalid id');
+    }
+    const sz = /^[wh]\d{2,4}$/i.test(szRaw) ? szRaw : 'w400';
+    const cacheKey = `${id}:${sz}`;
+    const cached = driveImageCache.get(cacheKey);
+    if (cached && cached.expiresAt > Date.now()) {
+      res.setHeader('Content-Type', cached.contentType);
+      res.setHeader('Cache-Control', 'public, max-age=3600');
+      return res.send(cached.buffer);
+    }
+
+    const candidates = [
+      `https://drive.google.com/thumbnail?id=${encodeURIComponent(id)}&sz=${encodeURIComponent(sz)}`,
+      `https://lh3.googleusercontent.com/d/${encodeURIComponent(id)}=${encodeURIComponent(sz)}`
+    ];
+
+    for (const targetUrl of candidates) {
+      try {
+        const upstream = await fetch(targetUrl, {
+          redirect: 'follow',
+          headers: { 'User-Agent': 'Mozilla/5.0 (compatible; Go2Enjoy/1.0)' }
+        });
+        if (!upstream.ok) continue;
+        const ctype = String(upstream.headers.get('content-type') || '');
+        if (!ctype.startsWith('image/')) continue;
+        const arrBuf = await upstream.arrayBuffer();
+        const buffer = Buffer.from(arrBuf);
+        if (!buffer.length) continue;
+
+        if (driveImageCache.size >= 150) {
+          const oldestKey = driveImageCache.keys().next().value;
+          if (oldestKey) driveImageCache.delete(oldestKey);
+        }
+        driveImageCache.set(cacheKey, {
+          buffer,
+          contentType: ctype,
+          expiresAt: Date.now() + 30 * 60 * 1000
+        });
+        res.setHeader('Content-Type', ctype);
+        res.setHeader('Cache-Control', 'public, max-age=3600');
+        return res.send(buffer);
+      } catch {}
+    }
+
+    return res.status(404).send('Image not found');
+  } catch {
+    return res.status(500).send('Image proxy error');
+  }
+});
+
 app.get('/api/artist-promotions/active', (req, res) => {
   try {
     const { list, changed } = normalizeArtistPromotionsExpiration(loadArtistPromotions());
