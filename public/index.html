@@ -8542,6 +8542,7 @@
       if (!savedEmail) {
         resetUserSessionData('');
         updateHeaderUserUI('');
+        loadActiveArtistPromotionsBanner().catch(() => {});
         showGoogleLoginModal('');
         return;
       }
@@ -8581,6 +8582,7 @@
     let activeArtistPromotions = [];
     let activeArtistPromoIdx = 0;
     let activeArtistPromoTimer = null;
+    let artistPromoDismissed = false;
 
     function renderActiveArtistPromotionAt(idx) {
       const bar = document.getElementById('artistPromoBannerBar');
@@ -8614,25 +8616,21 @@
     }
 
     function dismissArtistPromoBanner() {
+      artistPromoDismissed = true;
       const bar = document.getElementById('artistPromoBannerBar');
       if (bar) bar.classList.add('hidden');
       if (activeArtistPromoTimer) {
         clearInterval(activeArtistPromoTimer);
         activeArtistPromoTimer = null;
       }
-      try {
-        sessionStorage.setItem('go2enjoy_promo_dismissed', '1');
-      } catch {}
     }
 
     async function loadActiveArtistPromotionsBanner(cityOverride = '') {
-      try {
-        if (sessionStorage.getItem('go2enjoy_promo_dismissed') === '1') {
-          const bar = document.getElementById('artistPromoBannerBar');
-          if (bar) bar.classList.add('hidden');
-          return;
-        }
-      } catch {}
+      if (artistPromoDismissed) {
+        const bar = document.getElementById('artistPromoBannerBar');
+        if (bar) bar.classList.add('hidden');
+        return;
+      }
       try {
         const activeCity = String(cityOverride || document.getElementById('userCitySelect')?.value || getUserProfileSettings().selectedCity || '').trim();
         const url = activeCity
