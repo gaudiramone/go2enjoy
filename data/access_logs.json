@@ -1,5 +1,25 @@
 [
   {
+    "timestamp": "2026-12-16T17:28:38.750Z",
+    "madridTime": "2026-12-16 18:28:38",
+    "type": "profile_save",
+    "email": "pachipj@gmail.com",
+    "city": "Zaragoza",
+    "ip": "95.127.62.140",
+    "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E1",
+    "detail": "Perfil actualizado (2 apuntes)"
+  },
+  {
+    "timestamp": "2026-12-16T17:28:29.736Z",
+    "madridTime": "2026-12-16 18:28:29",
+    "type": "profile_save",
+    "email": "pachipj@gmail.com",
+    "city": "Zaragoza",
+    "ip": "95.127.62.140",
+    "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E1",
+    "detail": "Perfil actualizado (2 apuntes)"
+  },
+  {
     "timestamp": "2026-12-16T17:26:30.263Z",
     "madridTime": "2026-12-16 18:26:30",
     "type": "profile_save",
@@ -2978,25 +2998,5 @@
     "ip": "188.26.214.97",
     "userAgent": "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Mobile Safari/537.36",
     "detail": "Inicio de sesión usuario"
-  },
-  {
-    "timestamp": "2026-12-12T11:13:35.933Z",
-    "madridTime": "2026-12-12 12:13:35",
-    "type": "profile_save",
-    "email": "albertomongec@gmail.com",
-    "city": "Zaragoza",
-    "ip": "188.26.214.97",
-    "userAgent": "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Mobile Safari/537.36",
-    "detail": "Perfil actualizado (0 apuntes)"
-  },
-  {
-    "timestamp": "2026-12-12T11:01:39.150Z",
-    "madridTime": "2026-12-12 12:01:39",
-    "type": "profile_save",
-    "email": "gaudiramone@gmail.com",
-    "city": "Zaragoza",
-    "ip": "46.222.139.101",
-    "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E1",
-    "detail": "Perfil actualizado (5 apuntes)"
   }
 ]
