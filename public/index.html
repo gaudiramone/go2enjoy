@@ -1212,6 +1212,9 @@
               <button id="modalAddProfileCalBtn" type="button" onclick="openEventShareModal()" class="w-full px-2.5 py-2.5 rounded-xl bg-amber-600/20 hover:bg-amber-600 text-amber-200 hover:text-white border border-amber-500/40 text-[11px] sm:text-xs font-extrabold flex items-center justify-center gap-1 whitespace-nowrap truncate transition">
                 <span>👤 Añadir Cal. Público</span>
               </button>
+              <button id="modalRemoveProfileCalBtn" type="button" onclick="removeCurrentEventFromProfileCalendar()" class="hidden w-full px-2.5 py-2.5 rounded-xl bg-rose-600/20 hover:bg-rose-600 text-rose-200 hover:text-white border border-rose-500/40 text-[11px] sm:text-xs font-extrabold flex items-center justify-center gap-1 whitespace-nowrap truncate transition">
+                <span>🗑️ Eliminar Cal. Público</span>
+              </button>
             </div>
           </div>
           <div id="modalPlaylistBtnWrap" class="invisible pointer-events-none">
@@ -1228,11 +1231,10 @@
             <button id="modalProfileDateNextBtn" type="button" onclick="stepModalProfileDate(1)" class="w-7 h-7 rounded-lg bg-slate-900 hover:bg-slate-800 disabled:opacity-35 disabled:cursor-not-allowed border border-slate-700 text-xs font-bold text-white flex items-center justify-center transition">▶</button>
           </div>
         </div>
-        <div id="modalProfileEditWrap" class="hidden grid grid-cols-[1fr_110px] items-center gap-2">
+        <div id="modalProfileEditWrap" class="hidden">
           <button type="button" onclick="openEventShareModal()" class="w-full px-3 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-500 text-white border border-amber-400 text-xs font-extrabold flex items-center justify-center gap-1.5 whitespace-nowrap transition">
             <span id="modalShareStatusLabel">⚙️ Privacidad / Compartir</span>
           </button>
-          <button type="button" onclick="removeCurrentEventFromProfileCalendar()" class="w-full px-3 py-2.5 rounded-xl bg-rose-600/20 hover:bg-rose-600 text-rose-200 hover:text-white border border-rose-500/40 text-xs font-bold whitespace-nowrap text-center transition">🗑️ Quitar</button>
         </div>
       </div>
     </div>
@@ -5403,14 +5405,18 @@
 
     function updateModalProfileCalendarButton(ev) {
       const addWrap = document.getElementById('modalProfileAddWrap');
+      const addBtn = document.getElementById('modalAddProfileCalBtn');
+      const removeBtn = document.getElementById('modalRemoveProfileCalBtn');
       const editWrap = document.getElementById('modalProfileEditWrap');
       const statusLabel = document.getElementById('modalShareStatusLabel');
       const sendWrap = document.getElementById('modalSendToFriendWrap');
       if (!addWrap || !editWrap || !ev) return;
       const key = getProfileEventKey(ev);
       const saved = getProfileCalendarEvents().find(item => getProfileEventKey(item) === key);
+      addWrap.classList.remove('hidden');
       if (saved) {
-        addWrap.classList.add('hidden');
+        if (addBtn) addBtn.classList.add('hidden');
+        if (removeBtn) removeBtn.classList.remove('hidden');
         editWrap.classList.remove('hidden');
         if (statusLabel) {
           statusLabel.textContent = saved.shareConfig?.isPublic
@@ -5421,7 +5427,8 @@
           sendWrap.classList.remove('hidden');
         }
       } else {
-        addWrap.classList.remove('hidden');
+        if (addBtn) addBtn.classList.remove('hidden');
+        if (removeBtn) removeBtn.classList.add('hidden');
         editWrap.classList.add('hidden');
         if (sendWrap) {
           sendWrap.classList.remove('hidden');
