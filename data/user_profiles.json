@@ -1524,7 +1524,56 @@
       "linkedin": "",
       "web": ""
     },
-    "profileCalendar": [],
+    "profileCalendar": [
+      {
+        "id": "zgz-aHR0cHM6Ly96Z3plbnZp-2026-12-17",
+        "city": "Zaragoza",
+        "subType": "Conciertos",
+        "title": "Los Sara Fontán",
+        "artistName": "Los Sara Fontán",
+        "date": "2026-12-17",
+        "rangeStart": "",
+        "rangeEnd": "",
+        "time": "20:00",
+        "venue": "AVV Arrebato",
+        "venueTag": "AVV ARREBATO",
+        "musicStyle": "",
+        "styleTag": "SIN ESPECIFICAR",
+        "styleColor": "#64748b",
+        "price": "Ver web",
+        "url": "https://zgzenvivo.es/concierto/los-sara-fontan-avv-arrebato-2026-12-17/",
+        "isTicketUrl": false,
+        "actionLabel": "Ir a Más info",
+        "color": "#d946ef",
+        "shareConfig": {
+          "isPublic": true,
+          "alias": true,
+          "email": false,
+          "politicalPhrase": false,
+          "politicalScale": false,
+          "religion": false,
+          "religionPractice": false,
+          "appearance": false,
+          "sexuality": false,
+          "seekingPerson": false,
+          "seekingRelation": false,
+          "photos": [
+            false,
+            false,
+            false
+          ],
+          "socialLinks": {
+            "instagram": false,
+            "tiktok": false,
+            "x": false,
+            "facebook": false,
+            "youtube": false,
+            "linkedin": false,
+            "web": false
+          }
+        }
+      }
+    ],
     "selectedCountry": "España",
     "selectedCity": "Zaragoza",
     "preferences": {
