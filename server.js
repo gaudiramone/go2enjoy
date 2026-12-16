@@ -2332,6 +2332,20 @@ app.get('/api/admin/overview', requireAdmin, (req, res) => {
     files,
     users,
     appConfig: loadAppConfig(),
+    lastUpdateMeta: db.lastUpdateMeta || null,
+    cityScrapeMetaByCity: Object.fromEntries(
+      Object.entries(loadAllCityCaches()).map(([cName, entry]) => [
+        cName,
+        {
+          updatedAt: entry?.meta?.updatedAt || null,
+          logs: Array.isArray(entry?.meta?.logs) ? entry.meta.logs : [],
+          concertVenuesCount: Array.isArray(entry?.concertVenues) ? entry.concertVenues.length : 0,
+          theaterVenuesCount: Array.isArray(entry?.theaterVenues) ? entry.theaterVenues.length : 0,
+          exhibitionVenuesCount: Array.isArray(entry?.exhibitionVenues) ? entry.exhibitionVenues.length : 0,
+          concertStyles: Array.isArray(entry?.concertStyles) ? entry.concertStyles : []
+        }
+      ])
+    ),
     communityEventsLog: {
       fileName: path.basename(COMMUNITY_EVENTS_PATH),
       fileExists: fs.existsSync(COMMUNITY_EVENTS_PATH),
