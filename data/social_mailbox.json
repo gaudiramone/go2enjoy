@@ -76,6 +76,28 @@
       "eventKey": "",
       "eventTitle": "Reventa: Nice Fellas",
       "createdAt": "2026-12-14T17:50:45.891Z"
+    },
+    {
+      "id": "fr_22bcb6f436abf9c3",
+      "fromId": "u_697b9bb5ec7688a0",
+      "toId": "u_c23ec1417c4e0e8e",
+      "fromAlias": "Pachi",
+      "fromAvatar": "😎",
+      "fromAvatarImage": "https://drive.google.com/thumbnail?id=1ezKbnZJXFdRAuoVeqUCQQZUXmx94saqg&sz=w300",
+      "fromProfilePreview": {
+        "filterPrefs": {
+          "city": "Zaragoza",
+          "showTypes": [],
+          "venueTags": [],
+          "styleTags": [],
+          "festivalTags": [],
+          "theaterVenueTags": [],
+          "exhibitionVenueTags": []
+        }
+      },
+      "eventKey": "2026-12-17||20:00||Los Sara Fontán||https://zgzenvivo.es/concierto/los-sara-fontan-avv-arrebato-2026-12-17/",
+      "eventTitle": "Los Sara Fontán",
+      "createdAt": "2026-12-16T17:27:46.073Z"
     }
   ],
   "friendResolutions": [],
