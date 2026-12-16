@@ -78,34 +78,7 @@
       "createdAt": "2026-12-14T17:50:45.891Z"
     }
   ],
-  "friendResolutions": [
-    {
-      "id": "fres_53ce413a52144c72",
-      "forId": "u_c23ec1417c4e0e8e",
-      "fromId": "u_2c93550171d9a6b5",
-      "action": "accept",
-      "friendData": {
-        "friendId": "u_2c93550171d9a6b5",
-        "alias": "Colectivo cúbico de colores",
-        "avatar": "😎",
-        "avatarImage": "https://drive.google.com/thumbnail?id=115YUpxkhNMBbUtQ7qyuwmpg45xTZH_Gj&sz=w300",
-        "profilePreview": {
-          "filterPrefs": {
-            "city": "Zaragoza",
-            "showTypes": [],
-            "venueTags": [],
-            "styleTags": [],
-            "festivalTags": [],
-            "theaterVenueTags": [],
-            "exhibitionVenueTags": []
-          }
-        },
-        "eventTitle": "Los Sara Fontán",
-        "connectedAt": "2026-12-16T15:22:33.160Z"
-      },
-      "createdAt": "2026-12-16T15:22:33.160Z"
-    }
-  ],
+  "friendResolutions": [],
   "messages": [
     {
       "id": "msg_430ae70e0aed8711",
