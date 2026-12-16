@@ -246,6 +246,16 @@
             }
           ]
         }
+      },
+      {
+        "userId": "email:colectivocubicodecolores@gmail.com",
+        "chosenDate": "2026-12-17",
+        "updatedAt": "2026-12-16T15:19:20.281Z",
+        "profile": {
+          "avatar": "😎",
+          "avatarImage": "https://drive.google.com/thumbnail?id=115YUpxkhNMBbUtQ7qyuwmpg45xTZH_Gj&sz=w300",
+          "alias": "Colectivo cúbico de colores"
+        }
       }
     ]
   }
