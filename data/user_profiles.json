@@ -1166,7 +1166,56 @@
       "linkedin": "",
       "web": ""
     },
-    "profileCalendar": [],
+    "profileCalendar": [
+      {
+        "id": "vz-aHR0cHM6Ly92aXZlemFyYW-2026-12-16",
+        "city": "Zaragoza",
+        "subType": "Teatro",
+        "title": "FESTIVAL SOLIDARIO ESTUDIO 12",
+        "artistName": "FESTIVAL SOLIDARIO ESTUDIO 12",
+        "date": "2026-12-16",
+        "rangeStart": "",
+        "rangeEnd": "",
+        "time": "18:30",
+        "venue": "Teatro de las Esquinas",
+        "venueTag": "TEATRO ESQUINAS",
+        "musicStyle": "",
+        "styleTag": "",
+        "styleColor": "",
+        "price": "10 €",
+        "url": "https://vivezaragoza.es/hoy/evento/festival-solidario-estudio-12",
+        "isTicketUrl": false,
+        "actionLabel": "Ir a Más info",
+        "color": "#d946ef",
+        "shareConfig": {
+          "isPublic": true,
+          "alias": true,
+          "email": false,
+          "politicalPhrase": false,
+          "politicalScale": false,
+          "religion": false,
+          "religionPractice": false,
+          "appearance": false,
+          "sexuality": false,
+          "seekingPerson": false,
+          "seekingRelation": false,
+          "photos": [
+            false,
+            false,
+            false
+          ],
+          "socialLinks": {
+            "instagram": false,
+            "tiktok": false,
+            "x": false,
+            "facebook": false,
+            "youtube": false,
+            "linkedin": false,
+            "web": false
+          }
+        }
+      }
+    ],
     "selectedCountry": "España",
     "selectedCity": "Zaragoza",
     "preferences": {
