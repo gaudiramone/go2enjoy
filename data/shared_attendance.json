@@ -436,6 +436,41 @@
           }
         }
       }
+    ],
+    "2026-12-19||20:00||Concierto espejo Willowisp + El Bosque||https://vivezaragoza.es/hoy/evento/concierto-espejo-willowisp-el-bosque": [
+      {
+        "userId": "email:gaudiramone@gmail.com",
+        "chosenDate": "2026-12-19",
+        "updatedAt": "2026-12-16T22:31:16.991Z",
+        "profile": {
+          "avatar": "😎",
+          "avatarImage": "https://drive.google.com/thumbnail?id=1jvPuST3nD8foA7BYbHoKgZSnM0k9D8A2&sz=w300",
+          "alias": "GaudiRamone",
+          "photos": [
+            {
+              "thumb": "https://drive.google.com/thumbnail?id=1LMFCUFSmFUO6-OD5DghO_8YEp-09y25t&sz=w800",
+              "url": "https://drive.google.com/thumbnail?id=1LMFCUFSmFUO6-OD5DghO_8YEp-09y25t&sz=w800"
+            },
+            {
+              "thumb": "https://drive.google.com/thumbnail?id=1HetRNYuLd14tkjEC4B5O-Peh7ZnvBxwf&sz=w800",
+              "url": "https://drive.google.com/thumbnail?id=1HetRNYuLd14tkjEC4B5O-Peh7ZnvBxwf&sz=w800"
+            },
+            {
+              "thumb": "https://drive.google.com/thumbnail?id=16eRtN4hi0o-jBst5J1_KoSita5gLtk6s&sz=w800",
+              "url": "https://drive.google.com/thumbnail?id=16eRtN4hi0o-jBst5J1_KoSita5gLtk6s&sz=w800"
+            }
+          ],
+          "socialLinks": {
+            "instagram": "gaudiramone",
+            "tiktok": "gaudiramone",
+            "x": "gaudiramone",
+            "facebook": "gaudiramone",
+            "youtube": "gaudiramone",
+            "linkedin": "gaudiramone",
+            "web": "gaudiramone"
+          }
+        }
+      }
     ]
   }
 }
