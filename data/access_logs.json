@@ -1,5 +1,15 @@
 [
   {
+    "timestamp": "2026-12-16T14:05:14.763Z",
+    "madridTime": "2026-12-16 15:05:14",
+    "type": "local_scrape_upload",
+    "email": "gaudiramone@gmail.com",
+    "city": "Madrid",
+    "ip": "93.156.203.229",
+    "userAgent": "node",
+    "detail": "Subida desde scraper local (1383 eventos)"
+  },
+  {
     "timestamp": "2026-12-16T14:03:13.209Z",
     "madridTime": "2026-12-16 15:03:13",
     "type": "admin_login",
@@ -2985,16 +2995,6 @@
     "type": "profile_save",
     "email": "pilarcirezpueyo@gmail.com",
     "city": "A Coruña",
-    "ip": "77.209.10.188",
-    "userAgent": "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36",
-    "detail": "Perfil actualizado (1 apuntes)"
-  },
-  {
-    "timestamp": "2026-12-08T17:56:38.203Z",
-    "madridTime": "2026-12-08 18:56:38",
-    "type": "profile_save",
-    "email": "pilarcirezpueyo@gmail.com",
-    "city": "Los Angeles",
     "ip": "77.209.10.188",
     "userAgent": "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36",
     "detail": "Perfil actualizado (1 apuntes)"
