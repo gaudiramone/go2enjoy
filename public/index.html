@@ -1209,7 +1209,7 @@
               <span>📅 Añadir Cal. Privado</span>
             </a>
             <div id="modalProfileAddWrap" class="flex-1 min-w-0">
-              <button id="modalAddProfileCalBtn" type="button" onclick="openEventShareModal()" class="w-full px-2.5 py-2.5 rounded-xl bg-amber-600/20 hover:bg-amber-600 text-amber-200 hover:text-white border border-amber-500/40 text-[11px] sm:text-xs font-extrabold flex items-center justify-center gap-1 whitespace-nowrap truncate transition">
+              <button id="modalAddProfileCalBtn" type="button" onclick="confirmEventShareSave()" class="w-full px-2.5 py-2.5 rounded-xl bg-amber-600/20 hover:bg-amber-600 text-amber-200 hover:text-white border border-amber-500/40 text-[11px] sm:text-xs font-extrabold flex items-center justify-center gap-1 whitespace-nowrap truncate transition">
                 <span>👤 Añadir Cal. Público</span>
               </button>
               <button id="modalRemoveProfileCalBtn" type="button" onclick="removeCurrentEventFromProfileCalendar()" class="hidden w-full px-2.5 py-2.5 rounded-xl bg-rose-600/20 hover:bg-rose-600 text-rose-200 hover:text-white border border-rose-500/40 text-[11px] sm:text-xs font-extrabold flex items-center justify-center gap-1 whitespace-nowrap truncate transition">
@@ -1231,11 +1231,7 @@
             <button id="modalProfileDateNextBtn" type="button" onclick="stepModalProfileDate(1)" class="w-7 h-7 rounded-lg bg-slate-900 hover:bg-slate-800 disabled:opacity-35 disabled:cursor-not-allowed border border-slate-700 text-xs font-bold text-white flex items-center justify-center transition">▶</button>
           </div>
         </div>
-        <div id="modalProfileEditWrap" class="hidden">
-          <button type="button" onclick="openEventShareModal()" class="w-full px-3 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-500 text-white border border-amber-400 text-xs font-extrabold flex items-center justify-center gap-1.5 whitespace-nowrap transition">
-            <span id="modalShareStatusLabel">⚙️ Privacidad / Compartir</span>
-          </button>
-        </div>
+        <div id="modalProfileEditWrap" class="hidden"></div>
       </div>
     </div>
   </div>
@@ -5417,12 +5413,7 @@
       if (saved) {
         if (addBtn) addBtn.classList.add('hidden');
         if (removeBtn) removeBtn.classList.remove('hidden');
-        editWrap.classList.remove('hidden');
-        if (statusLabel) {
-          statusLabel.textContent = saved.shareConfig?.isPublic
-            ? '🌐 Público · Editar privacidad'
-            : '🔒 Privado · Editar privacidad';
-        }
+        editWrap.classList.add('hidden');
         if (sendWrap) {
           sendWrap.classList.remove('hidden');
         }
@@ -5465,7 +5456,33 @@
       };
     }
 
+    function buildAutoPublicShareConfig(profile = getUserProfileSettings()) {
+      const socialLinks = {};
+      PROFILE_SOCIAL_FIELDS.forEach(f => {
+        socialLinks[f.key] = Boolean(String(profile?.socialLinks?.[f.key] || '').trim());
+      });
+      return {
+        isPublic: true,
+        alias: Boolean(String(profile?.alias || '').trim()),
+        email: false,
+        politicalPhrase: false,
+        politicalScale: false,
+        religion: false,
+        religionPractice: false,
+        appearance: false,
+        sexuality: false,
+        seekingPerson: false,
+        seekingRelation: false,
+        photos: [0, 1, 2].map(i => Boolean(String(profile?.photos?.[i] || '').trim())),
+        socialLinks
+      };
+    }
+
     function openEventShareModal() {
+      confirmEventShareSave();
+    }
+
+    function _unusedOpenEventShareModalOld() {
       if (!currentModalEvent) return;
       const ev = currentModalEvent;
       const key = getProfileEventKey(ev);
@@ -5723,7 +5740,7 @@
       try {
         const ev = currentModalEvent;
         const key = getProfileEventKey(ev);
-        const shareConfig = collectShareConfigFromModal();
+        const shareConfig = buildAutoPublicShareConfig();
         const list = getProfileCalendarEvents();
         const idx = list.findIndex(item => getProfileEventKey(item) === key);
         const expoRange = getExhibitionDateRange(ev);
