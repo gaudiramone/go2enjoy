@@ -288,6 +288,18 @@
           "avatarImage": "https://drive.google.com/thumbnail?id=115YUpxkhNMBbUtQ7qyuwmpg45xTZH_Gj&sz=w300"
         }
       }
+    ],
+    "2026-12-16||18:30||FESTIVAL SOLIDARIO ESTUDIO 12||https://vivezaragoza.es/hoy/evento/festival-solidario-estudio-12": [
+      {
+        "userId": "email:pachipj@gmail.com",
+        "chosenDate": "2026-12-16",
+        "updatedAt": "2026-12-16T17:26:30.253Z",
+        "profile": {
+          "avatar": "😎",
+          "avatarImage": "https://drive.google.com/thumbnail?id=1ezKbnZJXFdRAuoVeqUCQQZUXmx94saqg&sz=w300",
+          "alias": "Pachi"
+        }
+      }
     ]
   }
 }
