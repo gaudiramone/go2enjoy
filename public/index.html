@@ -3481,7 +3481,7 @@
         } else {
           const friendsRows = friends.map(f => {
             const av = f.avatarImage
-              ? `<img src="${f.avatarImage}" alt="" referrerpolicy="no-referrer" class="w-8 h-8 rounded-lg object-cover shrink-0" />`
+              ? `<img src="${escapeChatHtml(resolveDisplayImageUrl(f.avatarImage))}" alt="" referrerpolicy="no-referrer" class="w-8 h-8 rounded-lg object-cover shrink-0" />`
               : `<span class="w-8 h-8 rounded-lg bg-indigo-500/20 flex items-center justify-center text-lg shrink-0">${f.avatar || '😎'}</span>`;
             return `
               <div class="rounded-xl bg-slate-950/70 border border-slate-800 px-3 py-2 flex items-center justify-between gap-2">
@@ -4111,10 +4111,30 @@
       };
     }
 
+    function resolveDisplayImageUrl(rawUrl) {
+      const u = String(rawUrl || '').trim();
+      if (!u) return '';
+      if (u.startsWith('data:') || u.startsWith('/api/drive-image')) return u;
+      const thumbMatch = u.match(/https?:\/\/drive\.google\.com\/thumbnail\?([^#]+)/i);
+      if (thumbMatch) {
+        const params = new URLSearchParams(thumbMatch[1]);
+        const id = (params.get('id') || '').trim();
+        const sz = (params.get('sz') || 'w400').trim();
+        if (id) return `/api/drive-image?id=${encodeURIComponent(id)}&sz=${encodeURIComponent(sz)}`;
+      }
+      const fileMatch = u.match(/https?:\/\/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/i);
+      if (fileMatch) {
+        return `/api/drive-image?id=${encodeURIComponent(fileMatch[1])}&sz=w400`;
+      }
+      return u;
+    }
+
     function renderAvatarInto(el, avatar, avatarImage, imgClass = 'w-full h-full object-cover') {
       if (!el) return;
-      if (avatarImage) {
-        el.innerHTML = `<img src="${avatarImage}" alt="Avatar" referrerpolicy="no-referrer" class="${imgClass}" />`;
+      const resolved = resolveDisplayImageUrl(avatarImage);
+      if (resolved) {
+        const fallbackEmoji = escapeAttrJs(avatar || '😎');
+        el.innerHTML = `<img src="${escapeChatHtml(resolved)}" alt="Avatar" referrerpolicy="no-referrer" onerror="this.onerror=null;if(this.parentNode)this.parentNode.textContent='${fallbackEmoji}';" class="${imgClass}" />`;
       } else {
         el.textContent = avatar || '😎';
       }
@@ -4539,7 +4559,7 @@
         const perfInfo = [p.performanceDate, p.performanceTime, p.performanceCity, p.performanceVenue].filter(Boolean).join(' · ');
         return `
           <div class="rounded-xl border border-slate-800 bg-slate-900/70 p-2.5 flex items-center gap-3">
-            <img src="${escapeChatHtml(p.bannerUrl || '')}" alt="Banner" class="w-20 h-11 rounded-lg object-cover border border-slate-700 shrink-0 bg-slate-950" />
+            <img src="${escapeChatHtml(resolveDisplayImageUrl(p.bannerUrl || ''))}" alt="Banner" class="w-20 h-11 rounded-lg object-cover border border-slate-700 shrink-0 bg-slate-950" />
             <div class="min-w-0 flex-1 space-y-0.5">
               <div class="flex flex-wrap items-center gap-2">
                 <span class="text-xs font-bold text-white truncate">${escapeChatHtml(perfInfo || 'Actuación')}</span>
@@ -4886,7 +4906,7 @@
       const preview = document.getElementById('profileAvatarPreview');
       if (!preview) return;
       if (draftProfileAvatarImage) {
-        preview.innerHTML = `<img src="${draftProfileAvatarImage}" alt="Foto de perfil" class="w-full h-full object-cover" />`;
+        preview.innerHTML = `<img src="${escapeChatHtml(resolveDisplayImageUrl(draftProfileAvatarImage))}" alt="Foto de perfil" class="w-full h-full object-cover" />`;
       } else {
         preview.innerHTML = `<span class="text-2xl">📷</span><span class="text-[10px] font-bold mt-1">Subir foto</span>`;
       }
@@ -5899,7 +5919,7 @@
       const myId = socialInboxState.publicId || '';
       const isMine = Boolean(myId && item.sellerPublicId === myId);
       const av = item.sellerAvatarImage
-        ? `<img src="${escapeChatHtml(item.sellerAvatarImage)}" alt="" referrerpolicy="no-referrer" class="w-8 h-8 rounded-lg object-cover shrink-0" />`
+        ? `<img src="${escapeChatHtml(resolveDisplayImageUrl(item.sellerAvatarImage))}" alt="" referrerpolicy="no-referrer" class="w-8 h-8 rounded-lg object-cover shrink-0" />`
         : `<span class="w-8 h-8 rounded-lg bg-emerald-500/20 flex items-center justify-center text-lg shrink-0">${escapeChatHtml(item.sellerAvatar || '😎')}</span>`;
       const actionsHtml = isMine
         ? `
@@ -6209,7 +6229,7 @@
               const attId = String(att?.publicId || att?.userId || '').trim();
               const isMe = Boolean(socialInboxState.publicId && attId === socialInboxState.publicId);
               const avatarHtml = p.avatarImage
-                ? `<img src="${p.avatarImage}" alt="Avatar" referrerpolicy="no-referrer" class="w-full h-full object-cover" />`
+                ? `<img src="${escapeChatHtml(resolveDisplayImageUrl(p.avatarImage))}" alt="Avatar" referrerpolicy="no-referrer" class="w-full h-full object-cover" />`
                 : `<span class="text-3xl">${p.avatar || '😎'}</span>`;
               const label = isMe ? 'Tú' : (p.alias || 'Público');
               return `
@@ -6238,7 +6258,7 @@
       const p = att.profile || {};
       const body = document.getElementById('attendeeDetailBody');
       const avatarHtml = p.avatarImage
-        ? `<img src="${p.avatarImage}" alt="Avatar" referrerpolicy="no-referrer" class="w-full h-full object-cover" />`
+        ? `<img src="${escapeChatHtml(resolveDisplayImageUrl(p.avatarImage))}" alt="Avatar" referrerpolicy="no-referrer" class="w-full h-full object-cover" />`
         : `<span class="text-4xl">${p.avatar || '😎'}</span>`;
       const targetId = String(att?.publicId || att?.userId || '').trim();
       const isMe = Boolean(socialInboxState.publicId && targetId === socialInboxState.publicId);
@@ -6639,7 +6659,7 @@
 
       listEl.innerHTML = threads.map(t => {
         const av = t.peerAvatarImage
-          ? `<img src="${escapeChatHtml(t.peerAvatarImage)}" alt="" referrerpolicy="no-referrer" class="w-8 h-8 rounded-lg object-cover shrink-0" />`
+          ? `<img src="${escapeChatHtml(resolveDisplayImageUrl(t.peerAvatarImage))}" alt="" referrerpolicy="no-referrer" class="w-8 h-8 rounded-lg object-cover shrink-0" />`
           : `<span class="w-8 h-8 rounded-lg bg-amber-500/20 flex items-center justify-center text-lg shrink-0">${escapeChatHtml(t.peerAvatar || '🎟️')}</span>`;
         const unread = Number(unreadMap[t.peerId]) || 0;
         const isOut = outgoingSet.has(t.peerId);
@@ -7314,7 +7334,7 @@
           ? `<p class="text-[11px] text-slate-400">${driveAccessToken ? 'Todavía no tienes amigos en tu carpeta Amigos de Drive.' : 'Conecta Google Drive arriba para cargar tu carpeta Amigos.'}</p>`
           : friends.map((f, idx) => {
               const av = f.avatarImage
-                ? `<img src="${f.avatarImage}" alt="" referrerpolicy="no-referrer" class="w-8 h-8 rounded-lg object-cover shrink-0" />`
+                ? `<img src="${escapeChatHtml(resolveDisplayImageUrl(f.avatarImage))}" alt="" referrerpolicy="no-referrer" class="w-8 h-8 rounded-lg object-cover shrink-0" />`
                 : `<span class="w-8 h-8 rounded-lg bg-indigo-500/20 flex items-center justify-center text-lg shrink-0">${f.avatar || '😎'}</span>`;
               const unread = Number(unreadMap[f.friendId]) || 0;
               return `
@@ -7346,7 +7366,7 @@
         } else {
           reqList.innerHTML = requests.map((req, idx) => {
             const av = req.fromAvatarImage
-              ? `<img src="${req.fromAvatarImage}" alt="" referrerpolicy="no-referrer" class="w-8 h-8 rounded-lg object-cover shrink-0" />`
+              ? `<img src="${escapeChatHtml(resolveDisplayImageUrl(req.fromAvatarImage))}" alt="" referrerpolicy="no-referrer" class="w-8 h-8 rounded-lg object-cover shrink-0" />`
               : `<span class="w-8 h-8 rounded-lg bg-pink-500/20 flex items-center justify-center text-lg shrink-0">${req.fromAvatar || '😎'}</span>`;
             return `
               <div class="rounded-lg bg-slate-900/80 border border-slate-800 p-2 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
@@ -7546,7 +7566,7 @@
       const headerEl = document.getElementById('friendChatHeaderInfo');
       if (headerEl) {
         const av = friend.avatarImage
-          ? `<img src="${friend.avatarImage}" alt="" referrerpolicy="no-referrer" class="w-9 h-9 rounded-xl object-cover shrink-0" />`
+          ? `<img src="${escapeChatHtml(resolveDisplayImageUrl(friend.avatarImage))}" alt="" referrerpolicy="no-referrer" class="w-9 h-9 rounded-xl object-cover shrink-0" />`
           : `<span class="w-9 h-9 rounded-xl bg-indigo-500/20 flex items-center justify-center text-xl shrink-0">${friend.avatar || '😎'}</span>`;
         headerEl.innerHTML = `
           ${av}
@@ -7695,7 +7715,7 @@
         } else {
           const friendsRows = friends.map(f => {
             const av = f.avatarImage
-              ? `<img src="${f.avatarImage}" alt="" referrerpolicy="no-referrer" class="w-8 h-8 rounded-lg object-cover shrink-0" />`
+              ? `<img src="${escapeChatHtml(resolveDisplayImageUrl(f.avatarImage))}" alt="" referrerpolicy="no-referrer" class="w-8 h-8 rounded-lg object-cover shrink-0" />`
               : `<span class="w-8 h-8 rounded-lg bg-indigo-500/20 flex items-center justify-center text-lg shrink-0">${f.avatar || '😎'}</span>`;
             return `
               <div class="rounded-xl bg-slate-950/70 border border-slate-800 px-3 py-2 flex items-center justify-between gap-2">
@@ -8692,7 +8712,7 @@
       const meta = document.getElementById('artistPromoBannerMeta');
       const dots = document.getElementById('artistPromoBannerDots');
       if (link) link.href = p.targetUrl || '#';
-      if (img) img.src = p.bannerUrl || '';
+      if (img) img.src = resolveDisplayImageUrl(p.bannerUrl || '');
       if (title) title.textContent = `${p.artistName || 'Artista'}${p.artistCategory ? ` · ${p.artistCategory}` : ''}`;
       if (meta) meta.textContent = [p.performanceDate, p.performanceTime, p.performanceCity, p.performanceVenue].filter(Boolean).join(' · ');
       if (dots) {
