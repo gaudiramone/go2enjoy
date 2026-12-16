@@ -135,6 +135,14 @@
       "fromAlias": "GaudiRamone",
       "text": "AHora podemos chatear por aqui",
       "createdAt": "2026-12-16T15:23:35.201Z"
+    },
+    {
+      "id": "msg_b6a79fef0a462656",
+      "fromId": "u_c23ec1417c4e0e8e",
+      "toId": "u_2c93550171d9a6b5",
+      "fromAlias": "GaudiRamone",
+      "text": "JA JA JA",
+      "createdAt": "2026-12-16T15:23:41.195Z"
     }
   ]
 }
