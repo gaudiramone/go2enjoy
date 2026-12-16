@@ -380,9 +380,14 @@ async function fetchHtmlWithTimeout(url, timeoutMs = 8000) {
     const res = await fetch(url, {
       signal: controller.signal,
       headers: {
-        'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) go2enjoy-calendar-bot/1.0',
-        'Accept': 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',
-        'Accept-Language': 'es-ES,es;q=0.9'
+        'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36',
+        'Accept': 'text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,*/*;q=0.8',
+        'Accept-Language': 'es-ES,es;q=0.9,en;q=0.8',
+        'Cache-Control': 'no-cache',
+        'Sec-Fetch-Dest': 'document',
+        'Sec-Fetch-Mode': 'navigate',
+        'Sec-Fetch-Site': 'none',
+        'Upgrade-Insecure-Requests': '1'
       }
     });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
@@ -1521,7 +1526,12 @@ async function lookupArtistGenreWithItunes(artistName) {
     const timer = setTimeout(() => controller.abort(), 2800);
     const res = await fetch(
       `https://itunes.apple.com/search?entity=musicArtist&limit=1&term=${encodeURIComponent(query)}`,
-      { signal: controller.signal, headers: { 'User-Agent': 'go2enjoy-bot/1.0' } }
+      {
+        signal: controller.signal,
+        headers: {
+          'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36'
+        }
+      }
     );
     clearTimeout(timer);
     if (!res.ok) {
