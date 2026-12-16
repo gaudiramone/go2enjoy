@@ -127,6 +127,26 @@
         "eventKey": "2027-04-24||19:30||Mala Gestión||https://zgzenvivo.es/concierto/mala-gestion-sala-oasis-2027-04-24/"
       },
       "createdAt": "2026-12-14T13:53:18.270Z"
+    },
+    {
+      "id": "msg_ff2988bde437199d",
+      "fromId": "u_a8c19501b76a16c1",
+      "toId": "u_c23ec1417c4e0e8e",
+      "fromAlias": "PI2",
+      "text": "📅 Te comparto este evento de mi calendario:",
+      "eventCard": {
+        "title": "DAVID SUÁREZ",
+        "date": "2027-01-17",
+        "time": "19:30",
+        "venue": "Teatro de las Esquinas",
+        "price": "22€",
+        "city": "Zaragoza",
+        "subType": "Teatro",
+        "url": "https://vivezaragoza.es/hoy/evento/david-suarez",
+        "notes": "",
+        "eventKey": "2027-01-17||19:30||DAVID SUÁREZ||https://vivezaragoza.es/hoy/evento/david-suarez"
+      },
+      "createdAt": "2026-12-16T12:01:31.005Z"
     }
   ]
 }
