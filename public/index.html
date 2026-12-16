@@ -1171,7 +1171,13 @@
           <p id="modalExhibitionRangeRow" class="hidden truncate"><strong>🗓️ Intervalo:</strong> <span id="modalExhibitionRange" class="text-emerald-300 font-semibold"></span></p>
           <p id="modalCityRow" class="hidden truncate"><strong>🏙️ Ciudad:</strong> <span id="modalCity" class="text-pink-300 font-semibold"></span></p>
           <p class="truncate"><strong>📍 Sala / Lugar:</strong> <span id="modalVenue"></span></p>
-          <p class="truncate"><strong>💶 Precio:</strong> <span id="modalPrice"></span></p>
+          <div class="flex items-center justify-between gap-2 min-w-0">
+            <p class="truncate min-w-0 flex-1"><strong>💶 Precio:</strong> <span id="modalPrice"></span></p>
+            <a id="modalRefLink" href="#" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-[11px] font-extrabold shadow shadow-indigo-600/30 inline-flex items-center gap-1 whitespace-nowrap shrink-0">
+              <span>Más Info</span>
+              <span>↗</span>
+            </a>
+          </div>
           <p id="modalNotesRow" class="hidden truncate"><strong>📝 Observaciones:</strong> <span id="modalNotes"></span></p>
         </div>
         <div class="grid grid-cols-[116px_1fr_116px] items-center gap-2 pt-1">
@@ -1181,13 +1187,9 @@
         </div>
       </div>
       <div class="pt-3 border-t border-slate-800/80 space-y-2.5 shrink-0">
-        <div class="grid grid-cols-2 items-center gap-2">
-          <a id="modalAddGoogleCalBtn" href="#" target="_blank" rel="noopener noreferrer" class="w-full px-2.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] sm:text-xs font-extrabold shadow-lg shadow-emerald-600/30 flex items-center justify-center gap-1 whitespace-nowrap">
+        <div>
+          <a id="modalAddGoogleCalBtn" href="#" target="_blank" rel="noopener noreferrer" class="w-full px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold shadow-lg shadow-emerald-600/30 flex items-center justify-center gap-1 whitespace-nowrap">
             <span>📅 Añadir Cal.</span>
-          </a>
-          <a id="modalRefLink" href="#" target="_blank" rel="noopener noreferrer" class="w-full px-2.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-[11px] sm:text-xs font-extrabold shadow-lg shadow-indigo-600/30 flex items-center justify-center gap-1 whitespace-nowrap">
-            <span>Más Info</span>
-            <span>↗</span>
           </a>
         </div>
         <div id="modalProfileDateRow" class="invisible pointer-events-none flex items-center justify-between gap-2 rounded-xl bg-amber-500/10 border border-amber-500/30 px-3 py-2">
