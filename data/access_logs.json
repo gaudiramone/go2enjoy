@@ -1,5 +1,15 @@
 [
   {
+    "timestamp": "2026-12-16T16:46:33.182Z",
+    "madridTime": "2026-12-16 17:46:33",
+    "type": "profile_save",
+    "email": "pachipj@gmail.com",
+    "city": "Zaragoza",
+    "ip": "95.127.62.140",
+    "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E1",
+    "detail": "Perfil actualizado (0 apuntes)"
+  },
+  {
     "timestamp": "2026-12-16T16:46:13.065Z",
     "madridTime": "2026-12-16 17:46:13",
     "type": "profile_save",
@@ -2988,15 +2998,5 @@
     "ip": "46.222.139.101",
     "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E1",
     "detail": "Evento creado: Lacilla y su pandilla (AFTERWORK)"
-  },
-  {
-    "timestamp": "2026-12-12T10:58:13.213Z",
-    "madridTime": "2026-12-12 11:58:13",
-    "type": "profile_save",
-    "email": "gaudiramone@gmail.com",
-    "city": "Zaragoza",
-    "ip": "46.222.139.101",
-    "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E1",
-    "detail": "Perfil actualizado (4 apuntes)"
   }
 ]
