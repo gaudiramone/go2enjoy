@@ -555,6 +555,54 @@
             "web": false
           }
         }
+      },
+      {
+        "id": "vz-aHR0cHM6Ly92aXZlemFyYW-2026-12-19",
+        "city": "Zaragoza",
+        "subType": "Conciertos",
+        "title": "Direi + Induma",
+        "artistName": "Direi + Induma",
+        "date": "2026-12-19",
+        "rangeStart": "",
+        "rangeEnd": "",
+        "time": "19:30",
+        "venue": "Ver descripción",
+        "venueTag": "VER DESCRIPCIÓN",
+        "musicStyle": "Pop",
+        "styleTag": "POP",
+        "styleColor": "#ec4899",
+        "price": "Ver web",
+        "url": "https://vivezaragoza.es/hoy/evento/direi-induma",
+        "isTicketUrl": false,
+        "actionLabel": "Ir a Más info",
+        "color": "#6366f1",
+        "shareConfig": {
+          "isPublic": true,
+          "alias": true,
+          "email": false,
+          "politicalPhrase": false,
+          "politicalScale": false,
+          "religion": false,
+          "religionPractice": false,
+          "appearance": false,
+          "sexuality": false,
+          "seekingPerson": false,
+          "seekingRelation": false,
+          "photos": [
+            true,
+            true,
+            true
+          ],
+          "socialLinks": {
+            "instagram": true,
+            "tiktok": true,
+            "x": true,
+            "facebook": true,
+            "youtube": true,
+            "linkedin": true,
+            "web": true
+          }
+        }
       }
     ],
     "selectedCountry": "España",
