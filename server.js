@@ -2524,16 +2524,24 @@ function saveArtistPromotions(promotions) {
   scheduleGitHubSync('artist_promotions.json');
 }
 
+function normalizeCityCompare(str) {
+  return String(str || '')
+    .trim()
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '');
+}
+
 app.get('/api/artist-promotions/active', (req, res) => {
   try {
     const { list, changed } = normalizeArtistPromotionsExpiration(loadArtistPromotions());
     if (changed) saveArtistPromotions(list);
-    const cityFilter = String(req.query.city || '').trim().toLowerCase();
+    const cityFilter = normalizeCityCompare(req.query.city || '');
     const active = list
       .filter(p => {
         if (!p || p.status !== 'active' || !p.bannerUrl || !p.targetUrl) return false;
         if (cityFilter) {
-          return String(p.performanceCity || '').trim().toLowerCase() === cityFilter;
+          return normalizeCityCompare(p.performanceCity || '') === cityFilter;
         }
         return true;
       })
