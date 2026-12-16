@@ -127,6 +127,14 @@
         "eventKey": "2027-04-24||19:30||Mala Gestión||https://zgzenvivo.es/concierto/mala-gestion-sala-oasis-2027-04-24/"
       },
       "createdAt": "2026-12-14T13:53:18.270Z"
+    },
+    {
+      "id": "msg_e8eb918f71e6153e",
+      "fromId": "u_c23ec1417c4e0e8e",
+      "toId": "u_697b9bb5ec7688a0",
+      "fromAlias": "GaudiRamone",
+      "text": "Para ti nada",
+      "createdAt": "2026-12-16T17:32:01.541Z"
     }
   ]
 }
