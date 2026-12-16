@@ -1119,12 +1119,12 @@
   </div>
 
   <!-- Modal de Login de Usuario Google al arrancar -->
-  <div id="googleLoginModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/90 backdrop-blur-md p-4">
-    <form onsubmit="submitGoogleLogin(event)" class="w-full max-w-md rounded-2xl bg-slate-900 border border-slate-700 p-6 shadow-2xl space-y-5">
-      <div class="space-y-3">
-        <img src="/assets/logo-banner.jpg" alt="Go2Enjoy — Agenda cultural por ciudad" class="w-full h-auto rounded-xl border border-slate-800 shadow-lg" />
+  <div id="googleLoginModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/90 backdrop-blur-md p-3 sm:p-4 overflow-y-auto">
+    <form onsubmit="submitGoogleLogin(event)" class="w-full max-w-md max-h-[92dvh] overflow-y-auto rounded-2xl bg-slate-900 border border-slate-700 p-4 sm:p-6 shadow-2xl space-y-3.5 sm:space-y-5">
+      <div class="space-y-2.5 sm:space-y-3">
+        <img src="/assets/logo-banner.jpg" alt="Go2Enjoy — Agenda cultural por ciudad" class="w-full max-h-28 sm:max-h-44 object-cover rounded-xl border border-slate-800 shadow-lg" />
         <div>
-          <h1 class="text-lg font-extrabold text-white">Go2Enjoy — Agenda Cultural por Ciudad</h1>
+          <h1 class="text-base sm:text-lg font-extrabold text-white">Go2Enjoy — Agenda Cultural por Ciudad</h1>
           <p class="text-xs text-slate-300 mt-1 leading-relaxed">
             Descubre y filtra en un calendario inteligente los conciertos, obras de teatro, cine, exposiciones y festivales de tu ciudad, con enlaces directos a entradas y a tu Google Calendar.
           </p>
@@ -1134,7 +1134,7 @@
 
       <div>
         <label for="loginGmailInput" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1.5">Usuario de Google (Gmail)</label>
-        <input id="loginGmailInput" type="email" required placeholder="tuusuario@gmail.com" class="w-full rounded-xl bg-slate-950 border border-slate-700 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-indigo-500" />
+        <input id="loginGmailInput" type="email" required placeholder="tuusuario@gmail.com" class="w-full rounded-xl bg-slate-950 border border-slate-700 px-3.5 py-2.5 text-base sm:text-sm text-white focus:outline-none focus:border-indigo-500" />
         <p id="loginErrorMsg" class="hidden text-xs text-rose-400 mt-1.5 font-semibold"></p>
       </div>
 
@@ -2767,6 +2767,7 @@
           driveCalendarFileId = '';
           driveAmigosFolderId = '';
           setDriveStatus('☁️ Drive conectado', true);
+          showSavingOverlay('CARGANDO DATOS DE TU CUENTA...');
 
           try {
             let activeEmail = (options.hintEmail || localStorage.getItem('go2enjoy_user_email') || '').trim().toLowerCase();
@@ -2851,12 +2852,21 @@
             }
           } catch {}
 
-          if (options.onConnected) {
-            await options.onConnected();
-          } else {
-            loadActiveArtistPromotionsBanner(selectedCity).catch(() => {});
-      await triggerCalendarUpdate(false);
+          try {
+            if (options.onConnected) {
+              await options.onConnected();
+            } else {
+              loadActiveArtistPromotionsBanner().catch(() => {});
+              await triggerCalendarUpdate(false);
+            }
+          } finally {
+            hideSavingOverlay();
           }
+        },
+        error_callback: () => {
+          hideSavingOverlay();
+          setDriveStatus('Autorización cancelada', false);
+          if (options.onError) options.onError('Se canceló la autorización con Google Drive.');
         }
       });
       tokenClient.requestAccessToken({
@@ -8609,8 +8619,8 @@
             updateHeaderUserUI(finalEmail);
             hydrateProfilePageUI();
             hideGoogleLoginModal();
-            loadActiveArtistPromotionsBanner(selectedCity).catch(() => {});
-      await triggerCalendarUpdate(false);
+            loadActiveArtistPromotionsBanner(mergedProfile.selectedCity).catch(() => {});
+            await triggerCalendarUpdate(false);
           } finally {
             if (submitBtn) {
               submitBtn.disabled = false;
