@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-16T07:27:40.564Z",
+  "updatedAt": "2026-12-16T07:27:43.563Z",
   "promotions": [
     {
       "id": "promo_1797406030861_c58fbb",
@@ -58,8 +58,11 @@
       "targetUrl": "https://instagram.com/gaudiramone",
       "paid": true,
       "paidNote": "Pago aceptado (simulado en pruebas)",
-      "status": "pending_review",
-      "createdAt": "2026-12-16T07:23:58.551Z"
+      "status": "active",
+      "createdAt": "2026-12-16T07:23:58.551Z",
+      "activatedAt": "2026-12-16T07:27:43.563Z",
+      "activatedBy": "gaudiramone@gmail.com",
+      "endReason": ""
     }
   ]
 }
