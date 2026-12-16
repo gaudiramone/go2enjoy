@@ -202,10 +202,10 @@
       </div>
     </div>
     <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-4">
-      <div class="flex items-center gap-3">
-        <img src="/assets/logo-icon.jpg" alt="Go2Enjoy" class="h-10 w-10 rounded-xl object-cover shadow-lg shadow-indigo-500/25 border border-indigo-500/30 shrink-0" />
+      <div>
         <div>
-          <div class="flex flex-wrap items-baseline gap-2.5">
+          <div class="flex flex-wrap items-center gap-2.5">
+            <img src="/assets/logo-icon.jpg" alt="Go2Enjoy" class="h-8 w-8 sm:h-9 sm:w-9 rounded-xl object-cover shadow-lg shadow-indigo-500/25 border border-indigo-500/30 shrink-0" />
             <span class="text-xl font-extrabold tracking-tight text-white">Go<span class="bg-gradient-to-r from-indigo-400 via-purple-400 to-pink-400 bg-clip-text text-transparent">2</span>Enjoy</span>
             <span class="text-xs text-slate-400">Agenda cultural por ciudad</span>
           </div>
@@ -214,13 +214,15 @@
               <span id="headerProfileAvatar" class="w-12 h-12 rounded-full bg-indigo-500/20 flex items-center justify-center overflow-hidden text-3xl shrink-0">😎</span>
               <span id="headerProfileLabel" class="max-w-[160px] truncate">Mi perfil</span>
             </button>
-            <div class="flex items-center gap-1 bg-slate-800 px-2 py-1 rounded-lg border border-slate-700 shrink-0">
-              <span class="text-xs">🌍</span>
-              <select id="userCountrySelect" onchange="onUserCountryChange()" aria-label="País seleccionado" class="bg-transparent text-xs font-extrabold text-indigo-300 focus:outline-none cursor-pointer max-w-[95px] sm:max-w-[130px]"></select>
-            </div>
-            <div class="flex items-center gap-1 bg-slate-800 px-2 py-1 rounded-lg border border-slate-700 shrink-0">
-              <span class="text-xs">📍</span>
-              <select id="userCitySelect" onchange="onUserCityChange()" aria-label="Ciudad seleccionada" class="bg-transparent text-xs font-extrabold text-pink-300 focus:outline-none cursor-pointer max-w-[110px] sm:max-w-[160px]"></select>
+            <div class="flex flex-col sm:flex-row sm:items-center gap-1.5 sm:gap-2 shrink-0">
+              <div class="flex items-center gap-1 bg-slate-800 px-2 py-1 rounded-lg border border-slate-700 shrink-0">
+                <span class="text-xs">🌍</span>
+                <select id="userCountrySelect" onchange="onUserCountryChange()" aria-label="País seleccionado" class="bg-transparent text-xs font-extrabold text-indigo-300 focus:outline-none cursor-pointer max-w-[110px] sm:max-w-[130px]"></select>
+              </div>
+              <div class="flex items-center gap-1 bg-slate-800 px-2 py-1 rounded-lg border border-slate-700 shrink-0">
+                <span class="text-xs">📍</span>
+                <select id="userCitySelect" onchange="onUserCityChange()" aria-label="Ciudad seleccionada" class="bg-transparent text-xs font-extrabold text-pink-300 focus:outline-none cursor-pointer max-w-[110px] sm:max-w-[160px]"></select>
+              </div>
             </div>
             <button id="btnLogoutGoogle" onclick="logoutGoogleUser()" class="hidden px-2.5 py-1 rounded-md bg-rose-500/15 hover:bg-rose-500/30 text-rose-300 border border-rose-500/30 text-[11px] font-bold transition">
               Cerrar sesión
