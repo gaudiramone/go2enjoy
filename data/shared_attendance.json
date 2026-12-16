@@ -291,6 +291,17 @@
           "alias": "Colectivo cúbico de colores"
         }
       }
+    ],
+    "expo||Sex Museum||https://vivezaragoza.es/hoy/evento/sex-museum": [
+      {
+        "userId": "email:colectivocubicodecolores@gmail.com",
+        "chosenDate": "2026-12-18",
+        "updatedAt": "2026-12-16T16:10:40.669Z",
+        "profile": {
+          "avatar": "😎",
+          "avatarImage": "https://drive.google.com/thumbnail?id=115YUpxkhNMBbUtQ7qyuwmpg45xTZH_Gj&sz=w300"
+        }
+      }
     ]
   }
 }
