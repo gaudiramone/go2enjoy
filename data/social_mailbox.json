@@ -76,31 +76,65 @@
       "eventKey": "",
       "eventTitle": "Reventa: Nice Fellas",
       "createdAt": "2026-12-14T17:50:45.891Z"
-    },
-    {
-      "id": "fr_22bcb6f436abf9c3",
-      "fromId": "u_697b9bb5ec7688a0",
-      "toId": "u_c23ec1417c4e0e8e",
-      "fromAlias": "Pachi",
-      "fromAvatar": "😎",
-      "fromAvatarImage": "https://drive.google.com/thumbnail?id=1ezKbnZJXFdRAuoVeqUCQQZUXmx94saqg&sz=w300",
-      "fromProfilePreview": {
-        "filterPrefs": {
-          "city": "Zaragoza",
-          "showTypes": [],
-          "venueTags": [],
-          "styleTags": [],
-          "festivalTags": [],
-          "theaterVenueTags": [],
-          "exhibitionVenueTags": []
-        }
-      },
-      "eventKey": "2026-12-17||20:00||Los Sara Fontán||https://zgzenvivo.es/concierto/los-sara-fontan-avv-arrebato-2026-12-17/",
-      "eventTitle": "Los Sara Fontán",
-      "createdAt": "2026-12-16T17:27:46.073Z"
     }
   ],
-  "friendResolutions": [],
+  "friendResolutions": [
+    {
+      "id": "fres_8f88dc68f3662359",
+      "forId": "u_697b9bb5ec7688a0",
+      "fromId": "u_c23ec1417c4e0e8e",
+      "action": "accept",
+      "friendData": {
+        "friendId": "u_c23ec1417c4e0e8e",
+        "alias": "GaudiRamone",
+        "avatar": "😎",
+        "avatarImage": "https://drive.google.com/thumbnail?id=1jvPuST3nD8foA7BYbHoKgZSnM0k9D8A2&sz=w300",
+        "profilePreview": {
+          "filterPrefs": {
+            "city": "Zaragoza",
+            "showTypes": [
+              "Conciertos",
+              "Teatro",
+              "Cine",
+              "Exposiciones"
+            ],
+            "venueTags": [],
+            "styleTags": [
+              "SIN ESPECIFICAR",
+              "ROCK",
+              "POP",
+              "ELECTRÓNICA",
+              "URBANO / RAP",
+              "INDIE / ALT",
+              "METAL / HEAVY",
+              "PUNK",
+              "LATINO / SKA"
+            ],
+            "festivalTags": [],
+            "theaterVenueTags": [],
+            "exhibitionVenueTags": []
+          },
+          "photos": [
+            "https://drive.google.com/thumbnail?id=1LMFCUFSmFUO6-OD5DghO_8YEp-09y25t&sz=w800",
+            "https://drive.google.com/thumbnail?id=1HetRNYuLd14tkjEC4B5O-Peh7ZnvBxwf&sz=w800",
+            "https://drive.google.com/thumbnail?id=16eRtN4hi0o-jBst5J1_KoSita5gLtk6s&sz=w800"
+          ],
+          "socialLinks": {
+            "instagram": "gaudiramone",
+            "tiktok": "gaudiramone",
+            "x": "gaudiramone",
+            "facebook": "gaudiramone",
+            "youtube": "gaudiramone",
+            "linkedin": "gaudiramone",
+            "web": "gaudiramone"
+          }
+        },
+        "eventTitle": "Los Sara Fontán",
+        "connectedAt": "2026-12-16T17:29:46.760Z"
+      },
+      "createdAt": "2026-12-16T17:29:46.760Z"
+    }
+  ],
   "messages": [
     {
       "id": "msg_430ae70e0aed8711",
