@@ -2789,6 +2789,206 @@ app.post('/api/artist-promotions', async (req, res) => {
   }
 });
 
+const localScrapeUploadTokens = new Map();
+
+app.get('/api/admin/download-local-scraper', requireAdmin, (req, res) => {
+  try {
+    const appConfig = loadAppConfig();
+    const requestedCity = String(req.query.city || appConfig.activeCity || 'Madrid').trim();
+    const cityConfig = appConfig.cities?.[requestedCity];
+    if (!cityConfig) {
+      return res.status(404).json({ ok: false, error: `Ciudad no encontrada: ${requestedCity}` });
+    }
+    const cityCountry = String(cityConfig.country || 'España').trim() || 'España';
+    const effectiveFestivalUrls = cityCountry === 'España'
+      ? (appConfig.festivalUrls || [])
+      : (appConfig.festivalUrlsByCountry?.[cityCountry] || []);
+
+    const proto = String(req.headers['x-forwarded-proto'] || req.protocol || 'https').split(',')[0].trim();
+    const host = String(req.headers['x-forwarded-host'] || req.get('host') || '').trim();
+    const serverOrigin = host ? `${proto}://${host}` : '';
+
+    const uploadToken = crypto.randomBytes(24).toString('hex');
+    localScrapeUploadTokens.set(uploadToken, {
+      cityName: requestedCity,
+      email: req.adminSession?.email || '',
+      expiresAt: Date.now() + 2 * 60 * 60 * 1000
+    });
+
+    const engineSource = fs.readFileSync(path.join(__dirname, 'scraperEngine.js'), 'utf8');
+    const slug = getCitySlug(requestedCity);
+    const fileName = `go2enjoy-scrape-${slug}.js`;
+
+    const scriptContent = `#!/usr/bin/env node
+'use strict';
+const fs = require('fs');
+const path = require('path');
+const { execSync } = require('child_process');
+
+const CITY_NAME = ${JSON.stringify(requestedCity)};
+const CITY_CONFIG = ${JSON.stringify(cityConfig)};
+const FESTIVAL_URLS = ${JSON.stringify(effectiveFestivalUrls)};
+const SERVER_ORIGIN = ${JSON.stringify(serverOrigin)};
+const UPLOAD_TOKEN = ${JSON.stringify(uploadToken)};
+const ENGINE_SOURCE = ${JSON.stringify(engineSource)};
+
+async function main() {
+  console.log('=== Go2Enjoy Scraper Local: ' + CITY_NAME + ' ===');
+  try {
+    require.resolve('cheerio');
+  } catch {
+    console.log('Instalando dependencia cheerio en esta carpeta...');
+    execSync('npm install cheerio --no-save --no-audit --no-fund', { cwd: __dirname, stdio: 'inherit' });
+  }
+
+  const enginePath = path.join(__dirname, '_go2enjoy_engine_tmp.js');
+  fs.writeFileSync(enginePath, ENGINE_SOURCE, 'utf8');
+
+  let updateResult;
+  try {
+    const { runCalendarUpdate } = require(enginePath);
+    updateResult = await runCalendarUpdate({
+      cityConfig: CITY_CONFIG,
+      festivalUrls: FESTIVAL_URLS,
+      preferences: { A: { showTypes: ['Conciertos', 'Teatro', 'Cine', 'Exposiciones'], selectedVenues: [] } },
+      userEmail: '',
+      referenceDate: new Date()
+    });
+  } finally {
+    try { fs.unlinkSync(enginePath); } catch {}
+  }
+
+  for (const line of (updateResult.logs || [])) {
+    console.log(line);
+  }
+
+  const todayYMD = new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Madrid' });
+  const urlsKey = JSON.stringify([...(CITY_CONFIG.urls || []), ...(FESTIVAL_URLS || [])]);
+  const meta = {
+    updatedAt: updateResult.updatedAt,
+    city: updateResult.city,
+    referenceDate: updateResult.referenceDate,
+    oneYearHorizon: updateResult.oneYearHorizon,
+    totalScanned: updateResult.totalScanned,
+    totalMatched: updateResult.totalMatched,
+    logs: updateResult.logs
+  };
+  const entry = {
+    city: CITY_NAME,
+    date: todayYMD,
+    urlsKey,
+    events: updateResult.events || [],
+    concertVenues: updateResult.concertVenues || [],
+    concertFestivals: updateResult.concertFestivals || [],
+    theaterVenues: updateResult.theaterVenues || [],
+    exhibitionVenues: updateResult.exhibitionVenues || [],
+    concertStyles: updateResult.concertStyles || [],
+    meta
+  };
+
+  const outJsonPath = path.join(__dirname, ${JSON.stringify(slug + '.json')});
+  fs.writeFileSync(outJsonPath, JSON.stringify(entry, null, 2), 'utf8');
+  console.log('\\nGuardado en local:', outJsonPath, '(' + entry.events.length + ' eventos)');
+
+  if (SERVER_ORIGIN && UPLOAD_TOKEN) {
+    console.log('Subiendo resultado al servidor (' + SERVER_ORIGIN + ')...');
+    try {
+      const res = await fetch(SERVER_ORIGIN + '/api/admin/upload-city-cache', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'x-upload-token': UPLOAD_TOKEN
+        },
+        body: JSON.stringify(entry)
+      });
+      const data = await res.json().catch(() => ({}));
+      if (res.ok && data.ok) {
+        console.log('✅ Subido correctamente al servidor y sincronizado con GitHub data-store (' + data.totalEvents + ' eventos).');
+      } else {
+        console.warn('⚠️ No se pudo subir automaticamente (' + (data.error || ('HTTP ' + res.status)) + '). Sube ' + path.basename(outJsonPath) + ' manualmente a data/cities/ en tu rama data-store.');
+      }
+    } catch (err) {
+      console.warn('⚠️ Error de red al subir (' + err.message + '). Sube ' + path.basename(outJsonPath) + ' manualmente a data/cities/ en tu rama data-store.');
+    }
+  }
+}
+
+main().catch((err) => {
+  console.error('❌ Error:', err);
+  process.exit(1);
+});
+`;
+
+    res.setHeader('Content-Type', 'application/javascript; charset=utf-8');
+    res.setHeader('Content-Disposition', `attachment; filename="${fileName}"`);
+    res.send(scriptContent);
+  } catch (err) {
+    res.status(500).json({ ok: false, error: err?.message || 'Error generando scraper local' });
+  }
+});
+
+app.post('/api/admin/upload-city-cache', (req, res) => {
+  try {
+    const uploadToken = String(req.headers['x-upload-token'] || '').trim();
+    let authorized = false;
+    let actorEmail = '';
+    if (uploadToken) {
+      const tok = localScrapeUploadTokens.get(uploadToken);
+      if (tok && tok.expiresAt > Date.now()) {
+        authorized = true;
+        actorEmail = tok.email || '';
+      }
+    }
+    if (!authorized) {
+      const adminSess = typeof getAdminSessionFromReq === 'function' ? getAdminSessionFromReq(req) : null;
+      if (adminSess) {
+        authorized = true;
+        actorEmail = adminSess.email || '';
+      }
+    }
+    if (!authorized) {
+      return res.status(401).json({ ok: false, error: 'Token de subida inválido o caducado (2h).' });
+    }
+
+    const body = req.body || {};
+    const cityName = String(body.city || '').trim();
+    if (!cityName || !Array.isArray(body.events)) {
+      return res.status(400).json({ ok: false, error: 'Payload de ciudad inválido.' });
+    }
+
+    const entry = {
+      date: String(body.date || new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Madrid' })),
+      urlsKey: String(body.urlsKey || ''),
+      events: body.events,
+      concertVenues: Array.isArray(body.concertVenues) ? body.concertVenues : [],
+      concertFestivals: Array.isArray(body.concertFestivals) ? body.concertFestivals : [],
+      theaterVenues: Array.isArray(body.theaterVenues) ? body.theaterVenues : [],
+      exhibitionVenues: Array.isArray(body.exhibitionVenues) ? body.exhibitionVenues : [],
+      concertStyles: Array.isArray(body.concertStyles) ? body.concertStyles : [],
+      meta: body.meta && typeof body.meta === 'object' ? body.meta : { updatedAt: new Date().toISOString(), city: cityName }
+    };
+
+    saveCityCacheEntry(cityName, entry);
+    const db = loadDb();
+    db.lastUpdateMeta = entry.meta;
+    saveDb(db);
+
+    if (uploadToken) localScrapeUploadTokens.delete(uploadToken);
+
+    recordAccessLog({
+      type: 'local_scrape_upload',
+      email: actorEmail,
+      city: cityName,
+      detail: `Subida desde scraper local (${entry.events.length} eventos)`,
+      req
+    });
+
+    res.json({ ok: true, city: cityName, totalEvents: entry.events.length });
+  } catch (err) {
+    res.status(500).json({ ok: false, error: err?.message || 'Error guardando caché subida' });
+  }
+});
+
 if (require.main === module) {
   (async () => {
     await initGitHubDataStore();
