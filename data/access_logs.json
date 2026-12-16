@@ -1,5 +1,15 @@
 [
   {
+    "timestamp": "2026-12-16T15:01:38.589Z",
+    "madridTime": "2026-12-16 16:01:38",
+    "type": "profile_save",
+    "email": "colectivocubicodecolores@gmail.com",
+    "city": "Zaragoza",
+    "ip": "85.53.33.115",
+    "userAgent": "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Mobile Safari/537.36",
+    "detail": "Perfil actualizado (0 apuntes)"
+  },
+  {
     "timestamp": "2026-12-16T14:42:30.283Z",
     "madridTime": "2026-12-16 15:42:30",
     "type": "profile_save",
@@ -2985,16 +2995,6 @@
     "type": "profile_save",
     "email": "gaudiramone@gmail.com",
     "city": "Zaragoza",
-    "ip": "93.156.203.229",
-    "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E1",
-    "detail": "Perfil actualizado (3 apuntes)"
-  },
-  {
-    "timestamp": "2026-12-09T12:06:32.166Z",
-    "madridTime": "2026-12-09 13:06:32",
-    "type": "profile_save",
-    "email": "gaudiramone@gmail.com",
-    "city": "Murcia",
     "ip": "93.156.203.229",
     "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E1",
     "detail": "Perfil actualizado (3 apuntes)"
