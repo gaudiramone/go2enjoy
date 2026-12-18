@@ -1,5 +1,15 @@
 [
   {
+    "timestamp": "2026-12-18T07:25:58.415Z",
+    "madridTime": "2026-12-18 08:25:58",
+    "type": "profile_save",
+    "email": "colectivocubicodecolores@gmail.com",
+    "city": "Zaragoza",
+    "ip": "85.53.33.115",
+    "userAgent": "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Mobile Safari/537.36",
+    "detail": "Perfil actualizado (2 apuntes)"
+  },
+  {
     "timestamp": "2026-12-18T07:19:24.677Z",
     "madridTime": "2026-12-18 08:19:24",
     "type": "profile_save",
@@ -2988,15 +2998,5 @@
     "ip": "93.156.203.229",
     "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36 Edg/158.",
     "detail": "Perfil actualizado (1 apuntes)"
-  },
-  {
-    "timestamp": "2026-12-14T10:45:23.761Z",
-    "madridTime": "2026-12-14 11:45:23",
-    "type": "login",
-    "email": "arturo.ordobas@gmail.com",
-    "city": "Zaragoza",
-    "ip": "93.156.203.229",
-    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36 Edg/158.",
-    "detail": "Inicio de sesión usuario"
   }
 ]
