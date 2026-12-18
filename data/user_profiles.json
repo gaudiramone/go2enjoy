@@ -2208,10 +2208,58 @@
             "web": false
           }
         }
+      },
+      {
+        "id": "vz-aHR0cHM6Ly92aXZlemFyYW-2026-12-18",
+        "city": "Zaragoza",
+        "subType": "Exposiciones",
+        "title": "Sex Museum",
+        "artistName": "Sex Museum",
+        "date": "2026-12-18",
+        "rangeStart": "",
+        "rangeEnd": "",
+        "time": "19:30",
+        "venue": "Rock & Blues Café",
+        "venueTag": "ROCK & BLUES",
+        "musicStyle": "",
+        "styleTag": "",
+        "styleColor": "",
+        "price": "Ver web",
+        "url": "https://vivezaragoza.es/hoy/evento/sex-museum",
+        "isTicketUrl": false,
+        "actionLabel": "Ir a Más info",
+        "color": "#f59e0b",
+        "shareConfig": {
+          "isPublic": true,
+          "alias": false,
+          "email": false,
+          "politicalPhrase": false,
+          "politicalScale": false,
+          "religion": false,
+          "religionPractice": false,
+          "appearance": false,
+          "sexuality": false,
+          "seekingPerson": false,
+          "seekingRelation": false,
+          "photos": [
+            false,
+            false,
+            false
+          ],
+          "socialLinks": {
+            "instagram": false,
+            "tiktok": false,
+            "x": false,
+            "facebook": false,
+            "youtube": false,
+            "linkedin": false,
+            "web": false
+          }
+        }
       }
     ],
     "selectedCountry": "España",
-    "selectedCity": "Zaragoza",
+    "selectedCity": "Madrid",
     "preferences": {
       "A": {
         "showTypes": [
