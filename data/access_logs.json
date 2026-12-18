@@ -1,5 +1,45 @@
 [
   {
+    "timestamp": "2026-12-18T07:58:57.685Z",
+    "madridTime": "2026-12-18 08:58:57",
+    "type": "admin_promo_end",
+    "email": "gaudiramone@gmail.com",
+    "city": "Zaragoza",
+    "ip": "93.156.203.229",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.",
+    "detail": "Promoción terminada: Pi2 (2027-01-01)"
+  },
+  {
+    "timestamp": "2026-12-18T07:58:55.602Z",
+    "madridTime": "2026-12-18 08:58:55",
+    "type": "admin_promo_end",
+    "email": "gaudiramone@gmail.com",
+    "city": "Zaragoza",
+    "ip": "93.156.203.229",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.",
+    "detail": "Promoción terminada: Pi2 (2027-02-01)"
+  },
+  {
+    "timestamp": "2026-12-18T07:58:53.368Z",
+    "madridTime": "2026-12-18 08:58:53",
+    "type": "admin_promo_end",
+    "email": "gaudiramone@gmail.com",
+    "city": "Zaragoza",
+    "ip": "93.156.203.229",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.",
+    "detail": "Promoción terminada: Pi2 (2028-03-01)"
+  },
+  {
+    "timestamp": "2026-12-18T07:58:44.389Z",
+    "madridTime": "2026-12-18 08:58:44",
+    "type": "admin_login",
+    "email": "gaudiramone@gmail.com",
+    "city": "",
+    "ip": "93.156.203.229",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.",
+    "detail": "Acceso al panel de administración"
+  },
+  {
     "timestamp": "2026-12-18T07:27:17.855Z",
     "madridTime": "2026-12-18 08:27:17",
     "type": "profile_save",
@@ -2958,45 +2998,5 @@
     "ip": "93.156.203.229",
     "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36 Edg/158.",
     "detail": "Perfil actualizado (10 apuntes)"
-  },
-  {
-    "timestamp": "2026-12-14T11:12:46.543Z",
-    "madridTime": "2026-12-14 12:12:46",
-    "type": "profile_save",
-    "email": "arturo.ordobas@gmail.com",
-    "city": "Zaragoza",
-    "ip": "93.156.203.229",
-    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36 Edg/158.",
-    "detail": "Perfil actualizado (1 apuntes)"
-  },
-  {
-    "timestamp": "2026-12-14T11:12:02.681Z",
-    "madridTime": "2026-12-14 12:12:02",
-    "type": "login",
-    "email": "arturo.ordobas@gmail.com",
-    "city": "Zaragoza",
-    "ip": "93.156.203.229",
-    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36 Edg/158.",
-    "detail": "Inicio de sesión usuario"
-  },
-  {
-    "timestamp": "2026-12-14T11:12:00.915Z",
-    "madridTime": "2026-12-14 12:12:00",
-    "type": "profile_save",
-    "email": "arturo.ordobas@gmail.com",
-    "city": "Zaragoza",
-    "ip": "93.156.203.229",
-    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36 Edg/158.",
-    "detail": "Perfil actualizado (1 apuntes)"
-  },
-  {
-    "timestamp": "2026-12-14T11:11:47.396Z",
-    "madridTime": "2026-12-14 12:11:47",
-    "type": "profile_save",
-    "email": "pilipilipili99@gmail.com",
-    "city": "Zaragoza",
-    "ip": "93.156.203.229",
-    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36 Edg/158.",
-    "detail": "Perfil actualizado (1 apuntes)"
   }
 ]
