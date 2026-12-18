@@ -2162,54 +2162,6 @@
         }
       },
       {
-        "id": "loco-TMOBR1JJTUFTIERFIE1F-2026-12-18",
-        "city": "Zaragoza",
-        "subType": "Conciertos",
-        "title": "LÁGRIMAS DE MERMELADA + LOS FURTIVOS",
-        "artistName": "LÁGRIMAS DE MERMELADA + LOS FURTIVOS",
-        "date": "2026-12-18",
-        "rangeStart": "",
-        "rangeEnd": "",
-        "time": "21:00",
-        "venue": "La Casa del Loco (Loco Zaragoza)",
-        "venueTag": "LOCO ZARAGOZA",
-        "musicStyle": "",
-        "styleTag": "SIN ESPECIFICAR",
-        "styleColor": "#64748b",
-        "price": "Ver entradas",
-        "url": "https://localentradas.entradas.plus/entradas/es/evento?idEvento=22386",
-        "isTicketUrl": true,
-        "actionLabel": "",
-        "color": "#f97316",
-        "shareConfig": {
-          "isPublic": true,
-          "alias": true,
-          "email": false,
-          "politicalPhrase": false,
-          "politicalScale": false,
-          "religion": false,
-          "religionPractice": false,
-          "appearance": false,
-          "sexuality": false,
-          "seekingPerson": false,
-          "seekingRelation": false,
-          "photos": [
-            false,
-            false,
-            false
-          ],
-          "socialLinks": {
-            "instagram": false,
-            "tiktok": false,
-            "x": false,
-            "facebook": false,
-            "youtube": false,
-            "linkedin": false,
-            "web": false
-          }
-        }
-      },
-      {
         "id": "vz-aHR0cHM6Ly92aXZlemFyYW-2026-12-18",
         "city": "Zaragoza",
         "subType": "Exposiciones",
@@ -2256,6 +2208,54 @@
             "web": false
           }
         }
+      },
+      {
+        "id": "loco-TMOBR1JJTUFTIERFIE1F-2026-12-18",
+        "city": "Zaragoza",
+        "subType": "Conciertos",
+        "title": "LÁGRIMAS DE MERMELADA + LOS FURTIVOS",
+        "artistName": "LÁGRIMAS DE MERMELADA + LOS FURTIVOS",
+        "date": "2026-12-18",
+        "rangeStart": "",
+        "rangeEnd": "",
+        "time": "21:00",
+        "venue": "La Casa del Loco (Loco Zaragoza)",
+        "venueTag": "LOCO ZARAGOZA",
+        "musicStyle": "",
+        "styleTag": "SIN ESPECIFICAR",
+        "styleColor": "#64748b",
+        "price": "Ver entradas",
+        "url": "https://localentradas.entradas.plus/entradas/es/evento?idEvento=22386",
+        "isTicketUrl": true,
+        "actionLabel": "",
+        "color": "#f97316",
+        "shareConfig": {
+          "isPublic": true,
+          "alias": true,
+          "email": false,
+          "politicalPhrase": false,
+          "politicalScale": false,
+          "religion": false,
+          "religionPractice": false,
+          "appearance": false,
+          "sexuality": false,
+          "seekingPerson": false,
+          "seekingRelation": false,
+          "photos": [
+            false,
+            false,
+            false
+          ],
+          "socialLinks": {
+            "instagram": false,
+            "tiktok": false,
+            "x": false,
+            "facebook": false,
+            "youtube": false,
+            "linkedin": false,
+            "web": false
+          }
+        }
       }
     ],
     "selectedCountry": "España",
@@ -2271,12 +2271,12 @@
         "selectedVenues": []
       }
     },
-    "isArtist": false,
+    "isArtist": true,
     "artistProfile": {
-      "category": "",
-      "name": "",
+      "category": "Exposiciones",
+      "name": "Colectivo Cúbico de Colores",
       "banners": [
-        "",
+        "https://drive.google.com/thumbnail?id=1yP2bVLxoaB-i-NAbldf9pVVSYyar61A8&sz=w800",
         "",
         ""
       ],
