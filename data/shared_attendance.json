@@ -506,6 +506,32 @@
           }
         }
       }
+    ],
+    "2026-12-20||19:30||Bladimir Ros . Presentación disco Canciones de Invierno||https://vivezaragoza.es/hoy/evento/bladimir-ros-presentacion-disco-canciones-de-invierno": [
+      {
+        "userId": "email:colectivocubicodecolores@gmail.com",
+        "chosenDate": "2026-12-20",
+        "updatedAt": "2026-12-20T13:46:56.815Z",
+        "profile": {
+          "avatar": "😎",
+          "avatarImage": "https://drive.google.com/thumbnail?id=115YUpxkhNMBbUtQ7qyuwmpg45xTZH_Gj&sz=w300",
+          "alias": "Colectivo cúbico de colores",
+          "photos": [
+            {
+              "thumb": "https://drive.google.com/thumbnail?id=1xtSD3aHI6tl9FoIREQZ3_HRsl8ZcSOf2&sz=w800",
+              "url": "https://drive.google.com/thumbnail?id=1xtSD3aHI6tl9FoIREQZ3_HRsl8ZcSOf2&sz=w800"
+            },
+            {
+              "thumb": "https://drive.google.com/thumbnail?id=19Yd5cuafECCW44CQzO9dCwM2kZgTdzAv&sz=w800",
+              "url": "https://drive.google.com/thumbnail?id=19Yd5cuafECCW44CQzO9dCwM2kZgTdzAv&sz=w800"
+            },
+            {
+              "thumb": "https://drive.google.com/thumbnail?id=1yQJm3dkiCfCMVI4Q1jJvfzGkn-9h9sdu&sz=w800",
+              "url": "https://drive.google.com/thumbnail?id=1yQJm3dkiCfCMVI4Q1jJvfzGkn-9h9sdu&sz=w800"
+            }
+          ]
+        }
+      }
     ]
   }
 }
