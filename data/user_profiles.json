@@ -2064,7 +2064,56 @@
       "linkedin": "",
       "web": ""
     },
-    "profileCalendar": [],
+    "profileCalendar": [
+      {
+        "id": "vz-aHR0cHM6Ly92aXZlemFyYW-2026-12-20",
+        "city": "Zaragoza",
+        "subType": "Conciertos",
+        "title": "Bladimir Ros . Presentación disco Canciones de Invierno",
+        "artistName": "Bladimir Ros . Presentación disco Canciones de Invierno",
+        "date": "2026-12-20",
+        "rangeStart": "",
+        "rangeEnd": "",
+        "time": "19:30",
+        "venue": "Centros Cívicos Zaragoza",
+        "venueTag": "CENTRO CÍVICO",
+        "musicStyle": "Folk / Cantautor",
+        "styleTag": "FOLK / CANTAUTOR",
+        "styleColor": "#84cc16",
+        "price": "15€",
+        "url": "https://vivezaragoza.es/hoy/evento/bladimir-ros-presentacion-disco-canciones-de-invierno",
+        "isTicketUrl": false,
+        "actionLabel": "Ir a Más info",
+        "color": "#e11d48",
+        "shareConfig": {
+          "isPublic": true,
+          "alias": true,
+          "email": false,
+          "politicalPhrase": false,
+          "politicalScale": false,
+          "religion": false,
+          "religionPractice": false,
+          "appearance": false,
+          "sexuality": false,
+          "seekingPerson": false,
+          "seekingRelation": false,
+          "photos": [
+            true,
+            true,
+            true
+          ],
+          "socialLinks": {
+            "instagram": false,
+            "tiktok": false,
+            "x": false,
+            "facebook": false,
+            "youtube": false,
+            "linkedin": false,
+            "web": false
+          }
+        }
+      }
+    ],
     "selectedCountry": "España",
     "selectedCity": "Zaragoza",
     "preferences": {
