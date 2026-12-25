@@ -1146,6 +1146,54 @@
             "web": false
           }
         }
+      },
+      {
+        "id": "zgz-aHR0cHM6Ly96Z3plbnZp-2027-04-24",
+        "city": "Zaragoza",
+        "subType": "Conciertos",
+        "title": "Mala Gestión",
+        "artistName": "Mala Gestión",
+        "date": "2027-04-24",
+        "rangeStart": "",
+        "rangeEnd": "",
+        "time": "19:30",
+        "venue": "Sala Oasis",
+        "venueTag": "SALA OASIS",
+        "musicStyle": "",
+        "styleTag": "SIN ESPECIFICAR",
+        "styleColor": "#64748b",
+        "price": "Ver web",
+        "url": "https://zgzenvivo.es/concierto/mala-gestion-sala-oasis-2027-04-24/",
+        "isTicketUrl": false,
+        "actionLabel": "Ir a Más info",
+        "color": "#ec4899",
+        "shareConfig": {
+          "isPublic": true,
+          "alias": true,
+          "email": false,
+          "politicalPhrase": false,
+          "politicalScale": false,
+          "religion": false,
+          "religionPractice": false,
+          "appearance": false,
+          "sexuality": false,
+          "seekingPerson": false,
+          "seekingRelation": false,
+          "photos": [
+            true,
+            true,
+            true
+          ],
+          "socialLinks": {
+            "instagram": true,
+            "tiktok": true,
+            "x": true,
+            "facebook": true,
+            "youtube": true,
+            "linkedin": true,
+            "web": true
+          }
+        }
       }
     ],
     "selectedCountry": "España",
