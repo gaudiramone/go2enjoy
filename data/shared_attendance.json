@@ -170,6 +170,39 @@
           "avatarImage": "https://drive.google.com/thumbnail?id=1jvPuST3nD8foA7BYbHoKgZSnM0k9D8A2&sz=w300",
           "alias": "GaudiRamone"
         }
+      },
+      {
+        "userId": "email:arturo.ordobas@gmail.com",
+        "chosenDate": "2027-04-24",
+        "updatedAt": "2026-12-25T13:06:09.094Z",
+        "profile": {
+          "avatar": "😎",
+          "avatarImage": "https://drive.google.com/thumbnail?id=13CxiWefFZ2rH8nNEiD5o7WOQ1AwDQvn1&sz=w300",
+          "alias": "PI2",
+          "photos": [
+            {
+              "thumb": "https://drive.google.com/thumbnail?id=1hZ_h2X1VLft_b6aw97sKth4nZqVYazyR&sz=w800",
+              "url": "https://drive.google.com/thumbnail?id=1hZ_h2X1VLft_b6aw97sKth4nZqVYazyR&sz=w800"
+            },
+            {
+              "thumb": "https://drive.google.com/thumbnail?id=1Ac_xqz9YgVM5VATG96-qGjA9F4F2fPoy&sz=w800",
+              "url": "https://drive.google.com/thumbnail?id=1Ac_xqz9YgVM5VATG96-qGjA9F4F2fPoy&sz=w800"
+            },
+            {
+              "thumb": "https://drive.google.com/thumbnail?id=1OM4V2D1VKC5LafFQLQLO4NEgaV3l_5mQ&sz=w800",
+              "url": "https://drive.google.com/thumbnail?id=1OM4V2D1VKC5LafFQLQLO4NEgaV3l_5mQ&sz=w800"
+            }
+          ],
+          "socialLinks": {
+            "instagram": "gaudiramone",
+            "tiktok": "gaudiramone",
+            "x": "gaudiramone",
+            "facebook": "gaudiramone",
+            "youtube": "gaudiramone",
+            "linkedin": "gaudiramone",
+            "web": "https://pi2.neocities.org/"
+          }
+        }
       }
     ],
     "2026-12-30||19:30||Nice Fellas||https://vivezaragoza.es/hoy/evento/nice-fellas": [
