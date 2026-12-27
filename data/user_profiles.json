@@ -1194,6 +1194,54 @@
             "web": true
           }
         }
+      },
+      {
+        "id": "vz-aHR0cHM6Ly92aXZlemFyYW-2026-12-27",
+        "city": "Zaragoza",
+        "subType": "Exposiciones",
+        "title": "Papeles. Donación López Velilla",
+        "artistName": "Papeles. Donación López Velilla",
+        "date": "2026-12-27",
+        "rangeStart": "2026-12-14",
+        "rangeEnd": "2026-12-27",
+        "time": "10:00",
+        "venue": "IAACC Pablo Serrano",
+        "venueTag": "IAACC P. SERRANO",
+        "musicStyle": "",
+        "styleTag": "",
+        "styleColor": "",
+        "price": "Gratis",
+        "url": "https://vivezaragoza.es/hoy/evento/papeles-donacion-lopez-velilla",
+        "isTicketUrl": false,
+        "actionLabel": "Ir a Más info",
+        "color": "#10b981",
+        "shareConfig": {
+          "isPublic": true,
+          "alias": true,
+          "email": false,
+          "politicalPhrase": false,
+          "politicalScale": false,
+          "religion": false,
+          "religionPractice": false,
+          "appearance": false,
+          "sexuality": false,
+          "seekingPerson": false,
+          "seekingRelation": false,
+          "photos": [
+            true,
+            true,
+            true
+          ],
+          "socialLinks": {
+            "instagram": true,
+            "tiktok": true,
+            "x": true,
+            "facebook": true,
+            "youtube": true,
+            "linkedin": true,
+            "web": true
+          }
+        }
       }
     ],
     "selectedCountry": "España",
