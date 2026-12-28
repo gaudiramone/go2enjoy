@@ -480,7 +480,7 @@
       "id": "rh-aHR0cHM6Ly9yYWRhcmh1-2026-12-31",
       "title": "Vermú musical de Nochevieja",
       "artistName": "Vermú musical de Nochevieja",
-      "musicStyle": "",
+      "musicStyle": "Rock",
       "date": "2026-12-31",
       "time": "19:30",
       "venue": "Teatro de las Esquinas",
@@ -493,8 +493,8 @@
       "prioritySource": 2,
       "sourceName": "radarhuesca.es",
       "price": "Ver web",
-      "styleTag": "SIN ESPECIFICAR",
-      "styleColor": "#64748b"
+      "styleTag": "ROCK",
+      "styleColor": "#ef4444"
     },
     {
       "id": "gen-aHR0cHM6Ly9hcmFnb25l-2027-01-01",
@@ -1669,7 +1669,7 @@
       "id": "rh-aHR0cHM6Ly9yYWRhcmh1-2027-02-14",
       "title": "Concierto ‘Intruso’ · Ara Malikian",
       "artistName": "‘Intruso’ · Ara Malikian",
-      "musicStyle": "",
+      "musicStyle": "Jazz",
       "date": "2027-02-14",
       "time": "19:30",
       "venue": "Palacio de Congresos de Huesca",
@@ -1682,8 +1682,8 @@
       "prioritySource": 2,
       "sourceName": "radarhuesca.es",
       "price": "Ver web",
-      "styleTag": "SIN ESPECIFICAR",
-      "styleColor": "#64748b"
+      "styleTag": "JAZZ",
+      "styleColor": "#f59e0b"
     },
     {
       "id": "cc-aHR0cHM6Ly9jb25jaWVy-2027-02-14",
@@ -1865,7 +1865,7 @@
       "id": "rh-aHR0cHM6Ly9yYWRhcmh1-2027-02-25",
       "title": "Concierto de Alejandro Esperanza Trío · ‘Horizontes’",
       "artistName": "Alejandro Esperanza Trío · ‘Horizontes’",
-      "musicStyle": "",
+      "musicStyle": "Jazz",
       "date": "2027-02-25",
       "time": "19:30",
       "venue": "Centro Cultural Manuel Benito Moliner",
@@ -1878,8 +1878,8 @@
       "prioritySource": 2,
       "sourceName": "radarhuesca.es",
       "price": "Ver web",
-      "styleTag": "SIN ESPECIFICAR",
-      "styleColor": "#64748b"
+      "styleTag": "JAZZ",
+      "styleColor": "#f59e0b"
     },
     {
       "id": "rh-aHR0cHM6Ly9yYWRhcmh1-2027-02-28",
@@ -1977,7 +1977,7 @@
       "id": "rh-aHR0cHM6Ly9yYWRhcmh1-2027-03-11",
       "title": "Concierto de Inés de Lis · ‘Time Honey’",
       "artistName": "Inés de Lis · ‘Time Honey’",
-      "musicStyle": "",
+      "musicStyle": "Pop",
       "date": "2027-03-11",
       "time": "19:30",
       "venue": "Centro Cultural Manuel Benito Moliner",
@@ -1990,8 +1990,8 @@
       "prioritySource": 2,
       "sourceName": "radarhuesca.es",
       "price": "Ver web",
-      "styleTag": "SIN ESPECIFICAR",
-      "styleColor": "#64748b"
+      "styleTag": "POP",
+      "styleColor": "#ec4899"
     },
     {
       "id": "rh-aHR0cHM6Ly9yYWRhcmh1-2027-03-13",
@@ -2386,19 +2386,19 @@
       "tag": "ROCK",
       "name": "Rock",
       "color": "#ef4444",
-      "count": 14
-    },
-    {
-      "tag": "SIN ESPECIFICAR",
-      "name": "Otros / Sin especificar",
-      "color": "#64748b",
-      "count": 11
+      "count": 15
     },
     {
       "tag": "CLÁSICA",
       "name": "Clásica",
       "color": "#6366f1",
       "count": 10
+    },
+    {
+      "tag": "SIN ESPECIFICAR",
+      "name": "Otros / Sin especificar",
+      "color": "#64748b",
+      "count": 7
     },
     {
       "tag": "ELECTRÓNICA",
@@ -2410,6 +2410,12 @@
       "tag": "POP",
       "name": "Pop",
       "color": "#ec4899",
+      "count": 4
+    },
+    {
+      "tag": "JAZZ",
+      "name": "Jazz",
+      "color": "#f59e0b",
       "count": 3
     },
     {
@@ -2417,12 +2423,6 @@
       "name": "Indie / Alternativo",
       "color": "#10b981",
       "count": 2
-    },
-    {
-      "tag": "JAZZ",
-      "name": "Jazz",
-      "color": "#f59e0b",
-      "count": 1
     },
     {
       "tag": "LATINO / SKA",
@@ -2444,7 +2444,7 @@
     }
   ],
   "meta": {
-    "updatedAt": "2026-12-28T11:17:57.056Z",
+    "updatedAt": "2026-12-28T11:20:47.485Z",
     "city": "Huesca",
     "referenceDate": "2026-12-28",
     "oneYearHorizon": "2027-12-28",
@@ -2468,11 +2468,11 @@
       "🎪 Escaneado Festival (https://inverfest.com/conciertos/) para Huesca: 0 eventos en esta ciudad",
       "🎪 Escaneado Festival (https://inverfest.com/zgz/) para Huesca: 0 eventos en esta ciudad",
       "🎪 Escaneado Festival (https://negufest.com/) para Huesca: 0 eventos en esta ciudad",
-      "🤖 IA Estilos Musicales: 53 conciertos catalogados (16 por IA, 17 sin especificar).",
+      "🤖 IA Estilos Musicales: 58 conciertos catalogados (21 por IA, 12 sin especificar).",
       "🎸 Salas con conciertos detectadas: [PALACIO CONGRESOS: 16], [EL VEINTIUNO: 12], [C.C. BENITO MOLINER: 7], [CIUDADELA DE JACA,: 3], [ROCK & BLUES: 2], [SALA CREEDENCE: 2], [TEATRO ESQUINAS: 1], [SALA LÓPEZ: 1], [REFUGIO CRÁPULA: 1], [LATA BOMBILLAS: 1], [LOCO ZARAGOZA: 1], [AUDITORIO ZGZ: 1], [CATEDRAL DE SANTA: 1], [TEATRO OLIMPIA: 1]",
       "🎭 Teatros / Salas detectadas: [TEATRO OLIMPIA: 27], [OTROS ESCENARIOS: 5], [PALACIO CONGRESOS: 5], [IBERCAJA: 4], [C.C. BENITO MOLINER: 4], [TEATRO ESQUINAS: 2], [BIBLIOTECA MUNICIP: 2], [REFUGIO CRÁPULA: 1], [ROCK & BLUES: 1], [CENTRO CÍVICO: 1], [CDAN HUESCA: 1]",
       "🖼️ Salas de Exposiciones detectadas: [OTROS ESCENARIOS: 8], [C.C. BENITO MOLINER: 1]",
-      "🎵 Estilos musicales detectados en la descripción: [ROCK: 14], [SIN ESPECIFICAR: 11], [CLÁSICA: 10], [ELECTRÓNICA: 6], [POP: 3], [INDIE / ALT: 2], [JAZZ: 1], [LATINO / SKA: 1], [FLAMENCO: 1], [SOUL / FUNK: 1]",
+      "🎵 Estilos musicales detectados en la descripción: [ROCK: 15], [CLÁSICA: 10], [SIN ESPECIFICAR: 7], [ELECTRÓNICA: 6], [POP: 4], [JAZZ: 3], [INDIE / ALT: 2], [LATINO / SKA: 1], [FLAMENCO: 1], [SOUL / FUNK: 1]",
       "🎯 Total eventos únicos añadidos al calendario (sin duplicados): 117"
     ]
   }
