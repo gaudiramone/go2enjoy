@@ -857,6 +857,13 @@
       adminCityScrapeMetaByCity = d.cityScrapeMetaByCity || {};
       if (d.appConfig) {
         renderAdminConfigSection(d.appConfig, d.stats?.cachedCities || []);
+        const curCityInput = document.getElementById('adminCfgCityName');
+        if (curCityInput && !curCityInput.value.trim()) {
+          const initialCity = d.appConfig.activeCity || Object.keys(d.appConfig.cities || {})[0] || '';
+          if (initialCity) adminLoadCityForm(initialCity);
+        } else {
+          renderAdminCityVenueColors();
+        }
       }
       renderAdminDetectedLogs();
 
@@ -979,13 +986,18 @@
         const isCustom = Boolean(draftCityCustomColors[v.tag]);
         return `
           <div class="inline-flex items-center gap-1.5 rounded-lg bg-slate-950 border ${isCustom ? 'border-amber-500/60' : 'border-slate-800'} px-2 py-1">
-            <input type="color" value="${esc(currentColor)}" onchange="onAdminVenueColorPick('${esc(v.tag).replace(/'/g, "\\'")}', this.value)" title="Color personalizado para ${esc(v.tag)}" class="w-4 h-4 rounded cursor-pointer bg-transparent border-0 p-0" />
+            <input type="color" data-venue-tag="${esc(v.tag)}" data-auto-color="${esc(v.color || '#64748b')}" value="${esc(currentColor)}" oninput="onAdminVenueColorInput('${esc(v.tag).replace(/'/g, "\\'")}', this.value)" onchange="onAdminVenueColorPick('${esc(v.tag).replace(/'/g, "\\'")}', this.value)" title="Color personalizado para ${esc(v.tag)}" class="w-4 h-4 rounded cursor-pointer bg-transparent border-0 p-0" />
             <span class="font-bold text-slate-200">${esc(v.tag)}</span>
             <span class="text-slate-400">(${v.count})</span>
             ${isCustom ? `<button type="button" onclick="resetAdminVenueColor('${esc(v.tag).replace(/'/g, "\\'")}')" title="Volver a color automático" class="text-rose-300 hover:text-white font-bold">↺</button>` : ''}
           </div>
         `;
       }).join('');
+    }
+
+    function onAdminVenueColorInput(tag, hex) {
+      if (!tag || !hex) return;
+      draftCityCustomColors[tag] = hex;
     }
 
     function onAdminVenueColorPick(tag, hex) {
@@ -1067,6 +1079,14 @@
       const name = document.getElementById('adminCfgCityName').value.trim();
       const urls = document.getElementById('adminCfgCityUrls').value.split('\n').map(u => u.trim()).filter(Boolean);
       const colorThreshold = Math.max(1, Number(document.getElementById('adminCfgCityColorThreshold')?.value) || 10);
+      document.querySelectorAll('#adminCityVenueColorsList input[type="color"][data-venue-tag]').forEach(inp => {
+        const tag = inp.getAttribute('data-venue-tag') || '';
+        const autoHex = (inp.getAttribute('data-auto-color') || '').toLowerCase();
+        const curHex = (inp.value || '').toLowerCase();
+        if (tag && curHex && curHex !== autoHex) {
+          draftCityCustomColors[tag] = curHex;
+        }
+      });
       const msg = document.getElementById('adminCfgSaveMsg');
       if (!name) {
         alert('Introduce el nombre de la ciudad.');
