@@ -100,14 +100,13 @@
   "concertVenues": [],
   "calendarEvents": [],
   "lastUpdateMeta": {
-    "updatedAt": "2026-12-28T11:17:57.056Z",
+    "updatedAt": "2026-12-28T11:20:47.485Z",
     "city": "Huesca",
     "referenceDate": "2026-12-28",
     "oneYearHorizon": "2027-12-28",
     "totalScanned": 152,
     "totalMatched": 117,
     "logs": [
-      "⚡ Caché diaria (2026-12-28) para Huesca: datos recuperados sin volver a acceder a internet.",
       "👤 Usuario Google activo (Agenda e IA): arturo.ordobas@gmail.com",
       "🚀 Iniciando búsqueda de Espectáculos (A) para Huesca",
       "🔗 URLs configuradas para Huesca: https://planetacierzo.es/agenda?provincia=2, https://planetacierzo.es/agenda-cultural/cine-Huesca, https://aragonenvivo.com/eventos/, https://radarhuesca.es/agenda/, https://www.eldiariodehuesca.com/agenda.html, https://www.huesca.es/la-ciudad/agenda, https://www.elveintiuno.com/agenda/, https://salaeden.com/conciertos-eventos/, https://conciertos.club/huesca",
@@ -125,11 +124,11 @@
       "🎪 Escaneado Festival (https://inverfest.com/conciertos/) para Huesca: 0 eventos en esta ciudad",
       "🎪 Escaneado Festival (https://inverfest.com/zgz/) para Huesca: 0 eventos en esta ciudad",
       "🎪 Escaneado Festival (https://negufest.com/) para Huesca: 0 eventos en esta ciudad",
-      "🤖 IA Estilos Musicales: 53 conciertos catalogados (16 por IA, 17 sin especificar).",
+      "🤖 IA Estilos Musicales: 58 conciertos catalogados (21 por IA, 12 sin especificar).",
       "🎸 Salas con conciertos detectadas: [PALACIO CONGRESOS: 16], [EL VEINTIUNO: 12], [C.C. BENITO MOLINER: 7], [CIUDADELA DE JACA,: 3], [ROCK & BLUES: 2], [SALA CREEDENCE: 2], [TEATRO ESQUINAS: 1], [SALA LÓPEZ: 1], [REFUGIO CRÁPULA: 1], [LATA BOMBILLAS: 1], [LOCO ZARAGOZA: 1], [AUDITORIO ZGZ: 1], [CATEDRAL DE SANTA: 1], [TEATRO OLIMPIA: 1]",
       "🎭 Teatros / Salas detectadas: [TEATRO OLIMPIA: 27], [OTROS ESCENARIOS: 5], [PALACIO CONGRESOS: 5], [IBERCAJA: 4], [C.C. BENITO MOLINER: 4], [TEATRO ESQUINAS: 2], [BIBLIOTECA MUNICIP: 2], [REFUGIO CRÁPULA: 1], [ROCK & BLUES: 1], [CENTRO CÍVICO: 1], [CDAN HUESCA: 1]",
       "🖼️ Salas de Exposiciones detectadas: [OTROS ESCENARIOS: 8], [C.C. BENITO MOLINER: 1]",
-      "🎵 Estilos musicales detectados en la descripción: [ROCK: 14], [SIN ESPECIFICAR: 11], [CLÁSICA: 10], [ELECTRÓNICA: 6], [POP: 3], [INDIE / ALT: 2], [JAZZ: 1], [LATINO / SKA: 1], [FLAMENCO: 1], [SOUL / FUNK: 1]",
+      "🎵 Estilos musicales detectados en la descripción: [ROCK: 15], [CLÁSICA: 10], [SIN ESPECIFICAR: 7], [ELECTRÓNICA: 6], [POP: 4], [JAZZ: 3], [INDIE / ALT: 2], [LATINO / SKA: 1], [FLAMENCO: 1], [SOUL / FUNK: 1]",
       "🎯 Total eventos únicos añadidos al calendario (sin duplicados): 117"
     ]
   },
