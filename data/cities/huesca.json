@@ -1,7 +1,7 @@
 {
   "city": "Huesca",
   "date": "2026-12-28",
-  "urlsKey": "{\"city\":[\"https://planetacierzo.es/agenda?provincia=2\",\"https://planetacierzo.es/agenda-cultural/cine-Huesca\",\"https://aragonenvivo.com/eventos/\",\"https://radarhuesca.es/agenda/\",\"https://www.eldiariodehuesca.com/agenda.html\",\"https://www.huesca.es/la-ciudad/agenda\"],\"festivals\":[\"https://inverfest.com/conciertos/\",\"https://inverfest.com/zgz/\",\"https://negufest.com/\"]}",
+  "urlsKey": "{\"city\":[\"https://planetacierzo.es/agenda?provincia=2\",\"https://planetacierzo.es/agenda-cultural/cine-Huesca\",\"https://aragonenvivo.com/eventos/\",\"https://radarhuesca.es/agenda/\",\"https://www.eldiariodehuesca.com/agenda.html\",\"https://www.huesca.es/la-ciudad/agenda\",\"https://www.elveintiuno.com/agenda/\",\"https://salaeden.com/conciertos-eventos/\",\"https://conciertos.club/huesca\"],\"festivals\":[\"https://inverfest.com/conciertos/\",\"https://inverfest.com/zgz/\",\"https://negufest.com/\"]}",
   "events": [
     {
       "id": "pc-aHR0cHM6Ly9wbGFuZXRh-2026-12-28",
@@ -30,7 +30,7 @@
       "time": "19:15",
       "venue": "Ciudadela de Jaca, Jaca",
       "venueTag": "CIUDADELA DE JACA,",
-      "venueColor": "#64748b",
+      "venueColor": "#cbd5e1",
       "url": "https://planetacierzo.es/agenda/la-memoria-de-la-piedra-2",
       "section": "A",
       "subType": "Conciertos",
@@ -80,6 +80,40 @@
       "price": "Ver web"
     },
     {
+      "id": "edh-aHR0cHM6Ly93d3cuZWxk-2026-12-28",
+      "title": "\"Dulce Navidad\", teatro y diversión en familia en Fundación Ibercaja Huesca",
+      "artistName": "\"Dulce Navidad\", teatro y diversión en familia en Fundación Ibercaja Huesca",
+      "musicStyle": "",
+      "date": "2026-12-28",
+      "time": "19:30",
+      "venue": "Fundación / Espacio Ibercaja",
+      "venueTag": "IBERCAJA",
+      "venueColor": "#3b82f6",
+      "url": "https://www.eldiariodehuesca.com/dulce-navidad-teatro-diversion-en-familia-en-fundacion-ibercaja-huesca_5864_103.html",
+      "section": "A",
+      "subType": "Teatro",
+      "hasOriginalSource": true,
+      "sourceName": "eldiariodehuesca.com",
+      "price": "Ver web"
+    },
+    {
+      "id": "edh-aHR0cHM6Ly93d3cuZWxk-2026-12-28",
+      "title": "Kike Lera presenta en Huesca \"Pero, ¡¿qué me estás cantando?!\"",
+      "artistName": "Kike Lera presenta en Huesca \"Pero, ¡¿qué me estás cantando?!\"",
+      "musicStyle": "",
+      "date": "2026-12-28",
+      "time": "19:30",
+      "venue": "Fundación / Espacio Ibercaja",
+      "venueTag": "IBERCAJA",
+      "venueColor": "#3b82f6",
+      "url": "https://www.eldiariodehuesca.com/kike-lera-presenta-en-huesca-pero-que-me-estas-cantando_5863_103.html",
+      "section": "A",
+      "subType": "Teatro",
+      "hasOriginalSource": true,
+      "sourceName": "eldiariodehuesca.com",
+      "price": "Ver web"
+    },
+    {
       "id": "pc-aHR0cHM6Ly9wbGFuZXRh-2026-12-29",
       "title": "El laberinto del tiempo",
       "artistName": "El laberinto del tiempo",
@@ -106,7 +140,7 @@
       "time": "19:15",
       "venue": "Ciudadela de Jaca, Jaca",
       "venueTag": "CIUDADELA DE JACA,",
-      "venueColor": "#64748b",
+      "venueColor": "#cbd5e1",
       "url": "https://planetacierzo.es/agenda/la-memoria-de-la-piedra-3",
       "section": "A",
       "subType": "Conciertos",
@@ -154,6 +188,40 @@
       "price": "Ver web",
       "styleTag": "CLÁSICA",
       "styleColor": "#6366f1"
+    },
+    {
+      "id": "edh-aHR0cHM6Ly93d3cuZWxk-2026-12-29",
+      "title": "Guirigay llena de magia y diversión la Navidad en Huesca",
+      "artistName": "Guirigay llena de magia y diversión la Navidad en Huesca",
+      "musicStyle": "",
+      "date": "2026-12-29",
+      "time": "19:30",
+      "venue": "Palacio de Congresos de Huesca",
+      "venueTag": "PALACIO CONGRESOS",
+      "venueColor": "#0ea5e9",
+      "url": "https://www.eldiariodehuesca.com/guirigay-llena-magia-diversion-navidad-en-huesca_5869_103.html",
+      "section": "A",
+      "subType": "Teatro",
+      "hasOriginalSource": true,
+      "sourceName": "eldiariodehuesca.com",
+      "price": "Ver web"
+    },
+    {
+      "id": "edh-aHR0cHM6Ly93d3cuZWxk-2026-12-29",
+      "title": "XXXVI edición de Zagalandia en Barbastro",
+      "artistName": "XXXVI edición de Zagalandia en Barbastro",
+      "musicStyle": "",
+      "date": "2026-12-29",
+      "time": "19:30",
+      "venue": "Otros Escenarios (Huesca)",
+      "venueTag": "OTROS ESCENARIOS",
+      "venueColor": "#64748b",
+      "url": "https://www.eldiariodehuesca.com/xxxvi-edicion-zagalandia-en-barbastro_5848_103.html",
+      "section": "A",
+      "subType": "Teatro",
+      "hasOriginalSource": true,
+      "sourceName": "eldiariodehuesca.com",
+      "price": "Ver web"
     },
     {
       "id": "pc-aHR0cHM6Ly9wbGFuZXRh-2026-12-29",
@@ -222,7 +290,7 @@
       "time": "19:15",
       "venue": "Ciudadela de Jaca, Jaca",
       "venueTag": "CIUDADELA DE JACA,",
-      "venueColor": "#64748b",
+      "venueColor": "#cbd5e1",
       "url": "https://planetacierzo.es/agenda/la-memoria-de-la-piedra-4",
       "section": "A",
       "subType": "Conciertos",
@@ -272,6 +340,23 @@
       "price": "Ver web",
       "styleTag": "ELECTRÓNICA",
       "styleColor": "#06b6d4"
+    },
+    {
+      "id": "edh-aHR0cHM6Ly93d3cuZWxk-2026-12-30",
+      "title": "Visitas teatralizadas para descubrir la Navidad y las tradiciones de Huesca",
+      "artistName": "Visitas teatralizadas para descubrir la Navidad y las tradiciones de Huesca",
+      "musicStyle": "",
+      "date": "2026-12-30",
+      "time": "19:30",
+      "venue": "Otros Escenarios (Huesca)",
+      "venueTag": "OTROS ESCENARIOS",
+      "venueColor": "#64748b",
+      "url": "https://www.eldiariodehuesca.com/visitas-teatralizadas-descubrir-navidad-tradiciones-huesca_5859_103.html",
+      "section": "A",
+      "subType": "Teatro",
+      "hasOriginalSource": true,
+      "sourceName": "eldiariodehuesca.com",
+      "price": "Ver web"
     },
     {
       "id": "pc-aHR0cHM6Ly9wbGFuZXRh-2026-12-30",
@@ -395,7 +480,7 @@
       "id": "rh-aHR0cHM6Ly9yYWRhcmh1-2026-12-31",
       "title": "Vermú musical de Nochevieja",
       "artistName": "Vermú musical de Nochevieja",
-      "musicStyle": "Rock",
+      "musicStyle": "",
       "date": "2026-12-31",
       "time": "19:30",
       "venue": "Teatro de las Esquinas",
@@ -408,8 +493,8 @@
       "prioritySource": 2,
       "sourceName": "radarhuesca.es",
       "price": "Ver web",
-      "styleTag": "ROCK",
-      "styleColor": "#ef4444"
+      "styleTag": "SIN ESPECIFICAR",
+      "styleColor": "#64748b"
     },
     {
       "id": "gen-aHR0cHM6Ly9hcmFnb25l-2027-01-01",
@@ -694,7 +779,7 @@
       "time": "19:00",
       "venue": "Auditorio de Zaragoza",
       "venueTag": "AUDITORIO ZGZ",
-      "venueColor": "#475569",
+      "venueColor": "#64748b",
       "url": "https://planetacierzo.es/agenda/concierto-de-navidad-de-la-banda-de-musica-chicoten",
       "section": "A",
       "subType": "Conciertos",
@@ -732,7 +817,7 @@
       "time": "19:30",
       "venue": "Catedral de Santa María del Romeral, Monzón",
       "venueTag": "CATEDRAL DE SANTA",
-      "venueColor": "#475569",
+      "venueColor": "#64748b",
       "url": "https://planetacierzo.es/agenda/concierto-de-ano-nuevo-christmas-lights-musica-inglesa-y-norteamericana-de-navidad",
       "section": "A",
       "subType": "Conciertos",
@@ -777,6 +862,41 @@
       "hasOriginalSource": true,
       "prioritySource": 2,
       "sourceName": "planetacierzo.es",
+      "price": "Ver web"
+    },
+    {
+      "id": "hes-aHR0cHM6Ly93d3cuaHVl-2027-01-04",
+      "title": "“Jugando contra el cáncer”",
+      "artistName": "“Jugando contra el cáncer”",
+      "musicStyle": "",
+      "date": "2027-01-04",
+      "time": "18:00",
+      "venue": "Otros Escenarios (Huesca)",
+      "venueTag": "OTROS ESCENARIOS",
+      "venueColor": "#64748b",
+      "url": "https://www.huesca.es/w/-jugando-contra-el-cancer?redirect=%2Fla-ciudad%2Fagenda",
+      "section": "A",
+      "subType": "Teatro",
+      "hasOriginalSource": true,
+      "sourceName": "huesca.es",
+      "price": "Ver web"
+    },
+    {
+      "id": "rh-aHR0cHM6Ly9yYWRhcmh1-2027-01-07",
+      "title": "IEA: Recorrido comentado por el claustro de San Pedro el Viejo",
+      "artistName": "IEA: Recorrido comentado por el claustro de San Pedro el Viejo",
+      "musicStyle": "",
+      "date": "2027-01-07",
+      "time": "19:30",
+      "venue": "Otros Escenarios (Huesca)",
+      "venueTag": "OTROS ESCENARIOS",
+      "venueColor": "#64748b",
+      "url": "https://radarhuesca.es/eventos/iea-recorrido-comentado-por-el-claustro-de-san-pedro-el-viejo/",
+      "section": "A",
+      "subType": "Teatro",
+      "hasOriginalSource": true,
+      "prioritySource": 2,
+      "sourceName": "radarhuesca.es",
       "price": "Ver web"
     },
     {
@@ -826,7 +946,7 @@
       "time": "23:00",
       "venue": "Sala El Veintiuno",
       "venueTag": "EL VEINTIUNO",
-      "venueColor": "#64748b",
+      "venueColor": "#3b82f6",
       "url": "https://planetacierzo.es/agenda/drugos",
       "section": "A",
       "subType": "Conciertos",
@@ -938,7 +1058,7 @@
       "time": "23:00",
       "venue": "Sala El Veintiuno",
       "venueTag": "EL VEINTIUNO",
-      "venueColor": "#64748b",
+      "venueColor": "#3b82f6",
       "url": "https://planetacierzo.es/agenda/triangulo-de-amor-bizarro",
       "section": "A",
       "subType": "Conciertos",
@@ -966,6 +1086,27 @@
       "prioritySource": 2,
       "sourceName": "radarhuesca.es",
       "price": "Ver web"
+    },
+    {
+      "id": "cc-aHR0cHM6Ly9jb25jaWVy-2027-01-16",
+      "title": "Uña y Carne",
+      "artistName": "Uña y Carne",
+      "musicStyle": "Latino / Mestizaje",
+      "date": "2027-01-16",
+      "time": "22:00",
+      "venue": "El Veintiuno",
+      "venueTag": "EL VEINTIUNO",
+      "venueColor": "#3b82f6",
+      "url": "https://conciertos.club/huesca/conciertos/130614-una-y-carne",
+      "actionLabel": "Ir a Más info",
+      "section": "A",
+      "subType": "Conciertos",
+      "hasOriginalSource": true,
+      "prioritySource": 1,
+      "sourceName": "conciertos.club",
+      "price": "Ver web",
+      "styleTag": "LATINO / SKA",
+      "styleColor": "#14b8a6"
     },
     {
       "id": "rh-aHR0cHM6Ly9yYWRhcmh1-2027-01-17",
@@ -1020,6 +1161,27 @@
       "prioritySource": 2,
       "sourceName": "planetacierzo.es",
       "price": "Ver web"
+    },
+    {
+      "id": "cc-aHR0cHM6Ly9jb25jaWVy-2027-01-23",
+      "title": "Soleá Morente",
+      "artistName": "Soleá Morente",
+      "musicStyle": "Rock",
+      "date": "2027-01-23",
+      "time": "23:00",
+      "venue": "El Veintiuno",
+      "venueTag": "EL VEINTIUNO",
+      "venueColor": "#3b82f6",
+      "url": "https://conciertos.club/huesca/conciertos/130617-solea-morente",
+      "actionLabel": "Ir a Más info",
+      "section": "A",
+      "subType": "Conciertos",
+      "hasOriginalSource": true,
+      "prioritySource": 1,
+      "sourceName": "conciertos.club",
+      "price": "Ver web",
+      "styleTag": "ROCK",
+      "styleColor": "#ef4444"
     },
     {
       "id": "rh-aHR0cHM6Ly9yYWRhcmh1-2027-01-24",
@@ -1328,6 +1490,48 @@
       "price": "Ver web"
     },
     {
+      "id": "cc-aHR0cHM6Ly9jb25jaWVy-2027-02-05",
+      "title": "Melon Diesel",
+      "artistName": "Melon Diesel",
+      "musicStyle": "Rock",
+      "date": "2027-02-05",
+      "time": "23:00",
+      "venue": "El Veintiuno",
+      "venueTag": "EL VEINTIUNO",
+      "venueColor": "#3b82f6",
+      "url": "https://conciertos.club/huesca/conciertos/130629-melon-diesel/1801864800",
+      "actionLabel": "Ir a Más info",
+      "section": "A",
+      "subType": "Conciertos",
+      "hasOriginalSource": true,
+      "prioritySource": 1,
+      "sourceName": "conciertos.club",
+      "price": "Ver web",
+      "styleTag": "ROCK",
+      "styleColor": "#ef4444"
+    },
+    {
+      "id": "cc-aHR0cHM6Ly9jb25jaWVy-2027-02-06",
+      "title": "Melon Diesel",
+      "artistName": "Melon Diesel",
+      "musicStyle": "Rock",
+      "date": "2027-02-06",
+      "time": "23:00",
+      "venue": "El Veintiuno",
+      "venueTag": "EL VEINTIUNO",
+      "venueColor": "#3b82f6",
+      "url": "https://conciertos.club/huesca/conciertos/130629-melon-diesel/1801951200",
+      "actionLabel": "Ir a Más info",
+      "section": "A",
+      "subType": "Conciertos",
+      "hasOriginalSource": true,
+      "prioritySource": 1,
+      "sourceName": "conciertos.club",
+      "price": "Ver web",
+      "styleTag": "ROCK",
+      "styleColor": "#ef4444"
+    },
+    {
       "id": "pc-aHR0cHM6Ly9wbGFuZXRh-2027-02-09",
       "title": "Cine Club 2027. Queen At Sea",
       "artistName": "Cine Club 2027. Queen At Sea",
@@ -1402,6 +1606,27 @@
       "price": "Ver web"
     },
     {
+      "id": "cc-aHR0cHM6Ly9jb25jaWVy-2027-02-12",
+      "title": "Guille Galván",
+      "artistName": "Guille Galván",
+      "musicStyle": "Rock",
+      "date": "2027-02-12",
+      "time": "23:00",
+      "venue": "El Veintiuno",
+      "venueTag": "EL VEINTIUNO",
+      "venueColor": "#3b82f6",
+      "url": "https://conciertos.club/huesca/conciertos/130628-guille-galvan",
+      "actionLabel": "Ir a Más info",
+      "section": "A",
+      "subType": "Conciertos",
+      "hasOriginalSource": true,
+      "prioritySource": 1,
+      "sourceName": "conciertos.club",
+      "price": "Ver web",
+      "styleTag": "ROCK",
+      "styleColor": "#ef4444"
+    },
+    {
       "id": "rh-aHR0cHM6Ly9yYWRhcmh1-2027-02-13",
       "title": "Miguel Miguel: «Acojonado»",
       "artistName": "Miguel Miguel: «Acojonado»",
@@ -1420,10 +1645,31 @@
       "price": "Ver web"
     },
     {
+      "id": "cc-aHR0cHM6Ly9jb25jaWVy-2027-02-13",
+      "title": "Carlos Sadness",
+      "artistName": "Carlos Sadness",
+      "musicStyle": "Rock",
+      "date": "2027-02-13",
+      "time": "23:00",
+      "venue": "El Veintiuno",
+      "venueTag": "EL VEINTIUNO",
+      "venueColor": "#3b82f6",
+      "url": "https://conciertos.club/huesca/conciertos/130627-carlos-sadness",
+      "actionLabel": "Ir a Más info",
+      "section": "A",
+      "subType": "Conciertos",
+      "hasOriginalSource": true,
+      "prioritySource": 1,
+      "sourceName": "conciertos.club",
+      "price": "Ver web",
+      "styleTag": "ROCK",
+      "styleColor": "#ef4444"
+    },
+    {
       "id": "rh-aHR0cHM6Ly9yYWRhcmh1-2027-02-14",
       "title": "Concierto ‘Intruso’ · Ara Malikian",
       "artistName": "‘Intruso’ · Ara Malikian",
-      "musicStyle": "Jazz",
+      "musicStyle": "",
       "date": "2027-02-14",
       "time": "19:30",
       "venue": "Palacio de Congresos de Huesca",
@@ -1436,8 +1682,29 @@
       "prioritySource": 2,
       "sourceName": "radarhuesca.es",
       "price": "Ver web",
-      "styleTag": "JAZZ",
-      "styleColor": "#f59e0b"
+      "styleTag": "SIN ESPECIFICAR",
+      "styleColor": "#64748b"
+    },
+    {
+      "id": "cc-aHR0cHM6Ly9jb25jaWVy-2027-02-14",
+      "title": "Carlos Sadness",
+      "artistName": "Carlos Sadness",
+      "musicStyle": "Rock",
+      "date": "2027-02-14",
+      "time": "20:00",
+      "venue": "El Veintiuno",
+      "venueTag": "EL VEINTIUNO",
+      "venueColor": "#3b82f6",
+      "url": "https://conciertos.club/huesca/conciertos/134250-carlos-sadness",
+      "actionLabel": "Ir a Más info",
+      "section": "A",
+      "subType": "Conciertos",
+      "hasOriginalSource": true,
+      "prioritySource": 1,
+      "sourceName": "conciertos.club",
+      "price": "Ver web",
+      "styleTag": "ROCK",
+      "styleColor": "#ef4444"
     },
     {
       "id": "pc-aHR0cHM6Ly9wbGFuZXRh-2027-02-16",
@@ -1494,6 +1761,48 @@
       "price": "Ver web"
     },
     {
+      "id": "cc-aHR0cHM6Ly9jb25jaWVy-2027-02-18",
+      "title": "Rata",
+      "artistName": "Rata",
+      "musicStyle": "Rock",
+      "date": "2027-02-18",
+      "time": "23:00",
+      "venue": "El Veintiuno",
+      "venueTag": "EL VEINTIUNO",
+      "venueColor": "#3b82f6",
+      "url": "https://conciertos.club/huesca/conciertos/130626-rata",
+      "actionLabel": "Ir a Más info",
+      "section": "A",
+      "subType": "Conciertos",
+      "hasOriginalSource": true,
+      "prioritySource": 1,
+      "sourceName": "conciertos.club",
+      "price": "Ver web",
+      "styleTag": "ROCK",
+      "styleColor": "#ef4444"
+    },
+    {
+      "id": "cc-aHR0cHM6Ly9jb25jaWVy-2027-02-19",
+      "title": "Rata",
+      "artistName": "Rata",
+      "musicStyle": "Rock",
+      "date": "2027-02-19",
+      "time": "23:00",
+      "venue": "El Veintiuno",
+      "venueTag": "EL VEINTIUNO",
+      "venueColor": "#3b82f6",
+      "url": "https://conciertos.club/huesca/conciertos/134249-rata",
+      "actionLabel": "Ir a Más info",
+      "section": "A",
+      "subType": "Conciertos",
+      "hasOriginalSource": true,
+      "prioritySource": 1,
+      "sourceName": "conciertos.club",
+      "price": "Ver web",
+      "styleTag": "ROCK",
+      "styleColor": "#ef4444"
+    },
+    {
       "id": "rh-aHR0cHM6Ly9yYWRhcmh1-2027-02-20",
       "title": "Sabina – el mejor homenaje",
       "artistName": "Sabina – el mejor homenaje",
@@ -1532,10 +1841,31 @@
       "price": "Ver web"
     },
     {
+      "id": "cc-aHR0cHM6Ly9jb25jaWVy-2027-02-20",
+      "title": "Delacueva",
+      "artistName": "Delacueva",
+      "musicStyle": "Rock",
+      "date": "2027-02-20",
+      "time": "23:00",
+      "venue": "El Veintiuno",
+      "venueTag": "EL VEINTIUNO",
+      "venueColor": "#3b82f6",
+      "url": "https://conciertos.club/huesca/conciertos/124013-delacueva",
+      "actionLabel": "Ir a Más info",
+      "section": "A",
+      "subType": "Conciertos",
+      "hasOriginalSource": true,
+      "prioritySource": 1,
+      "sourceName": "conciertos.club",
+      "price": "Ver web",
+      "styleTag": "ROCK",
+      "styleColor": "#ef4444"
+    },
+    {
       "id": "rh-aHR0cHM6Ly9yYWRhcmh1-2027-02-25",
       "title": "Concierto de Alejandro Esperanza Trío · ‘Horizontes’",
       "artistName": "Alejandro Esperanza Trío · ‘Horizontes’",
-      "musicStyle": "Jazz",
+      "musicStyle": "",
       "date": "2027-02-25",
       "time": "19:30",
       "venue": "Centro Cultural Manuel Benito Moliner",
@@ -1548,8 +1878,8 @@
       "prioritySource": 2,
       "sourceName": "radarhuesca.es",
       "price": "Ver web",
-      "styleTag": "JAZZ",
-      "styleColor": "#f59e0b"
+      "styleTag": "SIN ESPECIFICAR",
+      "styleColor": "#64748b"
     },
     {
       "id": "rh-aHR0cHM6Ly9yYWRhcmh1-2027-02-28",
@@ -1647,7 +1977,7 @@
       "id": "rh-aHR0cHM6Ly9yYWRhcmh1-2027-03-11",
       "title": "Concierto de Inés de Lis · ‘Time Honey’",
       "artistName": "Inés de Lis · ‘Time Honey’",
-      "musicStyle": "Pop",
+      "musicStyle": "",
       "date": "2027-03-11",
       "time": "19:30",
       "venue": "Centro Cultural Manuel Benito Moliner",
@@ -1660,8 +1990,8 @@
       "prioritySource": 2,
       "sourceName": "radarhuesca.es",
       "price": "Ver web",
-      "styleTag": "POP",
-      "styleColor": "#ec4899"
+      "styleTag": "SIN ESPECIFICAR",
+      "styleColor": "#64748b"
     },
     {
       "id": "rh-aHR0cHM6Ly9yYWRhcmh1-2027-03-13",
@@ -1812,6 +2142,74 @@
       "price": "Ver web",
       "styleTag": "SIN ESPECIFICAR",
       "styleColor": "#64748b"
+    },
+    {
+      "id": "edh-aHR0cHM6Ly93d3cuZWxk-2027-11-27",
+      "title": "Eva Armisén. Inventario en la Diputación Provincial de Huesca",
+      "artistName": "Eva Armisén. Inventario en la Diputación Provincial de Huesca",
+      "musicStyle": "",
+      "date": "2027-11-27",
+      "time": "19:30",
+      "venue": "Otros Escenarios (Huesca)",
+      "venueTag": "OTROS ESCENARIOS",
+      "venueColor": "#64748b",
+      "url": "https://www.eldiariodehuesca.com/categoria-02/eva-armisen-inventario-eva-armisen-en-diputacion-huesca_5771_103.html",
+      "section": "A",
+      "subType": "Exposiciones",
+      "hasOriginalSource": true,
+      "sourceName": "eldiariodehuesca.com",
+      "price": "Ver web"
+    },
+    {
+      "id": "edh-aHR0cHM6Ly93d3cuZWxk-2027-12-03",
+      "title": "Pepe Barrao expone en el Centro Cultural Benito Moliner de Huesca",
+      "artistName": "Pepe Barrao expone en el Centro Cultural Benito Moliner de Huesca",
+      "musicStyle": "",
+      "date": "2027-12-03",
+      "time": "19:00",
+      "venue": "Centro Cultural Manuel Benito Moliner",
+      "venueTag": "C.C. BENITO MOLINER",
+      "venueColor": "#8b5cf6",
+      "url": "https://www.eldiariodehuesca.com/categoria-02/pepe-barrao-expone-en-centro-cultural-benito-moliner-huesca_5781_103.html",
+      "section": "A",
+      "subType": "Exposiciones",
+      "hasOriginalSource": true,
+      "sourceName": "eldiariodehuesca.com",
+      "price": "Ver web"
+    },
+    {
+      "id": "edh-aHR0cHM6Ly93d3cuZWxk-2027-12-11",
+      "title": "“Hace mil años”, un viaje a los orígenes del reino de Aragón",
+      "artistName": "“Hace mil años”, un viaje a los orígenes del reino de Aragón",
+      "musicStyle": "",
+      "date": "2027-12-11",
+      "time": "19:30",
+      "venue": "Otros Escenarios (Huesca)",
+      "venueTag": "OTROS ESCENARIOS",
+      "venueColor": "#64748b",
+      "url": "https://www.eldiariodehuesca.com/categoria-02/hace-mil-anos-viaje-origenes-reino-aragon_5806_103.html",
+      "section": "A",
+      "subType": "Exposiciones",
+      "hasOriginalSource": true,
+      "sourceName": "eldiariodehuesca.com",
+      "price": "Ver web"
+    },
+    {
+      "id": "edh-aHR0cHM6Ly93d3cuZWxk-2027-12-16",
+      "title": "“Cuestión de perspectiva”, una mirada a la discapacidad a través de la fotografía",
+      "artistName": "“Cuestión de perspectiva”, una mirada a la discapacidad a través de la fotografía",
+      "musicStyle": "",
+      "date": "2027-12-16",
+      "time": "19:30",
+      "venue": "Otros Escenarios (Huesca)",
+      "venueTag": "OTROS ESCENARIOS",
+      "venueColor": "#64748b",
+      "url": "https://www.eldiariodehuesca.com/categoria-02/cuestion-perspectiva-mirada-discapacidad-traves-fotografia_5843_103.html",
+      "section": "A",
+      "subType": "Exposiciones",
+      "hasOriginalSource": true,
+      "sourceName": "eldiariodehuesca.com",
+      "price": "Ver web"
     }
   ],
   "concertVenues": [
@@ -1822,6 +2220,12 @@
       "count": 16
     },
     {
+      "tag": "EL VEINTIUNO",
+      "name": "Sala El Veintiuno",
+      "color": "#3b82f6",
+      "count": 12
+    },
+    {
       "tag": "C.C. BENITO MOLINER",
       "name": "Centro Cultural Manuel Benito Moliner",
       "color": "#e2e8f0",
@@ -1830,7 +2234,7 @@
     {
       "tag": "CIUDADELA DE JACA,",
       "name": "Ciudadela de Jaca, Jaca",
-      "color": "#64748b",
+      "color": "#cbd5e1",
       "count": 3
     },
     {
@@ -1842,12 +2246,6 @@
     {
       "tag": "SALA CREEDENCE",
       "name": "Sala Creedence",
-      "color": "#64748b",
-      "count": 2
-    },
-    {
-      "tag": "EL VEINTIUNO",
-      "name": "Sala El Veintiuno",
       "color": "#64748b",
       "count": 2
     },
@@ -1884,13 +2282,13 @@
     {
       "tag": "AUDITORIO ZGZ",
       "name": "Auditorio de Zaragoza",
-      "color": "#475569",
+      "color": "#64748b",
       "count": 1
     },
     {
       "tag": "CATEDRAL DE SANTA",
       "name": "Catedral de Santa María del Romeral, Monzón",
-      "color": "#475569",
+      "color": "#64748b",
       "count": 1
     },
     {
@@ -1909,9 +2307,21 @@
       "count": 27
     },
     {
+      "tag": "OTROS ESCENARIOS",
+      "name": "Otros Escenarios (Huesca)",
+      "color": "#64748b",
+      "count": 5
+    },
+    {
       "tag": "PALACIO CONGRESOS",
       "name": "Palacio de Congresos de Huesca",
       "color": "#0ea5e9",
+      "count": 5
+    },
+    {
+      "tag": "IBERCAJA",
+      "name": "Fundación / Espacio Ibercaja",
+      "color": "#3b82f6",
       "count": 4
     },
     {
@@ -1919,12 +2329,6 @@
       "name": "Centro Cultural Manuel Benito Moliner",
       "color": "#8b5cf6",
       "count": 4
-    },
-    {
-      "tag": "IBERCAJA",
-      "name": "Fundación / Espacio Ibercaja",
-      "color": "#3b82f6",
-      "count": 2
     },
     {
       "tag": "TEATRO ESQUINAS",
@@ -1937,12 +2341,6 @@
       "name": "Biblioteca Municipal Ramón J. Sender",
       "color": "#ef4444",
       "count": 2
-    },
-    {
-      "tag": "OTROS ESCENARIOS",
-      "name": "Otros Escenarios (Huesca)",
-      "color": "#64748b",
-      "count": 1
     },
     {
       "tag": "REFUGIO CRÁPULA",
@@ -1974,21 +2372,33 @@
       "tag": "OTROS ESCENARIOS",
       "name": "Otros Escenarios (Huesca)",
       "color": "#64748b",
-      "count": 5
+      "count": 8
+    },
+    {
+      "tag": "C.C. BENITO MOLINER",
+      "name": "Centro Cultural Manuel Benito Moliner",
+      "color": "#8b5cf6",
+      "count": 1
     }
   ],
   "concertStyles": [
     {
-      "tag": "CLÁSICA",
-      "name": "Clásica",
-      "color": "#6366f1",
-      "count": 10
+      "tag": "ROCK",
+      "name": "Rock",
+      "color": "#ef4444",
+      "count": 14
     },
     {
       "tag": "SIN ESPECIFICAR",
       "name": "Otros / Sin especificar",
       "color": "#64748b",
-      "count": 7
+      "count": 11
+    },
+    {
+      "tag": "CLÁSICA",
+      "name": "Clásica",
+      "color": "#6366f1",
+      "count": 10
     },
     {
       "tag": "ELECTRÓNICA",
@@ -1997,21 +2407,9 @@
       "count": 6
     },
     {
-      "tag": "ROCK",
-      "name": "Rock",
-      "color": "#ef4444",
-      "count": 6
-    },
-    {
       "tag": "POP",
       "name": "Pop",
       "color": "#ec4899",
-      "count": 4
-    },
-    {
-      "tag": "JAZZ",
-      "name": "Jazz",
-      "color": "#f59e0b",
       "count": 3
     },
     {
@@ -2019,6 +2417,18 @@
       "name": "Indie / Alternativo",
       "color": "#10b981",
       "count": 2
+    },
+    {
+      "tag": "JAZZ",
+      "name": "Jazz",
+      "color": "#f59e0b",
+      "count": 1
+    },
+    {
+      "tag": "LATINO / SKA",
+      "name": "Latino / Mestizaje",
+      "color": "#14b8a6",
+      "count": 1
     },
     {
       "tag": "FLAMENCO",
@@ -2034,33 +2444,36 @@
     }
   ],
   "meta": {
-    "updatedAt": "2026-12-28T10:06:30.865Z",
+    "updatedAt": "2026-12-28T10:47:32.593Z",
     "city": "Huesca",
     "referenceDate": "2026-12-28",
     "oneYearHorizon": "2027-12-28",
-    "totalScanned": 125,
-    "totalMatched": 96,
+    "totalScanned": 152,
+    "totalMatched": 117,
     "logs": [
       "👤 Usuario Google activo (Agenda e IA): arturo.ordobas@gmail.com",
       "🚀 Iniciando búsqueda de Espectáculos (A) para Huesca",
-      "🔗 URLs configuradas para Huesca: https://planetacierzo.es/agenda?provincia=2, https://planetacierzo.es/agenda-cultural/cine-Huesca, https://aragonenvivo.com/eventos/, https://radarhuesca.es/agenda/, https://www.eldiariodehuesca.com/agenda.html, https://www.huesca.es/la-ciudad/agenda",
+      "🔗 URLs configuradas para Huesca: https://planetacierzo.es/agenda?provincia=2, https://planetacierzo.es/agenda-cultural/cine-Huesca, https://aragonenvivo.com/eventos/, https://radarhuesca.es/agenda/, https://www.eldiariodehuesca.com/agenda.html, https://www.huesca.es/la-ciudad/agenda, https://www.elveintiuno.com/agenda/, https://salaeden.com/conciertos-eventos/, https://conciertos.club/huesca",
       "🎪 URLs generales de Festivales: https://inverfest.com/conciertos/, https://inverfest.com/zgz/, https://negufest.com/",
       "🎭 Tipos seleccionados: Conciertos, Teatro, Cine, Exposiciones",
       "✓ Escaneado Planeta Cierzo (https://planetacierzo.es/agenda?provincia=2): 24 eventos extraídos",
       "✓ Escaneado Planeta Cierzo (https://planetacierzo.es/agenda-cultural/cine-Huesca): 41 eventos extraídos",
       "✓ Escaneado aragonenvivo.com (https://aragonenvivo.com/eventos/): 12 eventos extraídos",
-      "✓ Escaneado Radar Huesca (https://radarhuesca.es/agenda/): 48 eventos extraídos",
-      "✓ Escaneado eldiariodehuesca.com (https://www.eldiariodehuesca.com/agenda.html): 0 eventos extraídos",
-      "✓ Escaneado huesca.es (https://www.huesca.es/la-ciudad/agenda): 0 eventos extraídos",
+      "✓ Escaneado Radar Huesca (https://radarhuesca.es/agenda/): 49 eventos extraídos",
+      "✓ Escaneado El Diario de Huesca (https://www.eldiariodehuesca.com/agenda.html): 10 eventos extraídos",
+      "✓ Escaneado huesca.es (https://www.huesca.es/la-ciudad/agenda): 4 eventos extraídos",
+      "✓ Escaneado elveintiuno.com (https://www.elveintiuno.com/agenda/): 0 eventos extraídos",
+      "✓ Escaneado salaeden.com (https://salaeden.com/conciertos-eventos/): 0 eventos extraídos",
+      "✓ Escaneado Conciertos.club (https://conciertos.club/huesca): 12 eventos extraídos",
       "🎪 Escaneado Festival (https://inverfest.com/conciertos/) para Huesca: 0 eventos en esta ciudad",
       "🎪 Escaneado Festival (https://inverfest.com/zgz/) para Huesca: 0 eventos en esta ciudad",
       "🎪 Escaneado Festival (https://negufest.com/) para Huesca: 0 eventos en esta ciudad",
-      "🤖 IA Estilos Musicales: 46 conciertos catalogados (21 por IA, 12 sin especificar).",
-      "🎸 Salas con conciertos detectadas: [PALACIO CONGRESOS: 16], [C.C. BENITO MOLINER: 7], [CIUDADELA DE JACA,: 3], [ROCK & BLUES: 2], [SALA CREEDENCE: 2], [EL VEINTIUNO: 2], [TEATRO ESQUINAS: 1], [SALA LÓPEZ: 1], [REFUGIO CRÁPULA: 1], [LATA BOMBILLAS: 1], [LOCO ZARAGOZA: 1], [AUDITORIO ZGZ: 1], [CATEDRAL DE SANTA: 1], [TEATRO OLIMPIA: 1]",
-      "🎭 Teatros / Salas detectadas: [TEATRO OLIMPIA: 27], [PALACIO CONGRESOS: 4], [C.C. BENITO MOLINER: 4], [IBERCAJA: 2], [TEATRO ESQUINAS: 2], [BIBLIOTECA MUNICIP: 2], [OTROS ESCENARIOS: 1], [REFUGIO CRÁPULA: 1], [ROCK & BLUES: 1], [CENTRO CÍVICO: 1], [CDAN HUESCA: 1]",
-      "🖼️ Salas de Exposiciones detectadas: [OTROS ESCENARIOS: 5]",
-      "🎵 Estilos musicales detectados en la descripción: [CLÁSICA: 10], [SIN ESPECIFICAR: 7], [ELECTRÓNICA: 6], [ROCK: 6], [POP: 4], [JAZZ: 3], [INDIE / ALT: 2], [FLAMENCO: 1], [SOUL / FUNK: 1]",
-      "🎯 Total eventos únicos añadidos al calendario (sin duplicados): 96"
+      "🤖 IA Estilos Musicales: 53 conciertos catalogados (16 por IA, 17 sin especificar).",
+      "🎸 Salas con conciertos detectadas: [PALACIO CONGRESOS: 16], [EL VEINTIUNO: 12], [C.C. BENITO MOLINER: 7], [CIUDADELA DE JACA,: 3], [ROCK & BLUES: 2], [SALA CREEDENCE: 2], [TEATRO ESQUINAS: 1], [SALA LÓPEZ: 1], [REFUGIO CRÁPULA: 1], [LATA BOMBILLAS: 1], [LOCO ZARAGOZA: 1], [AUDITORIO ZGZ: 1], [CATEDRAL DE SANTA: 1], [TEATRO OLIMPIA: 1]",
+      "🎭 Teatros / Salas detectadas: [TEATRO OLIMPIA: 27], [OTROS ESCENARIOS: 5], [PALACIO CONGRESOS: 5], [IBERCAJA: 4], [C.C. BENITO MOLINER: 4], [TEATRO ESQUINAS: 2], [BIBLIOTECA MUNICIP: 2], [REFUGIO CRÁPULA: 1], [ROCK & BLUES: 1], [CENTRO CÍVICO: 1], [CDAN HUESCA: 1]",
+      "🖼️ Salas de Exposiciones detectadas: [OTROS ESCENARIOS: 8], [C.C. BENITO MOLINER: 1]",
+      "🎵 Estilos musicales detectados en la descripción: [ROCK: 14], [SIN ESPECIFICAR: 11], [CLÁSICA: 10], [ELECTRÓNICA: 6], [POP: 3], [INDIE / ALT: 2], [JAZZ: 1], [LATINO / SKA: 1], [FLAMENCO: 1], [SOUL / FUNK: 1]",
+      "🎯 Total eventos únicos añadidos al calendario (sin duplicados): 117"
     ]
   }
 }
