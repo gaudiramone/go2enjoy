@@ -288,6 +288,52 @@ function createZaragozaScrapers(shared) {
       const vMeta = resolveVenueTagAndColor('Auditorio de Zaragoza', city);
       const seenKeys = new Set();
 
+      // 1) Bloques de la página /agenda/ (.qode-news-item + hermano .info-tecnica con h5.fecha-agenda)
+      $('.qode-news-item').each((_, itemEl) => {
+        const $item = $(itemEl);
+        const $col = $item.parent();
+        const titleEl = $item.find('h4.qode-post-title a, .entry-title a').first();
+        const title = titleEl.text().replace(/\s+/g, ' ').trim();
+        const rawHref = titleEl.attr('href') || $col.find('.info-tecnica a[href]').first().attr('href') || '';
+        if (!title || title.length < 2 || !rawHref) return;
+
+        const fechaText = $col.find('.info-tecnica .fecha-agenda, .fecha-agenda').first().text().replace(/\s+/g, ' ').trim();
+        if (!fechaText) return;
+        const parsedDate = parseSpanishDateText(fechaText, rawHref, referenceDate);
+        if (!parsedDate) return;
+        const dateStr = formatDateYMD(parsedDate);
+
+        const dedupKey = `${normalizeText(title)}|${dateStr}`;
+        if (seenKeys.has(dedupKey)) return;
+        seenKeys.add(dedupKey);
+
+        const catText = $item.find('.qode-category-name').first().text().replace(/\s+/g, ' ').trim();
+        const timeStr = extractTimeFromText(fechaText);
+        const fullUrl = new URL(rawHref, targetUrl).toString();
+        const showType = classifyShowTypeFromText(title, `${catText} ${fechaText}`, 'Conciertos') || 'Conciertos';
+        const style = showType === 'Conciertos' ? extractStyleFromDescription(title, `${catText} ${fechaText}`) : '';
+
+        events.push({
+          id: `aud-${Buffer.from(fullUrl + dateStr).toString('base64').slice(0, 20)}-${dateStr}`,
+          title,
+          artistName: cleanArtistOrGroupName(title),
+          musicStyle: style,
+          date: dateStr,
+          time: timeStr,
+          venue: vMeta.venueName,
+          venueTag: vMeta.venueTag, // [AUDITORIO ZGZ]
+          venueColor: vMeta.venueColor,
+          url: fullUrl,
+          section: 'A',
+          subType: showType,
+          hasOriginalSource: true,
+          prioritySource: 1,
+          sourceName: getCleanHostname(fullUrl),
+          price: 'Ver web'
+        });
+      });
+
+      // 2) Bloques del calendario clásico con ?occurrence=YYYY-MM-DD
       $('a[href*="occurrence="]').each((_, aEl) => {
         const href = $(aEl).attr('href') || '';
         const occMatch = href.match(/occurrence=(\d{4}-\d{2}-\d{2})/);
