@@ -1,7 +1,7 @@
 {
   "userProfile": {
     "email": "arturo.ordobas@gmail.com",
-    "selectedCity": "Bilbao Bizkaia",
+    "selectedCity": "Murcia",
     "preferences": {
       "A": {
         "showTypes": [
@@ -100,29 +100,29 @@
   "concertVenues": [],
   "calendarEvents": [],
   "lastUpdateMeta": {
-    "updatedAt": "2026-12-28T11:49:24.065Z",
-    "city": "Bilbao Bizkaia",
+    "updatedAt": "2026-12-28T11:49:36.828Z",
+    "city": "Murcia",
     "referenceDate": "2026-12-28",
     "oneYearHorizon": "2027-12-28",
-    "totalScanned": 145,
-    "totalMatched": 122,
+    "totalScanned": 126,
+    "totalMatched": 110,
     "logs": [
       "👤 Usuario Google activo (Agenda e IA): arturo.ordobas@gmail.com",
-      "🚀 Iniciando búsqueda de Espectáculos (A) para Bilbao Bizkaia",
-      "🔗 URLs configuradas para Bilbao Bizkaia: https://conciertos.club/bilbao-bizkaia, https://www.songkick.com/metro-areas/28716-spain-bilbao",
+      "🚀 Iniciando búsqueda de Espectáculos (A) para Murcia",
+      "🔗 URLs configuradas para Murcia: https://conciertos.club/murcia, https://www.songkick.com/metro-areas/28768-spain-murcia",
       "🎪 URLs generales de Festivales: https://inverfest.com/conciertos/, https://inverfest.com/zgz/, https://negufest.com/",
       "🎭 Tipos seleccionados: Conciertos, Teatro, Cine, Exposiciones",
-      "✓ Escaneado Conciertos.club (https://conciertos.club/bilbao-bizkaia): 95 eventos extraídos",
-      "✓ Escaneado Songkick (https://www.songkick.com/metro-areas/28716-spain-bilbao): 50 eventos extraídos",
-      "🎪 Escaneado Festival (https://inverfest.com/conciertos/) para Bilbao Bizkaia: 0 eventos en esta ciudad",
-      "🎪 Escaneado Festival (https://inverfest.com/zgz/) para Bilbao Bizkaia: 0 eventos en esta ciudad",
-      "🎪 Escaneado Festival (https://negufest.com/) para Bilbao Bizkaia: 0 eventos en esta ciudad",
-      "🤖 IA Estilos Musicales: 89 conciertos catalogados (7 por IA, 56 sin especificar).",
-      "🎸 Salas con conciertos detectadas: [KAFE ANTZOKIA: 24], [IGLESIA DE LA ENCA: 20], [SANTANA 27: 14], [SANTANA 27 / DISCO: 7], [TEATRO CAMPOS ELÍS: 6], [STAGE LIVE: 6], [SOCIEDAD FILARMÓNI: 5], [AZKENA: 5], [COTTON CLUB BILBAO: 5], [PALACIO EUSKALDUNA: 3], [BIZKAIA ARENA BEC: 3], [BILBAO ARENA MIRIB: 3], [SALA BBK: 3], [SALA AZKENA: 3], [CRAZY HORSE: 2], [BILBOROCK: 2], [SALA FEVER, SANTAN: 2], [BIZKAIA ARENA, BEC: 1], [COTTON CLUB: 1], [COTTON BILBAO: 1], [TEATRO ARRIAGA ANT: 1], [SALA BLUE, SANTANA: 1], [D8 SORKUNTZA FAKTO: 1], [GUGGENHEIM MUSEUM: 1], [NAVE 9 (MARITIME M: 1], [TEATRO ARRIAGA: 1]",
+      "✓ Escaneado Conciertos.club (https://conciertos.club/murcia): 126 eventos extraídos",
+      "⚠ Aviso en Songkick (https://www.songkick.com/metro-areas/28768-spain-murcia): No se pudo descargar la página principal de Songkick",
+      "🎪 Escaneado Festival (https://inverfest.com/conciertos/) para Murcia: 0 eventos en esta ciudad",
+      "🎪 Escaneado Festival (https://inverfest.com/zgz/) para Murcia: 0 eventos en esta ciudad",
+      "🎪 Escaneado Festival (https://negufest.com/) para Murcia: 0 eventos en esta ciudad",
+      "🤖 IA Estilos Musicales: 70 conciertos catalogados (5 por IA, 56 sin especificar).",
+      "🎸 Salas con conciertos detectadas: [REAL CASINO DE MUR: 30], [GARAJE BEAT CLUB: 15], [SALA REM: 12], [SALA MAMBA!: 10], [LA CASA DE LA LUZ: 6], [MUSIK: 6], [AUDITORIO ZGZ: 5], [TEATRO CIRCO MURCI: 5], [CAFÉ DE ALBA: 4], [LA YESERÍA: 4], [SALA REVÓLVER: 2], [TEATRO ROMEA: 2], [SALA SPECTRUM: 2], [LA PUERTA FALSA: 2], [CASA DE LA CULTURA: 1], [TEATRO VILLA DE MO: 1], [ALVIENTO: 1], [MISTER WITT: 1], [LA ALMAZARA CENTRO: 1]",
       "🎭 Teatros / Salas detectadas: ",
       "🖼️ Salas de Exposiciones detectadas: ",
-      "🎵 Estilos musicales detectados en la descripción: [SIN ESPECIFICAR: 56], [ROCK: 24], [CLÁSICA: 12], [FOLK / CANTAUTOR: 9], [URBANO / RAP: 7], [ELECTRÓNICA: 3], [LATINO / SKA: 3], [SOUL / FUNK: 2], [METAL / HEAVY: 2], [PUNK: 2], [JAZZ: 1], [POP: 1]",
-      "🎯 Total eventos únicos añadidos al calendario (sin duplicados): 122"
+      "🎵 Estilos musicales detectados en la descripción: [SIN ESPECIFICAR: 42], [ROCK: 27], [FOLK / CANTAUTOR: 10], [URBANO / RAP: 7], [POP: 6], [PUNK: 5], [JAZZ: 3], [CLÁSICA: 3], [LATINO / SKA: 3], [FLAMENCO: 1], [METAL / HEAVY: 1], [ELECTRÓNICA: 1], [INDIE / ALT: 1]",
+      "🎯 Total eventos únicos añadidos al calendario (sin duplicados): 110"
     ]
   },
   "concertStyles": [],
