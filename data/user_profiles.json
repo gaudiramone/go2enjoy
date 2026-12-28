@@ -411,6 +411,54 @@
             "web": false
           }
         }
+      },
+      {
+        "id": "vz-aHR0cHM6Ly92aXZlemFyYW-2026-12-28",
+        "city": "Zaragoza",
+        "subType": "Cine",
+        "title": "El aprendiz de Papá Noel, cine familiar en CaixaForum Zaragoza",
+        "artistName": "El aprendiz de Papá Noel, cine familiar en CaixaForum Zaragoza",
+        "date": "2026-12-28",
+        "rangeStart": "",
+        "rangeEnd": "",
+        "time": "12:00",
+        "venue": "CaixaForum Zaragoza",
+        "venueTag": "CAIXAFORUM",
+        "musicStyle": "",
+        "styleTag": "",
+        "styleColor": "",
+        "price": "Ver web",
+        "url": "https://vivezaragoza.es/hoy/evento/el-aprendiz-de-papa-noel",
+        "isTicketUrl": false,
+        "actionLabel": "Ir a Más info",
+        "color": "#f59e0b",
+        "shareConfig": {
+          "isPublic": true,
+          "alias": true,
+          "email": false,
+          "politicalPhrase": false,
+          "politicalScale": false,
+          "religion": false,
+          "religionPractice": false,
+          "appearance": false,
+          "sexuality": false,
+          "seekingPerson": false,
+          "seekingRelation": false,
+          "photos": [
+            true,
+            true,
+            true
+          ],
+          "socialLinks": {
+            "instagram": true,
+            "tiktok": true,
+            "x": true,
+            "facebook": true,
+            "youtube": true,
+            "linkedin": true,
+            "web": true
+          }
+        }
       }
     ],
     "selectedCountry": "España",
