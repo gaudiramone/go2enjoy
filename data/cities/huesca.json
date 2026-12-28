@@ -30,7 +30,7 @@
       "time": "19:15",
       "venue": "Ciudadela de Jaca, Jaca",
       "venueTag": "CIUDADELA DE JACA,",
-      "venueColor": "#64748b",
+      "venueColor": "#cbd5e1",
       "url": "https://planetacierzo.es/agenda/la-memoria-de-la-piedra-2",
       "section": "A",
       "subType": "Conciertos",
@@ -140,7 +140,7 @@
       "time": "19:15",
       "venue": "Ciudadela de Jaca, Jaca",
       "venueTag": "CIUDADELA DE JACA,",
-      "venueColor": "#64748b",
+      "venueColor": "#cbd5e1",
       "url": "https://planetacierzo.es/agenda/la-memoria-de-la-piedra-3",
       "section": "A",
       "subType": "Conciertos",
@@ -290,7 +290,7 @@
       "time": "19:15",
       "venue": "Ciudadela de Jaca, Jaca",
       "venueTag": "CIUDADELA DE JACA,",
-      "venueColor": "#64748b",
+      "venueColor": "#cbd5e1",
       "url": "https://planetacierzo.es/agenda/la-memoria-de-la-piedra-4",
       "section": "A",
       "subType": "Conciertos",
@@ -779,7 +779,7 @@
       "time": "19:00",
       "venue": "Auditorio de Zaragoza",
       "venueTag": "AUDITORIO ZGZ",
-      "venueColor": "#475569",
+      "venueColor": "#64748b",
       "url": "https://planetacierzo.es/agenda/concierto-de-navidad-de-la-banda-de-musica-chicoten",
       "section": "A",
       "subType": "Conciertos",
@@ -817,7 +817,7 @@
       "time": "19:30",
       "venue": "Catedral de Santa María del Romeral, Monzón",
       "venueTag": "CATEDRAL DE SANTA",
-      "venueColor": "#475569",
+      "venueColor": "#64748b",
       "url": "https://planetacierzo.es/agenda/concierto-de-ano-nuevo-christmas-lights-musica-inglesa-y-norteamericana-de-navidad",
       "section": "A",
       "subType": "Conciertos",
@@ -2234,7 +2234,7 @@
     {
       "tag": "CIUDADELA DE JACA,",
       "name": "Ciudadela de Jaca, Jaca",
-      "color": "#64748b",
+      "color": "#cbd5e1",
       "count": 3
     },
     {
@@ -2282,13 +2282,13 @@
     {
       "tag": "AUDITORIO ZGZ",
       "name": "Auditorio de Zaragoza",
-      "color": "#475569",
+      "color": "#64748b",
       "count": 1
     },
     {
       "tag": "CATEDRAL DE SANTA",
       "name": "Catedral de Santa María del Romeral, Monzón",
-      "color": "#475569",
+      "color": "#64748b",
       "count": 1
     },
     {
@@ -2444,7 +2444,7 @@
     }
   ],
   "meta": {
-    "updatedAt": "2026-12-28T11:20:47.485Z",
+    "updatedAt": "2026-12-28T11:34:19.677Z",
     "city": "Huesca",
     "referenceDate": "2026-12-28",
     "oneYearHorizon": "2027-12-28",
