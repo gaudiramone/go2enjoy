@@ -14,6 +14,8 @@
       "country": "España",
       "urls": [
         "https://auditoriozaragoza.com/agenda",
+        "https://planetacierzo.es/agenda?provincia=1",
+        "https://planetacierzo.es/agenda-cultural/cine-zaragoza",
         "https://aragonenvivo.com/eventos/",
         "https://vivezaragoza.es/",
         "https://www.locozaragozadiscoteca.com/",
@@ -22,7 +24,6 @@
         "https://salalopez.com/eventos/",
         "https://oazis.app/es/planes/zaragoza",
         "https://filmotecazaragoza.com/",
-        "https://planetacierzo.es/agenda-cultural/cine-zaragoza",
         "https://zgzenvivo.es/"
       ]
     },
