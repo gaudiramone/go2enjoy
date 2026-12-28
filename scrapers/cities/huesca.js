@@ -252,6 +252,119 @@ function createHuescaScrapers(shared) {
     }
   }
 
+  async function scrapeElDiarioDeHuesca(targetUrl, city, referenceDate) {
+    const events = [];
+    const seenKeys = new Set();
+    const origin = new URL(targetUrl || 'https://www.eldiariodehuesca.com/agenda.html').origin;
+
+    try {
+      const html = await fetchHtmlWithTimeout(targetUrl, 9000);
+      const $ = cheerio.load(html);
+
+      $('.c-diary-list__txt').each((_, el) => {
+        const $box = $(el);
+        const titleEl = $box.find('h2.c-diary-list__title a, .c-diary-list__title-lnk').first();
+        const title = titleEl.text().replace(/\s+/g, ' ').trim();
+        const rawHref = titleEl.attr('href') || '';
+        if (!title || !rawHref) return;
+
+        const fullUrl = rawHref.startsWith('http') ? rawHref : new URL(rawHref, origin).toString();
+        const subtitle = $box.find('.c-diary-list__subtitle').first().text().replace(/\s+/g, ' ').trim();
+        const dateText = $box.find('.m-date--list, .m-date').first().text().replace(/\s+/g, ' ').trim();
+        const combinedText = `${dateText} ${subtitle} ${title}`;
+
+        const parsedDt = parseSpanishDateText(combinedText, fullUrl, referenceDate);
+        if (!parsedDt) return;
+        const dateStr = formatDateYMD(parsedDt);
+
+        const dedupKey = `${normalizeText(title)}|${dateStr}`;
+        if (seenKeys.has(dedupKey)) return;
+        seenKeys.add(dedupKey);
+
+        const timeStr = extractTimeFromText(combinedText);
+        const showType = classifyShowTypeFromText(title, subtitle, 'Teatro') || 'Teatro';
+        const vMeta = resolveHuescaVenue(subtitle, city);
+        const musicStyle = showType === 'Conciertos' ? extractStyleFromDescription(title, subtitle) : '';
+
+        events.push({
+          id: `edh-${Buffer.from(fullUrl + dateStr).toString('base64').slice(0, 20)}-${dateStr}`,
+          title,
+          artistName: cleanArtistOrGroupName(title),
+          musicStyle,
+          date: dateStr,
+          time: timeStr,
+          venue: vMeta.venueName,
+          venueTag: vMeta.venueTag,
+          venueColor: vMeta.venueColor,
+          url: fullUrl,
+          section: 'A',
+          subType: showType,
+          hasOriginalSource: true,
+          sourceName: 'eldiariodehuesca.com',
+          price: 'Ver web'
+        });
+      });
+
+      return { ok: true, targetUrl, count: events.length, events };
+    } catch (err) {
+      return { ok: false, targetUrl, error: err.message, count: 0, events: [] };
+    }
+  }
+
+  async function scrapeHuescaEs(targetUrl, city, referenceDate) {
+    const events = [];
+    const seenKeys = new Set();
+    const origin = new URL(targetUrl || 'https://www.huesca.es/la-ciudad/agenda').origin;
+
+    try {
+      const html = await fetchHtmlWithTimeout(targetUrl, 9000);
+      const $ = cheerio.load(html);
+
+      $('.card').each((_, cardEl) => {
+        const $c = $(cardEl);
+        const linkEl = $c.find('a[href]').first();
+        const rawHref = linkEl.attr('href') || '';
+        const title = ($c.find('.card-title, h2, h3, h4').first().text() || linkEl.attr('title') || '').replace(/\s+/g, ' ').trim();
+        if (!title || !rawHref) return;
+        const bodyText = $c.text().replace(/\s+/g, ' ').trim();
+        const dmy = bodyText.match(/\b(\d{1,2})\/(\d{1,2})\/(202\d)\b/);
+        if (!dmy) return;
+        const dateStr = `${dmy[3]}-${dmy[2].padStart(2, '0')}-${dmy[1].padStart(2, '0')}`;
+
+        const dedupKey = `${normalizeText(title)}|${dateStr}`;
+        if (seenKeys.has(dedupKey)) return;
+        seenKeys.add(dedupKey);
+
+        const fullUrl = rawHref.startsWith('http') ? rawHref : new URL(rawHref, origin).toString();
+        const timeStr = extractTimeFromText(bodyText);
+        const showType = classifyShowTypeFromText(title, bodyText, 'Teatro') || 'Teatro';
+        const vMeta = resolveHuescaVenue(bodyText, city);
+
+        events.push({
+          id: `hes-${Buffer.from(fullUrl + dateStr).toString('base64').slice(0, 20)}-${dateStr}`,
+          title,
+          artistName: cleanArtistOrGroupName(title),
+          musicStyle: '',
+          date: dateStr,
+          time: timeStr,
+          venue: vMeta.venueName,
+          venueTag: vMeta.venueTag,
+          venueColor: vMeta.venueColor,
+          url: fullUrl,
+          section: 'A',
+          subType: showType,
+          hasOriginalSource: true,
+          sourceName: 'huesca.es',
+          price: 'Ver web'
+        });
+      });
+
+      return { ok: true, targetUrl, count: events.length, events };
+    } catch (err) {
+      return { ok: false, targetUrl, error: err.message, count: 0, events: [] };
+    }
+  }
+
   async function tryScrape(cleanBase, rawUrl, selectedShowTypes, city, referenceDate) {
     if (cleanBase.includes('radarhuesca.es')) {
       const res = await scrapeRadarHuesca(rawUrl, city, referenceDate);
@@ -261,12 +374,22 @@ function createHuescaScrapers(shared) {
       const res = await scrapePlanetaCierzoHuesca(rawUrl, city, referenceDate);
       return { label: 'Planeta Cierzo', res };
     }
+    if (cleanBase.includes('eldiariodehuesca.com')) {
+      const res = await scrapeElDiarioDeHuesca(rawUrl, city, referenceDate);
+      return { label: 'El Diario de Huesca', res };
+    }
+    if (cleanBase.includes('huesca.es')) {
+      const res = await scrapeHuescaEs(rawUrl, city, referenceDate);
+      return { label: 'huesca.es', res };
+    }
     return null;
   }
 
   return {
     scrapeRadarHuesca,
     scrapePlanetaCierzoHuesca,
+    scrapeElDiarioDeHuesca,
+    scrapeHuescaEs,
     tryScrape
   };
 }
