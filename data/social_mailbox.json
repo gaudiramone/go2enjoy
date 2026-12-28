@@ -76,6 +76,26 @@
         "eventKey": "2027-04-24||19:30||Mala Gestión||https://zgzenvivo.es/concierto/mala-gestion-sala-oasis-2027-04-24/"
       },
       "createdAt": "2026-12-14T13:53:18.270Z"
+    },
+    {
+      "id": "msg_f32f6ed8ac46dbdb",
+      "fromId": "u_c23ec1417c4e0e8e",
+      "toId": "u_2c93550171d9a6b5",
+      "fromAlias": "GaudiRamone",
+      "text": "📅 Te comparto este evento de mi calendario:",
+      "eventCard": {
+        "title": "L'entourloop",
+        "date": "2027-04-24",
+        "time": "19:30",
+        "venue": "Otros Escenarios (Zaragoza)",
+        "price": "Ver web",
+        "city": "Zaragoza",
+        "subType": "Conciertos",
+        "url": "https://zgzenvivo.es/concierto/l-entourloop-lagata-reggae-festival-spring-edition-zaragoza-2027-2027-04-24/",
+        "notes": "",
+        "eventKey": "2027-04-24||19:30||L'entourloop||https://zgzenvivo.es/concierto/l-entourloop-lagata-reggae-festival-spring-edition-zaragoza-2027-2027-04-24/"
+      },
+      "createdAt": "2026-12-28T09:02:47.113Z"
     }
   ]
 }
