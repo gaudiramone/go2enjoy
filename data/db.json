@@ -1,7 +1,7 @@
 {
   "userProfile": {
     "email": "arturo.ordobas@gmail.com",
-    "selectedCity": "VALENCIA",
+    "selectedCity": "Bilbao Bizkaia",
     "preferences": {
       "A": {
         "showTypes": [
@@ -100,30 +100,29 @@
   "concertVenues": [],
   "calendarEvents": [],
   "lastUpdateMeta": {
-    "updatedAt": "2026-12-28T11:41:11.161Z",
-    "city": "VALENCIA",
+    "updatedAt": "2026-12-28T11:49:24.065Z",
+    "city": "Bilbao Bizkaia",
     "referenceDate": "2026-12-28",
     "oneYearHorizon": "2027-12-28",
-    "totalScanned": 192,
-    "totalMatched": 181,
+    "totalScanned": 145,
+    "totalMatched": 122,
     "logs": [
       "👤 Usuario Google activo (Agenda e IA): arturo.ordobas@gmail.com",
-      "🚀 Iniciando búsqueda de Espectáculos (A) para VALENCIA",
-      "🔗 URLs configuradas para VALENCIA: https://conciertos.club/valencia, https://www.songkick.com/metro-areas/28802-spain-valencia",
+      "🚀 Iniciando búsqueda de Espectáculos (A) para Bilbao Bizkaia",
+      "🔗 URLs configuradas para Bilbao Bizkaia: https://conciertos.club/bilbao-bizkaia, https://www.songkick.com/metro-areas/28716-spain-bilbao",
       "🎪 URLs generales de Festivales: https://inverfest.com/conciertos/, https://inverfest.com/zgz/, https://negufest.com/",
       "🎭 Tipos seleccionados: Conciertos, Teatro, Cine, Exposiciones",
-      "✓ Escaneado Conciertos.club (https://conciertos.club/valencia): 190 eventos extraídos",
-      "⚠ Aviso en Songkick (https://www.songkick.com/metro-areas/28802-spain-valencia): No se pudo descargar la página principal de Songkick",
-      "🎪 Escaneado Festival (https://inverfest.com/conciertos/) para VALENCIA: 0 eventos en esta ciudad",
-      "🎪 Escaneado Festival (https://inverfest.com/zgz/) para VALENCIA: 0 eventos en esta ciudad",
-      "🎪 Escaneado Festival (https://negufest.com/) para VALENCIA: 2 eventos en esta ciudad",
-      "🤖 IA Estilos Musicales: 142 conciertos catalogados (10 por IA, 50 sin especificar).",
-      "🎸 Salas con conciertos detectadas: [OTROS ESCENARIOS: 40], [ROIG ARENA: 21], [LOCO CLUB: 20], [ATENEO MERCANTIL: 16], [BLACK NOTE CLUB: 14], [SALA MOON: 8], [SALA REPVBLICCA: 8], [AUDITORIO ZGZ: 7], [OCEANOGRÀFIC: 7], [LA PÉRGOLA DE LA M: 6], [PALACIO CONGRESOS: 5], [RADIO CITY: 4], [SALA JERUSALEM: 4], [LA RAMBLETA: 3], [PETER ROCK CLUB: 3], [THE WESTIN VALENCI: 2], [CA REVOLTA: 2], [REINA SOFÍA: 2], [SPOOK MULTIESPACIO: 1], [TEATRO LA PLAZETA: 1], [AZKENA: 1], [EL VOLANDER: 1], [JOY VALENCIA: 1], [LAMAMA: 1], [DUBLÍN: 1], [KAFE ANTZOKIA: 1], [POLIDEPORTIVO MUNI: 1]",
-      "🎪 Festivales en VALENCIA: [NEGUFEST: 2]",
+      "✓ Escaneado Conciertos.club (https://conciertos.club/bilbao-bizkaia): 95 eventos extraídos",
+      "✓ Escaneado Songkick (https://www.songkick.com/metro-areas/28716-spain-bilbao): 50 eventos extraídos",
+      "🎪 Escaneado Festival (https://inverfest.com/conciertos/) para Bilbao Bizkaia: 0 eventos en esta ciudad",
+      "🎪 Escaneado Festival (https://inverfest.com/zgz/) para Bilbao Bizkaia: 0 eventos en esta ciudad",
+      "🎪 Escaneado Festival (https://negufest.com/) para Bilbao Bizkaia: 0 eventos en esta ciudad",
+      "🤖 IA Estilos Musicales: 89 conciertos catalogados (7 por IA, 56 sin especificar).",
+      "🎸 Salas con conciertos detectadas: [KAFE ANTZOKIA: 24], [IGLESIA DE LA ENCA: 20], [SANTANA 27: 14], [SANTANA 27 / DISCO: 7], [TEATRO CAMPOS ELÍS: 6], [STAGE LIVE: 6], [SOCIEDAD FILARMÓNI: 5], [AZKENA: 5], [COTTON CLUB BILBAO: 5], [PALACIO EUSKALDUNA: 3], [BIZKAIA ARENA BEC: 3], [BILBAO ARENA MIRIB: 3], [SALA BBK: 3], [SALA AZKENA: 3], [CRAZY HORSE: 2], [BILBOROCK: 2], [SALA FEVER, SANTAN: 2], [BIZKAIA ARENA, BEC: 1], [COTTON CLUB: 1], [COTTON BILBAO: 1], [TEATRO ARRIAGA ANT: 1], [SALA BLUE, SANTANA: 1], [D8 SORKUNTZA FAKTO: 1], [GUGGENHEIM MUSEUM: 1], [NAVE 9 (MARITIME M: 1], [TEATRO ARRIAGA: 1]",
       "🎭 Teatros / Salas detectadas: ",
       "🖼️ Salas de Exposiciones detectadas: ",
-      "🎵 Estilos musicales detectados en la descripción: [ROCK: 64], [SIN ESPECIFICAR: 44], [URBANO / RAP: 16], [JAZZ: 9], [ELECTRÓNICA: 8], [CLÁSICA: 7], [FOLK / CANTAUTOR: 7], [LATINO / SKA: 6], [POP: 5], [BLUES: 4], [PUNK: 4], [SOUL / FUNK: 3], [INDIE / ALT: 3], [METAL / HEAVY: 1]",
-      "🎯 Total eventos únicos añadidos al calendario (sin duplicados): 181"
+      "🎵 Estilos musicales detectados en la descripción: [SIN ESPECIFICAR: 56], [ROCK: 24], [CLÁSICA: 12], [FOLK / CANTAUTOR: 9], [URBANO / RAP: 7], [ELECTRÓNICA: 3], [LATINO / SKA: 3], [SOUL / FUNK: 2], [METAL / HEAVY: 2], [PUNK: 2], [JAZZ: 1], [POP: 1]",
+      "🎯 Total eventos únicos añadidos al calendario (sin duplicados): 122"
     ]
   },
   "concertStyles": [],
