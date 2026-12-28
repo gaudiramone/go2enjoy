@@ -1246,6 +1246,8 @@ const berlinScrapers = createBerlinScrapers(sharedScraperHelpers);
 
 const cityScraperRegistry = new Map([
   ['zaragoza', zaragozaScrapers],
+  ['huesca', zaragozaScrapers],
+  ['teruel', zaragozaScrapers],
   ['madrid', madridScrapers],
   ['barcelona', barcelonaScrapers],
   ['berlin', berlinScrapers]
