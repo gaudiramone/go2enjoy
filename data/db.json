@@ -1,7 +1,7 @@
 {
   "userProfile": {
     "email": "arturo.ordobas@gmail.com",
-    "selectedCity": "Zaragoza",
+    "selectedCity": "Huesca",
     "preferences": {
       "A": {
         "showTypes": [
@@ -100,33 +100,36 @@
   "concertVenues": [],
   "calendarEvents": [],
   "lastUpdateMeta": {
-    "updatedAt": "2026-12-28T10:06:30.865Z",
+    "updatedAt": "2026-12-28T10:47:32.593Z",
     "city": "Huesca",
     "referenceDate": "2026-12-28",
     "oneYearHorizon": "2027-12-28",
-    "totalScanned": 125,
-    "totalMatched": 96,
+    "totalScanned": 152,
+    "totalMatched": 117,
     "logs": [
       "👤 Usuario Google activo (Agenda e IA): arturo.ordobas@gmail.com",
       "🚀 Iniciando búsqueda de Espectáculos (A) para Huesca",
-      "🔗 URLs configuradas para Huesca: https://planetacierzo.es/agenda?provincia=2, https://planetacierzo.es/agenda-cultural/cine-Huesca, https://aragonenvivo.com/eventos/, https://radarhuesca.es/agenda/, https://www.eldiariodehuesca.com/agenda.html, https://www.huesca.es/la-ciudad/agenda",
+      "🔗 URLs configuradas para Huesca: https://planetacierzo.es/agenda?provincia=2, https://planetacierzo.es/agenda-cultural/cine-Huesca, https://aragonenvivo.com/eventos/, https://radarhuesca.es/agenda/, https://www.eldiariodehuesca.com/agenda.html, https://www.huesca.es/la-ciudad/agenda, https://www.elveintiuno.com/agenda/, https://salaeden.com/conciertos-eventos/, https://conciertos.club/huesca",
       "🎪 URLs generales de Festivales: https://inverfest.com/conciertos/, https://inverfest.com/zgz/, https://negufest.com/",
       "🎭 Tipos seleccionados: Conciertos, Teatro, Cine, Exposiciones",
       "✓ Escaneado Planeta Cierzo (https://planetacierzo.es/agenda?provincia=2): 24 eventos extraídos",
       "✓ Escaneado Planeta Cierzo (https://planetacierzo.es/agenda-cultural/cine-Huesca): 41 eventos extraídos",
       "✓ Escaneado aragonenvivo.com (https://aragonenvivo.com/eventos/): 12 eventos extraídos",
-      "✓ Escaneado Radar Huesca (https://radarhuesca.es/agenda/): 48 eventos extraídos",
-      "✓ Escaneado eldiariodehuesca.com (https://www.eldiariodehuesca.com/agenda.html): 0 eventos extraídos",
-      "✓ Escaneado huesca.es (https://www.huesca.es/la-ciudad/agenda): 0 eventos extraídos",
+      "✓ Escaneado Radar Huesca (https://radarhuesca.es/agenda/): 49 eventos extraídos",
+      "✓ Escaneado El Diario de Huesca (https://www.eldiariodehuesca.com/agenda.html): 10 eventos extraídos",
+      "✓ Escaneado huesca.es (https://www.huesca.es/la-ciudad/agenda): 4 eventos extraídos",
+      "✓ Escaneado elveintiuno.com (https://www.elveintiuno.com/agenda/): 0 eventos extraídos",
+      "✓ Escaneado salaeden.com (https://salaeden.com/conciertos-eventos/): 0 eventos extraídos",
+      "✓ Escaneado Conciertos.club (https://conciertos.club/huesca): 12 eventos extraídos",
       "🎪 Escaneado Festival (https://inverfest.com/conciertos/) para Huesca: 0 eventos en esta ciudad",
       "🎪 Escaneado Festival (https://inverfest.com/zgz/) para Huesca: 0 eventos en esta ciudad",
       "🎪 Escaneado Festival (https://negufest.com/) para Huesca: 0 eventos en esta ciudad",
-      "🤖 IA Estilos Musicales: 46 conciertos catalogados (21 por IA, 12 sin especificar).",
-      "🎸 Salas con conciertos detectadas: [PALACIO CONGRESOS: 16], [C.C. BENITO MOLINER: 7], [CIUDADELA DE JACA,: 3], [ROCK & BLUES: 2], [SALA CREEDENCE: 2], [EL VEINTIUNO: 2], [TEATRO ESQUINAS: 1], [SALA LÓPEZ: 1], [REFUGIO CRÁPULA: 1], [LATA BOMBILLAS: 1], [LOCO ZARAGOZA: 1], [AUDITORIO ZGZ: 1], [CATEDRAL DE SANTA: 1], [TEATRO OLIMPIA: 1]",
-      "🎭 Teatros / Salas detectadas: [TEATRO OLIMPIA: 27], [PALACIO CONGRESOS: 4], [C.C. BENITO MOLINER: 4], [IBERCAJA: 2], [TEATRO ESQUINAS: 2], [BIBLIOTECA MUNICIP: 2], [OTROS ESCENARIOS: 1], [REFUGIO CRÁPULA: 1], [ROCK & BLUES: 1], [CENTRO CÍVICO: 1], [CDAN HUESCA: 1]",
-      "🖼️ Salas de Exposiciones detectadas: [OTROS ESCENARIOS: 5]",
-      "🎵 Estilos musicales detectados en la descripción: [CLÁSICA: 10], [SIN ESPECIFICAR: 7], [ELECTRÓNICA: 6], [ROCK: 6], [POP: 4], [JAZZ: 3], [INDIE / ALT: 2], [FLAMENCO: 1], [SOUL / FUNK: 1]",
-      "🎯 Total eventos únicos añadidos al calendario (sin duplicados): 96"
+      "🤖 IA Estilos Musicales: 53 conciertos catalogados (16 por IA, 17 sin especificar).",
+      "🎸 Salas con conciertos detectadas: [PALACIO CONGRESOS: 16], [EL VEINTIUNO: 12], [C.C. BENITO MOLINER: 7], [CIUDADELA DE JACA,: 3], [ROCK & BLUES: 2], [SALA CREEDENCE: 2], [TEATRO ESQUINAS: 1], [SALA LÓPEZ: 1], [REFUGIO CRÁPULA: 1], [LATA BOMBILLAS: 1], [LOCO ZARAGOZA: 1], [AUDITORIO ZGZ: 1], [CATEDRAL DE SANTA: 1], [TEATRO OLIMPIA: 1]",
+      "🎭 Teatros / Salas detectadas: [TEATRO OLIMPIA: 27], [OTROS ESCENARIOS: 5], [PALACIO CONGRESOS: 5], [IBERCAJA: 4], [C.C. BENITO MOLINER: 4], [TEATRO ESQUINAS: 2], [BIBLIOTECA MUNICIP: 2], [REFUGIO CRÁPULA: 1], [ROCK & BLUES: 1], [CENTRO CÍVICO: 1], [CDAN HUESCA: 1]",
+      "🖼️ Salas de Exposiciones detectadas: [OTROS ESCENARIOS: 8], [C.C. BENITO MOLINER: 1]",
+      "🎵 Estilos musicales detectados en la descripción: [ROCK: 14], [SIN ESPECIFICAR: 11], [CLÁSICA: 10], [ELECTRÓNICA: 6], [POP: 3], [INDIE / ALT: 2], [JAZZ: 1], [LATINO / SKA: 1], [FLAMENCO: 1], [SOUL / FUNK: 1]",
+      "🎯 Total eventos únicos añadidos al calendario (sin duplicados): 117"
     ]
   },
   "concertStyles": [],
