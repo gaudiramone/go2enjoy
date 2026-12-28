@@ -2587,7 +2587,7 @@
       "id": "cc-aHR0cHM6Ly9jb25jaWVy-2027-01-01",
       "title": "Concierto de versiones",
       "artistName": "versiones",
-      "musicStyle": "",
+      "musicStyle": "Pop",
       "date": "2027-01-01",
       "time": "19:30",
       "venue": "Rincón del Arte Nuevo",
@@ -2601,8 +2601,8 @@
       "prioritySource": 1,
       "sourceName": "conciertos.club",
       "price": "Ver web",
-      "styleTag": "SIN ESPECIFICAR",
-      "styleColor": "#64748b"
+      "styleTag": "POP",
+      "styleColor": "#ec4899"
     },
     {
       "id": "mev-aHR0cHM6Ly9tYWRyaWRl-2027-01-02",
@@ -6701,7 +6701,7 @@
       "id": "cc-aHR0cHM6Ly9jb25jaWVy-2027-01-08",
       "title": "Concierto de versiones",
       "artistName": "versiones",
-      "musicStyle": "",
+      "musicStyle": "Pop",
       "date": "2027-01-08",
       "time": "19:30",
       "venue": "Rincón del Arte Nuevo",
@@ -6715,8 +6715,8 @@
       "prioritySource": 1,
       "sourceName": "conciertos.club",
       "price": "Ver web",
-      "styleTag": "SIN ESPECIFICAR",
-      "styleColor": "#64748b"
+      "styleTag": "POP",
+      "styleColor": "#ec4899"
     },
     {
       "id": "mev-aHR0cHM6Ly9tYWRyaWRl-2027-01-09",
@@ -8085,7 +8085,7 @@
       "id": "cc-aHR0cHM6Ly9jb25jaWVy-2027-01-09",
       "title": "Concierto de versiones",
       "artistName": "versiones",
-      "musicStyle": "",
+      "musicStyle": "Pop",
       "date": "2027-01-09",
       "time": "19:30",
       "venue": "Rincón del Arte Nuevo",
@@ -8099,8 +8099,8 @@
       "prioritySource": 1,
       "sourceName": "conciertos.club",
       "price": "Ver web",
-      "styleTag": "SIN ESPECIFICAR",
-      "styleColor": "#64748b"
+      "styleTag": "POP",
+      "styleColor": "#ec4899"
     },
     {
       "id": "mev-aHR0cHM6Ly9tYWRyaWRl-2027-01-10",
@@ -13279,7 +13279,7 @@
       "tag": "SIN ESPECIFICAR",
       "name": "Otros / Sin especificar",
       "color": "#64748b",
-      "count": 110
+      "count": 107
     },
     {
       "tag": "FLAMENCO",
@@ -13300,16 +13300,16 @@
       "count": 34
     },
     {
+      "tag": "POP",
+      "name": "Pop",
+      "color": "#ec4899",
+      "count": 21
+    },
+    {
       "tag": "CLÁSICA",
       "name": "Clásica",
       "color": "#6366f1",
       "count": 21
-    },
-    {
-      "tag": "POP",
-      "name": "Pop",
-      "color": "#ec4899",
-      "count": 18
     },
     {
       "tag": "FOLK / CANTAUTOR",
@@ -13361,11 +13361,11 @@
     }
   ],
   "meta": {
-    "updatedAt": "2026-12-28T11:39:24.558Z",
+    "updatedAt": "2026-12-28T11:40:30.885Z",
     "city": "Madrid",
     "referenceDate": "2026-12-28",
     "oneYearHorizon": "2027-12-28",
-    "totalScanned": 660,
+    "totalScanned": 662,
     "totalMatched": 608,
     "logs": [
       "👤 Usuario Google activo (Agenda e IA): arturo.ordobas@gmail.com",
@@ -13379,18 +13379,18 @@
       "⚠ Aviso en esMADRID (https://www.esmadrid.com/agenda-musicales): HTTP 403",
       "✓ Escaneado Madrid en Vivo (https://madridenvivo.com/): 328 eventos extraídos",
       "✓ Escaneado Conciertos.club (https://conciertos.club/madrid): 325 eventos extraídos",
-      "✓ Escaneado Adiccine (https://www.adiccine.net/ciclos-y-eventos/): 2 eventos extraídos",
+      "✓ Escaneado Adiccine (https://www.adiccine.net/ciclos-y-eventos/): 4 eventos extraídos",
       "⚠ Aviso en Songkick (https://www.songkick.com/metro-areas/28755-spain-madrid): No se pudo descargar la página principal de Songkick",
       "⚠ Aviso en oazis.app (https://oazis.app/es/planes/madrid): HTTP 403",
       "🎪 Escaneado Festival (https://inverfest.com/conciertos/) para Madrid: 4 eventos en esta ciudad",
       "🎪 Escaneado Festival (https://inverfest.com/zgz/) para Madrid: 0 eventos en esta ciudad",
       "🎪 Escaneado Festival (https://negufest.com/) para Madrid: 1 eventos en esta ciudad",
-      "🤖 IA Estilos Musicales: 458 conciertos catalogados (42 por IA, 143 sin especificar).",
+      "🤖 IA Estilos Musicales: 461 conciertos catalogados (45 por IA, 140 sin especificar).",
       "🎸 Salas con conciertos detectadas: [LA COQUETTE: 30], [MOVISTAR ARENA: 26], [LA RIVIERA: 22], [SALA EL SOL: 21], [RINCÓN DEL ARTE NU: 21], [THUNDERCAT: 19], [INTRUSO BAR: 18], [HONKY TONK: 17], [GALILEO GALILEI: 16], [FUN HOUSE: 16], [FOUR SEASONS HOTEL: 15], [TABLAO DE LA VILLA: 14], [CAFÉ CENTRAL: 14], [CAFÉ BERLÍN: 14], [TABLAO FLAMENCO TO: 13], [CÍRCULO DE BELLAS: 13], [MOBY DICK: 11], [WELLINGTON HOTEL: 11], [ATENEO DE MADRID: 11], [MOE: 10], [EL CAFÉ DE LA ÓPER: 10], [JAZZVILLE: 10], [ROCKVILLE: 9], [SALA VILLANOS: 8], [SALA CLAMORES: 8], [MARAVILLAS: 8], [OTROS ESCENARIOS: 7], [DIME QUE ME QUIERE: 7], [GRAN TEATRO CAIXAB: 7], [SIROCO: 7], [CIRCO PRICE: 7], [MOROCCO: 6], [CADAVRA CLUB: 6], [CAFÉ LA PALMA: 5], [FOTOMATÓN: 5], [INDEPENDANCE CLUB: 5], [BASÍLICA PONTIFICI: 5], [TABLAO FLAMENCO 19: 4], [CARDAMOMO: 4], [CANDELA: 4], [BARRACUDAS ROCK BA: 4], [CONVENTO DE SAN BE: 4], [SALA BUT: 4], [EL SÓTANO: 3], [EL PERRO CLUB: 3], [BEER STATION: 3], [TEMPO AUDIOPHILE C: 3], [REVI LIVE: 3], [WURLITZER BALLROOM: 3], [COPÉRNICO: 3], [SALA UNI: 3], [SALA WAGON: 3], [REAL MONASTERIO DE: 3], [TEATRO ALBÉNIZ UMU: 3], [AUDITORIO ZGZ: 2], [CIEN POR CIEN: 2], [BIG MAMA BALLROOM: 2], [PLAZA MAHOU: 2], [PALACIO DE LOS DUQ: 2], [EXE VICTORIA PALAC: 2], [LA VEGA DEL HENARE: 2], [MIRA TEATRO: 2], [IGLESIA DE LA UNIV: 2], [ESPACIO GRAN VÍA: 1], [MUSIC STATION PRÍN: 1], [ELEFANTE BLANCO: 1], [STAIRWAY: 1], [TEATRO CAPITOL: 1], [BUT: 1], [FULANITA DE TAL: 1], [CRICKET PUB: 1], [BABYLON CLUB: 1], [TEATRO GRAN VÍA: 1], [MARAVILLAS CLUB: 1], [TEATRO ESLAVA: 1], [SALA NAZCA: 1], [COLEGIO MAYOR ELÍA: 1], [PALACIO DE VISTALE: 1], [SALA MON LIVE: 1], [REVI SPACE: 1], [CONDEDUQUE CENTRO: 1], [SALA VESTA: 1], [SALA LA TRINCHERA: 1], [WOH!: 1], [CANOPY BY HILTON M: 1], [LIVE LAS VENTAS: 1], [KAFE ANTZOKIA: 1]",
       "🎪 Festivales en Madrid: [PROGRAMACIÓN — INVERFE: 4], [NEGUFEST: 1]",
       "🎭 Teatros / Salas detectadas: [MICROTEATRO: 35], [T. FLAMENCO MAD: 13], [TABLAO ÓPERA FLAME: 4], [BEER STATION: 1], [SALA EL SOL: 1], [SIROCO: 1]",
       "🖼️ Salas de Exposiciones detectadas: [OTROS ESCENARIOS: 1], [SALA EL SOL: 1]",
-      "🎵 Estilos musicales detectados en la descripción: [ROCK: 210], [SIN ESPECIFICAR: 110], [FLAMENCO: 53], [BLUES: 43], [JAZZ: 34], [CLÁSICA: 21], [POP: 18], [FOLK / CANTAUTOR: 15], [ELECTRÓNICA: 14], [URBANO / RAP: 13], [LATINO / SKA: 11], [INDIE / ALT: 4], [SOUL / FUNK: 2], [PUNK: 2], [METAL / HEAVY: 1]",
+      "🎵 Estilos musicales detectados en la descripción: [ROCK: 210], [SIN ESPECIFICAR: 107], [FLAMENCO: 53], [BLUES: 43], [JAZZ: 34], [POP: 21], [CLÁSICA: 21], [FOLK / CANTAUTOR: 15], [ELECTRÓNICA: 14], [URBANO / RAP: 13], [LATINO / SKA: 11], [INDIE / ALT: 4], [SOUL / FUNK: 2], [PUNK: 2], [METAL / HEAVY: 1]",
       "🎯 Total eventos únicos añadidos al calendario (sin duplicados): 608"
     ]
   }
