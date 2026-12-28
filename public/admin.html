@@ -151,6 +151,16 @@
                 <input id="adminCfgCityName" type="text" placeholder="Ciudad (Ej: Zaragoza, Madrid...)" class="w-full rounded-xl bg-slate-900 border border-slate-700 px-3 py-2 text-xs text-white focus:outline-none focus:border-indigo-500" />
               </div>
               <textarea id="adminCfgCityUrls" rows="4" placeholder="Una URL por línea..." class="w-full rounded-xl bg-slate-900 border border-slate-700 px-3 py-2 text-xs font-mono text-indigo-200 focus:outline-none focus:border-indigo-500"></textarea>
+              <div class="rounded-xl bg-slate-900/70 border border-slate-800 p-3 space-y-2.5">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <label for="adminCfgCityColorThreshold" class="text-[11px] font-bold text-slate-200">🎨 Mín. conciertos para color vivo <span class="text-slate-400 font-normal">(menos → escala blanco a gris)</span></label>
+                  <div class="flex items-center gap-2">
+                    <input id="adminCfgCityColorThreshold" type="number" min="1" max="200" value="10" class="w-20 rounded-lg bg-slate-950 border border-slate-700 px-2.5 py-1 text-xs font-bold text-white text-center focus:outline-none focus:border-indigo-500" />
+                    <button type="button" onclick="adminReapplyCityColors()" class="px-2.5 py-1 rounded-lg bg-emerald-600/25 hover:bg-emerald-600 text-emerald-200 hover:text-white border border-emerald-500/40 text-[11px] font-bold transition">🎨 Reaplicar</button>
+                  </div>
+                </div>
+                <div id="adminCityVenueColorsList" class="flex flex-wrap gap-1.5 text-[11px]"></div>
+              </div>
               <div class="flex items-center justify-between gap-2">
                 <span id="adminCfgSaveMsg" class="text-xs text-emerald-400 font-semibold"></span>
                 <button type="button" onclick="adminSaveCityConfig()" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-xs font-bold text-white transition">💾 Guardar Ciudad</button>
@@ -953,15 +963,78 @@
       box.innerHTML = summaryLine + (logs.length ? logs.map(l => `<div>${esc(l)}</div>`).join('') : '<div class="text-slate-500">Sin logs guardados para esta ciudad.</div>');
     }
 
+    let draftCityCustomColors = {};
+
+    function renderAdminCityVenueColors() {
+      const box = document.getElementById('adminCityVenueColorsList');
+      if (!box) return;
+      const city = (document.getElementById('adminCfgCityName')?.value || '').trim();
+      const venues = (city && adminCityScrapeMetaByCity[city]?.concertVenues) || [];
+      if (!venues.length) {
+        box.innerHTML = `<span class="text-[11px] text-slate-500 italic">Escanea la ciudad primero para ver y personalizar los colores de sus salas.</span>`;
+        return;
+      }
+      box.innerHTML = venues.map(v => {
+        const currentColor = draftCityCustomColors[v.tag] || v.color || '#64748b';
+        const isCustom = Boolean(draftCityCustomColors[v.tag]);
+        return `
+          <div class="inline-flex items-center gap-1.5 rounded-lg bg-slate-950 border ${isCustom ? 'border-amber-500/60' : 'border-slate-800'} px-2 py-1">
+            <input type="color" value="${esc(currentColor)}" onchange="onAdminVenueColorPick('${esc(v.tag).replace(/'/g, "\\'")}', this.value)" title="Color personalizado para ${esc(v.tag)}" class="w-4 h-4 rounded cursor-pointer bg-transparent border-0 p-0" />
+            <span class="font-bold text-slate-200">${esc(v.tag)}</span>
+            <span class="text-slate-400">(${v.count})</span>
+            ${isCustom ? `<button type="button" onclick="resetAdminVenueColor('${esc(v.tag).replace(/'/g, "\\'")}')" title="Volver a color automático" class="text-rose-300 hover:text-white font-bold">↺</button>` : ''}
+          </div>
+        `;
+      }).join('');
+    }
+
+    function onAdminVenueColorPick(tag, hex) {
+      if (!tag || !hex) return;
+      draftCityCustomColors[tag] = hex;
+      renderAdminCityVenueColors();
+    }
+
+    function resetAdminVenueColor(tag) {
+      delete draftCityCustomColors[tag];
+      renderAdminCityVenueColors();
+    }
+
+    async function adminReapplyCityColors() {
+      const city = (document.getElementById('adminCfgCityName')?.value || document.getElementById('adminScrapeCitySelect')?.value || '').trim();
+      if (!city) return;
+      await adminSaveCityConfig(true);
+      const res = await fetch('/api/admin/city/reapply-colors', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ city })
+      });
+      const data = await res.json().catch(() => ({}));
+      const msg = document.getElementById('adminCfgSaveMsg');
+      if (data.ok) {
+        if (msg) {
+          msg.textContent = `🎨 Colores reaplicados en ${city}`;
+          setTimeout(() => { msg.textContent = ''; }, 3000);
+        }
+        await loadAdminOverview();
+        adminLoadCityForm(city);
+      } else {
+        alert(data.error || 'No se pudieron reaplicar los colores.');
+      }
+    }
+
     function adminLoadCityForm(name) {
       const c = adminAppConfig?.cities?.[name];
       if (!c) return;
       document.getElementById('adminCfgCityCountry').value = c.country || 'España';
       document.getElementById('adminCfgCityName').value = c.name || name;
       document.getElementById('adminCfgCityUrls').value = (c.urls || []).join('\n');
+      const thrEl = document.getElementById('adminCfgCityColorThreshold');
+      if (thrEl) thrEl.value = Number(c.colorThreshold) >= 1 ? Number(c.colorThreshold) : 10;
+      draftCityCustomColors = (c.customVenueColors && typeof c.customVenueColors === 'object') ? { ...c.customVenueColors } : {};
       const sel = document.getElementById('adminScrapeCitySelect');
       if (sel) sel.value = name;
       renderAdminDetectedLogs();
+      renderAdminCityVenueColors();
     }
 
     function adminDownloadLocalScraper() {
@@ -989,10 +1062,11 @@
       a.remove();
     }
 
-    async function adminSaveCityConfig() {
+    async function adminSaveCityConfig(silent = false) {
       const country = (document.getElementById('adminCfgCityCountry')?.value || '').trim() || 'España';
       const name = document.getElementById('adminCfgCityName').value.trim();
       const urls = document.getElementById('adminCfgCityUrls').value.split('\n').map(u => u.trim()).filter(Boolean);
+      const colorThreshold = Math.max(1, Number(document.getElementById('adminCfgCityColorThreshold')?.value) || 10);
       const msg = document.getElementById('adminCfgSaveMsg');
       if (!name) {
         alert('Introduce el nombre de la ciudad.');
@@ -1001,13 +1075,21 @@
       const res = await fetch('/api/app-config/city', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ name, country, urls })
+        body: JSON.stringify({ name, country, urls, colorThreshold, customVenueColors: draftCityCustomColors })
       });
       const data = await res.json();
       if (data.ok) {
-        msg.textContent = `✅ ${name} (${country}) guardada en config.json`;
-        setTimeout(() => { msg.textContent = ''; }, 3000);
-        await loadAdminOverview();
+        if (!silent) {
+          await fetch('/api/admin/city/reapply-colors', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ city: name })
+          }).catch(() => {});
+          msg.textContent = `✅ ${name} (${country}) guardada en config.json`;
+          setTimeout(() => { msg.textContent = ''; }, 3000);
+          await loadAdminOverview();
+          adminLoadCityForm(name);
+        }
       } else {
         alert(data.error || 'No se pudo guardar la ciudad.');
       }
