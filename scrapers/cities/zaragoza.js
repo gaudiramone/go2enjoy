@@ -381,65 +381,160 @@ function createZaragozaScrapers(shared) {
 
   async function scrapeAragonEnVivo(baseUrl, city, referenceDate) {
     const eventsUrl = new URL('/eventos/', baseUrl).toString();
+    const origin = new URL(eventsUrl).origin;
     const events = [];
+    const seenKeys = new Set();
+
+    const decodeEntities = (str) => {
+      if (!str) return '';
+      return cheerio.load(`<span>${String(str)}</span>`).text().replace(/\s+/g, ' ').trim();
+    };
 
     try {
-      const html = await fetchHtmlWithTimeout(eventsUrl, 9000);
-      const $ = cheerio.load(html);
-
-      $('script[type="application/ld+json"]').each((_, sEl) => {
-        try {
-          const parsed = JSON.parse($(sEl).html());
-          const list = Array.isArray(parsed) ? parsed : (parsed['@graph'] || [parsed]);
-
-          for (const item of list) {
-            if (item['@type'] !== 'Event' || !item.name || !item.url) continue;
-
-            const cleanTitle = item.name.replace(/&#8211;/g, '–').replace(/&#038;/g, '&').trim();
-            const rawDesc = (item.description || '')
-              .replace(/&lt;/g, '<')
-              .replace(/&gt;/g, '>')
-              .replace(/<[^>]+>/g, ' ')
-              .replace(/\s+/g, ' ')
-              .trim();
-
-            const rawVenueName = (item.location?.name || '').replace(/&#038;/g, '&').trim();
-            const venueDesc = (item.location?.description || '').replace(/<[^>]+>/g, ' ');
-
-            let dateStr = formatDateYMD(referenceDate);
-            let timeStr = '20:00';
-            if (item.startDate) {
-              const m = String(item.startDate).match(/^(\d{4}-\d{2}-\d{2})T(\d{2}:\d{2})/);
-              if (m) {
-                dateStr = m[1];
-                timeStr = m[2];
+      // 1) Intentar vía API REST de The Events Calendar (todas las páginas, 50 eventos/página)
+      let apiWorked = false;
+      try {
+        const firstRes = await fetch(`${origin}/wp-json/tribe/events/v1/events?per_page=50&page=1`, {
+          headers: {
+            'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36',
+            'Accept': 'application/json'
+          }
+        });
+        if (firstRes.ok) {
+          const firstJson = await firstRes.json();
+          if (Array.isArray(firstJson?.events)) {
+            apiWorked = true;
+            const totalPages = Math.min(15, Math.max(1, Number(firstJson.total_pages) || 1));
+            const allPagesData = [firstJson];
+            if (totalPages > 1) {
+              const pageNums = [];
+              for (let p = 2; p <= totalPages; p++) pageNums.push(p);
+              const extraPages = await runWithConcurrency(pageNums, 3, async (pageNum) => {
+                try {
+                  const r = await fetch(`${origin}/wp-json/tribe/events/v1/events?per_page=50&page=${pageNum}`, {
+                    headers: {
+                      'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36',
+                      'Accept': 'application/json'
+                    }
+                  });
+                  return r.ok ? await r.json() : null;
+                } catch {
+                  return null;
+                }
+              });
+              for (const pj of extraPages) {
+                if (pj && Array.isArray(pj.events)) allPagesData.push(pj);
               }
             }
 
-            const showType = classifyShowTypeFromText(cleanTitle, `${rawDesc} ${rawVenueName} ${venueDesc}`, 'Conciertos');
-            const vMeta = resolveVenueTagAndColor(rawVenueName, city);
-            const musicStyle = extractStyleFromDescription(cleanTitle, `${rawDesc} ${venueDesc}`);
+            for (const pageData of allPagesData) {
+              for (const item of pageData.events) {
+                if (!item?.title || !item?.url) continue;
+                const cleanTitle = decodeEntities(item.title);
+                if (!cleanTitle) continue;
+                const rawDesc = decodeEntities(String(item.description || '').replace(/<[^>]+>/g, ' '));
+                const rawVenueName = decodeEntities(item.venue?.venue || '');
+                const venueDesc = decodeEntities(String(item.venue?.city || ''));
+                const catNames = Array.isArray(item.categories) ? item.categories.map(c => c?.name || '').join(' ') : '';
 
-            events.push({
-              id: `aev-${Buffer.from(item.url).toString('base64').slice(0, 22)}-${dateStr}`,
-              title: cleanTitle,
-              artistName: cleanArtistOrGroupName(cleanTitle),
-              musicStyle,
-              date: dateStr,
-              time: timeStr,
-              venue: vMeta.venueName,
-              venueTag: vMeta.venueTag,
-              venueColor: vMeta.venueColor,
-              url: item.url,
-              section: 'A',
-              subType: showType || 'Conciertos',
-              hasOriginalSource: true,
-              sourceName: 'aragonenvivo.com',
-              price: item.offers?.price ? String(item.offers.price) : 'Ver web'
-            });
+                let dateStr = formatDateYMD(referenceDate);
+                let timeStr = '20:00';
+                const startMatch = String(item.start_date || '').match(/^(\d{4}-\d{2}-\d{2})[T ](\d{2}:\d{2})/);
+                if (startMatch) {
+                  dateStr = startMatch[1];
+                  timeStr = startMatch[2];
+                }
+
+                const dedupKey = `${normalizeText(cleanTitle)}|${dateStr}`;
+                if (seenKeys.has(dedupKey)) continue;
+                seenKeys.add(dedupKey);
+
+                const showType = classifyShowTypeFromText(cleanTitle, `${catNames} ${rawDesc} ${rawVenueName} ${venueDesc}`, 'Conciertos');
+                const vMeta = resolveVenueTagAndColor(rawVenueName, city);
+                const musicStyle = extractStyleFromDescription(cleanTitle, `${catNames} ${rawDesc} ${venueDesc}`);
+
+                events.push({
+                  id: `aev-${Buffer.from(item.url).toString('base64').slice(0, 22)}-${dateStr}`,
+                  title: cleanTitle,
+                  artistName: cleanArtistOrGroupName(cleanTitle),
+                  musicStyle,
+                  date: dateStr,
+                  time: timeStr,
+                  venue: vMeta.venueName,
+                  venueTag: vMeta.venueTag,
+                  venueColor: vMeta.venueColor,
+                  url: item.url,
+                  section: 'A',
+                  subType: showType || 'Conciertos',
+                  hasOriginalSource: true,
+                  sourceName: 'aragonenvivo.com',
+                  price: item.cost ? decodeEntities(item.cost) : 'Ver web'
+                });
+              }
+            }
           }
-        } catch (_) {}
-      });
+        }
+      } catch (_) {}
+
+      // 2) Respaldo HTML clásico (si la API REST no estuviera disponible)
+      if (!apiWorked) {
+        const html = await fetchHtmlWithTimeout(eventsUrl, 9000);
+        const $ = cheerio.load(html);
+
+        $('script[type="application/ld+json"]').each((_, sEl) => {
+          try {
+            const parsed = JSON.parse($(sEl).html());
+            const list = Array.isArray(parsed) ? parsed : (parsed['@graph'] || [parsed]);
+
+            for (const item of list) {
+              if (item['@type'] !== 'Event' || !item.name || !item.url) continue;
+
+              const cleanTitle = item.name.replace(/&#8211;/g, '–').replace(/&#038;/g, '&').trim();
+              const rawDesc = (item.description || '')
+                .replace(/&lt;/g, '<')
+                .replace(/&gt;/g, '>')
+                .replace(/<[^>]+>/g, ' ')
+                .replace(/\s+/g, ' ')
+                .trim();
+
+              const rawVenueName = (item.location?.name || '').replace(/&#038;/g, '&').trim();
+              const venueDesc = (item.location?.description || '').replace(/<[^>]+>/g, ' ');
+
+              let dateStr = formatDateYMD(referenceDate);
+              let timeStr = '20:00';
+              if (item.startDate) {
+                const m = String(item.startDate).match(/^(\d{4}-\d{2}-\d{2})T(\d{2}:\d{2})/);
+                if (m) {
+                  dateStr = m[1];
+                  timeStr = m[2];
+                }
+              }
+
+              const showType = classifyShowTypeFromText(cleanTitle, `${rawDesc} ${rawVenueName} ${venueDesc}`, 'Conciertos');
+              const vMeta = resolveVenueTagAndColor(rawVenueName, city);
+              const musicStyle = extractStyleFromDescription(cleanTitle, `${rawDesc} ${venueDesc}`);
+
+              events.push({
+                id: `aev-${Buffer.from(item.url).toString('base64').slice(0, 22)}-${dateStr}`,
+                title: cleanTitle,
+                artistName: cleanArtistOrGroupName(cleanTitle),
+                musicStyle,
+                date: dateStr,
+                time: timeStr,
+                venue: vMeta.venueName,
+                venueTag: vMeta.venueTag,
+                venueColor: vMeta.venueColor,
+                url: item.url,
+                section: 'A',
+                subType: showType || 'Conciertos',
+                hasOriginalSource: true,
+                sourceName: 'aragonenvivo.com',
+                price: item.offers?.price ? String(item.offers.price) : 'Ver web'
+              });
+            }
+          } catch (_) {}
+        });
+      }
 
       return { ok: true, targetUrl: eventsUrl, count: events.length, events };
     } catch (err) {
