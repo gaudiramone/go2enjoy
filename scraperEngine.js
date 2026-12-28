@@ -1235,18 +1235,20 @@ const sharedScraperHelpers = {
 };
 
 const createZaragozaScrapers = require('./scrapers/cities/zaragoza');
+const createHuescaScrapers = require('./scrapers/cities/huesca');
 const createMadridScrapers = require('./scrapers/cities/madrid');
 const createBarcelonaScrapers = require('./scrapers/cities/barcelona');
 const createBerlinScrapers = require('./scrapers/cities/berlin');
 
 const zaragozaScrapers = createZaragozaScrapers(sharedScraperHelpers);
+const huescaScrapers = createHuescaScrapers(sharedScraperHelpers);
 const madridScrapers = createMadridScrapers(sharedScraperHelpers);
 const barcelonaScrapers = createBarcelonaScrapers(sharedScraperHelpers);
 const berlinScrapers = createBerlinScrapers(sharedScraperHelpers);
 
 const cityScraperRegistry = new Map([
   ['zaragoza', zaragozaScrapers],
-  ['huesca', zaragozaScrapers],
+  ['huesca', huescaScrapers],
   ['teruel', zaragozaScrapers],
   ['madrid', madridScrapers],
   ['barcelona', barcelonaScrapers],
