@@ -209,24 +209,24 @@
             <span class="text-xl font-extrabold tracking-tight text-white">Go<span class="bg-gradient-to-r from-indigo-400 via-purple-400 to-pink-400 bg-clip-text text-transparent">2</span>Enjoy</span>
             <span class="text-xs text-slate-400">Agenda cultural por ciudad</span>
           </div>
-          <div class="flex flex-wrap items-center gap-1.5 sm:gap-2 text-xs text-slate-400 mt-1">
-            <button id="headerProfileBtn" type="button" onclick="openProfileModal()" title="Abrir mi perfil" class="inline-flex items-center gap-1.5 sm:gap-2.5 pl-1 pr-2.5 sm:pr-3 py-1 rounded-full bg-slate-800 hover:bg-slate-700 border border-slate-700 text-indigo-200 font-bold transition shrink-0">
-              <span id="headerProfileAvatar" class="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-indigo-500/20 flex items-center justify-center overflow-hidden text-2xl sm:text-3xl shrink-0">😎</span>
-              <span id="headerProfileLabel" class="max-w-[86px] sm:max-w-[160px] truncate text-[11px] sm:text-xs">Mi perfil</span>
+          <div class="flex flex-nowrap sm:flex-wrap items-center gap-1.5 sm:gap-2 text-xs text-slate-400 mt-1">
+            <button id="headerProfileBtn" type="button" onclick="openProfileModal()" title="Abrir mi perfil" class="inline-flex items-center gap-1.5 sm:gap-2.5 pl-1 pr-2 sm:pr-3 py-1 rounded-full bg-slate-800 hover:bg-slate-700 border border-slate-700 text-indigo-200 font-bold transition shrink-0">
+              <span id="headerProfileAvatar" class="w-9 h-9 sm:w-12 sm:h-12 rounded-full bg-indigo-500/20 flex items-center justify-center overflow-hidden text-xl sm:text-3xl shrink-0">😎</span>
+              <span id="headerProfileLabel" class="max-w-[76px] sm:max-w-[160px] truncate text-[11px] sm:text-xs">Mi perfil</span>
             </button>
             <div class="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-2 shrink-0">
               <div class="flex items-center gap-1 bg-slate-800 px-1.5 sm:px-2 py-0.5 sm:py-1 rounded-lg border border-slate-700 shrink-0">
                 <span class="text-[11px] sm:text-xs">🌍</span>
-                <select id="userCountrySelect" onchange="onUserCountryChange()" aria-label="País seleccionado" class="bg-transparent text-[11px] sm:text-xs font-extrabold text-indigo-300 focus:outline-none cursor-pointer max-w-[70px] sm:max-w-[130px]"></select>
+                <select id="userCountrySelect" onchange="onUserCountryChange()" aria-label="País seleccionado" class="bg-transparent text-[11px] sm:text-xs font-extrabold text-indigo-300 focus:outline-none cursor-pointer max-w-[68px] sm:max-w-[130px]"></select>
               </div>
               <div class="flex items-center gap-1 bg-slate-800 px-1.5 sm:px-2 py-0.5 sm:py-1 rounded-lg border border-slate-700 shrink-0">
                 <span class="text-[11px] sm:text-xs">📍</span>
-                <select id="userCitySelect" onchange="onUserCityChange()" aria-label="Ciudad seleccionada" class="bg-transparent text-[11px] sm:text-xs font-extrabold text-pink-300 focus:outline-none cursor-pointer max-w-[74px] sm:max-w-[160px]"></select>
+                <select id="userCitySelect" onchange="onUserCityChange()" aria-label="Ciudad seleccionada" class="bg-transparent text-[11px] sm:text-xs font-extrabold text-pink-300 focus:outline-none cursor-pointer max-w-[70px] sm:max-w-[160px]"></select>
               </div>
             </div>
-            <div class="flex items-center gap-1.5 shrink-0">
-              <button id="btnLogoutGoogle" onclick="logoutGoogleUser()" class="hidden px-2 sm:px-2.5 py-1 rounded-md bg-rose-500/15 hover:bg-rose-500/30 text-rose-300 border border-rose-500/30 text-[10px] sm:text-[11px] font-bold whitespace-nowrap transition">
-                Cerrar sesión
+            <div class="flex items-center gap-1 sm:gap-1.5 shrink-0">
+              <button id="btnLogoutGoogle" onclick="logoutGoogleUser()" title="Cerrar sesión" class="hidden px-2 sm:px-2.5 py-1 rounded-md bg-rose-500/15 hover:bg-rose-500/30 text-rose-300 border border-rose-500/30 text-[10px] sm:text-[11px] font-bold whitespace-nowrap transition">
+                <span class="sm:hidden">Salir</span><span class="hidden sm:inline">Cerrar sesión</span>
               </button>
               <button id="headerNotificationsBtn" type="button" onclick="toggleNotificationsModal()" title="Notificaciones" aria-label="Notificaciones" class="relative px-2 sm:px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-bold text-slate-200 transition flex items-center gap-1 shrink-0">
                 <span>🔔</span>
@@ -2134,7 +2134,7 @@
         let box = frame.querySelector('.fc-month-cat-summary');
         if (!box) {
           box = document.createElement('div');
-          box.className = 'fc-month-cat-summary flex flex-wrap items-center justify-center gap-0.5 px-0.5 pb-1 pt-0.5';
+          box.className = 'fc-month-cat-summary pointer-events-none flex flex-wrap items-center justify-center gap-0.5 px-0.5 pb-1 pt-0.5';
           frame.appendChild(box);
         }
         const dayCounts = countsByDate.get(dateStr);
@@ -2157,6 +2157,15 @@
       if (!el) return null;
       let lastViewType = 'dayGridMonth';
       let skipNextListDayTodayJump = false;
+      let lastMonthDayTapAt = 0;
+      const openDayFromMonthCell = (dateStr) => {
+        if (!dateStr) return;
+        const now = Date.now();
+        if (now - lastMonthDayTapAt < 250) return;
+        lastMonthDayTapAt = now;
+        skipNextListDayTodayJump = true;
+        instance.changeView('listDay', dateStr);
+      };
       const listViewConfig = {
         listDayFormat: { weekday: 'long', day: 'numeric', month: 'short' },
         listDaySideFormat: false,
@@ -2209,8 +2218,7 @@
         dateClick: function(info) {
           if (info?.view?.type === 'dayGridMonth' && info.dateStr) {
             info.jsEvent?.preventDefault?.();
-            skipNextListDayTodayJump = true;
-            instance.changeView('listDay', info.dateStr);
+            openDayFromMonthCell(info.dateStr);
           }
         },
         eventsSet: function() {
@@ -2259,6 +2267,14 @@
         }
       });
       instance.render();
+      el.addEventListener('click', (e) => {
+        if (instance.view?.type !== 'dayGridMonth') return;
+        const cell = e.target?.closest?.('.fc-daygrid-day[data-date]');
+        const dateStr = cell?.getAttribute?.('data-date');
+        if (dateStr) {
+          openDayFromMonthCell(dateStr);
+        }
+      });
       return instance;
     }
 
