@@ -435,6 +435,11 @@ function createZaragozaScrapers(shared) {
                 const rawDesc = decodeEntities(String(item.description || '').replace(/<[^>]+>/g, ' '));
                 const rawVenueName = decodeEntities(item.venue?.venue || '');
                 const venueDesc = decodeEntities(String(item.venue?.city || ''));
+                const targetCityNorm = normalizeText(city || '');
+                const venueCityNorm = normalizeText(venueDesc || '');
+                if (targetCityNorm && venueCityNorm && !venueCityNorm.includes(targetCityNorm) && !targetCityNorm.includes(venueCityNorm)) {
+                  continue;
+                }
                 const catNames = Array.isArray(item.categories) ? item.categories.map(c => c?.name || '').join(' ') : '';
 
                 let dateStr = formatDateYMD(referenceDate);
@@ -740,12 +745,13 @@ function createZaragozaScrapers(shared) {
     const cityNorm = norm(city || 'Zaragoza');
     const provParam = cityNorm.includes('huesca') ? '2' : (cityNorm.includes('teruel') ? '3' : '1');
 
-    const urlsToFetch = [
+    const urlsToFetch = [...new Set([
+      targetUrl,
       `${origin}/agenda?provincia=${provParam}`,
       `${origin}/agenda?provincia=${provParam}&page=2`,
       `${origin}/agenda?provincia=${provParam}&page=3`,
       `${origin}/agenda?provincia=${provParam}&categorias=3` // Cine si aplica o página adicional
-    ];
+    ].filter(Boolean))];
 
     try {
       const htmlList = await runWithConcurrency(urlsToFetch, 3, async (u) => {
