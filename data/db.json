@@ -1,7 +1,7 @@
 {
   "userProfile": {
     "email": "arturo.ordobas@gmail.com",
-    "selectedCity": "Barcelona",
+    "selectedCity": "VALENCIA",
     "preferences": {
       "A": {
         "showTypes": [
@@ -100,32 +100,30 @@
   "concertVenues": [],
   "calendarEvents": [],
   "lastUpdateMeta": {
-    "updatedAt": "2026-12-28T11:40:54.782Z",
-    "city": "Barcelona",
+    "updatedAt": "2026-12-28T11:41:11.161Z",
+    "city": "VALENCIA",
     "referenceDate": "2026-12-28",
     "oneYearHorizon": "2027-12-28",
-    "totalScanned": 1398,
-    "totalMatched": 1280,
+    "totalScanned": 192,
+    "totalMatched": 181,
     "logs": [
       "👤 Usuario Google activo (Agenda e IA): arturo.ordobas@gmail.com",
-      "🚀 Iniciando búsqueda de Espectáculos (A) para Barcelona",
-      "🔗 URLs configuradas para Barcelona: https://guia.barcelona.cat/es, https://conciertos.club/barcelona, https://teatroyconciertosbarcelona.com/, https://www.songkick.com/es/metro-areas/28714-spain-barcelona",
+      "🚀 Iniciando búsqueda de Espectáculos (A) para VALENCIA",
+      "🔗 URLs configuradas para VALENCIA: https://conciertos.club/valencia, https://www.songkick.com/metro-areas/28802-spain-valencia",
       "🎪 URLs generales de Festivales: https://inverfest.com/conciertos/, https://inverfest.com/zgz/, https://negufest.com/",
       "🎭 Tipos seleccionados: Conciertos, Teatro, Cine, Exposiciones",
-      "✓ Escaneado Guía Barcelona (https://guia.barcelona.cat/es): 6 eventos extraídos",
-      "✓ Escaneado Conciertos.club (https://conciertos.club/barcelona): 399 eventos extraídos",
-      "✓ Escaneado Teatro y Conciertos BCN (https://teatroyconciertosbarcelona.com/): 992 eventos extraídos",
-      "⚠ Aviso en Songkick (https://www.songkick.com/es/metro-areas/28714-spain-barcelona): No se pudo descargar la página principal de Songkick",
-      "🎪 Escaneado Festival (https://inverfest.com/conciertos/) para Barcelona: 0 eventos en esta ciudad",
-      "🎪 Escaneado Festival (https://inverfest.com/zgz/) para Barcelona: 0 eventos en esta ciudad",
-      "🎪 Escaneado Festival (https://negufest.com/) para Barcelona: 1 eventos en esta ciudad",
-      "🤖 IA Estilos Musicales: 811 conciertos catalogados (13 por IA, 362 sin especificar).",
-      "🎸 Salas con conciertos detectadas: [PALAU DE LA MÚSICA: 169], [RAZZMATAZZ: 143], [L'AUDITORI: 85], [SALA APOLO: 81], [PALAU SANT JORDI: 30], [TEATRE TÍVOLI: 29], [REAL CÍRCULO ARTÍS: 29], [LA NAU: 28], [SANT JORDI CLUB: 22], [JAMBOREE: 21], [GRAN TEATRE DEL LI: 20], [SEMINARI CONCILIAR: 19], [PARAL: 19], [EL TEATRE MÉS PETI: 18], [VELVET ROOM: 18], [LUZ DE GAS: 17], [SALAMANDRA: 17], [WOLF BARCELONA: 16], [TEATRE NACIONAL DE: 14], [PARROQUIA DE SAN F: 12], [SALA UPLOAD: 11], [APOLO: 10], [MARULA CAFÉ: 9], [IGLESIA DEL SAGRAD: 9], [LA VILLARROEL: 8], [EL PARAIGUA: 8], [RAZZMATAZZ 2: 8], [LAUT: 8], [JAMBOREE JAZZ CLUB: 7], [TEATRE LLIURE MONT: 7], [PARANINFO: 7], [TEATRE POLIORAMA: 6], [ACLAM CLUB: 6], [RAZZMATAZZ 1: 6], [TEATRE APOLO: 6], [TEATRE COLISEUM: 5], [REIAL CERCLE ARTÍS: 5], [SALA NEW FIZZ: 5], [ESPAI CULTURA FUND: 5], [SALA BECKETT: 5], [ESTADI OLÍMPIC LLU: 5], [MUSEO DEL AGUA Y E: 4], [TEATRE LLIURE GRÀC: 4], [LA PALOMA: 4], [PARC DEL FÒRUM: 4], [MERCAT DE LES FLOR: 3], [BASÍLICA DE LA MER: 3], [DOSROMBOS: 3], [SALA VIVALDI: 3], [CASINO L'ALIANÇA D: 3], [RAZZMATAZZ 3: 3], [SAUVAGE CLUB: 3], [AUDITORI L'ILLA: 2], [TEATRE ROMEA: 2], [TABLAO FLAMENCO EL: 2], [TEATRE BORRÀS: 2], [TEATRE MUNTANER: 2], [ANTIGUA FÁBRICA ES: 2], [CASA MUSEO NURIA P: 2], [BASÍLICA DE SANTA: 2], [LA 2 DE APOLO: 2], [SALA PARAL: 2], [TEATRE CONDAL: 2], [PALAU OLÍMPIC DE B: 2], [CENTRE ARTESÀ TRAD: 2], [LA SALA BY LASTCRI: 1], [FIRA BARCELONA - P: 1], [LA CASA DE L'AIGUA: 1], [PASSEIG DEL BORN: 1], [POBLE ESPANYOL: 1], [SALA TARANTOS: 1], [PALAU DALMASES: 1], [FLAMENCO LAIETANA: 1], [TABLAO FLAMENCO CO: 1], [LAFACTORIA CULTURA: 1], [CRIPTA DE LA SAGRA: 1], [SALA EL SOL: 1], [PLA DE LA SEU (DAV: 1], [OPIUM BARCELONA: 1], [MALOA CLUB: 1], [LA JAZZ CAVA: 1], [FACTORÍA CULTURAL: 1], [CRIPTA GAUDÍ: 1], [BIKINI BARCELONA: 1], [LA CINC DE APOLO: 1], [VOL: 1], [SALA BACKSTAGE (BA: 1], [AUDITORIO ZGZ: 1], [GARAGE 1950'S DINE: 1], [NOCTÀMBUL: 1], [AUDITORI L’ILLA: 1], [ALMO2BAR: 1], [LEGENDS DANCE HALL: 1], [KAFE ANTZOKIA: 1], [OTROS ESCENARIOS: 1], [NEW FIZZ: 1], [SALA RASA 64: 1], [HELIOGÀBAL: 1], [AUDITORI D'ELS COS: 1], [ESTRAPERLO: 1], [SALA STROIKA: 1], [TEATRE GOYA: 1], [SALA RAZZMATAZZ 1: 1], [CASINO L'ALIANÇA: 1]",
-      "🎪 Festivales en Barcelona: [NEGUFEST: 1]",
-      "🎭 Teatros / Salas detectadas: [MERCAT DE LES FLOR: 24], [PALAU DE LA MÚSICA: 22], [GRAN TEATRE DEL LI: 21], [TEATRE BORRÀS: 14], [TEATRE APOLO: 13], [TEATRE GOYA: 10], [TEATRE MUNTANER: 10], [TEATRE COLISEUM: 10], [TEATRE POLIORAMA: 8], [L'AUDITORI: 8], [TEATRE LLIURE MONT: 6], [ESPAI RANDOM: 4], [TEATRE CONDAL: 4], [TEATRE TÍVOLI: 3], [LA VILLARROEL: 3], [SALA BECKETT: 3], [SALA APOLO: 3], [TEATRE ROMEA: 3], [PARAL: 3], [TEATRE GOLEM'S: 3], [LA IGUANA CAFÈ TEA: 2], [IGLESIA DEL SAGRAD: 2], [CASINO DE CALDES D: 2], [EL CENTRE POBLENOU: 2], [TEATRE NACIONAL DE: 2], [CRAFT BARCELONA: 1], [ABAIXADORS10: 1], [CLUB CRONOPIOS: 1], [TEATRE VICTÒRIA: 1], [SECRETO: 1], [LLUÏSOS TEATRE: 1], [TINTA ROJA: 1], [LA SALA BY LASTCRI: 1], [AUDITORI D'ELS COS: 1], [KURSAAL MANRESA: 1], [TEATRE SALESIANS R: 1], [BARCELONA COMEDY C: 1], [EL XALET DE MONTJU: 1], [MASIA CAN AMETLLER: 1], [TEATRE PLAZA: 1], [ACLAM CLUB: 1], [CASINO L'ALIANÇA: 1], [SALA CALASSANÇ: 1], [PALAU SANT JORDI: 1], [TEATRE DEL CENTRE: 1], [PALAU OLÍMPIC DE B: 1], [TEATRE LLIURE GRÀC: 1], [CAN VADOR DIPUTACI: 1], [THE COMEDY CLUBHOU: 1], [SALA FÈNIX: 1]",
-      "🖼️ Salas de Exposiciones detectadas: [CASA MUSEO NURIA P: 2]",
-      "🎵 Estilos musicales detectados en la descripción: [SIN ESPECIFICAR: 312], [CLÁSICA: 225], [ROCK: 142], [POP: 95], [INDIE / ALT: 52], [JAZZ: 38], [FOLK / CANTAUTOR: 38], [URBANO / RAP: 38], [ELECTRÓNICA: 33], [LATINO / SKA: 33], [FLAMENCO: 20], [PUNK: 10], [SOUL / FUNK: 8], [METAL / HEAVY: 6], [BLUES: 5]",
-      "🎯 Total eventos únicos añadidos al calendario (sin duplicados): 1280"
+      "✓ Escaneado Conciertos.club (https://conciertos.club/valencia): 190 eventos extraídos",
+      "⚠ Aviso en Songkick (https://www.songkick.com/metro-areas/28802-spain-valencia): No se pudo descargar la página principal de Songkick",
+      "🎪 Escaneado Festival (https://inverfest.com/conciertos/) para VALENCIA: 0 eventos en esta ciudad",
+      "🎪 Escaneado Festival (https://inverfest.com/zgz/) para VALENCIA: 0 eventos en esta ciudad",
+      "🎪 Escaneado Festival (https://negufest.com/) para VALENCIA: 2 eventos en esta ciudad",
+      "🤖 IA Estilos Musicales: 142 conciertos catalogados (10 por IA, 50 sin especificar).",
+      "🎸 Salas con conciertos detectadas: [OTROS ESCENARIOS: 40], [ROIG ARENA: 21], [LOCO CLUB: 20], [ATENEO MERCANTIL: 16], [BLACK NOTE CLUB: 14], [SALA MOON: 8], [SALA REPVBLICCA: 8], [AUDITORIO ZGZ: 7], [OCEANOGRÀFIC: 7], [LA PÉRGOLA DE LA M: 6], [PALACIO CONGRESOS: 5], [RADIO CITY: 4], [SALA JERUSALEM: 4], [LA RAMBLETA: 3], [PETER ROCK CLUB: 3], [THE WESTIN VALENCI: 2], [CA REVOLTA: 2], [REINA SOFÍA: 2], [SPOOK MULTIESPACIO: 1], [TEATRO LA PLAZETA: 1], [AZKENA: 1], [EL VOLANDER: 1], [JOY VALENCIA: 1], [LAMAMA: 1], [DUBLÍN: 1], [KAFE ANTZOKIA: 1], [POLIDEPORTIVO MUNI: 1]",
+      "🎪 Festivales en VALENCIA: [NEGUFEST: 2]",
+      "🎭 Teatros / Salas detectadas: ",
+      "🖼️ Salas de Exposiciones detectadas: ",
+      "🎵 Estilos musicales detectados en la descripción: [ROCK: 64], [SIN ESPECIFICAR: 44], [URBANO / RAP: 16], [JAZZ: 9], [ELECTRÓNICA: 8], [CLÁSICA: 7], [FOLK / CANTAUTOR: 7], [LATINO / SKA: 6], [POP: 5], [BLUES: 4], [PUNK: 4], [SOUL / FUNK: 3], [INDIE / ALT: 3], [METAL / HEAVY: 1]",
+      "🎯 Total eventos únicos añadidos al calendario (sin duplicados): 181"
     ]
   },
   "concertStyles": [],
