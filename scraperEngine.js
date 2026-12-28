@@ -1304,6 +1304,91 @@ const {
   scrapeVisitBerlin
 } = berlinScrapers;
 
+const DISTINCT_CONCERT_COLOR_PALETTE = [
+  '#ef4444', // Rojo vivo
+  '#3b82f6', // Azul
+  '#10b981', // Esmeralda
+  '#f59e0b', // Ámbar
+  '#8b5cf6', // Violeta
+  '#ec4899', // Rosa
+  '#06b6d4', // Cian
+  '#f97316', // Naranja
+  '#84cc16', // Lima
+  '#6366f1', // Índigo
+  '#14b8a6', // Turquesa
+  '#d946ef', // Fucsia
+  '#eab308', // Amarillo
+  '#0ea5e9', // Azul cielo
+  '#22c55e', // Verde
+  '#a855f7'  // Púrpura
+];
+
+const GRAYSCALE_VENUE_PALETTE = [
+  '#f8fafc', // Casi blanco (más conciertos bajo el umbral)
+  '#e2e8f0',
+  '#cbd5e1',
+  '#94a3b8',
+  '#64748b',
+  '#475569'  // Gris oscuro (menos conciertos)
+];
+
+function assignConcertVenueColorsByVolume(events, options = {}) {
+  if (!Array.isArray(events)) return {};
+  const threshold = Math.max(1, Number(options.colorThreshold) || 10);
+  const customColors = (options.customVenueColors && typeof options.customVenueColors === 'object')
+    ? options.customVenueColors
+    : {};
+
+  const counts = new Map();
+  for (const ev of events) {
+    if (!ev || ev.subType !== 'Conciertos') continue;
+    const tag = String(ev.venueTag || ev.venue || '').trim();
+    if (!tag) continue;
+    counts.set(tag, (counts.get(tag) || 0) + 1);
+  }
+
+  const sortedVenues = Array.from(counts.entries()).sort((a, b) => b[1] - a[1]);
+  const colorMap = {};
+  let vividIdx = 0;
+
+  for (const [tag, count] of sortedVenues) {
+    const custom = customColors[tag];
+    if (typeof custom === 'string' && /^#[0-9a-f]{6}$/i.test(custom.trim())) {
+      colorMap[tag] = custom.trim();
+      continue;
+    }
+    if (count >= threshold) {
+      colorMap[tag] = DISTINCT_CONCERT_COLOR_PALETTE[vividIdx % DISTINCT_CONCERT_COLOR_PALETTE.length];
+      vividIdx += 1;
+    } else {
+      const ratio = threshold <= 2 ? 1 : (count - 1) / Math.max(1, threshold - 2);
+      const grayIdx = Math.min(
+        GRAYSCALE_VENUE_PALETTE.length - 1,
+        Math.max(0, Math.round((1 - ratio) * (GRAYSCALE_VENUE_PALETTE.length - 1)))
+      );
+      colorMap[tag] = GRAYSCALE_VENUE_PALETTE[grayIdx];
+    }
+  }
+
+  for (const ev of events) {
+    if (!ev || ev.subType !== 'Conciertos') continue;
+    const tag = String(ev.venueTag || ev.venue || '').trim();
+    if (tag && colorMap[tag]) {
+      ev.venueColor = colorMap[tag];
+    }
+  }
+
+  if (Array.isArray(options.concertVenues)) {
+    for (const v of options.concertVenues) {
+      if (v && v.tag && colorMap[v.tag]) {
+        v.color = colorMap[v.tag];
+      }
+    }
+  }
+
+  return colorMap;
+}
+
 async function runCalendarUpdate({ cityConfig, festivalUrls = [], preferences, userEmail, referenceDate = new Date() }) {
   const logs = [];
   const city = cityConfig.name || 'Zaragoza';
@@ -1446,6 +1531,11 @@ async function runCalendarUpdate({ cityConfig, festivalUrls = [], preferences, u
     referenceDate
   );
   const concertVenues = extractConcertVenuesCatalog(allShowFiltered);
+  assignConcertVenueColorsByVolume(allCollected, {
+    colorThreshold: cityConfig?.colorThreshold,
+    customVenueColors: cityConfig?.customVenueColors,
+    concertVenues
+  });
   const theaterVenues = extractTheaterVenuesCatalog(allShowFiltered);
   const exhibitionVenues = extractExhibitionVenuesCatalog(allShowFiltered);
   const concertStyles = extractConcertStylesCatalog(allShowFiltered);
@@ -1785,6 +1875,7 @@ module.exports = {
   extractExhibitionVenuesCatalog,
   extractConcertStylesCatalog,
   extractConcertFestivalsCatalog,
+  assignConcertVenueColorsByVolume,
   parseSpanishDateText,
   formatDateYMD,
   addDays,

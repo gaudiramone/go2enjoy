@@ -3,7 +3,7 @@ const cors = require('cors');
 const crypto = require('crypto');
 const fs = require('fs');
 const path = require('path');
-const { runCalendarUpdate, formatDateYMD, VALID_SHOW_TYPES } = require('./scraperEngine');
+const { runCalendarUpdate, formatDateYMD, assignConcertVenueColorsByVolume, VALID_SHOW_TYPES } = require('./scraperEngine');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -569,7 +569,7 @@ app.put('/api/app-config', requireAdmin, (req, res) => {
 // POST add or update a single city (solo Admin)
 app.post('/api/app-config/city', requireAdmin, (req, res) => {
   const appConfig = loadAppConfig();
-  const { name, country, urls } = req.body;
+  const { name, country, urls, colorThreshold, customVenueColors } = req.body;
   if (!name || !name.trim()) {
     return res.status(400).json({ error: 'El nombre de la ciudad es obligatorio' });
   }
@@ -579,13 +579,53 @@ app.post('/api/app-config/city', requireAdmin, (req, res) => {
     ? urls.map(u => u.trim()).filter(Boolean)
     : String(urls || '').split('\n').map(u => u.trim()).filter(Boolean);
 
+  const prevCity = appConfig.cities[cleanName] || {};
+  const parsedThreshold = Number(colorThreshold);
+  const cleanThreshold = Number.isFinite(parsedThreshold) && parsedThreshold >= 1
+    ? Math.min(200, Math.round(parsedThreshold))
+    : (Number(prevCity.colorThreshold) || 10);
+
+  let cleanCustomColors = prevCity.customVenueColors && typeof prevCity.customVenueColors === 'object'
+    ? { ...prevCity.customVenueColors }
+    : {};
+  if (customVenueColors && typeof customVenueColors === 'object') {
+    cleanCustomColors = {};
+    for (const [tag, hex] of Object.entries(customVenueColors)) {
+      const t = String(tag || '').trim();
+      const h = String(hex || '').trim();
+      if (t && /^#[0-9a-f]{6}$/i.test(h)) {
+        cleanCustomColors[t] = h;
+      }
+    }
+  }
+
   appConfig.cities[cleanName] = {
     name: cleanName,
     country: cleanCountry,
-    urls: cleanUrls
+    urls: cleanUrls,
+    colorThreshold: cleanThreshold,
+    customVenueColors: cleanCustomColors
   };
   const saved = saveAppConfig(appConfig);
   res.json({ ok: true, city: saved.cities[cleanName], appConfig: saved });
+});
+
+app.post('/api/admin/city/reapply-colors', requireAdmin, (req, res) => {
+  const cityName = String(req.body?.city || '').trim();
+  if (!cityName) return res.status(400).json({ ok: false, error: 'Ciudad requerida' });
+  const appConfig = loadAppConfig();
+  const cfg = appConfig.cities?.[cityName] || {};
+  const entry = loadCityCacheEntry(cityName);
+  if (!entry || !Array.isArray(entry.events)) {
+    return res.status(404).json({ ok: false, error: `No hay caché generada para ${cityName}.` });
+  }
+  assignConcertVenueColorsByVolume(entry.events, {
+    colorThreshold: cfg.colorThreshold,
+    customVenueColors: cfg.customVenueColors,
+    concertVenues: entry.concertVenues
+  });
+  saveCityCacheEntry(cityName, entry);
+  res.json({ ok: true, city: cityName, concertVenues: entry.concertVenues || [] });
 });
 
 // PUT General Festival URLs (solo Admin)
@@ -2340,6 +2380,7 @@ app.get('/api/admin/overview', requireAdmin, (req, res) => {
           updatedAt: entry?.meta?.updatedAt || null,
           logs: Array.isArray(entry?.meta?.logs) ? entry.meta.logs : [],
           concertVenuesCount: Array.isArray(entry?.concertVenues) ? entry.concertVenues.length : 0,
+          concertVenues: Array.isArray(entry?.concertVenues) ? entry.concertVenues : [],
           theaterVenuesCount: Array.isArray(entry?.theaterVenues) ? entry.theaterVenues.length : 0,
           exhibitionVenuesCount: Array.isArray(entry?.exhibitionVenues) ? entry.exhibitionVenues.length : 0,
           concertStyles: Array.isArray(entry?.concertStyles) ? entry.concertStyles : []
