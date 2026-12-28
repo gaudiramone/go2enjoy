@@ -270,14 +270,14 @@ const STYLE_DETECTION_RULES = [
   { label: 'Jazz', tag: 'JAZZ', color: '#f59e0b', keywords: ['jazz', 'swing', 'bebop', 'saxo', 'saxofón', 'cuarteto de jazz', 'trío de jazz', 'd’rivera', 'chris potter', 'improvisación', 'big band', 'bossa nova'] },
   { label: 'Blues', tag: 'BLUES', color: '#3b82f6', keywords: ['blues', 'rhythm and blues', 'r&b', 'mojothunder', 'armónica'] },
   { label: 'Soul / Funk', tag: 'SOUL / FUNK', color: '#eab308', keywords: ['soul', 'funk', 'funky', 'motown', 'gospel', 'derobert', 'groove', 'afrobeat'] },
-  { label: 'Clásica', tag: 'CLÁSICA', color: '#6366f1', keywords: ['clásica', 'clasica', 'filarmónica', 'filarmonica', 'sinfónica', 'sinfonica', 'sinfónico', 'sinfonico', 'orquesta', 'cámara', 'chamber', 'opera', 'ópera', 'coro', 'coral', 'polifónica', 'mozart', 'beethoven', 'bach', 'vivaldi', 'chopin', 'piano', 'violín', 'chelo', 'soprano', 'barroco', 'zarzuela', 'banda de música', 'recital lírico', 'banda sonora', 'bso'] },
+  { label: 'Clásica', tag: 'CLÁSICA', color: '#6366f1', keywords: ['clásica', 'clasica', 'clásicos', 'clasicos', 'música clásica', 'musica clasica', 'filarmónica', 'filarmonica', 'sinfónica', 'sinfonica', 'sinfónico', 'sinfonico', 'sinfonía', 'sinfonia', 'orquesta', 'cámara', 'chamber', 'opera', 'ópera', 'coro', 'coral', 'polifónica', 'mozart', 'beethoven', 'bach', 'vivaldi', 'chopin', 'schubert', 'brahms', 'tchaikovsky', 'chaikovski', 'rachmaninoff', 'mahler', 'debussy', 'ravel', 'piano', 'violín', 'violin', 'violonchelo', 'chelo', 'cello', 'cuarteto de cuerda', 'sonata', 'concierto para', 'soprano', 'tenor', 'barítono', 'barroco', 'barroca', 'zarzuela', 'banda de música', 'recital', 'recital lírico', 'banda sonora', 'bso', 'arpa', 'flauta travesera'] },
   { label: 'Indie / Alternativo', tag: 'INDIE / ALT', color: '#10b981', keywords: ['indie', 'alternativo', 'alternative', 'shoegaze', 'post-punk', 'post punk', 'post-rock', 'psych', 'temples', 'lata gourmet', 'neo-psicodélico', 'the smiths', 'sobrezero', 'new wave', 'dream pop'] },
   { label: 'Punk', tag: 'PUNK', color: '#e11d48', keywords: ['punk', 'punk rock', 'hardcore', 'motosierras', 'zumbidos', 'gbh', 'kamikazes', 'insurrectos', 'kalumnia', 'nerve agent', 'ska-punk'] },
   { label: 'Metal / Heavy', tag: 'METAL / HEAVY', color: '#7c3aed', keywords: ['metal', 'heavy', 'heavy metal', 'thrash', 'death metal', 'black metal', 'metalcore', 'nu metal', 'metallica', 'system of a down', 'alien steel', 'bloodorn'] },
   { label: 'Pop', tag: 'POP', color: '#ec4899', keywords: ['pop', 'synthpop', 'synth pop', 'techno pop', 'melódico', 'mercedes cañas', 'bombai', 'ruslana', 'éxitos', 'pop español', 'indie pop'] },
   { label: 'Urbano / Rap', tag: 'URBANO / RAP', color: '#8b5cf6', keywords: ['rap', 'hip hop', 'hip-hop', 'hiphop', 'trap', 'urbano', 'urbana', 'reguetón', 'regueton', 'reggaeton', 'flow 2000', 'abhir', 'l\'haine', 'lhaine', 'ziro', 'freestyle'] },
   { label: 'Electrónica', tag: 'ELECTRÓNICA', color: '#06b6d4', keywords: ['electrónica', 'electronica', 'electronic', 'house', 'techno', 'dj', 'dj set', 'club', 'fiesta', 'party', 'edm', 'ambient', 'experimental', 'acid house', 'trip hop', 'sintetizador', 'darkwave', 'industrial', 'drum and bass', 'trance'] },
-  { label: 'Flamenco', tag: 'FLAMENCO', color: '#f97316', keywords: ['flamenco', 'copla', 'rumba', 'cante', 'tablao', 'guitarra española', 'jondura', 'estopa', 'melendi'] },
+  { label: 'Flamenco', tag: 'FLAMENCO', color: '#f97316', keywords: ['flamenco', 'flamenca', 'guitarra flamenca', 'baile flamenco', 'cantaor', 'cantaora', 'copla', 'rumba', 'cante', 'tablao', 'guitarra española', 'jondura', 'estopa', 'melendi'] },
   { label: 'Folk / Cantautor', tag: 'FOLK / CANTAUTOR', color: '#84cc16', keywords: ['folk', 'cantautor', 'canción de autor', 'trova', 'acústico', 'acustico', 'acoustic', 'tradicional', 'jota', 'celta', 'raíz', 'country', 'bluegrass', 'rupatrupa', 'bladimir ros'] },
   { label: 'Latino / Mestizaje', tag: 'LATINO / SKA', color: '#14b8a6', keywords: ['salsa', 'bachata', 'cumbia', 'merengue', 'reggae', 'ska', 'latino', 'balkan', 'balcánica', 'gypsy', 'tango', 'bolero', 'irregular roots', 'mestizaje'] }
 ];
@@ -1730,6 +1730,25 @@ async function classifyConcertStylesWithAI(events, city = 'Zaragoza') {
         viaAi++;
       }
     });
+
+    // 3. Para los que sigan sin estilo, leer la descripción de la ficha del evento antes de dejar "Sin especificar"
+    const stillUnclassified = pending.filter(e => !e.musicStyle && e.url && /^https?:\/\//i.test(e.url)).slice(0, 45);
+    if (stillUnclassified.length > 0) {
+      await runWithConcurrency(stillUnclassified, 10, async (ev) => {
+        try {
+          const det = await fetchEventDetailOnClick(ev.url);
+          if (det?.description) {
+            const cleanVenue = ev.venue && !ev.venue.startsWith('Otros Escenarios') ? ev.venue : '';
+            const textForStyle = cleanVenue ? det.description.split(cleanVenue).join(' ') : det.description;
+            const fromDesc = extractStyleFromDescription(ev.title, textForStyle);
+            if (fromDesc) {
+              ev.musicStyle = fromDesc;
+              viaAi++;
+            }
+          }
+        } catch {}
+      });
+    }
   }
 
   const classified = concerts.filter(e => Boolean(e.musicStyle)).length;
