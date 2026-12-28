@@ -1,7 +1,7 @@
 {
   "userProfile": {
     "email": "arturo.ordobas@gmail.com",
-    "selectedCity": "Murcia",
+    "selectedCity": "Alicante",
     "preferences": {
       "A": {
         "showTypes": [
@@ -100,29 +100,29 @@
   "concertVenues": [],
   "calendarEvents": [],
   "lastUpdateMeta": {
-    "updatedAt": "2026-12-28T11:49:36.828Z",
-    "city": "Murcia",
+    "updatedAt": "2026-12-28T11:49:56.975Z",
+    "city": "Alicante",
     "referenceDate": "2026-12-28",
     "oneYearHorizon": "2027-12-28",
-    "totalScanned": 126,
-    "totalMatched": 110,
+    "totalScanned": 91,
+    "totalMatched": 84,
     "logs": [
       "👤 Usuario Google activo (Agenda e IA): arturo.ordobas@gmail.com",
-      "🚀 Iniciando búsqueda de Espectáculos (A) para Murcia",
-      "🔗 URLs configuradas para Murcia: https://conciertos.club/murcia, https://www.songkick.com/metro-areas/28768-spain-murcia",
+      "🚀 Iniciando búsqueda de Espectáculos (A) para Alicante",
+      "🔗 URLs configuradas para Alicante: https://conciertos.club/alicante, https://www.songkick.com/metro-areas/34604-spain-alicante",
       "🎪 URLs generales de Festivales: https://inverfest.com/conciertos/, https://inverfest.com/zgz/, https://negufest.com/",
       "🎭 Tipos seleccionados: Conciertos, Teatro, Cine, Exposiciones",
-      "✓ Escaneado Conciertos.club (https://conciertos.club/murcia): 126 eventos extraídos",
-      "⚠ Aviso en Songkick (https://www.songkick.com/metro-areas/28768-spain-murcia): No se pudo descargar la página principal de Songkick",
-      "🎪 Escaneado Festival (https://inverfest.com/conciertos/) para Murcia: 0 eventos en esta ciudad",
-      "🎪 Escaneado Festival (https://inverfest.com/zgz/) para Murcia: 0 eventos en esta ciudad",
-      "🎪 Escaneado Festival (https://negufest.com/) para Murcia: 0 eventos en esta ciudad",
-      "🤖 IA Estilos Musicales: 70 conciertos catalogados (5 por IA, 56 sin especificar).",
-      "🎸 Salas con conciertos detectadas: [REAL CASINO DE MUR: 30], [GARAJE BEAT CLUB: 15], [SALA REM: 12], [SALA MAMBA!: 10], [LA CASA DE LA LUZ: 6], [MUSIK: 6], [AUDITORIO ZGZ: 5], [TEATRO CIRCO MURCI: 5], [CAFÉ DE ALBA: 4], [LA YESERÍA: 4], [SALA REVÓLVER: 2], [TEATRO ROMEA: 2], [SALA SPECTRUM: 2], [LA PUERTA FALSA: 2], [CASA DE LA CULTURA: 1], [TEATRO VILLA DE MO: 1], [ALVIENTO: 1], [MISTER WITT: 1], [LA ALMAZARA CENTRO: 1]",
+      "✓ Escaneado Conciertos.club (https://conciertos.club/alicante): 91 eventos extraídos",
+      "⚠ Aviso en Songkick (https://www.songkick.com/metro-areas/34604-spain-alicante): No se pudo descargar la página principal de Songkick",
+      "🎪 Escaneado Festival (https://inverfest.com/conciertos/) para Alicante: 0 eventos en esta ciudad",
+      "🎪 Escaneado Festival (https://inverfest.com/zgz/) para Alicante: 0 eventos en esta ciudad",
+      "🎪 Escaneado Festival (https://negufest.com/) para Alicante: 0 eventos en esta ciudad",
+      "🤖 IA Estilos Musicales: 53 conciertos catalogados (5 por IA, 38 sin especificar).",
+      "🎸 Salas con conciertos detectadas: [MUSEO ARQUEOLÓGICO: 29], [SALA MAREAROCK: 11], [MARMARELA: 7], [SALA EUTERPE: 6], [CONFETTI: 3], [SÖDA BAR: 3], [AUDITORIO ZGZ: 2], [LA GRAMOLA: 2], [AUDITORI LA NUCIA: 2], [SALA STEREO: 2], [SALA THE ONE: 2], [THE FUNK: 2], [TNT BLUES: 2], [FUNDACIÓN MEDITERR: 2], [TEATRO PRINCIPAL: 1], [GRAN TEATRO: 1], [TEATRO RÍO: 1], [TEATRO CHAPÍ: 1], [PLAZA DE TOROS DE: 1], [DOMINIC'S: 1], [HALÖ CLUB: 1], [TEATRO MUNICIPAL D: 1], [LA LLOTJA: 1]",
       "🎭 Teatros / Salas detectadas: ",
       "🖼️ Salas de Exposiciones detectadas: ",
-      "🎵 Estilos musicales detectados en la descripción: [SIN ESPECIFICAR: 42], [ROCK: 27], [FOLK / CANTAUTOR: 10], [URBANO / RAP: 7], [POP: 6], [PUNK: 5], [JAZZ: 3], [CLÁSICA: 3], [LATINO / SKA: 3], [FLAMENCO: 1], [METAL / HEAVY: 1], [ELECTRÓNICA: 1], [INDIE / ALT: 1]",
-      "🎯 Total eventos únicos añadidos al calendario (sin duplicados): 110"
+      "🎵 Estilos musicales detectados en la descripción: [SIN ESPECIFICAR: 34], [ROCK: 22], [FOLK / CANTAUTOR: 7], [URBANO / RAP: 6], [CLÁSICA: 3], [LATINO / SKA: 3], [PUNK: 2], [ELECTRÓNICA: 2], [BLUES: 2], [SOUL / FUNK: 1], [INDIE / ALT: 1], [JAZZ: 1]",
+      "🎯 Total eventos únicos añadidos al calendario (sin duplicados): 84"
     ]
   },
   "concertStyles": [],
