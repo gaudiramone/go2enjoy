@@ -141,7 +141,14 @@ function resolveVenueTagAndColor(rawVenue, city = 'Zaragoza', onlyKnownPresets =
     .trim();
 
   const norm = normalizeText(clean);
+  const cityNorm = normalizeText(city || 'zaragoza');
   for (const preset of KNOWN_VENUE_META) {
+    const presetNameNorm = normalizeText(preset.name || '');
+    const isZaragozaPreset = presetNameNorm.includes('zaragoza') || preset.tag === 'TEATRO ESQUINAS' || preset.tag === 'AUDITORIO ZGZ' || preset.tag === 'CENTRO CÍVICO';
+    if (isZaragozaPreset && !cityNorm.includes('zaragoza') && !norm.includes('zaragoza')) continue;
+    const isMadridPreset = presetNameNorm.includes('madrid') || preset.tag === 'MATADERO';
+    if (isMadridPreset && !cityNorm.includes('madrid') && !norm.includes('madrid')) continue;
+
     if (preset.match.some(m => norm.includes(normalizeText(m)))) {
       return {
         venueName: preset.name,
