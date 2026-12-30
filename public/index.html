@@ -528,6 +528,17 @@
               <label for="promoPriceInput" class="block text-xs font-bold text-slate-300 mb-1">Precio (opcional)</label>
               <input id="promoPriceInput" type="text" maxlength="40" placeholder="Ej: 15€, Gratis, Taquilla... (opcional)" class="w-full rounded-xl bg-slate-800 border border-slate-700 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-indigo-500" />
             </div>
+
+            <div class="sm:col-span-2 space-y-2">
+              <label for="promoImageInput" class="block text-xs font-bold text-slate-300">Imagen / Cartel (opcional, se comprime automáticamente)</label>
+              <div class="flex flex-wrap items-center gap-3">
+                <input id="promoImageInput" type="file" accept="image/jpeg,image/png,image/webp" onchange="onPromoImageSelected(this)" class="block text-xs text-slate-300 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-indigo-600/30 file:text-indigo-200 hover:file:bg-indigo-600 hover:file:text-white cursor-pointer" />
+                <button id="promoImageClearBtn" type="button" onclick="clearPromoImageSelection()" class="hidden px-2.5 py-1 rounded-lg bg-rose-500/20 hover:bg-rose-600 text-rose-200 hover:text-white text-[11px] font-bold transition">✕ Quitar imagen</button>
+              </div>
+              <div id="promoImagePreviewWrap" class="hidden">
+                <img id="promoImagePreview" src="" alt="Vista previa del cartel" class="max-h-40 rounded-xl border border-slate-700 object-contain bg-slate-950" />
+              </div>
+            </div>
           </div>
 
           <div id="promoSubmitStatus" class="hidden rounded-xl px-3.5 py-2.5 text-xs font-semibold"></div>
@@ -1377,6 +1388,9 @@
           </div>
           <p id="modalNotesRow" class="hidden truncate"><strong>📝 Observaciones:</strong> <span id="modalNotes"></span></p>
         </div>
+        <div id="modalAportacionImageWrap" class="hidden">
+          <img id="modalAportacionImage" src="" alt="Cartel del evento" onclick="window.open(this.src, '_blank')" title="Pulsa para ampliar" class="w-full max-h-44 object-contain rounded-xl border border-slate-700/70 bg-slate-950 cursor-pointer" />
+        </div>
         <div class="grid grid-cols-[120px_1fr_120px] items-center gap-2 pt-1">
           <button id="modalPrevBtn" type="button" onclick="navigateModalEvent(-1)" class="w-full px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 disabled:opacity-40 disabled:cursor-not-allowed text-xs font-bold text-slate-200 border border-slate-700 transition whitespace-nowrap flex items-center justify-center gap-1.5"><svg class="w-6 h-6 shrink-0 text-indigo-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg><span>Anterior</span></button>
           <span id="modalNavPos" class="text-[11px] font-mono tabular-nums text-slate-400 text-center"></span>
@@ -2132,6 +2146,54 @@
     }
 
     let promoUpcomingEvents = [];
+    let promoSelectedImageDataUrl = '';
+
+    function clearPromoImageSelection() {
+      promoSelectedImageDataUrl = '';
+      const input = document.getElementById('promoImageInput');
+      const wrap = document.getElementById('promoImagePreviewWrap');
+      const img = document.getElementById('promoImagePreview');
+      const clr = document.getElementById('promoImageClearBtn');
+      if (input) input.value = '';
+      if (img) img.src = '';
+      if (wrap) wrap.classList.add('hidden');
+      if (clr) clr.classList.add('hidden');
+    }
+
+    function onPromoImageSelected(input) {
+      const file = input?.files?.[0];
+      if (!file) {
+        clearPromoImageSelection();
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = () => {
+        const tempImg = new Image();
+        tempImg.onload = () => {
+          const maxSide = 900;
+          let w = tempImg.width;
+          let h = tempImg.height;
+          if (w > maxSide || h > maxSide) {
+            if (w >= h) { h = Math.round((h * maxSide) / w); w = maxSide; }
+            else { w = Math.round((w * maxSide) / h); h = maxSide; }
+          }
+          const canvas = document.createElement('canvas');
+          canvas.width = w;
+          canvas.height = h;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(tempImg, 0, 0, w, h);
+          promoSelectedImageDataUrl = canvas.toDataURL('image/jpeg', 0.78);
+          const wrap = document.getElementById('promoImagePreviewWrap');
+          const img = document.getElementById('promoImagePreview');
+          const clr = document.getElementById('promoImageClearBtn');
+          if (img) img.src = promoSelectedImageDataUrl;
+          if (wrap) wrap.classList.remove('hidden');
+          if (clr) clr.classList.remove('hidden');
+        };
+        tempImg.src = reader.result;
+      };
+      reader.readAsDataURL(file);
+    }
 
     function switchPromoSubTab(subTab) {
       const isAdd = subTab !== 'list';
@@ -2191,16 +2253,22 @@
         const globalIdx = promoUpcomingEvents.indexOf(ev);
         const author = ev.submittedBy || ev.contributionLabel || 'Usuario';
         const styleText = ev.musicStyle ? ` · ${escapeChatHtml(ev.musicStyle)}` : '';
+        const thumbHtml = ev.imageUrl
+          ? `<img src="${escapeChatHtml(ev.imageUrl)}" alt="" class="w-14 h-14 rounded-lg object-cover border border-slate-700 shrink-0 bg-slate-900" />`
+          : '';
         return `
           <div class="rounded-xl border border-slate-800 bg-slate-950/70 p-3 flex flex-wrap items-center justify-between gap-2.5 hover:border-slate-700 transition">
-            <div class="min-w-0 space-y-1">
-              <div class="flex flex-wrap items-center gap-1.5">
-                <span class="px-2 py-0.5 rounded-full bg-indigo-500/20 text-indigo-200 text-[10px] font-bold">${escapeChatHtml(ev.subType || '')}${styleText}</span>
-                <span class="px-2 py-0.5 rounded-full bg-slate-800 text-pink-300 text-[10px] font-bold">🏙️ ${escapeChatHtml(ev.city || '')}</span>
-                <span class="px-2 py-0.5 rounded-full bg-cyan-500/15 border border-cyan-500/30 text-cyan-200 text-[10px] font-bold">🙋 ${escapeChatHtml(author)}</span>
+            <div class="flex items-center gap-3 min-w-0 flex-1">
+              ${thumbHtml}
+              <div class="min-w-0 space-y-1">
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <span class="px-2 py-0.5 rounded-full bg-indigo-500/20 text-indigo-200 text-[10px] font-bold">${escapeChatHtml(ev.subType || '')}${styleText}</span>
+                  <span class="px-2 py-0.5 rounded-full bg-slate-800 text-pink-300 text-[10px] font-bold">🏙️ ${escapeChatHtml(ev.city || '')}</span>
+                  <span class="px-2 py-0.5 rounded-full bg-cyan-500/15 border border-cyan-500/30 text-cyan-200 text-[10px] font-bold">🙋 ${escapeChatHtml(author)}</span>
+                </div>
+                <div class="text-sm font-extrabold text-white truncate">${escapeChatHtml(ev.title || '')}</div>
+                <div class="text-xs text-slate-400 truncate">📅 ${escapeChatHtml(ev.date || '')} · 🕒 ${escapeChatHtml(ev.time || '')} · 📍 ${escapeChatHtml(ev.venue || '')} · 💶 ${escapeChatHtml(ev.price || 'Por confirmar')}</div>
               </div>
-              <div class="text-sm font-extrabold text-white truncate">${escapeChatHtml(ev.title || '')}</div>
-              <div class="text-xs text-slate-400 truncate">📅 ${escapeChatHtml(ev.date || '')} · 🕒 ${escapeChatHtml(ev.time || '')} · 📍 ${escapeChatHtml(ev.venue || '')} · 💶 ${escapeChatHtml(ev.price || 'Por confirmar')}</div>
             </div>
             <button type="button" onclick="openEventModal(promoUpcomingEvents[${globalIdx}], promoUpcomingEvents)" class="px-3 py-1.5 rounded-lg bg-amber-600/20 hover:bg-amber-600 text-amber-200 hover:text-white border border-amber-500/40 text-xs font-bold transition shrink-0">
               👁️ Ver ficha
@@ -2248,7 +2316,7 @@
         const res = await fetch('/api/aportaciones', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ title, subType, musicStyle, venue, city, date, time, price, submittedBy, submittedByEmail })
+          body: JSON.stringify({ title, subType, musicStyle, venue, city, date, time, price, imageDataUrl: promoSelectedImageDataUrl, submittedBy, submittedByEmail })
         });
         const data = await res.json();
         if (!res.ok) {
@@ -2256,6 +2324,7 @@
           return;
         }
         setStatus(`✅ Evento "${title}" añadido al calendario de ${city} (Aportacion ${submittedBy}).`, false);
+        clearPromoImageSelection();
         loadPromoAportacionesList();
         document.getElementById('promoTitleInput').value = '';
         document.getElementById('promoVenueInput').value = '';
@@ -3058,6 +3127,18 @@
           contribRow.classList.remove('hidden');
         } else {
           contribRow.classList.add('hidden');
+        }
+      }
+
+      const imgWrap = document.getElementById('modalAportacionImageWrap');
+      const imgEl = document.getElementById('modalAportacionImage');
+      if (imgWrap && imgEl) {
+        if (ev.imageUrl) {
+          imgEl.src = ev.imageUrl;
+          imgWrap.classList.remove('hidden');
+        } else {
+          imgEl.src = '';
+          imgWrap.classList.add('hidden');
         }
       }
 
@@ -6213,6 +6294,18 @@
         }
       }
 
+      const imgWrap = document.getElementById('modalAportacionImageWrap');
+      const imgEl = document.getElementById('modalAportacionImage');
+      if (imgWrap && imgEl) {
+        if (ev.imageUrl) {
+          imgEl.src = ev.imageUrl;
+          imgWrap.classList.remove('hidden');
+        } else {
+          imgEl.src = '';
+          imgWrap.classList.add('hidden');
+        }
+      }
+
       const expoRange = getExhibitionDateRange(ev);
         const pickedDate = expoRange
           ? (modalProfileChosenDate || ev.date || expoRange.start)
@@ -8964,6 +9057,18 @@
           contribRow.classList.remove('hidden');
         } else {
           contribRow.classList.add('hidden');
+        }
+      }
+
+      const imgWrap = document.getElementById('modalAportacionImageWrap');
+      const imgEl = document.getElementById('modalAportacionImage');
+      if (imgWrap && imgEl) {
+        if (ev.imageUrl) {
+          imgEl.src = ev.imageUrl;
+          imgWrap.classList.remove('hidden');
+        } else {
+          imgEl.src = '';
+          imgWrap.classList.add('hidden');
         }
       }
 
