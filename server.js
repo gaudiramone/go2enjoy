@@ -3,12 +3,24 @@ const cors = require('cors');
 const crypto = require('crypto');
 const fs = require('fs');
 const path = require('path');
-const { runCalendarUpdate, formatDateYMD, assignConcertVenueColorsByVolume, VALID_SHOW_TYPES } = require('./scraperEngine');
+const {
+  runCalendarUpdate,
+  formatDateYMD,
+  assignConcertVenueColorsByVolume,
+  resolveVenueTagAndColor,
+  resolveStyleTagAndColor,
+  extractConcertVenuesCatalog,
+  extractTheaterVenuesCatalog,
+  extractExhibitionVenuesCatalog,
+  extractConcertStylesCatalog,
+  VALID_SHOW_TYPES
+} = require('./scraperEngine');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
 const DATA_DIR = path.join(__dirname, 'data');
 const CITIES_DIR = path.join(DATA_DIR, 'cities');
+const APORTACIONES_DIR = path.join(DATA_DIR, 'aportaciones');
 const CONFIG_PATH = path.join(DATA_DIR, 'config.json');
 const DB_PATH = path.join(DATA_DIR, 'db.json');
 const USER_PROFILES_PATH = path.join(DATA_DIR, 'user_profiles.json');
@@ -526,13 +538,148 @@ function loadAllCityCaches() {
   return out;
 }
 
+function getCityAportacionesFileName(cityName) {
+  const safeCity = String(cityName || 'Zaragoza').trim().replace(/[\\/:*?"<>|]/g, '_') || 'Zaragoza';
+  return `${safeCity}Aportaciones.json`;
+}
+
+function getCityAportacionesRelPath(cityName) {
+  return `aportaciones/${getCityAportacionesFileName(cityName)}`;
+}
+
+function normalizeTextSimple(str) {
+  return String(str || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9\s]/g, ' ').replace(/\s+/g, ' ').trim();
+}
+
+function buildAportacionEventObject(input, existing = null) {
+  const city = String(input.city || existing?.city || 'Zaragoza').trim() || 'Zaragoza';
+  const title = String(input.title || existing?.title || '').trim();
+  const subType = VALID_SHOW_TYPES.includes(input.subType) ? input.subType : (existing?.subType || 'Conciertos');
+  const musicStyle = String(input.musicStyle ?? existing?.musicStyle ?? '').trim();
+  const venue = String(input.venue || existing?.venue || '').trim();
+  const date = String(input.date || existing?.date || '').trim();
+  const time = String(input.time || existing?.time || '20:00').trim();
+  const price = String(input.price ?? existing?.price ?? '').trim() || 'Por confirmar';
+  const submittedBy = String(input.submittedBy || existing?.submittedBy || 'Usuario').trim() || 'Usuario';
+  const submittedByEmail = String(input.submittedByEmail || existing?.submittedByEmail || '').trim().toLowerCase();
+  const vMeta = resolveVenueTagAndColor(venue, city);
+  const sMeta = subType === 'Conciertos' ? resolveStyleTagAndColor(musicStyle) : { styleTag: '', styleColor: '' };
+  const contributionLabel = `Aportacion ${submittedBy}`;
+  return {
+    id: existing?.id || `aport-${crypto.randomBytes(6).toString('hex')}`,
+    title,
+    artistName: title,
+    subType,
+    musicStyle: subType === 'Conciertos' ? (musicStyle || 'Sin especificar') : musicStyle,
+    styleTag: sMeta.styleTag || '',
+    styleColor: sMeta.styleColor || '',
+    venue: vMeta.venueName || venue,
+    venueTag: vMeta.venueTag || venue.toUpperCase().slice(0, 18),
+    venueColor: vMeta.venueColor || '#6366f1',
+    date,
+    time,
+    city,
+    price,
+    url: '',
+    section: 'A',
+    isContribution: true,
+    contributionLabel,
+    sourceName: contributionLabel,
+    submittedBy,
+    submittedByEmail,
+    submittedAt: existing?.submittedAt || new Date().toISOString()
+  };
+}
+
+function loadCityAportaciones(cityName) {
+  const cleanCity = String(cityName || '').trim();
+  if (!cleanCity) return { city: '', events: [] };
+  try {
+    const full = path.join(DATA_DIR, getCityAportacionesRelPath(cleanCity));
+    if (!fs.existsSync(full)) return { city: cleanCity, events: [] };
+    const parsed = JSON.parse(fs.readFileSync(full, 'utf8'));
+    return {
+      city: parsed?.city || cleanCity,
+      events: Array.isArray(parsed?.events) ? parsed.events : []
+    };
+  } catch {
+    return { city: cleanCity, events: [] };
+  }
+}
+
+function saveCityAportaciones(cityName, data) {
+  const cleanCity = String(cityName || '').trim();
+  if (!cleanCity) return;
+  if (!fs.existsSync(APORTACIONES_DIR)) {
+    fs.mkdirSync(APORTACIONES_DIR, { recursive: true });
+  }
+  const rel = getCityAportacionesRelPath(cleanCity);
+  const payload = {
+    city: cleanCity,
+    updatedAt: new Date().toISOString(),
+    events: Array.isArray(data?.events) ? data.events : []
+  };
+  fs.writeFileSync(path.join(DATA_DIR, rel), JSON.stringify(payload, null, 2), 'utf8');
+  scheduleGitHubSync(rel, 300);
+}
+
+function loadAllAportaciones() {
+  const all = [];
+  try {
+    if (!fs.existsSync(APORTACIONES_DIR)) return all;
+    for (const file of fs.readdirSync(APORTACIONES_DIR)) {
+      if (!file.endsWith('.json')) continue;
+      try {
+        const parsed = JSON.parse(fs.readFileSync(path.join(APORTACIONES_DIR, file), 'utf8'));
+        const city = parsed?.city || file.replace(/Aportaciones\.json$/i, '');
+        const list = Array.isArray(parsed?.events) ? parsed.events : [];
+        for (const ev of list) {
+          all.push({ ...ev, city: ev.city || city, _file: file });
+        }
+      } catch {}
+    }
+  } catch {}
+  return all.sort((a, b) => String(b.submittedAt || '').localeCompare(String(a.submittedAt || '')));
+}
+
+function mergeEntryWithAportaciones(cityName, entry) {
+  const base = entry && typeof entry === 'object' ? entry : { events: [] };
+  const baseEvents = Array.isArray(base.events) ? [...base.events] : [];
+  const aport = loadCityAportaciones(cityName);
+  const todayYMD = formatDateYMD(new Date());
+  const validAport = (aport.events || []).filter(ev => ev?.date && ev.date >= todayYMD);
+  if (validAport.length === 0) return base;
+
+  const seenKeys = new Set(baseEvents.map(ev => `${ev.date}|${normalizeTextSimple(ev.title).slice(0, 40)}`));
+  let addedAny = false;
+  for (const ev of validAport) {
+    const key = `${ev.date}|${normalizeTextSimple(ev.title).slice(0, 40)}`;
+    if (seenKeys.has(key)) continue;
+    seenKeys.add(key);
+    baseEvents.push(buildAportacionEventObject(ev, ev));
+    addedAny = true;
+  }
+  if (!addedAny) return base;
+
+  baseEvents.sort((a, b) => `${a.date || ''} ${a.time || ''}`.localeCompare(`${b.date || ''} ${b.time || ''}`));
+  return {
+    ...base,
+    events: baseEvents,
+    concertVenues: extractConcertVenuesCatalog(baseEvents),
+    theaterVenues: extractTheaterVenuesCatalog(baseEvents),
+    exhibitionVenues: extractExhibitionVenuesCatalog(baseEvents),
+    concertStyles: extractConcertStylesCatalog(baseEvents)
+  };
+}
+
 // GET full state (without leaking any user's personal profile)
 app.get('/api/state', (req, res) => {
   const db = loadDb();
   const appConfig = loadAppConfig();
   const cityCache = loadAllCityCaches();
   const activeCity = db.userProfile?.selectedCity || appConfig.activeCity || 'Zaragoza';
-  const activeEntry = cityCache[activeCity] || loadCityCacheEntry(activeCity);
+  const rawActiveEntry = cityCache[activeCity] || loadCityCacheEntry(activeCity);
+  const activeEntry = mergeEntryWithAportaciones(activeCity, rawActiveEntry);
 
   res.json({
     ...db,
@@ -1950,11 +2097,12 @@ app.get('/api/music/artist', async (req, res) => {
 app.get('/api/city-events', (req, res) => {
   const appConfig = loadAppConfig();
   const cityName = String(req.query.city || appConfig.activeCity || 'Zaragoza').trim();
-  const entry = loadCityCacheEntry(cityName);
+  const rawEntry = loadCityCacheEntry(cityName);
+  const entry = mergeEntryWithAportaciones(cityName, rawEntry);
   res.json({
     ok: true,
     city: cityName,
-    cached: Boolean(entry),
+    cached: Boolean(rawEntry),
     events: entry?.events || [],
     concertVenues: entry?.concertVenues || [],
     concertFestivals: entry?.concertFestivals || [],
@@ -1966,6 +2114,190 @@ app.get('/api/city-events', (req, res) => {
       logs: [`ℹ️ ${cityName} aún no tiene eventos generados por el administrador.`]
     }
   });
+});
+
+// POST crear aportación de usuario (pasa directamente al calendario, sin URLs)
+app.post('/api/aportaciones', (req, res) => {
+  const {
+    title,
+    subType,
+    musicStyle,
+    venue,
+    date,
+    time,
+    city,
+    price,
+    submittedBy,
+    submittedByEmail
+  } = req.body || {};
+
+  const cleanTitle = String(title || '').trim();
+  const cleanSubType = String(subType || '').trim();
+  const cleanStyle = String(musicStyle || '').trim();
+  const cleanVenue = String(venue || '').trim();
+  const cleanDate = String(date || '').trim();
+  const cleanTime = String(time || '').trim();
+  const cleanCity = String(city || '').trim();
+  const cleanPrice = String(price || '').trim();
+  const cleanUser = String(submittedBy || '').trim() || (String(submittedByEmail || '').split('@')[0] || 'Usuario');
+
+  if (!cleanTitle || !cleanSubType || !cleanVenue || !cleanDate || !cleanTime || !cleanCity) {
+    return res.status(400).json({ error: 'Todos los campos obligatorios deben estar rellenos.' });
+  }
+  if (!VALID_SHOW_TYPES.includes(cleanSubType)) {
+    return res.status(400).json({ error: 'Categoría de espectáculo no válida.' });
+  }
+  if (cleanSubType === 'Conciertos' && !cleanStyle) {
+    return res.status(400).json({ error: 'El estilo musical es obligatorio para Conciertos.' });
+  }
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(cleanDate)) {
+    return res.status(400).json({ error: 'Formato de fecha no válido (YYYY-MM-DD).' });
+  }
+  if (!/^\d{2}:\d{2}$/.test(cleanTime)) {
+    return res.status(400).json({ error: 'Formato de hora no válido (HH:MM).' });
+  }
+
+  const todayYMD = formatDateYMD(new Date());
+  if (cleanDate < todayYMD) {
+    return res.status(400).json({ error: 'La fecha del evento no puede ser anterior a hoy.' });
+  }
+
+  // Comprobar duplicado en el calendario de la ciudad y en las aportaciones de esa ciudad
+  const normTitle = normalizeTextSimple(cleanTitle).slice(0, 40);
+  const cityCacheEntry = loadCityCacheEntry(cleanCity);
+  const existingEvents = Array.isArray(cityCacheEntry?.events) ? cityCacheEntry.events : [];
+  const aportStore = loadCityAportaciones(cleanCity);
+  const existingAport = Array.isArray(aportStore.events) ? aportStore.events : [];
+
+  const isDuplicate = [...existingEvents, ...existingAport].some(ev => {
+    if (!ev || ev.date !== cleanDate) return false;
+    return normalizeTextSimple(ev.title).slice(0, 40) === normTitle;
+  });
+
+  if (isDuplicate) {
+    return res.status(409).json({ error: 'Ya existe un evento con ese título en ese mismo día para esta ciudad.' });
+  }
+
+  const newEvent = buildAportacionEventObject({
+    title: cleanTitle,
+    subType: cleanSubType,
+    musicStyle: cleanStyle,
+    venue: cleanVenue,
+    date: cleanDate,
+    time: cleanTime,
+    city: cleanCity,
+    price: cleanPrice,
+    submittedBy: cleanUser,
+    submittedByEmail
+  });
+
+  aportStore.events.push(newEvent);
+  saveCityAportaciones(cleanCity, aportStore);
+
+  res.json({
+    ok: true,
+    fileName: getCityAportacionesFileName(cleanCity),
+    event: newEvent
+  });
+});
+
+// ADMIN: listar todas las aportaciones
+app.get('/api/admin/aportaciones', requireAdmin, (req, res) => {
+  const items = loadAllAportaciones();
+  res.json({ ok: true, items, total: items.length });
+});
+
+// ADMIN: editar una aportación existente
+app.put('/api/admin/aportaciones/:id', requireAdmin, (req, res) => {
+  const id = String(req.params.id || '').trim();
+  const { originalCity, title, subType, musicStyle, venue, date, time, city, price } = req.body || {};
+
+  const searchCities = [];
+  if (originalCity) searchCities.push(String(originalCity).trim());
+  if (fs.existsSync(APORTACIONES_DIR)) {
+    for (const f of fs.readdirSync(APORTACIONES_DIR)) {
+      if (f.endsWith('.json')) {
+        try {
+          const parsed = JSON.parse(fs.readFileSync(path.join(APORTACIONES_DIR, f), 'utf8'));
+          if (parsed?.city && !searchCities.includes(parsed.city)) searchCities.push(parsed.city);
+        } catch {}
+      }
+    }
+  }
+
+  let foundCity = '';
+  let foundIdx = -1;
+  let store = null;
+  for (const cName of searchCities) {
+    const s = loadCityAportaciones(cName);
+    const idx = (s.events || []).findIndex(ev => ev.id === id);
+    if (idx !== -1) {
+      foundCity = cName;
+      foundIdx = idx;
+      store = s;
+      break;
+    }
+  }
+
+  if (!store || foundIdx === -1) {
+    return res.status(404).json({ error: 'Aportación no encontrada.' });
+  }
+
+  const existing = store.events[foundIdx];
+  const updated = buildAportacionEventObject({
+    title: title ?? existing.title,
+    subType: subType ?? existing.subType,
+    musicStyle: musicStyle ?? existing.musicStyle,
+    venue: venue ?? existing.venue,
+    date: date ?? existing.date,
+    time: time ?? existing.time,
+    city: city ?? foundCity,
+    price: price ?? existing.price,
+    submittedBy: existing.submittedBy,
+    submittedByEmail: existing.submittedByEmail
+  }, existing);
+
+  if (updated.city !== foundCity) {
+    store.events.splice(foundIdx, 1);
+    saveCityAportaciones(foundCity, store);
+    const targetStore = loadCityAportaciones(updated.city);
+    targetStore.events.push(updated);
+    saveCityAportaciones(updated.city, targetStore);
+  } else {
+    store.events[foundIdx] = updated;
+    saveCityAportaciones(foundCity, store);
+  }
+
+  res.json({ ok: true, event: updated });
+});
+
+// ADMIN: borrar una aportación
+app.delete('/api/admin/aportaciones/:id', requireAdmin, (req, res) => {
+  const id = String(req.params.id || '').trim();
+  const cityHint = String(req.query.city || '').trim();
+  const searchCities = cityHint ? [cityHint] : [];
+  if (fs.existsSync(APORTACIONES_DIR)) {
+    for (const f of fs.readdirSync(APORTACIONES_DIR)) {
+      if (f.endsWith('.json')) {
+        try {
+          const parsed = JSON.parse(fs.readFileSync(path.join(APORTACIONES_DIR, f), 'utf8'));
+          if (parsed?.city && !searchCities.includes(parsed.city)) searchCities.push(parsed.city);
+        } catch {}
+      }
+    }
+  }
+
+  for (const cName of searchCities) {
+    const store = loadCityAportaciones(cName);
+    const before = store.events.length;
+    store.events = store.events.filter(ev => ev.id !== id);
+    if (store.events.length !== before) {
+      saveCityAportaciones(cName, store);
+      return res.json({ ok: true, deletedId: id, city: cName });
+    }
+  }
+
+  res.status(404).json({ error: 'Aportación no encontrada.' });
 });
 
 // POST Trigger AI Web & URL Update (solo Admin)
@@ -2001,6 +2333,7 @@ app.post('/api/calendar/update', requireAdmin, async (req, res) => {
 
     const cachedEntry = loadCityCacheEntry(cityName);
     if (!forceRefresh && cachedEntry && cachedEntry.date === todayYMD && cachedEntry.urlsKey === urlsKey) {
+      const mergedCached = mergeEntryWithAportaciones(cityName, cachedEntry);
       const cachedLogs = [
         `⚡ Caché diaria (${todayYMD}) para ${cityName}: datos recuperados sin volver a acceder a internet.`,
         ...(cachedEntry.meta?.logs || [])
@@ -2010,12 +2343,12 @@ app.post('/api/calendar/update', requireAdmin, async (req, res) => {
       return res.json({
         ok: true,
         cached: true,
-        events: cachedEntry.events || [],
-        concertVenues: cachedEntry.concertVenues || [],
-        concertFestivals: cachedEntry.concertFestivals || [],
-        theaterVenues: cachedEntry.theaterVenues || [],
-        exhibitionVenues: cachedEntry.exhibitionVenues || [],
-        concertStyles: cachedEntry.concertStyles || [],
+        events: mergedCached.events || [],
+        concertVenues: mergedCached.concertVenues || [],
+        concertFestivals: mergedCached.concertFestivals || [],
+        theaterVenues: mergedCached.theaterVenues || [],
+        exhibitionVenues: mergedCached.exhibitionVenues || [],
+        concertStyles: mergedCached.concertStyles || [],
         cityCache: loadAllCityCaches(),
         meta: db.lastUpdateMeta
       });
@@ -2057,18 +2390,19 @@ app.post('/api/calendar/update', requireAdmin, async (req, res) => {
       meta
     };
     saveCityCacheEntry(cityName, newCityEntry);
+    const mergedFresh = mergeEntryWithAportaciones(cityName, newCityEntry);
 
     db.lastUpdateMeta = meta;
     saveDb(db);
     res.json({
       ok: true,
       cached: false,
-      events: newCityEntry.events,
-      concertVenues: newCityEntry.concertVenues,
-      concertFestivals: newCityEntry.concertFestivals,
-      theaterVenues: newCityEntry.theaterVenues,
-      exhibitionVenues: newCityEntry.exhibitionVenues,
-      concertStyles: newCityEntry.concertStyles,
+      events: mergedFresh.events,
+      concertVenues: mergedFresh.concertVenues,
+      concertFestivals: mergedFresh.concertFestivals,
+      theaterVenues: mergedFresh.theaterVenues,
+      exhibitionVenues: mergedFresh.exhibitionVenues,
+      concertStyles: mergedFresh.concertStyles,
       cityCache: loadAllCityCaches(),
       meta: db.lastUpdateMeta
     });
