@@ -1743,9 +1743,9 @@ async function classifyConcertStylesWithAI(events, city = 'Zaragoza') {
     });
 
     // 3. Para los que sigan sin estilo, leer la descripción o campo Estilo de la ficha del evento antes de dejar "Sin especificar"
-    const stillUnclassified = pending.filter(e => !e.musicStyle && e.url && /^https?:\/\//i.test(e.url)).slice(0, 120);
+    const stillUnclassified = pending.filter(e => !e.musicStyle && e.url && /^https?:\/\//i.test(e.url)).slice(0, 400);
     if (stillUnclassified.length > 0) {
-      await runWithConcurrency(stillUnclassified, 15, async (ev) => {
+      await runWithConcurrency(stillUnclassified, 20, async (ev) => {
         try {
           const det = await fetchEventDetailOnClick(ev.url);
           const candidateText = [det?.styleText, det?.description].filter(Boolean).join(' ');
@@ -1853,7 +1853,7 @@ async function fetchEventDetailOnClick(eventUrl) {
       } catch (_) {}
     });
 
-    const pText = $('article p, .entry-content p').map((_, p) => $(p).text().trim()).get()
+    const pText = $('article p, .entry-content p, main p').map((_, p) => $(p).text().trim()).get()
       .filter(t => t.length > 25 && !/propuestas de rock,\s*blues,\s*soul,\s*jazz y otros estilos/i.test(t))
       .join(' ').replace(/\s+/g, ' ').trim();
     const metaDesc = ($('meta[name="description"]').attr('content') || $('meta[property="og:description"]').attr('content') || '').trim();
