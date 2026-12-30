@@ -1349,6 +1349,7 @@
             </a>
           </div>
           <p id="modalNotesRow" class="hidden truncate"><strong>📝 Observaciones:</strong> <span id="modalNotes"></span></p>
+          <p id="modalContributionRow" class="hidden truncate"><strong>🙋 Añadido por:</strong> <span id="modalContributionBy" class="text-cyan-300 font-semibold"></span></p>
         </div>
         <div class="grid grid-cols-[120px_1fr_120px] items-center gap-2 pt-1">
           <button id="modalPrevBtn" type="button" onclick="navigateModalEvent(-1)" class="w-full px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 disabled:opacity-40 disabled:cursor-not-allowed text-xs font-bold text-slate-200 border border-slate-700 transition whitespace-nowrap flex items-center justify-center gap-1.5"><svg class="w-6 h-6 shrink-0 text-indigo-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg><span>Anterior</span></button>
@@ -2163,6 +2164,10 @@
             appState.theaterVenues = cityData.theaterVenues || [];
             appState.exhibitionVenues = cityData.exhibitionVenues || [];
             appState.concertStyles = cityData.concertStyles || [];
+            if (typeof renderConcertVenueTags === 'function') renderConcertVenueTags();
+            if (typeof renderConcertStyleTags === 'function') renderConcertStyleTags();
+            if (typeof renderTheaterVenueTags === 'function') renderTheaterVenueTags();
+            if (typeof renderExhibitionVenueTags === 'function') renderExhibitionVenueTags();
             refreshCalendarAndStats();
           }
         }
@@ -2593,7 +2598,7 @@
           end: validTime ? `${ev.date}T23:59:00` : undefined,
           allDay: !validTime,
           display: 'list-item',
-          url: ev.url,
+          url: ev.url || undefined,
           backgroundColor: color,
           borderColor: color,
           sortKey,
@@ -2781,10 +2786,12 @@
               <button type="button" onclick="addSearchEventToProfileCalendar(${idx})" title="${isInProfileCal ? 'Editar en calendario de Perfil' : 'Añadir al calendario de Perfil'}" class="px-2 py-1 rounded-md ${isInProfileCal ? 'bg-amber-600 text-white border-amber-400' : 'bg-amber-600/20 hover:bg-amber-600 text-amber-200 hover:text-white border-amber-500/40'} border text-[11px] font-bold transition flex items-center gap-1 whitespace-nowrap">
                 <span class="sm:hidden">${isInProfileCal ? '✅' : '👤'}</span><span class="hidden sm:inline">${isInProfileCal ? '✅ En Perfil' : '👤 Calendario Perfil'}</span>
               </button>
-              <a href="${ev.url}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-md bg-indigo-600/20 hover:bg-indigo-600 text-indigo-200 hover:text-white border border-indigo-500/40 text-[11px] font-bold transition flex items-center gap-1 whitespace-nowrap">
+              ${ev.url ? `<a href="${ev.url}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-md bg-indigo-600/20 hover:bg-indigo-600 text-indigo-200 hover:text-white border border-indigo-500/40 text-[11px] font-bold transition flex items-center gap-1 whitespace-nowrap">
                 <span>${ev.actionLabel || (ev.isTicketUrl ? 'Entradas' : 'Más info')}</span>
                 <span>↗</span>
-              </a>
+              </a>` : `<span class="px-2.5 py-1 rounded-md bg-slate-800/60 text-slate-500 border border-slate-700/60 text-[11px] font-bold flex items-center gap-1 whitespace-nowrap opacity-50 cursor-not-allowed">
+                <span>Más info</span>
+              </span>`}
             </div>
           </div>
         `;
@@ -2934,6 +2941,18 @@
         }
       }
 
+      const contribRow = document.getElementById('modalContributionRow');
+      const contribByEl = document.getElementById('modalContributionBy');
+      if (contribRow && contribByEl) {
+        const contribName = ev.isContribution ? (ev.submittedBy || ev.contributionLabel || 'Usuario') : '';
+        if (contribName) {
+          contribByEl.textContent = contribName;
+          contribRow.classList.remove('hidden');
+        } else {
+          contribRow.classList.add('hidden');
+        }
+      }
+
       const expoRange = getExhibitionDateRange(ev);
       modalProfileRange = expoRange;
       const rangeRow = document.getElementById('modalExhibitionRangeRow');
@@ -2959,8 +2978,20 @@
       const refLink = document.getElementById('modalRefLink');
       const isTicket = Boolean(ev.isTicketUrl || /comprar|entrada|ticket/i.test(ev.actionLabel || ''));
       const label = isTicket ? 'Comprar Ent.' : 'Más Info';
-      refLink.href = ev.url || '#';
-      refLink.innerHTML = `<span>${label}</span><span>↗</span>`;
+      const hasUrl = Boolean(ev.url && /^https?:\/\//i.test(ev.url));
+      if (hasUrl) {
+        refLink.href = ev.url;
+        refLink.setAttribute('aria-disabled', 'false');
+        refLink.onclick = null;
+        refLink.className = 'px-2.5 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-[11px] font-extrabold shadow shadow-indigo-600/30 inline-flex items-center gap-1 whitespace-nowrap shrink-0';
+        refLink.innerHTML = `<span>${label}</span><span>↗</span>`;
+      } else {
+        refLink.removeAttribute('href');
+        refLink.setAttribute('aria-disabled', 'true');
+        refLink.onclick = (e) => { e.preventDefault(); return false; };
+        refLink.className = 'px-2.5 py-1 rounded-lg bg-slate-800 text-slate-500 border border-slate-700 text-[11px] font-extrabold inline-flex items-center gap-1 whitespace-nowrap shrink-0 opacity-50 cursor-not-allowed pointer-events-none';
+        refLink.innerHTML = `<span>${label}</span>`;
+      }
 
       updateModalProfileCalendarButton(ev);
       const plWrap = document.getElementById('modalPlaylistBtnWrap');
@@ -6062,7 +6093,19 @@
         const shareConfig = buildAutoPublicShareConfig();
         const list = getProfileCalendarEvents();
         const idx = list.findIndex(item => getProfileEventKey(item) === key);
-        const expoRange = getExhibitionDateRange(ev);
+        const contribRow = document.getElementById('modalContributionRow');
+      const contribByEl = document.getElementById('modalContributionBy');
+      if (contribRow && contribByEl) {
+        const contribName = ev.isContribution ? (ev.submittedBy || ev.contributionLabel || 'Usuario') : '';
+        if (contribName) {
+          contribByEl.textContent = contribName;
+          contribRow.classList.remove('hidden');
+        } else {
+          contribRow.classList.add('hidden');
+        }
+      }
+
+      const expoRange = getExhibitionDateRange(ev);
         const pickedDate = expoRange
           ? (modalProfileChosenDate || ev.date || expoRange.start)
           : (ev.date || '');
@@ -8804,7 +8847,19 @@
       if (idx >= 0) {
         list.splice(idx, 1);
       } else {
-        const expoRange = getExhibitionDateRange(ev);
+        const contribRow = document.getElementById('modalContributionRow');
+      const contribByEl = document.getElementById('modalContributionBy');
+      if (contribRow && contribByEl) {
+        const contribName = ev.isContribution ? (ev.submittedBy || ev.contributionLabel || 'Usuario') : '';
+        if (contribName) {
+          contribByEl.textContent = contribName;
+          contribRow.classList.remove('hidden');
+        } else {
+          contribRow.classList.add('hidden');
+        }
+      }
+
+      const expoRange = getExhibitionDateRange(ev);
         const pickedDate = expoRange
           ? (modalProfileChosenDate || ev.date || expoRange.start)
           : (ev.date || '');
