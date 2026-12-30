@@ -2207,13 +2207,47 @@ app.post('/api/aportaciones', (req, res) => {
   const aportStore = loadCityAportaciones(cleanCity);
   const existingAport = Array.isArray(aportStore.events) ? aportStore.events : [];
 
-  const isDuplicate = [...existingEvents, ...existingAport].some(ev => {
+  const stopWords = new Set(['con', 'los', 'las', 'del', 'una', 'uno', 'por', 'para', 'the', 'and', 'sala', 'teatro', 'concierto', 'directo', 'live', 'zaragoza', 'madrid', 'huesca']);
+  const toSigWords = (str) => normalizeTextSimple(str).split(' ').filter(w => w.length >= 3 && !stopWords.has(w));
+  const inputWords = new Set(toSigWords(cleanTitle));
+  const inputVenueNorm = normalizeTextSimple(cleanVenue);
+
+  const matchedExisting = [...existingEvents, ...existingAport].find(ev => {
     if (!ev || ev.date !== cleanDate) return false;
-    return normalizeTextSimple(ev.title).slice(0, 40) === normTitle;
+    const evTitleNorm = normalizeTextSimple(ev.title);
+    if (!evTitleNorm) return false;
+    if (evTitleNorm.slice(0, 40) === normTitle) return true;
+    if (normTitle.length >= 4 && evTitleNorm.length >= 4 && (evTitleNorm.includes(normTitle) || normTitle.includes(evTitleNorm))) {
+      return true;
+    }
+
+    const evWords = toSigWords(ev.title);
+    const commonWords = evWords.filter(w => inputWords.has(w));
+    const minWords = Math.min(inputWords.size, evWords.length);
+    const evVenueNorm = normalizeTextSimple(ev.venue);
+    const sameVenue = inputVenueNorm.length >= 4 && evVenueNorm.length >= 4 &&
+      (evVenueNorm.includes(inputVenueNorm) || inputVenueNorm.includes(evVenueNorm));
+    const sameTime = Boolean(cleanTime && ev.time && ev.time === cleanTime);
+
+    if (commonWords.length >= 2) return true;
+    if (commonWords.length >= 1 && minWords === 1 && (sameVenue || sameTime)) return true;
+    if (sameVenue && sameTime && ev.subType === cleanSubType) return true;
+    return false;
   });
 
-  if (isDuplicate) {
-    return res.status(409).json({ error: 'Ya existe un evento con ese título en ese mismo día para esta ciudad.' });
+  if (matchedExisting) {
+    const matchWhen = `${matchedExisting.date}${matchedExisting.time ? ' a las ' + matchedExisting.time : ''}`;
+    const matchWhere = matchedExisting.venue ? ` en ${matchedExisting.venue}` : '';
+    return res.status(409).json({
+      error: `Ya existe un evento parecido en el calendario (${matchedExisting.title} · ${matchWhen}${matchWhere}). Revisa los datos porque no se ha añadido.`,
+      existingEvent: {
+        title: matchedExisting.title,
+        date: matchedExisting.date,
+        time: matchedExisting.time,
+        venue: matchedExisting.venue,
+        subType: matchedExisting.subType
+      }
+    });
   }
 
   const newEvent = buildAportacionEventObject({
