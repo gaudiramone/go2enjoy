@@ -100,12 +100,12 @@
   "concertVenues": [],
   "calendarEvents": [],
   "lastUpdateMeta": {
-    "updatedAt": "2026-12-30T09:26:40.547Z",
+    "updatedAt": "2026-12-30T09:35:24.897Z",
     "city": "Zaragoza",
     "referenceDate": "2026-12-30",
     "oneYearHorizon": "2027-12-30",
-    "totalScanned": 1280,
-    "totalMatched": 595,
+    "totalScanned": 1279,
+    "totalMatched": 594,
     "logs": [
       "👤 Usuario Google activo (Agenda e IA): arturo.ordobas@gmail.com",
       "🚀 Iniciando búsqueda de Espectáculos (A) para Zaragoza",
@@ -124,17 +124,17 @@
       "✓ Escaneado emfproducciones.com (https://www.emfproducciones.com/): 0 eventos extraídos",
       "⚠ Aviso en oazis.app (https://oazis.app/es/planes/zaragoza): HTTP 403",
       "✓ Escaneado Filmoteca de Zaragoza (https://filmotecazaragoza.com/): 211 eventos extraídos",
-      "✓ Escaneado ZGZ en vivo (https://zgzenvivo.es/): 428 eventos extraídos",
+      "✓ Escaneado ZGZ en vivo (https://zgzenvivo.es/): 427 eventos extraídos",
       "🎪 Escaneado Festival (https://inverfest.com/conciertos/) para Zaragoza: 0 eventos en esta ciudad",
       "🎪 Escaneado Festival (https://inverfest.com/zgz/) para Zaragoza: 0 eventos en esta ciudad",
       "🎪 Escaneado Festival (https://negufest.com/) para Zaragoza: 2 eventos en esta ciudad",
-      "🤖 IA Estilos Musicales: 560 conciertos catalogados (171 por IA, 319 sin especificar).",
-      "🎸 Salas con conciertos detectadas: [AUDITORIO ZGZ: 105], [ROCK & BLUES: 79], [SALA OASIS: 46], [LATA BOMBILLAS: 43], [SALA LÓPEZ: 40], [TEATRO ESQUINAS: 34], [LOCO ZARAGOZA: 33], [CENTRO CÍVICO: 18], [SALA CREEDENCE: 16], [SALA UTOPÍA: 16], [TEATRO PRINCIPAL: 12], [SALA Z: 10], [LA LEY SECA: 9], [GRAN HOTEL DE ZARA: 9], [OTROS ESCENARIOS: 6], [BELUSHI: 6], [SALA ROZE: 6], [EL CORAZÓN VERDE: 5], [PRÍNCIPE FELIPE: 5], [IBERCAJA: 4], [CAIXAFORUM: 4], [PLAZA DEL PILAR: 3], [AVV ARREBATO: 3], [REFUGIO CRÁPULA: 2], [LA CAMPANA: 2], [HÏDE CLUB: 2], [ACUARIO DE ZARAGOZ: 2], [PARQUE GRANDE, JOS: 1], [ZONA JOVEN MONZALB: 1], [PUERTO VENECIA: 1], [EL SÓTANO MÁGICO: 1], [HARINERA ZGZ: 1], [PARQUE DELICIAS: 1], [PARQUE DE LOS INCR: 1], [LA PANTERA ROSSA: 1], [CLUE HUNTER ZARAGO: 1], [MOLINER7 TERRAZA (: 1], [ESPACIO SHEKINÁH (: 1]",
+      "🤖 IA Estilos Musicales: 545 conciertos catalogados (157 por IA, 333 sin especificar).",
+      "🎸 Salas con conciertos detectadas: [AUDITORIO ZGZ: 105], [ROCK & BLUES: 78], [SALA OASIS: 46], [LATA BOMBILLAS: 43], [SALA LÓPEZ: 40], [TEATRO ESQUINAS: 34], [LOCO ZARAGOZA: 33], [CENTRO CÍVICO: 18], [SALA CREEDENCE: 16], [SALA UTOPÍA: 16], [TEATRO PRINCIPAL: 12], [SALA Z: 10], [LA LEY SECA: 9], [GRAN HOTEL DE ZARA: 9], [OTROS ESCENARIOS: 6], [BELUSHI: 6], [SALA ROZE: 6], [EL CORAZÓN VERDE: 5], [PRÍNCIPE FELIPE: 5], [IBERCAJA: 4], [CAIXAFORUM: 4], [PLAZA DEL PILAR: 3], [AVV ARREBATO: 3], [REFUGIO CRÁPULA: 2], [LA CAMPANA: 2], [HÏDE CLUB: 2], [ACUARIO DE ZARAGOZ: 2], [PARQUE GRANDE, JOS: 1], [ZONA JOVEN MONZALB: 1], [PUERTO VENECIA: 1], [EL SÓTANO MÁGICO: 1], [HARINERA ZGZ: 1], [PARQUE DELICIAS: 1], [PARQUE DE LOS INCR: 1], [LA PANTERA ROSSA: 1], [CLUE HUNTER ZARAGO: 1], [MOLINER7 TERRAZA (: 1], [ESPACIO SHEKINÁH (: 1]",
       "🎪 Festivales en Zaragoza: [NEGUFEST: 2]",
       "🎭 Teatros / Salas detectadas: [BELUSHI: 20], [TEATRO ESQUINAS: 5], [SALA OASIS: 5], [TEATRO PRINCIPAL: 4], [T. LA ESTACIÓN: 3], [LOCO ZARAGOZA: 3], [PALACIO CONGRESOS: 2], [REFUGIO CRÁPULA: 2], [T. DEL MERCADO: 2], [AUDITORIO ZGZ: 2], [TEATRO ARBOLÉ: 1], [SALA CREEDENCE: 1], [FERIA DE ZARAGOZA: 1], [ROCK & BLUES: 1], [LATA BOMBILLAS: 1]",
       "🖼️ Salas de Exposiciones detectadas: [MUSEO DEL FUEGO Y: 2], [PARQUE DELICIAS: 1], [LOCO ZARAGOZA: 1]",
-      "🎵 Estilos musicales detectados en la descripción: [SIN ESPECIFICAR: 235], [ROCK: 145], [CLÁSICA: 45], [POP: 17], [ELECTRÓNICA: 14], [URBANO / RAP: 11], [FOLK / CANTAUTOR: 11], [LATINO / SKA: 10], [INDIE / ALT: 9], [JAZZ: 8], [PUNK: 7], [FLAMENCO: 6], [BLUES: 6], [SOUL / FUNK: 5], [METAL / HEAVY: 2]",
-      "🎯 Total eventos únicos añadidos al calendario (sin duplicados): 595"
+      "🎵 Estilos musicales detectados en la descripción: [SIN ESPECIFICAR: 248], [ROCK: 142], [CLÁSICA: 38], [POP: 17], [ELECTRÓNICA: 13], [FOLK / CANTAUTOR: 11], [URBANO / RAP: 10], [LATINO / SKA: 10], [INDIE / ALT: 9], [PUNK: 7], [FLAMENCO: 6], [JAZZ: 6], [BLUES: 6], [SOUL / FUNK: 5], [METAL / HEAVY: 2]",
+      "🎯 Total eventos únicos añadidos al calendario (sin duplicados): 594"
     ]
   },
   "concertStyles": [],
