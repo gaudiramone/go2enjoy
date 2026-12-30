@@ -195,7 +195,7 @@
       "venue": "El Sótano Mágico",
       "venueTag": "EL SÓTANO MÁGICO",
       "venueColor": "#94a3b8",
-      "musicStyle": "",
+      "musicStyle": "Urbano / Rap",
       "url": "https://planetacierzo.es/agenda/naife-margaret-la-ayudante-del-mago-chapop-8",
       "actionLabel": "Ir a Más info",
       "section": "A",
@@ -204,8 +204,8 @@
       "prioritySource": 2,
       "sourceName": "planetacierzo.es",
       "price": "Ver web",
-      "styleTag": "SIN ESPECIFICAR",
-      "styleColor": "#64748b"
+      "styleTag": "URBANO / RAP",
+      "styleColor": "#8b5cf6"
     },
     {
       "id": "cierzo-aHR0cHM6Ly9wbGFuZX-2026-12-30",
@@ -506,7 +506,7 @@
       "id": "cc-aHR0cHM6Ly9jb25jaWVy-2026-12-30",
       "title": "Eternamente Pablo. Tributo a Pablo Milanés",
       "artistName": "Eternamente Pablo. Tributo a Pablo Milanés",
-      "musicStyle": "",
+      "musicStyle": "Rock",
       "date": "2026-12-30",
       "time": "20:00",
       "venue": "Teatro de las Esquinas",
@@ -520,8 +520,8 @@
       "prioritySource": 1,
       "sourceName": "conciertos.club",
       "price": "Ver web",
-      "styleTag": "SIN ESPECIFICAR",
-      "styleColor": "#64748b"
+      "styleTag": "ROCK",
+      "styleColor": "#ef4444"
     },
     {
       "id": "rb-aHR0cHM6Ly93d3cucm9j-2026-12-30",
@@ -769,7 +769,7 @@
       "id": "zgz-aHR0cHM6Ly96Z3plbnZp-2027-01-02",
       "title": "THE ERIC CLAPTON EXPERIENCE",
       "artistName": "THE ERIC CLAPTON EXPERIENCE",
-      "musicStyle": "",
+      "musicStyle": "Rock",
       "date": "2027-01-02",
       "time": "20:00",
       "venue": "Teatro de las Esquinas",
@@ -783,8 +783,8 @@
       "prioritySource": 1,
       "sourceName": "zgzenvivo.es",
       "price": "Ver web",
-      "styleTag": "SIN ESPECIFICAR",
-      "styleColor": "#64748b"
+      "styleTag": "ROCK",
+      "styleColor": "#ef4444"
     },
     {
       "id": "zgz-aHR0cHM6Ly96Z3plbnZp-2027-01-02",
@@ -831,7 +831,7 @@
       "id": "zgz-aHR0cHM6Ly96Z3plbnZp-2027-01-02",
       "title": "Toifelthal",
       "artistName": "Toifelthal",
-      "musicStyle": "",
+      "musicStyle": "Rock",
       "date": "2027-01-02",
       "time": "21:00",
       "venue": "Sala Utopía",
@@ -845,8 +845,8 @@
       "prioritySource": 1,
       "sourceName": "zgzenvivo.es",
       "price": "Ver web",
-      "styleTag": "SIN ESPECIFICAR",
-      "styleColor": "#64748b"
+      "styleTag": "ROCK",
+      "styleColor": "#ef4444"
     },
     {
       "id": "aev-aHR0cHM6Ly9hcmFnb25lbn-2027-01-02",
@@ -906,7 +906,7 @@
       "id": "rb-aHR0cHM6Ly93d3cucm9j-2027-01-03",
       "title": "ARIADNA REDONDO",
       "artistName": "ARIADNA REDONDO",
-      "musicStyle": "",
+      "musicStyle": "Rock",
       "date": "2027-01-03",
       "time": "20:00",
       "venue": "Rock & Blues Café",
@@ -919,8 +919,8 @@
       "prioritySource": 1,
       "sourceName": "rockandbluescafe.com",
       "price": "Acceso libre",
-      "styleTag": "SIN ESPECIFICAR",
-      "styleColor": "#64748b"
+      "styleTag": "ROCK",
+      "styleColor": "#ef4444"
     },
     {
       "id": "zgz-aHR0cHM6Ly96Z3plbnZp-2027-01-03",
@@ -947,7 +947,7 @@
       "id": "zgz-aHR0cHM6Ly96Z3plbnZp-2027-01-04",
       "title": "Los Músicos de Su Alteza",
       "artistName": "Los Músicos de Su Alteza",
-      "musicStyle": "",
+      "musicStyle": "Clásica",
       "date": "2027-01-04",
       "time": "18:30",
       "venue": "Fundación / Espacio Ibercaja",
@@ -961,8 +961,8 @@
       "prioritySource": 1,
       "sourceName": "zgzenvivo.es",
       "price": "Ver web",
-      "styleTag": "SIN ESPECIFICAR",
-      "styleColor": "#64748b"
+      "styleTag": "CLÁSICA",
+      "styleColor": "#6366f1"
     },
     {
       "id": "zgz-aHR0cHM6Ly96Z3plbnZp-2027-01-04",
@@ -1069,7 +1069,7 @@
       "id": "salalopez-VEhFIFJBUEFOVFMgSU5W-2027-01-08",
       "title": "THE RAPANTS INVERFEST",
       "artistName": "THE RAPANTS INVERFEST",
-      "musicStyle": "",
+      "musicStyle": "Electrónica",
       "date": "2027-01-08",
       "time": "19:30",
       "venue": "Sala López",
@@ -1083,14 +1083,14 @@
       "prioritySource": 1,
       "sourceName": "inverfest.com",
       "price": "ANTICIPADA: 16,50€ + GASTOS",
-      "styleTag": "SIN ESPECIFICAR",
-      "styleColor": "#64748b"
+      "styleTag": "ELECTRÓNICA",
+      "styleColor": "#06b6d4"
     },
     {
       "id": "zgz-aHR0cHM6Ly96Z3plbnZp-2027-01-08",
       "title": "SÖT",
       "artistName": "SÖT",
-      "musicStyle": "",
+      "musicStyle": "Rock",
       "date": "2027-01-08",
       "time": "20:00",
       "venue": "AVV Arrebato",
@@ -1104,8 +1104,8 @@
       "prioritySource": 1,
       "sourceName": "zgzenvivo.es",
       "price": "Ver web",
-      "styleTag": "SIN ESPECIFICAR",
-      "styleColor": "#64748b"
+      "styleTag": "ROCK",
+      "styleColor": "#ef4444"
     },
     {
       "id": "loco-SVJPTiBNQcORT1MyMDI3-2027-01-08",
@@ -1132,7 +1132,7 @@
       "id": "rb-aHR0cHM6Ly93d3cucm9j-2027-01-08",
       "title": "LOBO ANDRADE",
       "artistName": "LOBO ANDRADE",
-      "musicStyle": "",
+      "musicStyle": "Rock",
       "date": "2027-01-08",
       "time": "21:00",
       "venue": "Rock & Blues Café",
@@ -1145,14 +1145,14 @@
       "prioritySource": 1,
       "sourceName": "rockandbluescafe.com",
       "price": "Acceso libre",
-      "styleTag": "SIN ESPECIFICAR",
-      "styleColor": "#64748b"
+      "styleTag": "ROCK",
+      "styleColor": "#ef4444"
     },
     {
       "id": "cc-aHR0cHM6Ly9jb25jaWVy-2027-01-08",
       "title": "dMANÁ. Tributo a Maná",
       "artistName": "dMANÁ. Tributo a Maná",
-      "musicStyle": "",
+      "musicStyle": "Rock",
       "date": "2027-01-08",
       "time": "21:00",
       "venue": "Teatro de las Esquinas",
@@ -1166,14 +1166,14 @@
       "prioritySource": 1,
       "sourceName": "conciertos.club",
       "price": "Ver web",
-      "styleTag": "SIN ESPECIFICAR",
-      "styleColor": "#64748b"
+      "styleTag": "ROCK",
+      "styleColor": "#ef4444"
     },
     {
       "id": "zgz-aHR0cHM6Ly96Z3plbnZp-2027-01-08",
       "title": "Mabuse y Dos Compayos",
       "artistName": "Mabuse y Dos Compayos",
-      "musicStyle": "",
+      "musicStyle": "Flamenco",
       "date": "2027-01-08",
       "time": "21:00",
       "venue": "El Corazón Verde",
@@ -1187,14 +1187,14 @@
       "prioritySource": 1,
       "sourceName": "zgzenvivo.es",
       "price": "Ver web",
-      "styleTag": "SIN ESPECIFICAR",
-      "styleColor": "#64748b"
+      "styleTag": "FLAMENCO",
+      "styleColor": "#f97316"
     },
     {
       "id": "zgz-aHR0cHM6Ly96Z3plbnZp-2027-01-08",
       "title": "'+d Maná, tributo a Maná",
       "artistName": "'+d Maná, tributo a Maná",
-      "musicStyle": "",
+      "musicStyle": "Rock",
       "date": "2027-01-08",
       "time": "21:00",
       "venue": "Teatro de las Esquinas",
@@ -1208,8 +1208,8 @@
       "prioritySource": 1,
       "sourceName": "zgzenvivo.es",
       "price": "Ver web",
-      "styleTag": "SIN ESPECIFICAR",
-      "styleColor": "#64748b"
+      "styleTag": "ROCK",
+      "styleColor": "#ef4444"
     },
     {
       "id": "zgz-aHR0cHM6Ly96Z3plbnZp-2027-01-08",
@@ -1236,7 +1236,7 @@
       "id": "zgz-aHR0cHM6Ly96Z3plbnZp-2027-01-08",
       "title": "Corazn",
       "artistName": "Corazn",
-      "musicStyle": "",
+      "musicStyle": "Urbano / Rap",
       "date": "2027-01-08",
       "time": "21:00",
       "venue": "La Lata de Bombillas",
@@ -1250,8 +1250,8 @@
       "prioritySource": 1,
       "sourceName": "zgzenvivo.es",
       "price": "Ver web",
-      "styleTag": "SIN ESPECIFICAR",
-      "styleColor": "#64748b"
+      "styleTag": "URBANO / RAP",
+      "styleColor": "#8b5cf6"
     },
     {
       "id": "aev-aHR0cHM6Ly9hcmFnb25lbn-2027-01-08",
@@ -1354,7 +1354,7 @@
       "id": "aev-aHR0cHM6Ly9hcmFnb25lbn-2027-01-09",
       "title": "Tributo a ESTOPA y MELENDI",
       "artistName": "Tributo a ESTOPA y MELENDI",
-      "musicStyle": "Flamenco",
+      "musicStyle": "Rock",
       "date": "2027-01-09",
       "time": "20:00",
       "venue": "La Casa del Loco (Loco Zaragoza)",
@@ -1366,8 +1366,8 @@
       "hasOriginalSource": true,
       "sourceName": "aragonenvivo.com",
       "price": "16€",
-      "styleTag": "FLAMENCO",
-      "styleColor": "#f97316"
+      "styleTag": "ROCK",
+      "styleColor": "#ef4444"
     },
     {
       "id": "loco-RmVzdGl2YWwgUEFSVElF-2027-01-09",
@@ -1394,7 +1394,7 @@
       "id": "rb-aHR0cHM6Ly93d3cucm9j-2027-01-09",
       "title": "MOONSHINE WAGON",
       "artistName": "MOONSHINE WAGON",
-      "musicStyle": "",
+      "musicStyle": "Metal / Heavy",
       "date": "2027-01-09",
       "time": "21:00",
       "venue": "Rock & Blues Café",
@@ -1407,8 +1407,8 @@
       "prioritySource": 1,
       "sourceName": "rockandbluescafe.com",
       "price": "Acceso libre",
-      "styleTag": "SIN ESPECIFICAR",
-      "styleColor": "#64748b"
+      "styleTag": "METAL / HEAVY",
+      "styleColor": "#7c3aed"
     },
     {
       "id": "cc-aHR0cHM6Ly9jb25jaWVy-2027-01-09",
@@ -1435,7 +1435,7 @@
       "id": "zgz-aHR0cHM6Ly96Z3plbnZp-2027-01-09",
       "title": "Les Conches Velasques",
       "artistName": "Les Conches Velasques",
-      "musicStyle": "",
+      "musicStyle": "Indie / Alternativo",
       "date": "2027-01-09",
       "time": "21:00",
       "venue": "La Lata de Bombillas",
@@ -1449,14 +1449,14 @@
       "prioritySource": 1,
       "sourceName": "zgzenvivo.es",
       "price": "Ver web",
-      "styleTag": "SIN ESPECIFICAR",
-      "styleColor": "#64748b"
+      "styleTag": "INDIE / ALT",
+      "styleColor": "#10b981"
     },
     {
       "id": "zgz-aHR0cHM6Ly96Z3plbnZp-2027-01-09",
       "title": "Crowded",
       "artistName": "Crowded",
-      "musicStyle": "",
+      "musicStyle": "Rock",
       "date": "2027-01-09",
       "time": "21:00",
       "venue": "Sala Utopía",
@@ -1470,14 +1470,14 @@
       "prioritySource": 1,
       "sourceName": "zgzenvivo.es",
       "price": "Ver web",
-      "styleTag": "SIN ESPECIFICAR",
-      "styleColor": "#64748b"
+      "styleTag": "ROCK",
+      "styleColor": "#ef4444"
     },
     {
       "id": "zgz-aHR0cHM6Ly96Z3plbnZp-2027-01-09",
       "title": "Tributo Total",
       "artistName": "Tributo Total",
-      "musicStyle": "",
+      "musicStyle": "Rock",
       "date": "2027-01-09",
       "time": "21:00",
       "venue": "La Ley Seca",
@@ -1491,14 +1491,14 @@
       "prioritySource": 1,
       "sourceName": "zgzenvivo.es",
       "price": "Ver web",
-      "styleTag": "SIN ESPECIFICAR",
-      "styleColor": "#64748b"
+      "styleTag": "ROCK",
+      "styleColor": "#ef4444"
     },
     {
       "id": "zgz-aHR0cHM6Ly96Z3plbnZp-2027-01-09",
       "title": "Derivas. Tributo a Héroes del Silencio",
       "artistName": "Derivas. Tributo a Héroes del Silencio",
-      "musicStyle": "",
+      "musicStyle": "Rock",
       "date": "2027-01-09",
       "time": "21:00",
       "venue": "Teatro de las Esquinas",
@@ -1512,8 +1512,8 @@
       "prioritySource": 1,
       "sourceName": "zgzenvivo.es",
       "price": "Ver web",
-      "styleTag": "SIN ESPECIFICAR",
-      "styleColor": "#64748b"
+      "styleTag": "ROCK",
+      "styleColor": "#ef4444"
     },
     {
       "id": "cc-aHR0cHM6Ly9jb25jaWVy-2027-01-09",
@@ -1582,7 +1582,7 @@
       "id": "cc-aHR0cHM6Ly9jb25jaWVy-2027-01-10",
       "title": "Queen vs. The BeatlesCandlelight",
       "artistName": "Queen vs. The BeatlesCandlelight",
-      "musicStyle": "",
+      "musicStyle": "Rock",
       "date": "2027-01-10",
       "time": "19:00",
       "venue": "Gran Hotel de Zaragoza NH Collection",
@@ -1596,14 +1596,14 @@
       "prioritySource": 1,
       "sourceName": "conciertos.club",
       "price": "Ver web",
-      "styleTag": "SIN ESPECIFICAR",
-      "styleColor": "#64748b"
+      "styleTag": "ROCK",
+      "styleColor": "#ef4444"
     },
     {
       "id": "aud-aHR0cHM6Ly9hdWRpdG9y-2027-01-10",
       "title": "VIENA EN AÑO NUEVO",
       "artistName": "VIENA EN AÑO NUEVO",
-      "musicStyle": "",
+      "musicStyle": "Clásica",
       "date": "2027-01-10",
       "time": "19:30",
       "venue": "Auditorio de Zaragoza",
@@ -1616,8 +1616,8 @@
       "prioritySource": 1,
       "sourceName": "auditoriozaragoza.com",
       "price": "Ver web",
-      "styleTag": "SIN ESPECIFICAR",
-      "styleColor": "#64748b"
+      "styleTag": "CLÁSICA",
+      "styleColor": "#6366f1"
     },
     {
       "id": "aud-aHR0cHM6Ly9hdWRpdG9y-2027-01-10",
@@ -1643,7 +1643,7 @@
       "id": "rb-aHR0cHM6Ly93d3cucm9j-2027-01-10",
       "title": "BEEFHEAD",
       "artistName": "BEEFHEAD",
-      "musicStyle": "",
+      "musicStyle": "Rock",
       "date": "2027-01-10",
       "time": "20:00",
       "venue": "Rock & Blues Café",
@@ -1656,14 +1656,14 @@
       "prioritySource": 1,
       "sourceName": "rockandbluescafe.com",
       "price": "Acceso libre",
-      "styleTag": "SIN ESPECIFICAR",
-      "styleColor": "#64748b"
+      "styleTag": "ROCK",
+      "styleColor": "#ef4444"
     },
     {
       "id": "cc-aHR0cHM6Ly9jb25jaWVy-2027-01-10",
       "title": "Coldplay & Imagine DragonsCandlelight",
       "artistName": "Coldplay & Imagine DragonsCandlelight",
-      "musicStyle": "",
+      "musicStyle": "Rock",
       "date": "2027-01-10",
       "time": "21:00",
       "venue": "Gran Hotel de Zaragoza NH Collection",
@@ -1677,8 +1677,8 @@
       "prioritySource": 1,
       "sourceName": "conciertos.club",
       "price": "Ver web",
-      "styleTag": "SIN ESPECIFICAR",
-      "styleColor": "#64748b"
+      "styleTag": "ROCK",
+      "styleColor": "#ef4444"
     },
     {
       "id": "cierzo-aHR0cHM6Ly9wbGFuZX-2027-01-13",
@@ -1722,7 +1722,7 @@
       "id": "rb-aHR0cHM6Ly93d3cucm9j-2027-01-13",
       "title": "COSIMO & THE HOT COALS EN ZARAGOZA",
       "artistName": "COSIMO & THE HOT COALS",
-      "musicStyle": "",
+      "musicStyle": "Jazz",
       "date": "2027-01-13",
       "time": "21:00",
       "venue": "Rock & Blues Café",
@@ -1735,8 +1735,8 @@
       "prioritySource": 1,
       "sourceName": "rockandbluescafe.com",
       "price": "Con entrada",
-      "styleTag": "SIN ESPECIFICAR",
-      "styleColor": "#64748b"
+      "styleTag": "JAZZ",
+      "styleColor": "#f59e0b"
     },
     {
       "id": "aev-aHR0cHM6Ly9hcmFnb25lbn-2027-01-14",
@@ -1761,7 +1761,7 @@
       "id": "rb-aHR0cHM6Ly93d3cucm9j-2027-01-14",
       "title": "LOS SWINGIN CALAVERAS",
       "artistName": "LOS SWINGIN CALAVERAS",
-      "musicStyle": "",
+      "musicStyle": "Rock",
       "date": "2027-01-14",
       "time": "21:00",
       "venue": "Rock & Blues Café",
@@ -1774,8 +1774,8 @@
       "prioritySource": 1,
       "sourceName": "rockandbluescafe.com",
       "price": "Acceso libre",
-      "styleTag": "SIN ESPECIFICAR",
-      "styleColor": "#64748b"
+      "styleTag": "ROCK",
+      "styleColor": "#ef4444"
     },
     {
       "id": "zgz-aHR0cHM6Ly96Z3plbnZp-2027-01-15",
@@ -1822,7 +1822,7 @@
       "id": "salalopez-TUlHVUVMIENPU1RBUzIw-2027-01-15",
       "title": "MIGUEL COSTAS",
       "artistName": "MIGUEL COSTAS",
-      "musicStyle": "",
+      "musicStyle": "Rock",
       "date": "2027-01-15",
       "time": "20:00",
       "venue": "Sala López",
@@ -1836,14 +1836,14 @@
       "prioritySource": 1,
       "sourceName": "entradium.com",
       "price": "ANTICIPADA: 23,25€ + GASTOS",
-      "styleTag": "SIN ESPECIFICAR",
-      "styleColor": "#64748b"
+      "styleTag": "ROCK",
+      "styleColor": "#ef4444"
     },
     {
       "id": "zgz-aHR0cHM6Ly96Z3plbnZp-2027-01-15",
       "title": "Axolotes Mexicanos",
       "artistName": "Axolotes Mexicanos",
-      "musicStyle": "",
+      "musicStyle": "Pop",
       "date": "2027-01-15",
       "time": "20:30",
       "venue": "La Lata de Bombillas",
@@ -1857,8 +1857,8 @@
       "prioritySource": 1,
       "sourceName": "zgzenvivo.es",
       "price": "Ver web",
-      "styleTag": "SIN ESPECIFICAR",
-      "styleColor": "#64748b"
+      "styleTag": "POP",
+      "styleColor": "#ec4899"
     },
     {
       "id": "zgz-aHR0cHM6Ly96Z3plbnZp-2027-01-15",
@@ -1906,7 +1906,7 @@
       "id": "rb-aHR0cHM6Ly93d3cucm9j-2027-01-15",
       "title": "MAMA LADILLA",
       "artistName": "MAMA LADILLA",
-      "musicStyle": "",
+      "musicStyle": "Indie / Alternativo",
       "date": "2027-01-15",
       "time": "21:00",
       "venue": "Rock & Blues Café",
@@ -1919,8 +1919,8 @@
       "prioritySource": 1,
       "sourceName": "rockandbluescafe.com",
       "price": "Con entrada",
-      "styleTag": "SIN ESPECIFICAR",
-      "styleColor": "#64748b"
+      "styleTag": "INDIE / ALT",
+      "styleColor": "#10b981"
     },
     {
       "id": "cc-aHR0cHM6Ly9jb25jaWVy-2027-01-15",
@@ -1947,7 +1947,7 @@
       "id": "zgz-aHR0cHM6Ly96Z3plbnZp-2027-01-15",
       "title": "Hot Hands",
       "artistName": "Hot Hands",
-      "musicStyle": "",
+      "musicStyle": "Electrónica",
       "date": "2027-01-15",
       "time": "21:00",
       "venue": "El Corazón Verde",
@@ -1961,14 +1961,14 @@
       "prioritySource": 1,
       "sourceName": "zgzenvivo.es",
       "price": "Ver web",
-      "styleTag": "SIN ESPECIFICAR",
-      "styleColor": "#64748b"
+      "styleTag": "ELECTRÓNICA",
+      "styleColor": "#06b6d4"
     },
     {
       "id": "zgz-aHR0cHM6Ly96Z3plbnZp-2027-01-15",
       "title": "Sixstrings",
       "artistName": "Sixstrings",
-      "musicStyle": "",
+      "musicStyle": "Urbano / Rap",
       "date": "2027-01-15",
       "time": "21:30",
       "venue": "Sala Utopía",
@@ -1982,8 +1982,8 @@
       "prioritySource": 1,
       "sourceName": "zgzenvivo.es",
       "price": "Ver web",
-      "styleTag": "SIN ESPECIFICAR",
-      "styleColor": "#64748b"
+      "styleTag": "URBANO / RAP",
+      "styleColor": "#8b5cf6"
     },
     {
       "id": "zgz-aHR0cHM6Ly96Z3plbnZp-2027-01-15",
@@ -2052,7 +2052,7 @@
       "id": "rb-aHR0cHM6Ly93d3cucm9j-2027-01-16",
       "title": "LOS BIEN BIEN",
       "artistName": "LOS BIEN BIEN",
-      "musicStyle": "",
+      "musicStyle": "Punk",
       "date": "2027-01-16",
       "time": "12:30",
       "venue": "Rock & Blues Café",
@@ -2065,14 +2065,14 @@
       "prioritySource": 1,
       "sourceName": "rockandbluescafe.com",
       "price": "Acceso libre",
-      "styleTag": "SIN ESPECIFICAR",
-      "styleColor": "#64748b"
+      "styleTag": "PUNK",
+      "styleColor": "#e11d48"
     },
     {
       "id": "cc-aHR0cHM6Ly9jb25jaWVy-2027-01-16",
       "title": "Tributo a Frank Sinatra y Louis ArmstrongThe Jazz Room",
       "artistName": "Tributo a Frank Sinatra y Louis ArmstrongThe Jazz Room",
-      "musicStyle": "Jazz",
+      "musicStyle": "Rock",
       "date": "2027-01-16",
       "time": "18:00",
       "venue": "Hïde Club",
@@ -2086,14 +2086,14 @@
       "prioritySource": 1,
       "sourceName": "conciertos.club",
       "price": "Ver web",
-      "styleTag": "JAZZ",
-      "styleColor": "#f59e0b"
+      "styleTag": "ROCK",
+      "styleColor": "#ef4444"
     },
     {
       "id": "zgz-aHR0cHM6Ly96Z3plbnZp-2027-01-16",
       "title": "Quiet Horns",
       "artistName": "Quiet Horns",
-      "musicStyle": "",
+      "musicStyle": "Latino / Mestizaje",
       "date": "2027-01-16",
       "time": "18:00",
       "venue": "Centros Cívicos Zaragoza",
@@ -2107,8 +2107,8 @@
       "prioritySource": 1,
       "sourceName": "zgzenvivo.es",
       "price": "Ver web",
-      "styleTag": "SIN ESPECIFICAR",
-      "styleColor": "#64748b"
+      "styleTag": "LATINO / SKA",
+      "styleColor": "#14b8a6"
     },
     {
       "id": "zgz-aHR0cHM6Ly96Z3plbnZp-2027-01-16",
@@ -2214,7 +2214,7 @@
       "id": "zgz-aHR0cHM6Ly96Z3plbnZp-2027-01-16",
       "title": "Mescalina ‘Tributo Raíz Latina’",
       "artistName": "Mescalina ‘Tributo Raíz Latina’",
-      "musicStyle": "Folk / Cantautor",
+      "musicStyle": "Rock",
       "date": "2027-01-16",
       "time": "19:30",
       "venue": "Sala López",
@@ -2228,8 +2228,8 @@
       "prioritySource": 1,
       "sourceName": "zgzenvivo.es",
       "price": "Ver web",
-      "styleTag": "FOLK / CANTAUTOR",
-      "styleColor": "#84cc16"
+      "styleTag": "ROCK",
+      "styleColor": "#ef4444"
     },
     {
       "id": "cierzo-aHR0cHM6Ly9wbGFuZX-2027-01-16",
@@ -2316,7 +2316,7 @@
       "id": "rb-aHR0cHM6Ly93d3cucm9j-2027-01-16",
       "title": "CLAUDIO & THE ROOSTERS",
       "artistName": "CLAUDIO & THE ROOSTERS",
-      "musicStyle": "",
+      "musicStyle": "Rock",
       "date": "2027-01-16",
       "time": "21:00",
       "venue": "Rock & Blues Café",
@@ -2329,14 +2329,14 @@
       "prioritySource": 1,
       "sourceName": "rockandbluescafe.com",
       "price": "Acceso libre",
-      "styleTag": "SIN ESPECIFICAR",
-      "styleColor": "#64748b"
+      "styleTag": "ROCK",
+      "styleColor": "#ef4444"
     },
     {
       "id": "cc-aHR0cHM6Ly9jb25jaWVy-2027-01-16",
       "title": "#RaízLatinaMescalina",
       "artistName": "#RaízLatinaMescalina",
-      "musicStyle": "",
+      "musicStyle": "Rock",
       "date": "2027-01-16",
       "time": "21:00",
       "venue": "Sala López",
@@ -2350,14 +2350,14 @@
       "prioritySource": 1,
       "sourceName": "conciertos.club",
       "price": "Ver web",
-      "styleTag": "SIN ESPECIFICAR",
-      "styleColor": "#64748b"
+      "styleTag": "ROCK",
+      "styleColor": "#ef4444"
     },
     {
       "id": "zgz-aHR0cHM6Ly96Z3plbnZp-2027-01-16",
       "title": "Los Malinches",
       "artistName": "Los Malinches",
-      "musicStyle": "",
+      "musicStyle": "Rock",
       "date": "2027-01-16",
       "time": "21:00",
       "venue": "La Lata de Bombillas",
@@ -2371,8 +2371,8 @@
       "prioritySource": 1,
       "sourceName": "zgzenvivo.es",
       "price": "Ver web",
-      "styleTag": "SIN ESPECIFICAR",
-      "styleColor": "#64748b"
+      "styleTag": "ROCK",
+      "styleColor": "#ef4444"
     },
     {
       "id": "zgz-aHR0cHM6Ly96Z3plbnZp-2027-01-16",
@@ -2399,7 +2399,7 @@
       "id": "zgz-aHR0cHM6Ly96Z3plbnZp-2027-01-16",
       "title": "Lords of the Riff",
       "artistName": "Lords of the Riff",
-      "musicStyle": "",
+      "musicStyle": "Pop",
       "date": "2027-01-16",
       "time": "21:00",
       "venue": "La Ley Seca",
@@ -2413,8 +2413,8 @@
       "prioritySource": 1,
       "sourceName": "zgzenvivo.es",
       "price": "Ver web",
-      "styleTag": "SIN ESPECIFICAR",
-      "styleColor": "#64748b"
+      "styleTag": "POP",
+      "styleColor": "#ec4899"
     },
     {
       "id": "aev-aHR0cHM6Ly9hcmFnb25lbn-2027-01-16",
@@ -2549,7 +2549,7 @@
       "id": "cc-aHR0cHM6Ly9jb25jaWVy-2027-01-17",
       "title": "Lo Mejor de Hans ZimmerCandlelight",
       "artistName": "Lo Mejor de Hans ZimmerCandlelight",
-      "musicStyle": "",
+      "musicStyle": "Rock",
       "date": "2027-01-17",
       "time": "19:00",
       "venue": "Gran Hotel de Zaragoza NH Collection",
@@ -2563,8 +2563,8 @@
       "prioritySource": 1,
       "sourceName": "conciertos.club",
       "price": "Ver web",
-      "styleTag": "SIN ESPECIFICAR",
-      "styleColor": "#64748b"
+      "styleTag": "ROCK",
+      "styleColor": "#ef4444"
     },
     {
       "id": "aud-aHR0cHM6Ly9hdWRpdG9y-2027-01-17",
@@ -2590,7 +2590,7 @@
       "id": "zgz-aHR0cHM6Ly96Z3plbnZp-2027-01-17",
       "title": "Aeterna: Caledonia",
       "artistName": "Aeterna: Caledonia",
-      "musicStyle": "",
+      "musicStyle": "Electrónica",
       "date": "2027-01-17",
       "time": "19:30",
       "venue": "Espacio Shekináh (Iglesia Escuelas Pías)",
@@ -2604,14 +2604,14 @@
       "prioritySource": 1,
       "sourceName": "zgzenvivo.es",
       "price": "Ver web",
-      "styleTag": "SIN ESPECIFICAR",
-      "styleColor": "#64748b"
+      "styleTag": "ELECTRÓNICA",
+      "styleColor": "#06b6d4"
     },
     {
       "id": "rb-aHR0cHM6Ly93d3cucm9j-2027-01-17",
       "title": "JD HARMO QUARTET",
       "artistName": "JD HARMO QUARTET",
-      "musicStyle": "",
+      "musicStyle": "Rock",
       "date": "2027-01-17",
       "time": "20:00",
       "venue": "Rock & Blues Café",
@@ -2624,14 +2624,14 @@
       "prioritySource": 1,
       "sourceName": "rockandbluescafe.com",
       "price": "Acceso libre",
-      "styleTag": "SIN ESPECIFICAR",
-      "styleColor": "#64748b"
+      "styleTag": "ROCK",
+      "styleColor": "#ef4444"
     },
     {
       "id": "cc-aHR0cHM6Ly9jb25jaWVy-2027-01-17",
       "title": "La ley innataCandlelight",
       "artistName": "La ley innataCandlelight",
-      "musicStyle": "",
+      "musicStyle": "Rock",
       "date": "2027-01-17",
       "time": "21:00",
       "venue": "Gran Hotel de Zaragoza NH Collection",
@@ -2645,8 +2645,8 @@
       "prioritySource": 1,
       "sourceName": "conciertos.club",
       "price": "Ver web",
-      "styleTag": "SIN ESPECIFICAR",
-      "styleColor": "#64748b"
+      "styleTag": "ROCK",
+      "styleColor": "#ef4444"
     },
     {
       "id": "aev-aHR0cHM6Ly9hcmFnb25lbn-2027-01-17",
@@ -2770,7 +2770,7 @@
       "id": "rb-aHR0cHM6Ly93d3cucm9j-2027-01-21",
       "title": "THE PINK STONES + RESTOS",
       "artistName": "THE PINK STONES + RESTOS",
-      "musicStyle": "",
+      "musicStyle": "Rock",
       "date": "2027-01-21",
       "time": "21:00",
       "venue": "Rock & Blues Café",
@@ -2783,8 +2783,8 @@
       "prioritySource": 1,
       "sourceName": "rockandbluescafe.com",
       "price": "Con entrada",
-      "styleTag": "SIN ESPECIFICAR",
-      "styleColor": "#64748b"
+      "styleTag": "ROCK",
+      "styleColor": "#ef4444"
     },
     {
       "id": "aev-aHR0cHM6Ly9hcmFnb25lbn-2027-01-22",
@@ -2807,7 +2807,7 @@
       "id": "salalopez-Q0lFTlRPQ0VSTyAoVFJJ-2027-01-22",
       "title": "CIENTOCERO (TRIBUTO SUPERSUBMARINA)",
       "artistName": "CIENTOCERO (TRIBUTO SUPERSUBMARINA)",
-      "musicStyle": "",
+      "musicStyle": "Rock",
       "date": "2027-01-22",
       "time": "20:15",
       "venue": "Sala López",
@@ -2821,14 +2821,14 @@
       "prioritySource": 1,
       "sourceName": "enterticket.es",
       "price": "ANTICIPADA: 16,50€ + GASTOS",
-      "styleTag": "SIN ESPECIFICAR",
-      "styleColor": "#64748b"
+      "styleTag": "ROCK",
+      "styleColor": "#ef4444"
     },
     {
       "id": "zgz-aHR0cHM6Ly96Z3plbnZp-2027-01-22",
       "title": "Duendes del Parke",
       "artistName": "Duendes del Parke",
-      "musicStyle": "",
+      "musicStyle": "Electrónica",
       "date": "2027-01-22",
       "time": "20:30",
       "venue": "La Ley Seca",
@@ -2842,14 +2842,14 @@
       "prioritySource": 1,
       "sourceName": "zgzenvivo.es",
       "price": "Ver web",
-      "styleTag": "SIN ESPECIFICAR",
-      "styleColor": "#64748b"
+      "styleTag": "ELECTRÓNICA",
+      "styleColor": "#06b6d4"
     },
     {
       "id": "rb-aHR0cHM6Ly93d3cucm9j-2027-01-22",
       "title": "RON VUDU",
       "artistName": "RON VUDU",
-      "musicStyle": "",
+      "musicStyle": "Rock",
       "date": "2027-01-22",
       "time": "21:00",
       "venue": "Rock & Blues Café",
@@ -2862,8 +2862,8 @@
       "prioritySource": 1,
       "sourceName": "rockandbluescafe.com",
       "price": "Acceso libre",
-      "styleTag": "SIN ESPECIFICAR",
-      "styleColor": "#64748b"
+      "styleTag": "ROCK",
+      "styleColor": "#ef4444"
     },
     {
       "id": "cc-aHR0cHM6Ly9jb25jaWVy-2027-01-22",
@@ -2911,7 +2911,7 @@
       "id": "zgz-aHR0cHM6Ly96Z3plbnZp-2027-01-22",
       "title": "Quentin Gas & Los Zíngaros",
       "artistName": "Quentin Gas & Los Zíngaros",
-      "musicStyle": "",
+      "musicStyle": "Flamenco",
       "date": "2027-01-22",
       "time": "21:00",
       "venue": "Sala Z",
@@ -2925,8 +2925,8 @@
       "prioritySource": 1,
       "sourceName": "zgzenvivo.es",
       "price": "Ver web",
-      "styleTag": "SIN ESPECIFICAR",
-      "styleColor": "#64748b"
+      "styleTag": "FLAMENCO",
+      "styleColor": "#f97316"
     },
     {
       "id": "zgz-aHR0cHM6Ly96Z3plbnZp-2027-01-22",
@@ -2953,7 +2953,7 @@
       "id": "zgz-aHR0cHM6Ly96Z3plbnZp-2027-01-22",
       "title": "ANGEL NEGRO",
       "artistName": "ANGEL NEGRO",
-      "musicStyle": "",
+      "musicStyle": "Punk",
       "date": "2027-01-22",
       "time": "21:00",
       "venue": "Sala Utopía",
@@ -2967,8 +2967,8 @@
       "prioritySource": 1,
       "sourceName": "zgzenvivo.es",
       "price": "Ver web",
-      "styleTag": "SIN ESPECIFICAR",
-      "styleColor": "#64748b"
+      "styleTag": "PUNK",
+      "styleColor": "#e11d48"
     },
     {
       "id": "zgz-aHR0cHM6Ly96Z3plbnZp-2027-01-22",
@@ -3173,7 +3173,7 @@
       "id": "rb-aHR0cHM6Ly93d3cucm9j-2027-01-23",
       "title": "BAND OF FRIENDS",
       "artistName": "BAND OF FRIENDS",
-      "musicStyle": "",
+      "musicStyle": "Blues",
       "date": "2027-01-23",
       "time": "21:00",
       "venue": "Rock & Blues Café",
@@ -3186,8 +3186,8 @@
       "prioritySource": 1,
       "sourceName": "rockandbluescafe.com",
       "price": "Con entrada",
-      "styleTag": "SIN ESPECIFICAR",
-      "styleColor": "#64748b"
+      "styleTag": "BLUES",
+      "styleColor": "#3b82f6"
     },
     {
       "id": "cc-aHR0cHM6Ly9jb25jaWVy-2027-01-23",
@@ -3256,7 +3256,7 @@
       "id": "zgz-aHR0cHM6Ly96Z3plbnZp-2027-01-23",
       "title": "Krawall Kaos",
       "artistName": "Krawall Kaos",
-      "musicStyle": "",
+      "musicStyle": "Punk",
       "date": "2027-01-23",
       "time": "21:00",
       "venue": "La Ley Seca",
@@ -3270,8 +3270,8 @@
       "prioritySource": 1,
       "sourceName": "zgzenvivo.es",
       "price": "Ver web",
-      "styleTag": "SIN ESPECIFICAR",
-      "styleColor": "#64748b"
+      "styleTag": "PUNK",
+      "styleColor": "#e11d48"
     },
     {
       "id": "zgz-aHR0cHM6Ly96Z3plbnZp-2027-01-23",
@@ -3416,7 +3416,7 @@
       "id": "zgz-aHR0cHM6Ly96Z3plbnZp-2027-01-24",
       "title": "Matt Elliott",
       "artistName": "Matt Elliott",
-      "musicStyle": "",
+      "musicStyle": "Indie / Alternativo",
       "date": "2027-01-24",
       "time": "18:30",
       "venue": "Centros Cívicos Zaragoza",
@@ -3430,14 +3430,14 @@
       "prioritySource": 1,
       "sourceName": "zgzenvivo.es",
       "price": "Ver web",
-      "styleTag": "SIN ESPECIFICAR",
-      "styleColor": "#64748b"
+      "styleTag": "INDIE / ALT",
+      "styleColor": "#10b981"
     },
     {
       "id": "cc-aHR0cHM6Ly9jb25jaWVy-2027-01-24",
       "title": "Tributo a Michael JacksonCandlelight",
       "artistName": "Tributo a Michael JacksonCandlelight",
-      "musicStyle": "",
+      "musicStyle": "Rock",
       "date": "2027-01-24",
       "time": "19:00",
       "venue": "Gran Hotel de Zaragoza NH Collection",
@@ -3451,8 +3451,8 @@
       "prioritySource": 1,
       "sourceName": "conciertos.club",
       "price": "Ver web",
-      "styleTag": "SIN ESPECIFICAR",
-      "styleColor": "#64748b"
+      "styleTag": "ROCK",
+      "styleColor": "#ef4444"
     },
     {
       "id": "aev-aHR0cHM6Ly9hcmFnb25lbn-2027-01-24",
@@ -3515,7 +3515,7 @@
       "id": "rb-aHR0cHM6Ly93d3cucm9j-2027-01-24",
       "title": "PACOME ROTONDO",
       "artistName": "PACOME ROTONDO",
-      "musicStyle": "",
+      "musicStyle": "Rock",
       "date": "2027-01-24",
       "time": "20:00",
       "venue": "Rock & Blues Café",
@@ -3528,14 +3528,14 @@
       "prioritySource": 1,
       "sourceName": "rockandbluescafe.com",
       "price": "Acceso libre",
-      "styleTag": "SIN ESPECIFICAR",
-      "styleColor": "#64748b"
+      "styleTag": "ROCK",
+      "styleColor": "#ef4444"
     },
     {
       "id": "cc-aHR0cHM6Ly9jb25jaWVy-2027-01-24",
       "title": "Queen vs. ABBACandlelight",
       "artistName": "Queen vs. ABBACandlelight",
-      "musicStyle": "",
+      "musicStyle": "Rock",
       "date": "2027-01-24",
       "time": "21:00",
       "venue": "Gran Hotel de Zaragoza NH Collection",
@@ -3549,8 +3549,8 @@
       "prioritySource": 1,
       "sourceName": "conciertos.club",
       "price": "Ver web",
-      "styleTag": "SIN ESPECIFICAR",
-      "styleColor": "#64748b"
+      "styleTag": "ROCK",
+      "styleColor": "#ef4444"
     },
     {
       "id": "aud-aHR0cHM6Ly9hdWRpdG9y-2027-01-25",
@@ -3597,7 +3597,7 @@
       "id": "zgz-aHR0cHM6Ly96Z3plbnZp-2027-01-25",
       "title": "Las Minas Tour",
       "artistName": "Las Minas Tour",
-      "musicStyle": "",
+      "musicStyle": "Pop",
       "date": "2027-01-25",
       "time": "20:00",
       "venue": "Teatro Principal",
@@ -3611,8 +3611,8 @@
       "prioritySource": 1,
       "sourceName": "zgzenvivo.es",
       "price": "Ver web",
-      "styleTag": "SIN ESPECIFICAR",
-      "styleColor": "#64748b"
+      "styleTag": "POP",
+      "styleColor": "#ec4899"
     },
     {
       "id": "cierzo-aHR0cHM6Ly9wbGFuZX-2027-01-27",
@@ -3674,7 +3674,7 @@
       "id": "zgz-aHR0cHM6Ly96Z3plbnZp-2027-01-28",
       "title": "VELADAS GHIBLI TRIBUTO",
       "artistName": "VELADAS GHIBLI TRIBUTO",
-      "musicStyle": "",
+      "musicStyle": "Rock",
       "date": "2027-01-28",
       "time": "20:00",
       "venue": "Teatro de las Esquinas",
@@ -3688,14 +3688,14 @@
       "prioritySource": 1,
       "sourceName": "zgzenvivo.es",
       "price": "Ver web",
-      "styleTag": "SIN ESPECIFICAR",
-      "styleColor": "#64748b"
+      "styleTag": "ROCK",
+      "styleColor": "#ef4444"
     },
     {
       "id": "rb-aHR0cHM6Ly93d3cucm9j-2027-01-28",
       "title": "EL BUENO EL FEO Y EL MALO",
       "artistName": "EL BUENO EL FEO Y EL MALO",
-      "musicStyle": "",
+      "musicStyle": "Rock",
       "date": "2027-01-28",
       "time": "21:00",
       "venue": "Rock & Blues Café",
@@ -3708,8 +3708,8 @@
       "prioritySource": 1,
       "sourceName": "rockandbluescafe.com",
       "price": "Acceso libre",
-      "styleTag": "SIN ESPECIFICAR",
-      "styleColor": "#64748b"
+      "styleTag": "ROCK",
+      "styleColor": "#ef4444"
     },
     {
       "id": "aev-aHR0cHM6Ly9hcmFnb25lbn-2027-01-29",
@@ -3814,7 +3814,7 @@
       "id": "zgz-aHR0cHM6Ly96Z3plbnZp-2027-01-29",
       "title": "Guiñote de Qontaqto",
       "artistName": "Guiñote de Qontaqto",
-      "musicStyle": "",
+      "musicStyle": "Rock",
       "date": "2027-01-29",
       "time": "20:00",
       "venue": "Sala Z",
@@ -3828,8 +3828,8 @@
       "prioritySource": 1,
       "sourceName": "zgzenvivo.es",
       "price": "Ver web",
-      "styleTag": "SIN ESPECIFICAR",
-      "styleColor": "#64748b"
+      "styleTag": "ROCK",
+      "styleColor": "#ef4444"
     },
     {
       "id": "loco-UkFEQVIgSU5ESUUyMDI3-2027-01-29",
@@ -3856,7 +3856,7 @@
       "id": "rb-aHR0cHM6Ly93d3cucm9j-2027-01-29",
       "title": "LOS CORINGAS",
       "artistName": "LOS CORINGAS",
-      "musicStyle": "",
+      "musicStyle": "Rock",
       "date": "2027-01-29",
       "time": "21:00",
       "venue": "Rock & Blues Café",
@@ -3869,8 +3869,8 @@
       "prioritySource": 1,
       "sourceName": "rockandbluescafe.com",
       "price": "Acceso libre",
-      "styleTag": "SIN ESPECIFICAR",
-      "styleColor": "#64748b"
+      "styleTag": "ROCK",
+      "styleColor": "#ef4444"
     },
     {
       "id": "cc-aHR0cHM6Ly9jb25jaWVy-2027-01-29",
@@ -4043,7 +4043,7 @@
       "id": "rb-aHR0cHM6Ly93d3cucm9j-2027-01-30",
       "title": "POLVORA",
       "artistName": "POLVORA",
-      "musicStyle": "",
+      "musicStyle": "Indie / Alternativo",
       "date": "2027-01-30",
       "time": "21:00",
       "venue": "Rock & Blues Café",
@@ -4056,8 +4056,8 @@
       "prioritySource": 1,
       "sourceName": "rockandbluescafe.com",
       "price": "Con entrada",
-      "styleTag": "SIN ESPECIFICAR",
-      "styleColor": "#64748b"
+      "styleTag": "INDIE / ALT",
+      "styleColor": "#10b981"
     },
     {
       "id": "cc-aHR0cHM6Ly9jb25jaWVy-2027-01-30",
@@ -4164,7 +4164,7 @@
       "id": "cc-aHR0cHM6Ly9jb25jaWVy-2027-01-31",
       "title": "Disney JourneysCandlelight",
       "artistName": "Disney JourneysCandlelight",
-      "musicStyle": "",
+      "musicStyle": "Rock",
       "date": "2027-01-31",
       "time": "16:30",
       "venue": "Acuario de Zaragoza",
@@ -4178,8 +4178,8 @@
       "prioritySource": 1,
       "sourceName": "conciertos.club",
       "price": "Ver web",
-      "styleTag": "SIN ESPECIFICAR",
-      "styleColor": "#64748b"
+      "styleTag": "ROCK",
+      "styleColor": "#ef4444"
     },
     {
       "id": "aud-aHR0cHM6Ly9hdWRpdG9y-2027-01-31",
@@ -4263,7 +4263,7 @@
       "id": "rb-aHR0cHM6Ly93d3cucm9j-2027-01-31",
       "title": "YOUNG FRESH FELLOWS",
       "artistName": "YOUNG FRESH FELLOWS",
-      "musicStyle": "",
+      "musicStyle": "Rock",
       "date": "2027-01-31",
       "time": "20:00",
       "venue": "Rock & Blues Café",
@@ -4276,8 +4276,8 @@
       "prioritySource": 1,
       "sourceName": "rockandbluescafe.com",
       "price": "Acceso libre",
-      "styleTag": "SIN ESPECIFICAR",
-      "styleColor": "#64748b"
+      "styleTag": "ROCK",
+      "styleColor": "#ef4444"
     },
     {
       "id": "cc-aHR0cHM6Ly9jb25jaWVy-2027-01-31",
@@ -4593,7 +4593,7 @@
       "id": "rb-aHR0cHM6Ly93d3cucm9j-2027-02-05",
       "title": "NUEI",
       "artistName": "NUEI",
-      "musicStyle": "",
+      "musicStyle": "Urbano / Rap",
       "date": "2027-02-05",
       "time": "21:00",
       "venue": "Rock & Blues Café",
@@ -4606,8 +4606,8 @@
       "prioritySource": 1,
       "sourceName": "rockandbluescafe.com",
       "price": "Acceso libre",
-      "styleTag": "SIN ESPECIFICAR",
-      "styleColor": "#64748b"
+      "styleTag": "URBANO / RAP",
+      "styleColor": "#8b5cf6"
     },
     {
       "id": "cc-aHR0cHM6Ly9jb25jaWVy-2027-02-05",
@@ -4780,7 +4780,7 @@
       "venue": "Centros Cívicos Zaragoza",
       "venueTag": "CENTRO CÍVICO",
       "venueColor": "#f97316",
-      "musicStyle": "Pop",
+      "musicStyle": "Indie / Alternativo",
       "url": "https://planetacierzo.es/agenda/feel-the-music-vii",
       "actionLabel": "Ir a Más info",
       "section": "A",
@@ -4789,14 +4789,14 @@
       "prioritySource": 2,
       "sourceName": "planetacierzo.es",
       "price": "Ver web",
-      "styleTag": "POP",
-      "styleColor": "#ec4899"
+      "styleTag": "INDIE / ALT",
+      "styleColor": "#10b981"
     },
     {
       "id": "aud-aHR0cHM6Ly9hdWRpdG9y-2027-02-06",
       "title": "BELQU Festival",
       "artistName": "BELQU Festival",
-      "musicStyle": "",
+      "musicStyle": "Urbano / Rap",
       "date": "2027-02-06",
       "time": "19:30",
       "venue": "Auditorio de Zaragoza",
@@ -4809,8 +4809,8 @@
       "prioritySource": 1,
       "sourceName": "auditoriozaragoza.com",
       "price": "Ver web",
-      "styleTag": "SIN ESPECIFICAR",
-      "styleColor": "#64748b"
+      "styleTag": "URBANO / RAP",
+      "styleColor": "#8b5cf6"
     },
     {
       "id": "zgz-aHR0cHM6Ly96Z3plbnZp-2027-02-06",
@@ -4900,7 +4900,7 @@
       "id": "rb-aHR0cHM6Ly93d3cucm9j-2027-02-06",
       "title": "JUAN ZELADA",
       "artistName": "JUAN ZELADA",
-      "musicStyle": "",
+      "musicStyle": "Pop",
       "date": "2027-02-06",
       "time": "21:00",
       "venue": "Rock & Blues Café",
@@ -4913,8 +4913,8 @@
       "prioritySource": 1,
       "sourceName": "rockandbluescafe.com",
       "price": "Acceso libre",
-      "styleTag": "SIN ESPECIFICAR",
-      "styleColor": "#64748b"
+      "styleTag": "POP",
+      "styleColor": "#ec4899"
     },
     {
       "id": "cc-aHR0cHM6Ly9jb25jaWVy-2027-02-06",
@@ -5211,7 +5211,7 @@
       "id": "rb-aHR0cHM6Ly93d3cucm9j-2027-02-07",
       "title": "NADIA SHEIKH + COMANCHE",
       "artistName": "NADIA SHEIKH + COMANCHE",
-      "musicStyle": "",
+      "musicStyle": "Indie / Alternativo",
       "date": "2027-02-07",
       "time": "19:30",
       "venue": "Rock & Blues Café",
@@ -5224,8 +5224,8 @@
       "prioritySource": 1,
       "sourceName": "rockandbluescafe.com",
       "price": "Acceso libre",
-      "styleTag": "SIN ESPECIFICAR",
-      "styleColor": "#64748b"
+      "styleTag": "INDIE / ALT",
+      "styleColor": "#10b981"
     },
     {
       "id": "zgz-aHR0cHM6Ly96Z3plbnZp-2027-02-07",
@@ -5332,7 +5332,7 @@
       "id": "rb-aHR0cHM6Ly93d3cucm9j-2027-02-09",
       "title": "MUSETHICA",
       "artistName": "MUSETHICA",
-      "musicStyle": "",
+      "musicStyle": "Rock",
       "date": "2027-02-09",
       "time": "21:00",
       "venue": "Rock & Blues Café",
@@ -5345,14 +5345,14 @@
       "prioritySource": 1,
       "sourceName": "rockandbluescafe.com",
       "price": "Acceso libre",
-      "styleTag": "SIN ESPECIFICAR",
-      "styleColor": "#64748b"
+      "styleTag": "ROCK",
+      "styleColor": "#ef4444"
     },
     {
       "id": "rb-aHR0cHM6Ly93d3cucm9j-2027-02-10",
       "title": "CON V DE VOZ",
       "artistName": "CON V DE VOZ",
-      "musicStyle": "",
+      "musicStyle": "Rock",
       "date": "2027-02-10",
       "time": "19:00",
       "venue": "Rock & Blues Café",
@@ -5365,8 +5365,8 @@
       "prioritySource": 1,
       "sourceName": "rockandbluescafe.com",
       "price": "Acceso libre",
-      "styleTag": "SIN ESPECIFICAR",
-      "styleColor": "#64748b"
+      "styleTag": "ROCK",
+      "styleColor": "#ef4444"
     },
     {
       "id": "cc-aHR0cHM6Ly9jb25jaWVy-2027-02-10",
@@ -5393,7 +5393,7 @@
       "id": "rb-aHR0cHM6Ly93d3cucm9j-2027-02-11",
       "title": "SUSANA AZUARA",
       "artistName": "SUSANA AZUARA",
-      "musicStyle": "",
+      "musicStyle": "Pop",
       "date": "2027-02-11",
       "time": "21:00",
       "venue": "Rock & Blues Café",
@@ -5406,8 +5406,8 @@
       "prioritySource": 1,
       "sourceName": "rockandbluescafe.com",
       "price": "Acceso libre",
-      "styleTag": "SIN ESPECIFICAR",
-      "styleColor": "#64748b"
+      "styleTag": "POP",
+      "styleColor": "#ec4899"
     },
     {
       "id": "cc-aHR0cHM6Ly9jb25jaWVy-2027-02-11",
@@ -5429,6 +5429,25 @@
       "price": "Ver web",
       "styleTag": "SIN ESPECIFICAR",
       "styleColor": "#64748b"
+    },
+    {
+      "id": "cierzo-aHR0cHM6Ly9wbGFuZX-2027-02-12",
+      "title": "Aphkhazeti, ballet nacional de Georgia",
+      "date": "2027-02-12",
+      "time": "19:00",
+      "city": "Zaragoza",
+      "venue": "Feria de Zaragoza",
+      "venueTag": "FERIA DE ZARAGOZA",
+      "venueColor": "#f59e0b",
+      "musicStyle": "",
+      "url": "https://planetacierzo.es/agenda/aphkhazeti-ballet-nacional-de-georgia",
+      "actionLabel": "Ir a Más info",
+      "section": "A",
+      "subType": "Teatro",
+      "hasOriginalSource": true,
+      "prioritySource": 2,
+      "sourceName": "planetacierzo.es",
+      "price": "Ver web"
     },
     {
       "id": "aud-aHR0cHM6Ly9hdWRpdG9y-2027-02-12",
@@ -5475,7 +5494,7 @@
       "id": "rb-aHR0cHM6Ly93d3cucm9j-2027-02-12",
       "title": "TRUE STRAYS",
       "artistName": "TRUE STRAYS",
-      "musicStyle": "",
+      "musicStyle": "Blues",
       "date": "2027-02-12",
       "time": "21:00",
       "venue": "Rock & Blues Café",
@@ -5488,8 +5507,8 @@
       "prioritySource": 1,
       "sourceName": "rockandbluescafe.com",
       "price": "Acceso libre",
-      "styleTag": "SIN ESPECIFICAR",
-      "styleColor": "#64748b"
+      "styleTag": "BLUES",
+      "styleColor": "#3b82f6"
     },
     {
       "id": "cc-aHR0cHM6Ly9jb25jaWVy-2027-02-12",
@@ -5741,7 +5760,7 @@
       "id": "rb-aHR0cHM6Ly93d3cucm9j-2027-02-13",
       "title": "UNCLE SAL",
       "artistName": "UNCLE SAL",
-      "musicStyle": "",
+      "musicStyle": "Electrónica",
       "date": "2027-02-13",
       "time": "21:00",
       "venue": "Rock & Blues Café",
@@ -5754,8 +5773,8 @@
       "prioritySource": 1,
       "sourceName": "rockandbluescafe.com",
       "price": "Acceso libre",
-      "styleTag": "SIN ESPECIFICAR",
-      "styleColor": "#64748b"
+      "styleTag": "ELECTRÓNICA",
+      "styleColor": "#06b6d4"
     },
     {
       "id": "cc-aHR0cHM6Ly9jb25jaWVy-2027-02-13",
@@ -5824,7 +5843,7 @@
       "id": "rb-aHR0cHM6Ly93d3cucm9j-2027-02-14",
       "title": "THE BRONSON",
       "artistName": "THE BRONSON",
-      "musicStyle": "",
+      "musicStyle": "Electrónica",
       "date": "2027-02-14",
       "time": "12:30",
       "venue": "Rock & Blues Café",
@@ -5837,8 +5856,8 @@
       "prioritySource": 1,
       "sourceName": "rockandbluescafe.com",
       "price": "Acceso libre",
-      "styleTag": "SIN ESPECIFICAR",
-      "styleColor": "#64748b"
+      "styleTag": "ELECTRÓNICA",
+      "styleColor": "#06b6d4"
     },
     {
       "id": "zgz-aHR0cHM6Ly96Z3plbnZp-2027-02-14",
@@ -5865,7 +5884,7 @@
       "id": "cc-aHR0cHM6Ly9jb25jaWVy-2027-02-14",
       "title": "Especial Día de San ValentínCandlelight",
       "artistName": "Especial Día de San ValentínCandlelight",
-      "musicStyle": "",
+      "musicStyle": "Rock",
       "date": "2027-02-14",
       "time": "19:00",
       "venue": "Gran Hotel de Zaragoza NH Collection",
@@ -5879,8 +5898,8 @@
       "prioritySource": 1,
       "sourceName": "conciertos.club",
       "price": "Ver web",
-      "styleTag": "SIN ESPECIFICAR",
-      "styleColor": "#64748b"
+      "styleTag": "ROCK",
+      "styleColor": "#ef4444"
     },
     {
       "id": "zgz-aHR0cHM6Ly96Z3plbnZp-2027-02-14",
@@ -5948,7 +5967,7 @@
       "id": "rb-aHR0cHM6Ly93d3cucm9j-2027-02-14",
       "title": "JAMES OLIVER BAND",
       "artistName": "JAMES OLIVER BAND",
-      "musicStyle": "",
+      "musicStyle": "Blues",
       "date": "2027-02-14",
       "time": "20:00",
       "venue": "Rock & Blues Café",
@@ -5961,8 +5980,8 @@
       "prioritySource": 1,
       "sourceName": "rockandbluescafe.com",
       "price": "Acceso libre",
-      "styleTag": "SIN ESPECIFICAR",
-      "styleColor": "#64748b"
+      "styleTag": "BLUES",
+      "styleColor": "#3b82f6"
     },
     {
       "id": "aud-aHR0cHM6Ly9hdWRpdG9y-2027-02-15",
@@ -5988,7 +6007,7 @@
       "id": "rb-aHR0cHM6Ly93d3cucm9j-2027-02-16",
       "title": "MUSETHICA",
       "artistName": "MUSETHICA",
-      "musicStyle": "",
+      "musicStyle": "Rock",
       "date": "2027-02-16",
       "time": "21:00",
       "venue": "Rock & Blues Café",
@@ -6001,14 +6020,14 @@
       "prioritySource": 1,
       "sourceName": "rockandbluescafe.com",
       "price": "Acceso libre",
-      "styleTag": "SIN ESPECIFICAR",
-      "styleColor": "#64748b"
+      "styleTag": "ROCK",
+      "styleColor": "#ef4444"
     },
     {
       "id": "aud-aHR0cHM6Ly9hdWRpdG9y-2027-02-18",
       "title": "ACORDES POR LA EII",
       "artistName": "ACORDES POR LA EII",
-      "musicStyle": "",
+      "musicStyle": "Clásica",
       "date": "2027-02-18",
       "time": "19:30",
       "venue": "Auditorio de Zaragoza",
@@ -6021,8 +6040,8 @@
       "prioritySource": 1,
       "sourceName": "auditoriozaragoza.com",
       "price": "Ver web",
-      "styleTag": "SIN ESPECIFICAR",
-      "styleColor": "#64748b"
+      "styleTag": "CLÁSICA",
+      "styleColor": "#6366f1"
     },
     {
       "id": "aud-aHR0cHM6Ly9hdWRpdG9y-2027-02-18",
@@ -6069,7 +6088,7 @@
       "id": "rb-aHR0cHM6Ly93d3cucm9j-2027-02-18",
       "title": "CRETINO & THE CRETINERS",
       "artistName": "CRETINO & THE CRETINERS",
-      "musicStyle": "",
+      "musicStyle": "Rock",
       "date": "2027-02-18",
       "time": "21:00",
       "venue": "Rock & Blues Café",
@@ -6082,8 +6101,8 @@
       "prioritySource": 1,
       "sourceName": "rockandbluescafe.com",
       "price": "Acceso libre",
-      "styleTag": "SIN ESPECIFICAR",
-      "styleColor": "#64748b"
+      "styleTag": "ROCK",
+      "styleColor": "#ef4444"
     },
     {
       "id": "cc-aHR0cHM6Ly9jb25jaWVy-2027-02-18",
@@ -6255,7 +6274,7 @@
       "id": "rb-aHR0cHM6Ly93d3cucm9j-2027-02-19",
       "title": "CORAZONES ELECTRICOS",
       "artistName": "CORAZONES ELECTRICOS",
-      "musicStyle": "",
+      "musicStyle": "Rock",
       "date": "2027-02-19",
       "time": "21:00",
       "venue": "Rock & Blues Café",
@@ -6268,8 +6287,8 @@
       "prioritySource": 1,
       "sourceName": "rockandbluescafe.com",
       "price": "Acceso libre",
-      "styleTag": "SIN ESPECIFICAR",
-      "styleColor": "#64748b"
+      "styleTag": "ROCK",
+      "styleColor": "#ef4444"
     },
     {
       "id": "zgz-aHR0cHM6Ly96Z3plbnZp-2027-02-19",
@@ -6399,7 +6418,7 @@
       "id": "cc-aHR0cHM6Ly9jb25jaWVy-2027-02-20",
       "title": "Disney JourneysCandlelight",
       "artistName": "Disney JourneysCandlelight",
-      "musicStyle": "",
+      "musicStyle": "Rock",
       "date": "2027-02-20",
       "time": "16:30",
       "venue": "Acuario de Zaragoza",
@@ -6413,8 +6432,8 @@
       "prioritySource": 1,
       "sourceName": "conciertos.club",
       "price": "Ver web",
-      "styleTag": "SIN ESPECIFICAR",
-      "styleColor": "#64748b"
+      "styleTag": "ROCK",
+      "styleColor": "#ef4444"
     },
     {
       "id": "zgz-aHR0cHM6Ly96Z3plbnZp-2027-02-20",
@@ -6520,7 +6539,7 @@
       "id": "rb-aHR0cHM6Ly93d3cucm9j-2027-02-20",
       "title": "LOS ESTANQUES",
       "artistName": "LOS ESTANQUES",
-      "musicStyle": "",
+      "musicStyle": "Rock",
       "date": "2027-02-20",
       "time": "21:00",
       "venue": "Rock & Blues Café",
@@ -6533,8 +6552,8 @@
       "prioritySource": 1,
       "sourceName": "rockandbluescafe.com",
       "price": "Con entrada",
-      "styleTag": "SIN ESPECIFICAR",
-      "styleColor": "#64748b"
+      "styleTag": "ROCK",
+      "styleColor": "#ef4444"
     },
     {
       "id": "cc-aHR0cHM6Ly9jb25jaWVy-2027-02-20",
@@ -6769,7 +6788,7 @@
       "id": "cc-aHR0cHM6Ly9jb25jaWVy-2027-02-21",
       "title": "La ley innataCandlelight",
       "artistName": "La ley innataCandlelight",
-      "musicStyle": "",
+      "musicStyle": "Rock",
       "date": "2027-02-21",
       "time": "19:00",
       "venue": "Gran Hotel de Zaragoza NH Collection",
@@ -6783,8 +6802,8 @@
       "prioritySource": 1,
       "sourceName": "conciertos.club",
       "price": "Ver web",
-      "styleTag": "SIN ESPECIFICAR",
-      "styleColor": "#64748b"
+      "styleTag": "ROCK",
+      "styleColor": "#ef4444"
     },
     {
       "id": "zgz-aHR0cHM6Ly96Z3plbnZp-2027-02-21",
@@ -6852,7 +6871,7 @@
       "id": "rb-aHR0cHM6Ly93d3cucm9j-2027-02-21",
       "title": "THE PICKIN BOPPERS",
       "artistName": "THE PICKIN BOPPERS",
-      "musicStyle": "",
+      "musicStyle": "Soul / Funk",
       "date": "2027-02-21",
       "time": "20:00",
       "venue": "Rock & Blues Café",
@@ -6865,14 +6884,14 @@
       "prioritySource": 1,
       "sourceName": "rockandbluescafe.com",
       "price": "Acceso libre",
-      "styleTag": "SIN ESPECIFICAR",
-      "styleColor": "#64748b"
+      "styleTag": "SOUL / FUNK",
+      "styleColor": "#eab308"
     },
     {
       "id": "cc-aHR0cHM6Ly9jb25jaWVy-2027-02-21",
       "title": "Queen vs. The BeatlesCandlelight",
       "artistName": "Queen vs. The BeatlesCandlelight",
-      "musicStyle": "",
+      "musicStyle": "Rock",
       "date": "2027-02-21",
       "time": "21:00",
       "venue": "Gran Hotel de Zaragoza NH Collection",
@@ -6886,8 +6905,8 @@
       "prioritySource": 1,
       "sourceName": "conciertos.club",
       "price": "Ver web",
-      "styleTag": "SIN ESPECIFICAR",
-      "styleColor": "#64748b"
+      "styleTag": "ROCK",
+      "styleColor": "#ef4444"
     },
     {
       "id": "zgz-aHR0cHM6Ly96Z3plbnZp-2027-02-22",
@@ -7014,7 +7033,7 @@
       "id": "aud-aHR0cHM6Ly9hdWRpdG9y-2027-02-24",
       "title": "ENCHIRIADIS",
       "artistName": "ENCHIRIADIS",
-      "musicStyle": "Clásica",
+      "musicStyle": "",
       "date": "2027-02-24",
       "time": "19:30",
       "venue": "Auditorio de Zaragoza",
@@ -7027,8 +7046,8 @@
       "prioritySource": 1,
       "sourceName": "auditoriozaragoza.com",
       "price": "Ver web",
-      "styleTag": "CLÁSICA",
-      "styleColor": "#6366f1"
+      "styleTag": "SIN ESPECIFICAR",
+      "styleColor": "#64748b"
     },
     {
       "id": "cierzo-aHR0cHM6Ly9wbGFuZX-2027-02-25",
@@ -7074,7 +7093,7 @@
       "id": "rb-aHR0cHM6Ly93d3cucm9j-2027-02-25",
       "title": "MARTIN BRUHN",
       "artistName": "MARTIN BRUHN",
-      "musicStyle": "",
+      "musicStyle": "Latino / Mestizaje",
       "date": "2027-02-25",
       "time": "21:00",
       "venue": "Rock & Blues Café",
@@ -7087,8 +7106,8 @@
       "prioritySource": 1,
       "sourceName": "rockandbluescafe.com",
       "price": "Acceso libre",
-      "styleTag": "SIN ESPECIFICAR",
-      "styleColor": "#64748b"
+      "styleTag": "LATINO / SKA",
+      "styleColor": "#14b8a6"
     },
     {
       "id": "zgz-aHR0cHM6Ly96Z3plbnZp-2027-02-25",
@@ -7274,7 +7293,7 @@
       "id": "rb-aHR0cHM6Ly93d3cucm9j-2027-02-26",
       "title": "THE CHERRY BOPPERS & PATRICIA RECKLESS",
       "artistName": "THE CHERRY BOPPERS & PATRICIA RECKLESS",
-      "musicStyle": "",
+      "musicStyle": "Rock",
       "date": "2027-02-26",
       "time": "21:00",
       "venue": "Rock & Blues Café",
@@ -7287,8 +7306,8 @@
       "prioritySource": 1,
       "sourceName": "rockandbluescafe.com",
       "price": "Acceso libre",
-      "styleTag": "SIN ESPECIFICAR",
-      "styleColor": "#64748b"
+      "styleTag": "ROCK",
+      "styleColor": "#ef4444"
     },
     {
       "id": "zgz-aHR0cHM6Ly96Z3plbnZp-2027-02-26",
@@ -7539,7 +7558,7 @@
       "id": "rb-aHR0cHM6Ly93d3cucm9j-2027-02-27",
       "title": "TIBURONA (GPS)",
       "artistName": "TIBURONA (GPS)",
-      "musicStyle": "",
+      "musicStyle": "Rock",
       "date": "2027-02-27",
       "time": "21:00",
       "venue": "Rock & Blues Café",
@@ -7552,8 +7571,8 @@
       "prioritySource": 1,
       "sourceName": "rockandbluescafe.com",
       "price": "Acceso libre",
-      "styleTag": "SIN ESPECIFICAR",
-      "styleColor": "#64748b"
+      "styleTag": "ROCK",
+      "styleColor": "#ef4444"
     },
     {
       "id": "zgz-aHR0cHM6Ly96Z3plbnZp-2027-02-27",
@@ -7637,7 +7656,7 @@
       "id": "rb-aHR0cHM6Ly93d3cucm9j-2027-02-28",
       "title": "SEVEN ( TRIBUTO A SABINA )",
       "artistName": "SEVEN ( TRIBUTO A SABINA )",
-      "musicStyle": "",
+      "musicStyle": "Rock",
       "date": "2027-02-28",
       "time": "19:00",
       "venue": "Rock & Blues Café",
@@ -7650,8 +7669,8 @@
       "prioritySource": 1,
       "sourceName": "rockandbluescafe.com",
       "price": "Acceso libre",
-      "styleTag": "SIN ESPECIFICAR",
-      "styleColor": "#64748b"
+      "styleTag": "ROCK",
+      "styleColor": "#ef4444"
     },
     {
       "id": "zgz-aHR0cHM6Ly96Z3plbnZp-2027-02-28",
@@ -7821,7 +7840,7 @@
       "id": "rb-aHR0cHM6Ly93d3cucm9j-2027-03-04",
       "title": "LEIF DE LEEUW BAND",
       "artistName": "LEIF DE LEEUW BAND",
-      "musicStyle": "",
+      "musicStyle": "Rock",
       "date": "2027-03-04",
       "time": "21:00",
       "venue": "Rock & Blues Café",
@@ -7834,8 +7853,8 @@
       "prioritySource": 1,
       "sourceName": "rockandbluescafe.com",
       "price": "Con entrada",
-      "styleTag": "SIN ESPECIFICAR",
-      "styleColor": "#64748b"
+      "styleTag": "ROCK",
+      "styleColor": "#ef4444"
     },
     {
       "id": "zgz-aHR0cHM6Ly96Z3plbnZp-2027-03-04",
@@ -7883,7 +7902,7 @@
       "id": "rb-aHR0cHM6Ly93d3cucm9j-2027-03-05",
       "title": "THE CINELLI BROTHERS",
       "artistName": "THE CINELLI BROTHERS",
-      "musicStyle": "",
+      "musicStyle": "Rock",
       "date": "2027-03-05",
       "time": "21:00",
       "venue": "Rock & Blues Café",
@@ -7896,8 +7915,8 @@
       "prioritySource": 1,
       "sourceName": "rockandbluescafe.com",
       "price": "Con entrada",
-      "styleTag": "SIN ESPECIFICAR",
-      "styleColor": "#64748b"
+      "styleTag": "ROCK",
+      "styleColor": "#ef4444"
     },
     {
       "id": "zgz-aHR0cHM6Ly96Z3plbnZp-2027-03-05",
@@ -8049,7 +8068,7 @@
       "id": "rb-aHR0cHM6Ly93d3cucm9j-2027-03-06",
       "title": "JODIE CASH",
       "artistName": "JODIE CASH",
-      "musicStyle": "",
+      "musicStyle": "Folk / Cantautor",
       "date": "2027-03-06",
       "time": "21:00",
       "venue": "Rock & Blues Café",
@@ -8062,8 +8081,8 @@
       "prioritySource": 1,
       "sourceName": "rockandbluescafe.com",
       "price": "Acceso libre",
-      "styleTag": "SIN ESPECIFICAR",
-      "styleColor": "#64748b"
+      "styleTag": "FOLK / CANTAUTOR",
+      "styleColor": "#84cc16"
     },
     {
       "id": "zgz-aHR0cHM6Ly96Z3plbnZp-2027-03-06",
@@ -8152,7 +8171,7 @@
       "id": "rb-aHR0cHM6Ly93d3cucm9j-2027-03-09",
       "title": "CON V DE VOZ",
       "artistName": "CON V DE VOZ",
-      "musicStyle": "",
+      "musicStyle": "Rock",
       "date": "2027-03-09",
       "time": "19:00",
       "venue": "Rock & Blues Café",
@@ -8165,14 +8184,14 @@
       "prioritySource": 1,
       "sourceName": "rockandbluescafe.com",
       "price": "Acceso libre",
-      "styleTag": "SIN ESPECIFICAR",
-      "styleColor": "#64748b"
+      "styleTag": "ROCK",
+      "styleColor": "#ef4444"
     },
     {
       "id": "aud-aHR0cHM6Ly9hdWRpdG9y-2027-03-10",
       "title": "LEO DE MARÍA & ZORNITSA ILARIONOVA",
       "artistName": "LEO DE MARÍA & ZORNITSA ILARIONOVA",
-      "musicStyle": "Clásica",
+      "musicStyle": "",
       "date": "2027-03-10",
       "time": "19:30",
       "venue": "Auditorio de Zaragoza",
@@ -8185,8 +8204,8 @@
       "prioritySource": 1,
       "sourceName": "auditoriozaragoza.com",
       "price": "Ver web",
-      "styleTag": "CLÁSICA",
-      "styleColor": "#6366f1"
+      "styleTag": "SIN ESPECIFICAR",
+      "styleColor": "#64748b"
     },
     {
       "id": "zgz-aHR0cHM6Ly96Z3plbnZp-2027-03-10",
@@ -8213,7 +8232,7 @@
       "id": "rb-aHR0cHM6Ly93d3cucm9j-2027-03-10",
       "title": "JOHNNY MAFIA",
       "artistName": "JOHNNY MAFIA",
-      "musicStyle": "",
+      "musicStyle": "Rock",
       "date": "2027-03-10",
       "time": "21:00",
       "venue": "Rock & Blues Café",
@@ -8226,8 +8245,8 @@
       "prioritySource": 1,
       "sourceName": "rockandbluescafe.com",
       "price": "Acceso libre",
-      "styleTag": "SIN ESPECIFICAR",
-      "styleColor": "#64748b"
+      "styleTag": "ROCK",
+      "styleColor": "#ef4444"
     },
     {
       "id": "zgz-aHR0cHM6Ly96Z3plbnZp-2027-03-11",
@@ -8462,7 +8481,7 @@
       "id": "rb-aHR0cHM6Ly93d3cucm9j-2027-03-12",
       "title": "J TEIXI BAND",
       "artistName": "J TEIXI BAND",
-      "musicStyle": "",
+      "musicStyle": "Rock",
       "date": "2027-03-12",
       "time": "21:00",
       "venue": "Rock & Blues Café",
@@ -8475,8 +8494,8 @@
       "prioritySource": 1,
       "sourceName": "rockandbluescafe.com",
       "price": "Acceso libre",
-      "styleTag": "SIN ESPECIFICAR",
-      "styleColor": "#64748b"
+      "styleTag": "ROCK",
+      "styleColor": "#ef4444"
     },
     {
       "id": "zgz-aHR0cHM6Ly96Z3plbnZp-2027-03-12",
@@ -8503,7 +8522,7 @@
       "id": "zgz-aHR0cHM6Ly96Z3plbnZp-2027-03-12",
       "title": "500 Noches Banda. Tributo a Joaquín Sabina",
       "artistName": "500 Noches Banda. Tributo a Joaquín Sabina",
-      "musicStyle": "",
+      "musicStyle": "Rock",
       "date": "2027-03-12",
       "time": "21:00",
       "venue": "Teatro de las Esquinas",
@@ -8517,8 +8536,8 @@
       "prioritySource": 1,
       "sourceName": "zgzenvivo.es",
       "price": "Ver web",
-      "styleTag": "SIN ESPECIFICAR",
-      "styleColor": "#64748b"
+      "styleTag": "ROCK",
+      "styleColor": "#ef4444"
     },
     {
       "id": "zgz-aHR0cHM6Ly96Z3plbnZp-2027-03-12",
@@ -8566,7 +8585,7 @@
       "id": "aev-aHR0cHM6Ly9hcmFnb25lbn-2027-03-12",
       "title": "EL HOMENAJE QUE SABINA SE MERECE",
       "artistName": "EL HOMENAJE QUE SABINA SE MERECE",
-      "musicStyle": "",
+      "musicStyle": "Rock",
       "date": "2027-03-12",
       "time": "21:00",
       "venue": "Teatro de las Esquinas",
@@ -8667,7 +8686,7 @@
       "id": "rb-aHR0cHM6Ly93d3cucm9j-2027-03-13",
       "title": "GREASY BELLY",
       "artistName": "GREASY BELLY",
-      "musicStyle": "",
+      "musicStyle": "Rock",
       "date": "2027-03-13",
       "time": "21:00",
       "venue": "Rock & Blues Café",
@@ -8680,8 +8699,8 @@
       "prioritySource": 1,
       "sourceName": "rockandbluescafe.com",
       "price": "Acceso libre",
-      "styleTag": "SIN ESPECIFICAR",
-      "styleColor": "#64748b"
+      "styleTag": "ROCK",
+      "styleColor": "#ef4444"
     },
     {
       "id": "zgz-aHR0cHM6Ly96Z3plbnZp-2027-03-13",
@@ -8791,7 +8810,7 @@
       "id": "rb-aHR0cHM6Ly93d3cucm9j-2027-03-14",
       "title": "SILVIA SOLANS & THE BEERLEADERS",
       "artistName": "SILVIA SOLANS & THE BEERLEADERS",
-      "musicStyle": "",
+      "musicStyle": "Rock",
       "date": "2027-03-14",
       "time": "20:00",
       "venue": "Rock & Blues Café",
@@ -8804,8 +8823,8 @@
       "prioritySource": 1,
       "sourceName": "rockandbluescafe.com",
       "price": "Acceso libre",
-      "styleTag": "SIN ESPECIFICAR",
-      "styleColor": "#64748b"
+      "styleTag": "ROCK",
+      "styleColor": "#ef4444"
     },
     {
       "id": "zgz-aHR0cHM6Ly96Z3plbnZp-2027-03-14",
@@ -8893,7 +8912,7 @@
       "id": "rb-aHR0cHM6Ly93d3cucm9j-2027-03-18",
       "title": "COPACABANA",
       "artistName": "COPACABANA",
-      "musicStyle": "",
+      "musicStyle": "Pop",
       "date": "2027-03-18",
       "time": "21:00",
       "venue": "Rock & Blues Café",
@@ -8906,14 +8925,14 @@
       "prioritySource": 1,
       "sourceName": "rockandbluescafe.com",
       "price": "Con entrada",
-      "styleTag": "SIN ESPECIFICAR",
-      "styleColor": "#64748b"
+      "styleTag": "POP",
+      "styleColor": "#ec4899"
     },
     {
       "id": "rb-aHR0cHM6Ly93d3cucm9j-2027-03-19",
       "title": "CONNIE AND THE ROCKETS",
       "artistName": "CONNIE AND THE ROCKETS",
-      "musicStyle": "",
+      "musicStyle": "Rock",
       "date": "2027-03-19",
       "time": "21:00",
       "venue": "Rock & Blues Café",
@@ -8926,8 +8945,8 @@
       "prioritySource": 1,
       "sourceName": "rockandbluescafe.com",
       "price": "Acceso libre",
-      "styleTag": "SIN ESPECIFICAR",
-      "styleColor": "#64748b"
+      "styleTag": "ROCK",
+      "styleColor": "#ef4444"
     },
     {
       "id": "zgz-aHR0cHM6Ly96Z3plbnZp-2027-03-19",
@@ -8954,7 +8973,7 @@
       "id": "zgz-aHR0cHM6Ly96Z3plbnZp-2027-03-19",
       "title": "The Héroes Experience. Tributo a Héroes del Silencio",
       "artistName": "The Héroes Experience. Tributo a Héroes del Silencio",
-      "musicStyle": "",
+      "musicStyle": "Rock",
       "date": "2027-03-19",
       "time": "21:00",
       "venue": "Auditorio de Zaragoza",
@@ -8968,8 +8987,8 @@
       "prioritySource": 1,
       "sourceName": "zgzenvivo.es",
       "price": "Ver web",
-      "styleTag": "SIN ESPECIFICAR",
-      "styleColor": "#64748b"
+      "styleTag": "ROCK",
+      "styleColor": "#ef4444"
     },
     {
       "id": "zgz-aHR0cHM6Ly96Z3plbnZp-2027-03-19",
@@ -9120,7 +9139,7 @@
       "id": "rb-aHR0cHM6Ly93d3cucm9j-2027-03-20",
       "title": "SARRIA",
       "artistName": "SARRIA",
-      "musicStyle": "",
+      "musicStyle": "Rock",
       "date": "2027-03-20",
       "time": "21:00",
       "venue": "Rock & Blues Café",
@@ -9133,8 +9152,8 @@
       "prioritySource": 1,
       "sourceName": "rockandbluescafe.com",
       "price": "Con entrada",
-      "styleTag": "SIN ESPECIFICAR",
-      "styleColor": "#64748b"
+      "styleTag": "ROCK",
+      "styleColor": "#ef4444"
     },
     {
       "id": "zgz-aHR0cHM6Ly96Z3plbnZp-2027-03-20",
@@ -9244,7 +9263,7 @@
       "id": "rb-aHR0cHM6Ly93d3cucm9j-2027-03-21",
       "title": "HUMPHREY & THE FARMERS",
       "artistName": "HUMPHREY & THE FARMERS",
-      "musicStyle": "",
+      "musicStyle": "Blues",
       "date": "2027-03-21",
       "time": "20:00",
       "venue": "Rock & Blues Café",
@@ -9257,8 +9276,8 @@
       "prioritySource": 1,
       "sourceName": "rockandbluescafe.com",
       "price": "Acceso libre",
-      "styleTag": "SIN ESPECIFICAR",
-      "styleColor": "#64748b"
+      "styleTag": "BLUES",
+      "styleColor": "#3b82f6"
     },
     {
       "id": "zgz-aHR0cHM6Ly96Z3plbnZp-2027-03-31",
@@ -9428,7 +9447,7 @@
       "id": "rb-aHR0cHM6Ly93d3cucm9j-2027-04-03",
       "title": "JESSIE LEE & THE ALCHEMIST",
       "artistName": "JESSIE LEE & THE ALCHEMIST",
-      "musicStyle": "",
+      "musicStyle": "Rock",
       "date": "2027-04-03",
       "time": "21:00",
       "venue": "Rock & Blues Café",
@@ -9441,8 +9460,8 @@
       "prioritySource": 1,
       "sourceName": "rockandbluescafe.com",
       "price": "Acceso libre",
-      "styleTag": "SIN ESPECIFICAR",
-      "styleColor": "#64748b"
+      "styleTag": "ROCK",
+      "styleColor": "#ef4444"
     },
     {
       "id": "zgz-aHR0cHM6Ly96Z3plbnZp-2027-04-03",
@@ -9592,7 +9611,7 @@
       "id": "rb-aHR0cHM6Ly93d3cucm9j-2027-04-08",
       "title": "LUIS FERCAN",
       "artistName": "LUIS FERCAN",
-      "musicStyle": "",
+      "musicStyle": "Folk / Cantautor",
       "date": "2027-04-08",
       "time": "21:00",
       "venue": "Rock & Blues Café",
@@ -9605,8 +9624,8 @@
       "prioritySource": 1,
       "sourceName": "rockandbluescafe.com",
       "price": "Con entrada",
-      "styleTag": "SIN ESPECIFICAR",
-      "styleColor": "#64748b"
+      "styleTag": "FOLK / CANTAUTOR",
+      "styleColor": "#84cc16"
     },
     {
       "id": "loco-TUVSQ0VERVMgQ0HDkUFT-2027-04-09",
@@ -9633,7 +9652,7 @@
       "id": "rb-aHR0cHM6Ly93d3cucm9j-2027-04-09",
       "title": "KENNETH BRIAN BAND",
       "artistName": "KENNETH BRIAN BAND",
-      "musicStyle": "",
+      "musicStyle": "Rock",
       "date": "2027-04-09",
       "time": "21:00",
       "venue": "Rock & Blues Café",
@@ -9646,8 +9665,8 @@
       "prioritySource": 1,
       "sourceName": "rockandbluescafe.com",
       "price": "Acceso libre",
-      "styleTag": "SIN ESPECIFICAR",
-      "styleColor": "#64748b"
+      "styleTag": "ROCK",
+      "styleColor": "#ef4444"
     },
     {
       "id": "zgz-aHR0cHM6Ly96Z3plbnZp-2027-04-09",
@@ -9715,7 +9734,7 @@
       "id": "zgz-aHR0cHM6Ly96Z3plbnZp-2027-04-10",
       "title": "Alchemy Project. Tributo a Dire Straits",
       "artistName": "Alchemy Project. Tributo a Dire Straits",
-      "musicStyle": "Clásica",
+      "musicStyle": "Rock",
       "date": "2027-04-10",
       "time": "20:30",
       "venue": "Auditorio de Zaragoza",
@@ -9729,8 +9748,8 @@
       "prioritySource": 1,
       "sourceName": "zgzenvivo.es",
       "price": "Ver web",
-      "styleTag": "CLÁSICA",
-      "styleColor": "#6366f1"
+      "styleTag": "ROCK",
+      "styleColor": "#ef4444"
     },
     {
       "id": "aev-aHR0cHM6Ly9hcmFnb25lbn-2027-04-10",
@@ -9790,7 +9809,7 @@
       "id": "rb-aHR0cHM6Ly93d3cucm9j-2027-04-14",
       "title": "THE HANGING STARS",
       "artistName": "THE HANGING STARS",
-      "musicStyle": "",
+      "musicStyle": "Rock",
       "date": "2027-04-14",
       "time": "21:00",
       "venue": "Rock & Blues Café",
@@ -9803,8 +9822,8 @@
       "prioritySource": 1,
       "sourceName": "rockandbluescafe.com",
       "price": "Con entrada",
-      "styleTag": "SIN ESPECIFICAR",
-      "styleColor": "#64748b"
+      "styleTag": "ROCK",
+      "styleColor": "#ef4444"
     },
     {
       "id": "zgz-aHR0cHM6Ly96Z3plbnZp-2027-04-16",
@@ -9852,7 +9871,7 @@
       "id": "loco-VEhFU0UgU01JVEhTIChU-2027-04-16",
       "title": "THESE SMITHS (Tributo a The Smiths)",
       "artistName": "THESE SMITHS (Tributo a The Smiths)",
-      "musicStyle": "Indie / Alternativo",
+      "musicStyle": "Rock",
       "date": "2027-04-16",
       "time": "21:00",
       "venue": "La Casa del Loco (Loco Zaragoza)",
@@ -9866,8 +9885,8 @@
       "prioritySource": 3,
       "sourceName": "localentradas.entradas.plus",
       "price": "Ver entradas",
-      "styleTag": "INDIE / ALT",
-      "styleColor": "#10b981"
+      "styleTag": "ROCK",
+      "styleColor": "#ef4444"
     },
     {
       "id": "zgz-aHR0cHM6Ly96Z3plbnZp-2027-04-16",
@@ -9957,7 +9976,7 @@
       "id": "rb-aHR0cHM6Ly93d3cucm9j-2027-04-17",
       "title": "ASHLEY SHERLOCK",
       "artistName": "ASHLEY SHERLOCK",
-      "musicStyle": "",
+      "musicStyle": "Rock",
       "date": "2027-04-17",
       "time": "21:00",
       "venue": "Rock & Blues Café",
@@ -9970,8 +9989,8 @@
       "prioritySource": 1,
       "sourceName": "rockandbluescafe.com",
       "price": "Acceso libre",
-      "styleTag": "SIN ESPECIFICAR",
-      "styleColor": "#64748b"
+      "styleTag": "ROCK",
+      "styleColor": "#ef4444"
     },
     {
       "id": "zgz-aHR0cHM6Ly96Z3plbnZp-2027-04-17",
@@ -10058,7 +10077,7 @@
       "id": "rb-aHR0cHM6Ly93d3cucm9j-2027-04-21",
       "title": "CON V DE VOZ",
       "artistName": "CON V DE VOZ",
-      "musicStyle": "",
+      "musicStyle": "Rock",
       "date": "2027-04-21",
       "time": "19:00",
       "venue": "Rock & Blues Café",
@@ -10071,8 +10090,8 @@
       "prioritySource": 1,
       "sourceName": "rockandbluescafe.com",
       "price": "Acceso libre",
-      "styleTag": "SIN ESPECIFICAR",
-      "styleColor": "#64748b"
+      "styleTag": "ROCK",
+      "styleColor": "#ef4444"
     },
     {
       "id": "aud-aHR0cHM6Ly9hdWRpdG9y-2027-04-21",
@@ -10182,7 +10201,7 @@
       "id": "rb-aHR0cHM6Ly93d3cucm9j-2027-04-23",
       "title": "FÉLIS",
       "artistName": "FÉLIS",
-      "musicStyle": "",
+      "musicStyle": "Rock",
       "date": "2027-04-23",
       "time": "21:00",
       "venue": "Rock & Blues Café",
@@ -10195,8 +10214,8 @@
       "prioritySource": 1,
       "sourceName": "rockandbluescafe.com",
       "price": "Con entrada",
-      "styleTag": "SIN ESPECIFICAR",
-      "styleColor": "#64748b"
+      "styleTag": "ROCK",
+      "styleColor": "#ef4444"
     },
     {
       "id": "zgz-aHR0cHM6Ly96Z3plbnZp-2027-04-23",
@@ -10424,7 +10443,7 @@
       "id": "rb-aHR0cHM6Ly93d3cucm9j-2027-04-28",
       "title": "THE CRUZ & THE DUKES OF HARLEM",
       "artistName": "THE CRUZ & THE DUKES OF HARLEM",
-      "musicStyle": "",
+      "musicStyle": "Rock",
       "date": "2027-04-28",
       "time": "21:00",
       "venue": "Rock & Blues Café",
@@ -10437,14 +10456,14 @@
       "prioritySource": 1,
       "sourceName": "rockandbluescafe.com",
       "price": "Acceso libre",
-      "styleTag": "SIN ESPECIFICAR",
-      "styleColor": "#64748b"
+      "styleTag": "ROCK",
+      "styleColor": "#ef4444"
     },
     {
       "id": "aud-aHR0cHM6Ly9hdWRpdG9y-2027-04-29",
       "title": "JUAN PARDO & LARISA TEDTOEVA",
       "artistName": "JUAN PARDO & LARISA TEDTOEVA",
-      "musicStyle": "Clásica",
+      "musicStyle": "",
       "date": "2027-04-29",
       "time": "19:30",
       "venue": "Auditorio de Zaragoza",
@@ -10457,8 +10476,8 @@
       "prioritySource": 1,
       "sourceName": "auditoriozaragoza.com",
       "price": "Ver web",
-      "styleTag": "CLÁSICA",
-      "styleColor": "#6366f1"
+      "styleTag": "SIN ESPECIFICAR",
+      "styleColor": "#64748b"
     },
     {
       "id": "zgz-aHR0cHM6Ly96Z3plbnZp-2027-04-29",
@@ -10610,7 +10629,7 @@
       "id": "aud-aHR0cHM6Ly9hdWRpdG9y-2027-05-01",
       "title": "DIEGO RAMOS. HOMENAJE A JULIO IGLESIAS.",
       "artistName": "DIEGO RAMOS. HOMENAJE A JULIO IGLESIAS.",
-      "musicStyle": "Clásica",
+      "musicStyle": "Pop",
       "date": "2027-05-01",
       "time": "19:30",
       "venue": "Auditorio de Zaragoza",
@@ -10623,8 +10642,8 @@
       "prioritySource": 1,
       "sourceName": "auditoriozaragoza.com",
       "price": "Ver web",
-      "styleTag": "CLÁSICA",
-      "styleColor": "#6366f1"
+      "styleTag": "POP",
+      "styleColor": "#ec4899"
     },
     {
       "id": "zgz-aHR0cHM6Ly96Z3plbnZp-2027-05-01",
@@ -10651,7 +10670,7 @@
       "id": "aud-aHR0cHM6Ly9hdWRpdG9y-2027-05-02",
       "title": "LA BANDA SABINERA",
       "artistName": "LA BANDA SABINERA",
-      "musicStyle": "Clásica",
+      "musicStyle": "Rock",
       "date": "2027-05-02",
       "time": "19:30",
       "venue": "Auditorio de Zaragoza",
@@ -10664,14 +10683,14 @@
       "prioritySource": 1,
       "sourceName": "auditoriozaragoza.com",
       "price": "Ver web",
-      "styleTag": "CLÁSICA",
-      "styleColor": "#6366f1"
+      "styleTag": "ROCK",
+      "styleColor": "#ef4444"
     },
     {
       "id": "aud-aHR0cHM6Ly9hdWRpdG9y-2027-05-05",
       "title": "CUARTETO SZYMANOWSK",
       "artistName": "CUARTETO SZYMANOWSK",
-      "musicStyle": "Clásica",
+      "musicStyle": "",
       "date": "2027-05-05",
       "time": "19:30",
       "venue": "Auditorio de Zaragoza",
@@ -10684,8 +10703,8 @@
       "prioritySource": 1,
       "sourceName": "auditoriozaragoza.com",
       "price": "Ver web",
-      "styleTag": "CLÁSICA",
-      "styleColor": "#6366f1"
+      "styleTag": "SIN ESPECIFICAR",
+      "styleColor": "#64748b"
     },
     {
       "id": "zgz-aHR0cHM6Ly96Z3plbnZp-2027-05-05",
@@ -10733,7 +10752,7 @@
       "id": "rb-aHR0cHM6Ly93d3cucm9j-2027-05-06",
       "title": "LARRY CAMBELL AND TERESA WILLIAMS",
       "artistName": "LARRY CAMBELL AND TERESA WILLIAMS",
-      "musicStyle": "",
+      "musicStyle": "Rock",
       "date": "2027-05-06",
       "time": "21:00",
       "venue": "Rock & Blues Café",
@@ -10746,14 +10765,14 @@
       "prioritySource": 1,
       "sourceName": "rockandbluescafe.com",
       "price": "Con entrada",
-      "styleTag": "SIN ESPECIFICAR",
-      "styleColor": "#64748b"
+      "styleTag": "ROCK",
+      "styleColor": "#ef4444"
     },
     {
       "id": "aud-aHR0cHM6Ly9hdWRpdG9y-2027-05-07",
       "title": "SFDK",
       "artistName": "SFDK",
-      "musicStyle": "",
+      "musicStyle": "Urbano / Rap",
       "date": "2027-05-07",
       "time": "19:30",
       "venue": "Auditorio de Zaragoza",
@@ -10766,8 +10785,8 @@
       "prioritySource": 1,
       "sourceName": "auditoriozaragoza.com",
       "price": "Ver web",
-      "styleTag": "SIN ESPECIFICAR",
-      "styleColor": "#64748b"
+      "styleTag": "URBANO / RAP",
+      "styleColor": "#8b5cf6"
     },
     {
       "id": "aev-aHR0cHM6Ly9hcmFnb25lbn-2027-05-07",
@@ -10891,7 +10910,7 @@
       "id": "aud-aHR0cHM6Ly9hdWRpdG9y-2027-05-10",
       "title": "Invitación al viaje",
       "artistName": "Invitación al viaje",
-      "musicStyle": "",
+      "musicStyle": "Clásica",
       "date": "2027-05-10",
       "time": "19:30",
       "venue": "Auditorio de Zaragoza",
@@ -10904,8 +10923,8 @@
       "prioritySource": 1,
       "sourceName": "auditoriozaragoza.com",
       "price": "Ver web",
-      "styleTag": "SIN ESPECIFICAR",
-      "styleColor": "#64748b"
+      "styleTag": "CLÁSICA",
+      "styleColor": "#6366f1"
     },
     {
       "id": "zgz-aHR0cHM6Ly96Z3plbnZp-2027-05-14",
@@ -10953,7 +10972,7 @@
       "id": "rb-aHR0cHM6Ly93d3cucm9j-2027-05-14",
       "title": "SICK BRAINS",
       "artistName": "SICK BRAINS",
-      "musicStyle": "",
+      "musicStyle": "Rock",
       "date": "2027-05-14",
       "time": "21:00",
       "venue": "Rock & Blues Café",
@@ -10966,14 +10985,14 @@
       "prioritySource": 1,
       "sourceName": "rockandbluescafe.com",
       "price": "Con entrada",
-      "styleTag": "SIN ESPECIFICAR",
-      "styleColor": "#64748b"
+      "styleTag": "ROCK",
+      "styleColor": "#ef4444"
     },
     {
       "id": "zgz-aHR0cHM6Ly96Z3plbnZp-2027-05-14",
       "title": "MIND2MODE ‘Tributo’",
       "artistName": "MIND2MODE ‘Tributo’",
-      "musicStyle": "",
+      "musicStyle": "Rock",
       "date": "2027-05-14",
       "time": "21:00",
       "venue": "Teatro de las Esquinas",
@@ -10987,8 +11006,8 @@
       "prioritySource": 1,
       "sourceName": "zgzenvivo.es",
       "price": "Ver web",
-      "styleTag": "SIN ESPECIFICAR",
-      "styleColor": "#64748b"
+      "styleTag": "ROCK",
+      "styleColor": "#ef4444"
     },
     {
       "id": "aev-aHR0cHM6Ly9hcmFnb25lbn-2027-05-14",
@@ -11034,7 +11053,7 @@
       "id": "zgz-aHR0cHM6Ly96Z3plbnZp-2027-05-15",
       "title": "El Último Tributo. Tributo a El Último de la Fila",
       "artistName": "El Último Tributo. Tributo a El Último de la Fila",
-      "musicStyle": "",
+      "musicStyle": "Rock",
       "date": "2027-05-15",
       "time": "21:00",
       "venue": "Teatro de las Esquinas",
@@ -11048,8 +11067,8 @@
       "prioritySource": 1,
       "sourceName": "zgzenvivo.es",
       "price": "Ver web",
-      "styleTag": "SIN ESPECIFICAR",
-      "styleColor": "#64748b"
+      "styleTag": "ROCK",
+      "styleColor": "#ef4444"
     },
     {
       "id": "zgz-aHR0cHM6Ly96Z3plbnZp-2027-05-15",
@@ -11137,7 +11156,7 @@
       "id": "rb-aHR0cHM6Ly93d3cucm9j-2027-05-21",
       "title": "THE TUBS",
       "artistName": "THE TUBS",
-      "musicStyle": "",
+      "musicStyle": "Rock",
       "date": "2027-05-21",
       "time": "21:00",
       "venue": "Rock & Blues Café",
@@ -11150,8 +11169,8 @@
       "prioritySource": 1,
       "sourceName": "rockandbluescafe.com",
       "price": "Con entrada",
-      "styleTag": "SIN ESPECIFICAR",
-      "styleColor": "#64748b"
+      "styleTag": "ROCK",
+      "styleColor": "#ef4444"
     },
     {
       "id": "zgz-aHR0cHM6Ly96Z3plbnZp-2027-05-21",
@@ -11317,7 +11336,7 @@
       "id": "aud-aHR0cHM6Ly9hdWRpdG9y-2027-05-23",
       "title": "MusicAeterna",
       "artistName": "MusicAeterna",
-      "musicStyle": "",
+      "musicStyle": "Clásica",
       "date": "2027-05-23",
       "time": "19:30",
       "venue": "Auditorio de Zaragoza",
@@ -11330,8 +11349,8 @@
       "prioritySource": 1,
       "sourceName": "auditoriozaragoza.com",
       "price": "Ver web",
-      "styleTag": "SIN ESPECIFICAR",
-      "styleColor": "#64748b"
+      "styleTag": "CLÁSICA",
+      "styleColor": "#6366f1"
     },
     {
       "id": "zgz-aHR0cHM6Ly96Z3plbnZp-2027-05-23",
@@ -11417,7 +11436,7 @@
       "id": "rb-aHR0cHM6Ly93d3cucm9j-2027-05-27",
       "title": "THE MUGGS",
       "artistName": "THE MUGGS",
-      "musicStyle": "",
+      "musicStyle": "Rock",
       "date": "2027-05-27",
       "time": "21:00",
       "venue": "Rock & Blues Café",
@@ -11430,8 +11449,8 @@
       "prioritySource": 1,
       "sourceName": "rockandbluescafe.com",
       "price": "Acceso libre",
-      "styleTag": "SIN ESPECIFICAR",
-      "styleColor": "#64748b"
+      "styleTag": "ROCK",
+      "styleColor": "#ef4444"
     },
     {
       "id": "zgz-aHR0cHM6Ly96Z3plbnZp-2027-05-28",
@@ -11562,7 +11581,7 @@
       "id": "rb-aHR0cHM6Ly93d3cucm9j-2027-05-29",
       "title": "JP HARRIS & THE TOUGH CHOICES",
       "artistName": "JP HARRIS & THE TOUGH CHOICES",
-      "musicStyle": "",
+      "musicStyle": "Folk / Cantautor",
       "date": "2027-05-29",
       "time": "21:00",
       "venue": "Rock & Blues Café",
@@ -11575,8 +11594,8 @@
       "prioritySource": 1,
       "sourceName": "rockandbluescafe.com",
       "price": "Con entrada",
-      "styleTag": "SIN ESPECIFICAR",
-      "styleColor": "#64748b"
+      "styleTag": "FOLK / CANTAUTOR",
+      "styleColor": "#84cc16"
     },
     {
       "id": "zgz-aHR0cHM6Ly96Z3plbnZp-2027-05-29",
@@ -11727,7 +11746,7 @@
       "id": "aud-aHR0cHM6Ly9hdWRpdG9y-2027-06-12",
       "title": "Estrella Morente & El Amor Brujo",
       "artistName": "Estrella Morente & El Amor Brujo",
-      "musicStyle": "Clásica",
+      "musicStyle": "",
       "date": "2027-06-12",
       "time": "19:30",
       "venue": "Auditorio de Zaragoza",
@@ -11740,8 +11759,8 @@
       "prioritySource": 1,
       "sourceName": "auditoriozaragoza.com",
       "price": "Ver web",
-      "styleTag": "CLÁSICA",
-      "styleColor": "#6366f1"
+      "styleTag": "SIN ESPECIFICAR",
+      "styleColor": "#64748b"
     },
     {
       "id": "zgz-aHR0cHM6Ly96Z3plbnZp-2027-06-12",
@@ -11789,7 +11808,7 @@
       "id": "aud-aHR0cHM6Ly9hdWRpdG9y-2027-06-19",
       "title": "Dancing ABBA",
       "artistName": "Dancing ABBA",
-      "musicStyle": "",
+      "musicStyle": "Pop",
       "date": "2027-06-19",
       "time": "19:30",
       "venue": "Auditorio de Zaragoza",
@@ -11802,8 +11821,8 @@
       "prioritySource": 1,
       "sourceName": "auditoriozaragoza.com",
       "price": "Ver web",
-      "styleTag": "SIN ESPECIFICAR",
-      "styleColor": "#64748b"
+      "styleTag": "POP",
+      "styleColor": "#ec4899"
     },
     {
       "id": "zgz-aHR0cHM6Ly96Z3plbnZp-2027-06-19",
@@ -11830,7 +11849,7 @@
       "id": "aud-aHR0cHM6Ly9hdWRpdG9y-2027-06-20",
       "title": "Mecano Forever",
       "artistName": "Mecano Forever",
-      "musicStyle": "",
+      "musicStyle": "Clásica",
       "date": "2027-06-20",
       "time": "19:30",
       "venue": "Auditorio de Zaragoza",
@@ -11843,8 +11862,8 @@
       "prioritySource": 1,
       "sourceName": "auditoriozaragoza.com",
       "price": "Ver web",
-      "styleTag": "SIN ESPECIFICAR",
-      "styleColor": "#64748b"
+      "styleTag": "CLÁSICA",
+      "styleColor": "#6366f1"
     },
     {
       "id": "aud-aHR0cHM6Ly9hdWRpdG9y-2027-06-22",
@@ -11979,7 +11998,7 @@
       "id": "aud-aHR0cHM6Ly9hdWRpdG9y-2027-10-31",
       "title": "JUAN DÁVILA",
       "artistName": "JUAN DÁVILA",
-      "musicStyle": "",
+      "musicStyle": "Jazz",
       "date": "2027-10-31",
       "time": "19:30",
       "venue": "Auditorio de Zaragoza",
@@ -11992,14 +12011,14 @@
       "prioritySource": 1,
       "sourceName": "auditoriozaragoza.com",
       "price": "Ver web",
-      "styleTag": "SIN ESPECIFICAR",
-      "styleColor": "#64748b"
+      "styleTag": "JAZZ",
+      "styleColor": "#f59e0b"
     },
     {
       "id": "aud-aHR0cHM6Ly9hdWRpdG9y-2027-11-06",
       "title": "DAVID CEPO",
       "artistName": "DAVID CEPO",
-      "musicStyle": "",
+      "musicStyle": "Pop",
       "date": "2027-11-06",
       "time": "19:30",
       "venue": "Auditorio de Zaragoza",
@@ -12012,8 +12031,8 @@
       "prioritySource": 1,
       "sourceName": "auditoriozaragoza.com",
       "price": "Ver web",
-      "styleTag": "SIN ESPECIFICAR",
-      "styleColor": "#64748b"
+      "styleTag": "POP",
+      "styleColor": "#ec4899"
     },
     {
       "id": "loco-VElFUlJBIFNBTlRBMjAy-2027-11-12",
@@ -12078,7 +12097,7 @@
       "id": "aud-aHR0cHM6Ly9hdWRpdG9y-2027-12-03",
       "title": "LA FUGA 30 años",
       "artistName": "LA FUGA 30 años",
-      "musicStyle": "",
+      "musicStyle": "Rock",
       "date": "2027-12-03",
       "time": "19:30",
       "venue": "Auditorio de Zaragoza",
@@ -12091,8 +12110,8 @@
       "prioritySource": 1,
       "sourceName": "auditoriozaragoza.com",
       "price": "Ver web",
-      "styleTag": "SIN ESPECIFICAR",
-      "styleColor": "#64748b"
+      "styleTag": "ROCK",
+      "styleColor": "#ef4444"
     }
   ],
   "concertVenues": [
@@ -12407,6 +12426,12 @@
       "count": 1
     },
     {
+      "tag": "FERIA DE ZARAGOZA",
+      "name": "Feria de Zaragoza",
+      "color": "#f59e0b",
+      "count": 1
+    },
+    {
       "tag": "ROCK & BLUES",
       "name": "Rock & Blues Café",
       "color": "#f59e0b",
@@ -12444,100 +12469,100 @@
       "tag": "SIN ESPECIFICAR",
       "name": "Otros / Sin especificar",
       "color": "#64748b",
-      "count": 351
+      "count": 235
     },
     {
       "tag": "ROCK",
       "name": "Rock",
       "color": "#ef4444",
-      "count": 67
+      "count": 145
     },
     {
       "tag": "CLÁSICA",
       "name": "Clásica",
       "color": "#6366f1",
-      "count": 47
-    },
-    {
-      "tag": "FOLK / CANTAUTOR",
-      "name": "Folk / Cantautor",
-      "color": "#84cc16",
-      "count": 9
+      "count": 45
     },
     {
       "tag": "POP",
       "name": "Pop",
       "color": "#ec4899",
-      "count": 9
+      "count": 17
     },
     {
       "tag": "ELECTRÓNICA",
       "name": "Electrónica",
       "color": "#06b6d4",
-      "count": 8
+      "count": 14
+    },
+    {
+      "tag": "URBANO / RAP",
+      "name": "Urbano / Rap",
+      "color": "#8b5cf6",
+      "count": 11
+    },
+    {
+      "tag": "FOLK / CANTAUTOR",
+      "name": "Folk / Cantautor",
+      "color": "#84cc16",
+      "count": 11
     },
     {
       "tag": "LATINO / SKA",
       "name": "Latino / Mestizaje",
       "color": "#14b8a6",
-      "count": 8
+      "count": 10
+    },
+    {
+      "tag": "INDIE / ALT",
+      "name": "Indie / Alternativo",
+      "color": "#10b981",
+      "count": 9
     },
     {
       "tag": "JAZZ",
       "name": "Jazz",
       "color": "#f59e0b",
+      "count": 8
+    },
+    {
+      "tag": "PUNK",
+      "name": "Punk",
+      "color": "#e11d48",
       "count": 7
     },
     {
       "tag": "FLAMENCO",
       "name": "Flamenco",
       "color": "#f97316",
-      "count": 5
-    },
-    {
-      "tag": "URBANO / RAP",
-      "name": "Urbano / Rap",
-      "color": "#8b5cf6",
-      "count": 5
-    },
-    {
-      "tag": "SOUL / FUNK",
-      "name": "Soul / Funk",
-      "color": "#eab308",
-      "count": 4
-    },
-    {
-      "tag": "PUNK",
-      "name": "Punk",
-      "color": "#e11d48",
-      "count": 4
-    },
-    {
-      "tag": "INDIE / ALT",
-      "name": "Indie / Alternativo",
-      "color": "#10b981",
-      "count": 4
+      "count": 6
     },
     {
       "tag": "BLUES",
       "name": "Blues",
       "color": "#3b82f6",
-      "count": 2
+      "count": 6
+    },
+    {
+      "tag": "SOUL / FUNK",
+      "name": "Soul / Funk",
+      "color": "#eab308",
+      "count": 5
     },
     {
       "tag": "METAL / HEAVY",
       "name": "Metal / Heavy",
       "color": "#7c3aed",
-      "count": 1
+      "count": 2
     }
   ],
   "meta": {
-    "updatedAt": "2026-12-30T09:03:40.834Z",
+    "updatedAt": "2026-12-30T09:26:40.547Z",
     "city": "Zaragoza",
     "referenceDate": "2026-12-30",
     "oneYearHorizon": "2027-12-30",
-    "totalScanned": 1278,
-    "totalMatched": 594,
+    "totalScanned": 1280,
+    "totalMatched": 595,
     "logs": [
       "👤 Usuario Google activo (Agenda e IA): arturo.ordobas@gmail.com",
       "🚀 Iniciando búsqueda de Espectáculos (A) para Zaragoza",
@@ -12545,8 +12570,8 @@
       "🎪 URLs generales de Festivales: https://inverfest.com/conciertos/, https://inverfest.com/zgz/, https://negufest.com/",
       "🎭 Tipos seleccionados: Conciertos, Teatro, Cine, Exposiciones",
       "✓ Escaneado Sala [AUDITORIO ZGZ] (https://auditoriozaragoza.com/agenda): 96 eventos extraídos",
-      "✓ Escaneado Planeta Cierzo (https://planetacierzo.es/agenda?provincia=1): 33 eventos extraídos",
-      "✓ Escaneado Planeta Cierzo (https://planetacierzo.es/agenda-cultural/cine-zaragoza): 36 eventos extraídos",
+      "✓ Escaneado Planeta Cierzo (https://planetacierzo.es/agenda?provincia=1): 34 eventos extraídos",
+      "✓ Escaneado Planeta Cierzo (https://planetacierzo.es/agenda-cultural/cine-zaragoza): 37 eventos extraídos",
       "✓ Escaneado Sala [ROCK & BLUES] (https://www.rockandbluescafe.com/conciertos/): 73 eventos extraídos",
       "✓ Escaneado Sala [SALA LÓPEZ] (https://salalopez.com/eventos/): 22 eventos extraídos",
       "✓ Escaneado Aragón en Vivo (https://aragonenvivo.com/eventos/): 250 eventos extraídos",
@@ -12560,13 +12585,13 @@
       "🎪 Escaneado Festival (https://inverfest.com/conciertos/) para Zaragoza: 0 eventos en esta ciudad",
       "🎪 Escaneado Festival (https://inverfest.com/zgz/) para Zaragoza: 0 eventos en esta ciudad",
       "🎪 Escaneado Festival (https://negufest.com/) para Zaragoza: 2 eventos en esta ciudad",
-      "🤖 IA Estilos Musicales: 412 conciertos catalogados (61 por IA, 467 sin especificar).",
+      "🤖 IA Estilos Musicales: 560 conciertos catalogados (171 por IA, 319 sin especificar).",
       "🎸 Salas con conciertos detectadas: [AUDITORIO ZGZ: 105], [ROCK & BLUES: 79], [SALA OASIS: 46], [LATA BOMBILLAS: 43], [SALA LÓPEZ: 40], [TEATRO ESQUINAS: 34], [LOCO ZARAGOZA: 33], [CENTRO CÍVICO: 18], [SALA CREEDENCE: 16], [SALA UTOPÍA: 16], [TEATRO PRINCIPAL: 12], [SALA Z: 10], [LA LEY SECA: 9], [GRAN HOTEL DE ZARA: 9], [OTROS ESCENARIOS: 6], [BELUSHI: 6], [SALA ROZE: 6], [EL CORAZÓN VERDE: 5], [PRÍNCIPE FELIPE: 5], [IBERCAJA: 4], [CAIXAFORUM: 4], [PLAZA DEL PILAR: 3], [AVV ARREBATO: 3], [REFUGIO CRÁPULA: 2], [LA CAMPANA: 2], [HÏDE CLUB: 2], [ACUARIO DE ZARAGOZ: 2], [PARQUE GRANDE, JOS: 1], [ZONA JOVEN MONZALB: 1], [PUERTO VENECIA: 1], [EL SÓTANO MÁGICO: 1], [HARINERA ZGZ: 1], [PARQUE DELICIAS: 1], [PARQUE DE LOS INCR: 1], [LA PANTERA ROSSA: 1], [CLUE HUNTER ZARAGO: 1], [MOLINER7 TERRAZA (: 1], [ESPACIO SHEKINÁH (: 1]",
       "🎪 Festivales en Zaragoza: [NEGUFEST: 2]",
-      "🎭 Teatros / Salas detectadas: [BELUSHI: 20], [TEATRO ESQUINAS: 5], [SALA OASIS: 5], [TEATRO PRINCIPAL: 4], [T. LA ESTACIÓN: 3], [LOCO ZARAGOZA: 3], [PALACIO CONGRESOS: 2], [REFUGIO CRÁPULA: 2], [T. DEL MERCADO: 2], [AUDITORIO ZGZ: 2], [TEATRO ARBOLÉ: 1], [SALA CREEDENCE: 1], [ROCK & BLUES: 1], [LATA BOMBILLAS: 1]",
+      "🎭 Teatros / Salas detectadas: [BELUSHI: 20], [TEATRO ESQUINAS: 5], [SALA OASIS: 5], [TEATRO PRINCIPAL: 4], [T. LA ESTACIÓN: 3], [LOCO ZARAGOZA: 3], [PALACIO CONGRESOS: 2], [REFUGIO CRÁPULA: 2], [T. DEL MERCADO: 2], [AUDITORIO ZGZ: 2], [TEATRO ARBOLÉ: 1], [SALA CREEDENCE: 1], [FERIA DE ZARAGOZA: 1], [ROCK & BLUES: 1], [LATA BOMBILLAS: 1]",
       "🖼️ Salas de Exposiciones detectadas: [MUSEO DEL FUEGO Y: 2], [PARQUE DELICIAS: 1], [LOCO ZARAGOZA: 1]",
-      "🎵 Estilos musicales detectados en la descripción: [SIN ESPECIFICAR: 351], [ROCK: 67], [CLÁSICA: 47], [FOLK / CANTAUTOR: 9], [POP: 9], [ELECTRÓNICA: 8], [LATINO / SKA: 8], [JAZZ: 7], [FLAMENCO: 5], [URBANO / RAP: 5], [SOUL / FUNK: 4], [PUNK: 4], [INDIE / ALT: 4], [BLUES: 2], [METAL / HEAVY: 1]",
-      "🎯 Total eventos únicos añadidos al calendario (sin duplicados): 594"
+      "🎵 Estilos musicales detectados en la descripción: [SIN ESPECIFICAR: 235], [ROCK: 145], [CLÁSICA: 45], [POP: 17], [ELECTRÓNICA: 14], [URBANO / RAP: 11], [FOLK / CANTAUTOR: 11], [LATINO / SKA: 10], [INDIE / ALT: 9], [JAZZ: 8], [PUNK: 7], [FLAMENCO: 6], [BLUES: 6], [SOUL / FUNK: 5], [METAL / HEAVY: 2]",
+      "🎯 Total eventos únicos añadidos al calendario (sin duplicados): 595"
     ]
   }
 }
