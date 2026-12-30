@@ -202,29 +202,32 @@
       </div>
     </div>
     <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-4">
-      <div>
+      <div class="w-full sm:w-auto">
         <div>
           <div class="flex flex-wrap items-center gap-2.5">
             <img src="/assets/logo-icon.jpg" alt="Go2Enjoy" class="h-8 w-8 sm:h-9 sm:w-9 rounded-xl object-cover shadow-lg shadow-indigo-500/25 border border-indigo-500/30 shrink-0" />
             <span class="text-xl font-extrabold tracking-tight text-white">Go<span class="bg-gradient-to-r from-indigo-400 via-purple-400 to-pink-400 bg-clip-text text-transparent">2</span>Enjoy</span>
             <span class="text-xs text-slate-400">Agenda cultural por ciudad</span>
           </div>
-          <div class="flex flex-nowrap sm:flex-wrap items-center gap-1.5 sm:gap-2 text-xs text-slate-400 mt-1">
-            <button id="headerProfileBtn" type="button" onclick="openProfileModal()" title="Abrir mi perfil" class="inline-flex items-center gap-1.5 sm:gap-2.5 pl-1 pr-2 sm:pr-3 py-1 rounded-full bg-slate-800 hover:bg-slate-700 border border-slate-700 text-indigo-200 font-bold transition shrink-0">
+          <div class="grid grid-cols-[1fr_auto_1fr] items-center gap-2 sm:gap-3 text-xs text-slate-400 mt-1.5 w-full">
+            <!-- Columna 1: País y Ciudad -->
+            <div class="justify-self-start flex flex-col gap-1 min-w-0">
+              <div class="flex items-center gap-1 bg-slate-800 px-1.5 sm:px-2 py-0.5 sm:py-1 rounded-lg border border-slate-700 w-fit max-w-full">
+                <span class="text-[11px] sm:text-xs shrink-0">🌍</span>
+                <select id="userCountrySelect" onchange="onUserCountryChange()" aria-label="País seleccionado" class="bg-transparent text-[11px] sm:text-xs font-extrabold text-indigo-300 focus:outline-none cursor-pointer max-w-[78px] sm:max-w-[130px]"></select>
+              </div>
+              <div class="flex items-center gap-1 bg-slate-800 px-1.5 sm:px-2 py-0.5 sm:py-1 rounded-lg border border-slate-700 w-fit max-w-full">
+                <span class="text-[11px] sm:text-xs shrink-0">📍</span>
+                <select id="userCitySelect" onchange="onUserCityChange()" aria-label="Ciudad seleccionada" class="bg-transparent text-[11px] sm:text-xs font-extrabold text-pink-300 focus:outline-none cursor-pointer max-w-[78px] sm:max-w-[160px]"></select>
+              </div>
+            </div>
+            <!-- Columna 2: Icono de perfil (centro) -->
+            <button id="headerProfileBtn" type="button" onclick="openProfileModal()" title="Abrir mi perfil" class="justify-self-center inline-flex items-center gap-1.5 sm:gap-2.5 pl-1 pr-2 sm:pr-3 py-1 rounded-full bg-slate-800 hover:bg-slate-700 border border-slate-700 text-indigo-200 font-bold transition shrink-0">
               <span id="headerProfileAvatar" class="w-9 h-9 sm:w-12 sm:h-12 rounded-full bg-indigo-500/20 flex items-center justify-center overflow-hidden text-xl sm:text-3xl shrink-0">😎</span>
               <span id="headerProfileLabel" class="max-w-[76px] sm:max-w-[160px] truncate text-[11px] sm:text-xs">Mi perfil</span>
             </button>
-            <div class="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-2 shrink-0">
-              <div class="flex items-center gap-1 bg-slate-800 px-1.5 sm:px-2 py-0.5 sm:py-1 rounded-lg border border-slate-700 shrink-0">
-                <span class="text-[11px] sm:text-xs">🌍</span>
-                <select id="userCountrySelect" onchange="onUserCountryChange()" aria-label="País seleccionado" class="bg-transparent text-[11px] sm:text-xs font-extrabold text-indigo-300 focus:outline-none cursor-pointer max-w-[68px] sm:max-w-[130px]"></select>
-              </div>
-              <div class="flex items-center gap-1 bg-slate-800 px-1.5 sm:px-2 py-0.5 sm:py-1 rounded-lg border border-slate-700 shrink-0">
-                <span class="text-[11px] sm:text-xs">📍</span>
-                <select id="userCitySelect" onchange="onUserCityChange()" aria-label="Ciudad seleccionada" class="bg-transparent text-[11px] sm:text-xs font-extrabold text-pink-300 focus:outline-none cursor-pointer max-w-[70px] sm:max-w-[160px]"></select>
-              </div>
-            </div>
-            <div class="flex items-center gap-1 sm:gap-1.5 shrink-0">
+            <!-- Columna 3: Salir y Notificaciones debajo -->
+            <div class="justify-self-end flex flex-col items-end gap-1 shrink-0">
               <button id="btnLogoutGoogle" onclick="logoutGoogleUser()" title="Cerrar sesión" class="hidden px-2 sm:px-2.5 py-1 rounded-md bg-rose-500/15 hover:bg-rose-500/30 text-rose-300 border border-rose-500/30 text-[10px] sm:text-[11px] font-bold whitespace-nowrap transition">
                 <span class="sm:hidden">Salir</span><span class="hidden sm:inline">Cerrar sesión</span>
               </button>
@@ -233,10 +236,10 @@
                 <span id="headerNotificationsBadge" class="hidden min-w-[16px] h-4 px-1 rounded-full bg-rose-500 text-white text-[10px] font-extrabold items-center justify-center">0</span>
               </button>
             </div>
-            <button id="btnInstallPwa" type="button" onclick="promptInstallPwa()" class="hidden px-2.5 py-1 rounded-md bg-indigo-600/25 hover:bg-indigo-600 text-indigo-200 hover:text-white border border-indigo-500/40 text-[11px] font-bold transition">
-              📲 Instalar App
-            </button>
           </div>
+          <button id="btnInstallPwa" type="button" onclick="promptInstallPwa()" class="hidden mt-1.5 px-2.5 py-1 rounded-md bg-indigo-600/25 hover:bg-indigo-600 text-indigo-200 hover:text-white border border-indigo-500/40 text-[11px] font-bold transition">
+            📲 Instalar App
+          </button>
         </div>
         <div id="incompleteProfileTopBanner" class="hidden mt-2.5 rounded-xl bg-amber-500/15 border border-amber-400/40 px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs text-amber-100">
           <div class="flex items-center gap-2 min-w-0">
