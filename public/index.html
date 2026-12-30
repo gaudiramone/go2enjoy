@@ -288,9 +288,15 @@
       <!-- Contadores por tipo de espectáculo (compacto móvil) -->
       <div class="space-y-1">
         <div class="flex items-center justify-between gap-2 text-[10px] sm:text-xs">
-          <div class="inline-flex items-center gap-1.5 rounded-md bg-slate-900/90 border border-slate-800 px-2 py-0.5">
-            <span class="text-slate-400 font-semibold uppercase">Total:</span>
-            <span data-stat="total" class="font-extrabold text-white">0</span>
+          <div class="flex items-center gap-1.5 sm:gap-2">
+            <div class="inline-flex items-center gap-1.5 rounded-md bg-slate-900/90 border border-slate-800 px-2 py-0.5">
+              <span class="text-slate-400 font-semibold uppercase">Total:</span>
+              <span data-stat="total" class="font-extrabold text-white">0</span>
+            </div>
+            <label class="inline-flex items-center gap-1.5 rounded-md bg-emerald-950/50 border border-emerald-500/35 px-2 py-0.5 cursor-pointer select-none hover:border-emerald-400/70 transition">
+              <input type="checkbox" name="onlyFreeFilter" onchange="onOnlyFreeFilterChange(this)" class="accent-emerald-500 w-3 h-3 sm:w-3.5 sm:h-3.5 cursor-pointer" />
+              <span class="text-[9px] sm:text-[11px] font-extrabold text-emerald-300 uppercase whitespace-nowrap">SOLO GRATIS</span>
+            </label>
           </div>
           <div class="flex items-center gap-2 text-[10px]">
             <button type="button" onclick="toggleAllShowTypes(true)" class="text-indigo-400 hover:underline font-semibold">Marcar todos</button>
@@ -365,9 +371,15 @@
       <!-- Contadores por tipo de espectáculo (compacto móvil) -->
       <div class="space-y-1">
         <div class="flex items-center justify-between gap-2 text-[10px] sm:text-xs">
-          <div class="inline-flex items-center gap-1.5 rounded-md bg-slate-900/90 border border-slate-800 px-2 py-0.5">
-            <span class="text-slate-400 font-semibold uppercase">Total:</span>
-            <span data-stat="total" class="font-extrabold text-white">0</span>
+          <div class="flex items-center gap-1.5 sm:gap-2">
+            <div class="inline-flex items-center gap-1.5 rounded-md bg-slate-900/90 border border-slate-800 px-2 py-0.5">
+              <span class="text-slate-400 font-semibold uppercase">Total:</span>
+              <span data-stat="total" class="font-extrabold text-white">0</span>
+            </div>
+            <label class="inline-flex items-center gap-1.5 rounded-md bg-emerald-950/50 border border-emerald-500/35 px-2 py-0.5 cursor-pointer select-none hover:border-emerald-400/70 transition">
+              <input type="checkbox" name="onlyFreeFilter" onchange="onOnlyFreeFilterChange(this)" class="accent-emerald-500 w-3 h-3 sm:w-3.5 sm:h-3.5 cursor-pointer" />
+              <span class="text-[9px] sm:text-[11px] font-extrabold text-emerald-300 uppercase whitespace-nowrap">SOLO GRATIS</span>
+            </label>
           </div>
           <div class="flex items-center gap-2 text-[10px]">
             <button type="button" onclick="toggleAllShowTypes(true)" class="text-indigo-400 hover:underline font-semibold">Marcar todos</button>
@@ -2794,15 +2806,36 @@
       return '#6366f1';
     }
 
+    function isEventFreeClient(ev) {
+      if (!ev) return false;
+      if (typeof ev.isFree === 'boolean') return ev.isFree;
+      const p = String(ev.price || '').trim();
+      const combined = `${p} ${String(ev.title || '')}`.trim();
+      if (/\b(gratis|gratuit[oa]s?|entrada\s+libre|acceso\s+libre|entrada\s+gratuita|acceso\s+gratuito|free\s+entry|libre\s+hasta\s+completar)\b/i.test(combined)) {
+        return true;
+      }
+      return /^0+(?:[.,]0+)?\s*(?:€|eur|euros?)?$/i.test(p);
+    }
+
+    function onOnlyFreeFilterChange(sourceCheckbox) {
+      const checked = Boolean(sourceCheckbox?.checked);
+      document.querySelectorAll('input[name="onlyFreeFilter"]').forEach(el => {
+        el.checked = checked;
+      });
+      refreshCalendarAndStats();
+    }
+
     function getVisibleEvents() {
       const allEvents = appState.calendarEvents || [];
       const checkedTypes = Array.from(document.querySelectorAll('input[name="showTypes"]:checked')).map(el => el.value);
+      const onlyFree = Array.from(document.querySelectorAll('input[name="onlyFreeFilter"]')).some(el => el.checked);
       const todayYMD = getTodayYMD();
 
       return allEvents.filter(ev => {
         const endYMD = String(ev?.rangeEnd || ev?.date || '').trim();
         if (endYMD && endYMD < todayYMD) return false;
         if (!checkedTypes.includes(ev.subType)) return false;
+        if (onlyFree && !isEventFreeClient(ev)) return false;
         if (ev.subType === 'Conciertos') {
           if (activeVenueTags.size > 0 && !activeVenueTags.has(ev.venueTag)) {
             return false;
@@ -3106,7 +3139,15 @@
         cityRow.classList.toggle('hidden', !evCity);
       }
       document.getElementById('modalVenue').textContent = ev.venue || evCity || 'Zaragoza';
-      document.getElementById('modalPrice').textContent = ev.price || 'Consultar en enlace';
+      const modalPriceEl = document.getElementById('modalPrice');
+      const priceText = ev.price || (ev.url ? 'Consultar en enlace' : 'Por confirmar');
+      if (modalPriceEl) {
+        if (isEventFreeClient(ev)) {
+          modalPriceEl.innerHTML = `${escapeChatHtml(priceText)} <span class="ml-1 inline-flex items-center px-1.5 py-0.5 rounded bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 text-[10px] font-extrabold uppercase">GRATIS</span>`;
+        } else {
+          modalPriceEl.textContent = priceText;
+        }
+      }
       const notesRow = document.getElementById('modalNotesRow');
       const notesEl = document.getElementById('modalNotes');
       if (notesRow && notesEl) {
