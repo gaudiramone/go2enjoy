@@ -13,6 +13,7 @@ const {
   extractTheaterVenuesCatalog,
   extractExhibitionVenuesCatalog,
   extractConcertStylesCatalog,
+  isFreeEventPrice,
   VALID_SHOW_TYPES
 } = require('./scraperEngine');
 
@@ -602,6 +603,7 @@ function buildAportacionEventObject(input, existing = null) {
     time,
     city,
     price,
+    isFree: isFreeEventPrice(price, title),
     imageUrl: String(input.imageUrl ?? existing?.imageUrl ?? '').trim(),
     url: '',
     section: 'A',
@@ -719,11 +721,14 @@ function loadAllAportaciones() {
 
 function mergeEntryWithAportaciones(cityName, entry) {
   const base = entry && typeof entry === 'object' ? entry : { events: [] };
-  const baseEvents = Array.isArray(base.events) ? [...base.events] : [];
+  const baseEvents = (Array.isArray(base.events) ? base.events : []).map(ev => ({
+    ...ev,
+    isFree: typeof ev.isFree === 'boolean' ? ev.isFree : isFreeEventPrice(ev.price, ev.title)
+  }));
   const aport = loadCityAportaciones(cityName);
   const todayYMD = formatDateYMD(new Date());
   const validAport = (aport.events || []).filter(ev => ev?.date && ev.date >= todayYMD);
-  if (validAport.length === 0) return base;
+  if (validAport.length === 0) return { ...base, events: baseEvents };
 
   const seenKeys = new Set(baseEvents.map(ev => `${ev.date}|${normalizeTextSimple(ev.title).slice(0, 40)}`));
   let addedAny = false;

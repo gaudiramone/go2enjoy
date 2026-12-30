@@ -1083,6 +1083,19 @@ async function scrapeGenericUrl(targetUrl, city, referenceDate) {
   }
 }
 
+function isFreeEventPrice(priceText, extraText = '') {
+  const combined = `${String(priceText || '')} ${String(extraText || '')}`.trim();
+  if (!combined) return false;
+  if (/\b(gratis|gratuit[oa]s?|entrada\s+libre|acceso\s+libre|entrada\s+gratuita|acceso\s+gratuito|free\s+entry|libre\s+hasta\s+completar)\b/i.test(combined)) {
+    return true;
+  }
+  const pOnly = String(priceText || '').trim();
+  if (/^0+(?:[.,]0+)?\s*(?:€|eur|euros?)?$/i.test(pOnly)) {
+    return true;
+  }
+  return false;
+}
+
 function filterEventsByUserProfile(candidateEvents, preferences, referenceDate) {
   const refStart = new Date(referenceDate.getFullYear(), referenceDate.getMonth(), referenceDate.getDate(), 0, 0, 0);
   const oneYearLimit = addDays(refStart, 365);
@@ -1142,6 +1155,12 @@ function filterEventsByUserProfile(candidateEvents, preferences, referenceDate) 
     seenExactTitleKeys.add(titleKey);
     if (artistFp.length >= 3) {
       seenVenueArtistKeys.add(venueArtistKey);
+    }
+
+    if (typeof ev.isFree !== 'boolean') {
+      ev.isFree = isFreeEventPrice(ev.price, ev.title);
+    } else if (!ev.isFree && isFreeEventPrice(ev.price, ev.title)) {
+      ev.isFree = true;
     }
 
     accepted.push(ev);
@@ -1914,6 +1933,7 @@ module.exports = {
   extractConcertStylesCatalog,
   extractConcertFestivalsCatalog,
   assignConcertVenueColorsByVolume,
+  isFreeEventPrice,
   parseSpanishDateText,
   formatDateYMD,
   addDays,
