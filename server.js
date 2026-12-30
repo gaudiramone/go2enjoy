@@ -21,6 +21,7 @@ const PORT = process.env.PORT || 3000;
 const DATA_DIR = path.join(__dirname, 'data');
 const CITIES_DIR = path.join(DATA_DIR, 'cities');
 const APORTACIONES_DIR = path.join(DATA_DIR, 'aportaciones');
+const APORTACIONES_IMAGES_DIR = path.join(APORTACIONES_DIR, 'images');
 const CONFIG_PATH = path.join(DATA_DIR, 'config.json');
 const DB_PATH = path.join(DATA_DIR, 'db.json');
 const USER_PROFILES_PATH = path.join(DATA_DIR, 'user_profiles.json');
@@ -157,10 +158,14 @@ async function pullFileFromGitHub(fileName) {
   if (!base64Content) {
     throw new Error(`Pull ${fileName} sin contenido (HTTP ${res.status})`);
   }
-  const decoded = Buffer.from(String(base64Content).replace(/\n/g, ''), 'base64').toString('utf8');
+  const rawBuf = Buffer.from(String(base64Content).replace(/\n/g, ''), 'base64');
   const localPath = path.join(DATA_DIR, fileName);
   fs.mkdirSync(path.dirname(localPath), { recursive: true });
-  fs.writeFileSync(localPath, decoded, 'utf8');
+  if (/\.(jpe?g|png|webp|gif)$/i.test(fileName)) {
+    fs.writeFileSync(localPath, rawBuf);
+  } else {
+    fs.writeFileSync(localPath, rawBuf.toString('utf8'), 'utf8');
+  }
   githubDataStoreState.fileShas.set(fileName, res.json.sha);
   githubDataStoreState.lastSyncAt = new Date().toISOString();
 }
@@ -251,6 +256,14 @@ async function initGitHubDataStore() {
         }
       }
     }
+    const aportImgRes = await githubApi(`/repos/${GITHUB_REPO}/contents/data/aportaciones/images?ref=${encodeURIComponent(GITHUB_DATA_BRANCH)}`);
+    if (aportImgRes.ok && Array.isArray(aportImgRes.json)) {
+      for (const item of aportImgRes.json) {
+        if (item?.type === 'file' && /\.(jpe?g|png|webp|gif)$/i.test(item.name || '')) {
+          await pullFileFromGitHub(`aportaciones/images/${item.name}`);
+        }
+      }
+    }
     // Ejecutar migración automática de db.json si todavía contenía cityCache o appConfig
     loadAppConfig();
     loadDb();
@@ -273,6 +286,7 @@ app.use((req, res, next) => {
   next();
 });
 app.use(express.static(path.join(__dirname, 'public')));
+app.use('/aportaciones-images', express.static(APORTACIONES_IMAGES_DIR, { maxAge: '7d' }));
 
 const DEFAULT_DB = {
   appConfig: {
@@ -588,6 +602,7 @@ function buildAportacionEventObject(input, existing = null) {
     time,
     city,
     price,
+    imageUrl: String(input.imageUrl ?? existing?.imageUrl ?? '').trim(),
     url: '',
     section: 'A',
     isContribution: true,
@@ -599,6 +614,39 @@ function buildAportacionEventObject(input, existing = null) {
   };
 }
 
+function saveAportacionImageDataUrl(imageDataUrl, eventId) {
+  const raw = String(imageDataUrl || '').trim();
+  if (!raw) return '';
+  const m = raw.match(/^data:image\/(jpeg|jpg|png|webp);base64,([A-Za-z0-9+/=\s]+)$/i);
+  if (!m) {
+    throw new Error('Formato de imagen no válido (usa JPG, PNG o WebP).');
+  }
+  const ext = m[1].toLowerCase() === 'jpeg' ? 'jpg' : m[1].toLowerCase();
+  const buf = Buffer.from(m[2].replace(/\s+/g, ''), 'base64');
+  if (buf.length > 900 * 1024) {
+    throw new Error('La imagen supera el máximo permitido (900 KB).');
+  }
+  if (!fs.existsSync(APORTACIONES_IMAGES_DIR)) {
+    fs.mkdirSync(APORTACIONES_IMAGES_DIR, { recursive: true });
+  }
+  const fileName = `${eventId}.${ext}`;
+  const fullPath = path.join(APORTACIONES_IMAGES_DIR, fileName);
+  fs.writeFileSync(fullPath, buf);
+  scheduleGitHubSync(`aportaciones/images/${fileName}`, 300);
+  return `/aportaciones-images/${fileName}`;
+}
+
+function deleteAportacionImageByPath(imageUrl) {
+  const urlStr = String(imageUrl || '').trim();
+  if (!urlStr.startsWith('/aportaciones-images/')) return;
+  const base = path.basename(urlStr);
+  if (!base || base.includes('..')) return;
+  const full = path.join(APORTACIONES_IMAGES_DIR, base);
+  try {
+    if (fs.existsSync(full)) fs.unlinkSync(full);
+  } catch {}
+}
+
 function loadCityAportaciones(cityName) {
   const cleanCity = String(cityName || '').trim();
   if (!cleanCity) return { city: '', events: [] };
@@ -608,7 +656,14 @@ function loadCityAportaciones(cityName) {
     const parsed = JSON.parse(fs.readFileSync(full, 'utf8'));
     const rawEvents = Array.isArray(parsed?.events) ? parsed.events : [];
     const todayYMD = formatDateYMD(new Date());
-    const activeEvents = rawEvents.filter(ev => !ev?.date || ev.date >= todayYMD);
+    const activeEvents = [];
+    for (const ev of rawEvents) {
+      if (!ev?.date || ev.date >= todayYMD) {
+        activeEvents.push(ev);
+      } else {
+        deleteAportacionImageByPath(ev.imageUrl);
+      }
+    }
     const resolvedCity = parsed?.city || cleanCity;
     if (activeEvents.length !== rawEvents.length) {
       saveCityAportaciones(resolvedCity, { city: resolvedCity, events: activeEvents });
@@ -2165,6 +2220,7 @@ app.post('/api/aportaciones', (req, res) => {
     time,
     city,
     price,
+    imageDataUrl,
     submittedBy,
     submittedByEmail
   } = req.body || {};
@@ -2250,7 +2306,18 @@ app.post('/api/aportaciones', (req, res) => {
     });
   }
 
+  const newId = `aport-${crypto.randomBytes(6).toString('hex')}`;
+  let savedImageUrl = '';
+  if (imageDataUrl) {
+    try {
+      savedImageUrl = saveAportacionImageDataUrl(imageDataUrl, newId);
+    } catch (imgErr) {
+      return res.status(400).json({ error: imgErr.message });
+    }
+  }
+
   const newEvent = buildAportacionEventObject({
+    id: newId,
     title: cleanTitle,
     subType: cleanSubType,
     musicStyle: cleanStyle,
@@ -2259,9 +2326,10 @@ app.post('/api/aportaciones', (req, res) => {
     time: cleanTime,
     city: cleanCity,
     price: cleanPrice,
+    imageUrl: savedImageUrl,
     submittedBy: cleanUser,
     submittedByEmail
-  });
+  }, { id: newId });
 
   aportStore.events.push(newEvent);
   saveCityAportaciones(cleanCity, aportStore);
@@ -2362,8 +2430,10 @@ app.delete('/api/admin/aportaciones/:id', requireAdmin, (req, res) => {
   for (const cName of searchCities) {
     const store = loadCityAportaciones(cName);
     const before = store.events.length;
+    const toDelete = store.events.filter(ev => ev.id === id);
     store.events = store.events.filter(ev => ev.id !== id);
     if (store.events.length !== before) {
+      toDelete.forEach(ev => deleteAportacionImageByPath(ev.imageUrl));
       saveCityAportaciones(cName, store);
       return res.json({ ok: true, deletedId: id, city: cName });
     }
