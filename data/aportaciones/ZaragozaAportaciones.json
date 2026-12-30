@@ -1,6 +1,6 @@
 {
   "city": "Zaragoza",
-  "updatedAt": "2026-12-30T14:54:25.028Z",
+  "updatedAt": "2026-12-30T15:12:12.733Z",
   "events": [
     {
       "id": "aport-a418b95c719d",
@@ -25,6 +25,31 @@
       "submittedBy": "GaudiRamone",
       "submittedByEmail": "gaudiramone@gmail.com",
       "submittedAt": "2026-12-30T12:09:16.933Z"
+    },
+    {
+      "id": "aport-ac51521e2a94",
+      "title": "Calamaro y los Rodríguez",
+      "artistName": "Calamaro y los Rodríguez",
+      "subType": "Conciertos",
+      "musicStyle": "Rock",
+      "styleTag": "ROCK",
+      "styleColor": "#ef4444",
+      "venue": "Sala roze",
+      "venueTag": "SALA ROZE",
+      "venueColor": "#f59e0b",
+      "date": "2026-12-30",
+      "time": "20:30",
+      "city": "Zaragoza",
+      "price": "Gratis",
+      "imageUrl": "/aportaciones-images/aport-ac51521e2a94.jpg",
+      "url": "",
+      "section": "A",
+      "isContribution": true,
+      "contributionLabel": "Aportacion GaudiRamone",
+      "sourceName": "Aportacion GaudiRamone",
+      "submittedBy": "GaudiRamone",
+      "submittedByEmail": "gaudiramone@gmail.com",
+      "submittedAt": "2026-12-30T15:12:12.731Z"
     }
   ]
 }
