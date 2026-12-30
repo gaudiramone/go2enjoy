@@ -253,7 +253,7 @@
       </div>
 
       <!-- Navigation Tabs for the Separated Parts -->
-      <div class="w-full sm:w-auto grid grid-cols-4 sm:flex items-center gap-1 sm:gap-2 bg-slate-800/80 p-1.5 rounded-xl border border-slate-700/70 shrink-0">
+      <div class="w-full sm:w-auto grid grid-cols-5 sm:flex items-center gap-0.5 sm:gap-2 bg-slate-800/80 p-1 sm:p-1.5 rounded-xl border border-slate-700/70 shrink-0">
         <button id="tabBtnPart4" onclick="switchPart(4)" title="Filtro" aria-label="Filtro" class="px-0.5 sm:px-3.5 py-1.5 sm:py-2 rounded-lg text-[9px] sm:text-sm font-normal sm:font-bold transition-all flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-2 text-slate-300 hover:text-white whitespace-nowrap">
           <span>🎛️</span>
           <span>Filtro</span>
@@ -265,6 +265,10 @@
         <button id="tabBtnPart3" onclick="switchPart(3)" title="Búsqueda" aria-label="Búsqueda" class="px-0.5 sm:px-3.5 py-1.5 sm:py-2 rounded-lg text-[9px] sm:text-sm font-normal sm:font-bold transition-all flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-2 text-slate-300 hover:text-white whitespace-nowrap">
           <span>🔍</span>
           <span>Búsqueda</span>
+        </button>
+        <button id="tabBtnPart8" onclick="switchPart(8)" title="Promo" aria-label="Promo" class="px-0.5 sm:px-3.5 py-1.5 sm:py-2 rounded-lg text-[9px] sm:text-sm font-normal sm:font-bold transition-all flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-2 text-slate-300 hover:text-white whitespace-nowrap">
+          <span>➕</span>
+          <span>Promo</span>
         </button>
         <button id="tabBtnPart5" onclick="switchPart(5)" title="Eventos" aria-label="Eventos" class="px-0.5 sm:px-3.5 py-1.5 sm:py-2 rounded-lg text-[9px] sm:text-sm font-normal sm:font-bold transition-all flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-2 text-slate-300 hover:text-white whitespace-nowrap">
           <span>🍸</span>
@@ -431,6 +435,97 @@
           <input id="searchEventsInput" oninput="renderEventsList()" type="text" placeholder="Buscar por evento o sala..." class="w-full sm:w-80 md:w-96 rounded-lg bg-slate-800 border border-slate-700 px-3.5 py-2 text-sm text-white focus:outline-none focus:border-indigo-500" />
         </div>
         <div id="eventsListContainer" class="space-y-1.5 max-h-[65vh] overflow-y-auto pr-1"></div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- PARTE 8: PROMO (APORTACIONES DE USUARIOS AL CALENDARIO)               -->
+    <!-- ===================================================================== -->
+    <section id="part8Container" class="hidden space-y-6">
+      <div class="rounded-2xl bg-slate-900/90 border border-slate-800 p-4 sm:p-6 shadow-xl space-y-4">
+        <div class="border-b border-slate-800 pb-3">
+          <h2 class="text-base sm:text-lg font-extrabold text-white flex items-center gap-2">
+            <span>➕</span>
+            <span>Añadir evento (Promo)</span>
+          </h2>
+          <p class="text-xs text-slate-400 mt-1">¿Falta un concierto, obra de teatro, película o exposición en el calendario? Añádelo aquí y aparecerá directamente en la agenda de la ciudad.</p>
+        </div>
+
+        <form id="promoAportacionForm" onsubmit="submitPromoAportacion(event)" class="space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            <div class="sm:col-span-2">
+              <label for="promoTitleInput" class="block text-xs font-bold text-slate-300 mb-1">Nombre del evento / grupo *</label>
+              <input id="promoTitleInput" type="text" required maxlength="140" placeholder="Ej: Los Punsetes en directo" class="w-full rounded-xl bg-slate-800 border border-slate-700 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-indigo-500" />
+            </div>
+
+            <div>
+              <label for="promoSubTypeSelect" class="block text-xs font-bold text-slate-300 mb-1">Categoría *</label>
+              <select id="promoSubTypeSelect" required onchange="onPromoSubTypeChange()" class="w-full rounded-xl bg-slate-800 border border-slate-700 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-indigo-500">
+                <option value="Conciertos">🎸 Conciertos</option>
+                <option value="Teatro">🎭 Teatro</option>
+                <option value="Cine">🎬 Cine</option>
+                <option value="Exposiciones">🏛️ Exposiciones</option>
+              </select>
+            </div>
+
+            <div id="promoStyleWrap">
+              <label for="promoStyleSelect" class="block text-xs font-bold text-slate-300 mb-1">Estilo <span id="promoStyleRequiredMark" class="text-rose-400">*</span></label>
+              <select id="promoStyleSelect" required class="w-full rounded-xl bg-slate-800 border border-slate-700 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-indigo-500">
+                <option value="">Selecciona estilo...</option>
+                <option value="Rock">Rock</option>
+                <option value="Pop">Pop</option>
+                <option value="Indie / Alternativo">Indie / Alternativo</option>
+                <option value="Electrónica">Electrónica</option>
+                <option value="Metal / Heavy">Metal / Heavy</option>
+                <option value="Punk">Punk</option>
+                <option value="Jazz">Jazz</option>
+                <option value="Blues">Blues</option>
+                <option value="Soul / Funk">Soul / Funk</option>
+                <option value="Flamenco">Flamenco</option>
+                <option value="Urbano / Rap">Urbano / Rap</option>
+                <option value="Clásica">Clásica</option>
+                <option value="Folk / Cantautor">Folk / Cantautor</option>
+                <option value="Latino / Mestizaje">Latino / Mestizaje</option>
+                <option value="Reggae / Ska">Reggae / Ska</option>
+                <option value="Monólogos">Monólogos</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="promoVenueInput" class="block text-xs font-bold text-slate-300 mb-1">Sala / Lugar *</label>
+              <input id="promoVenueInput" type="text" required maxlength="100" placeholder="Ej: Sala López, Teatro Principal..." class="w-full rounded-xl bg-slate-800 border border-slate-700 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-indigo-500" />
+            </div>
+
+            <div>
+              <label for="promoCitySelect" class="block text-xs font-bold text-slate-300 mb-1">Ciudad *</label>
+              <select id="promoCitySelect" required class="w-full rounded-xl bg-slate-800 border border-slate-700 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-indigo-500"></select>
+            </div>
+
+            <div>
+              <label for="promoDateInput" class="block text-xs font-bold text-slate-300 mb-1">Fecha *</label>
+              <input id="promoDateInput" type="date" required class="w-full rounded-xl bg-slate-800 border border-slate-700 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-indigo-500" />
+            </div>
+
+            <div>
+              <label for="promoTimeInput" class="block text-xs font-bold text-slate-300 mb-1">Hora *</label>
+              <input id="promoTimeInput" type="time" required value="21:00" class="w-full rounded-xl bg-slate-800 border border-slate-700 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-indigo-500" />
+            </div>
+
+            <div class="sm:col-span-2">
+              <label for="promoPriceInput" class="block text-xs font-bold text-slate-300 mb-1">Precio (opcional)</label>
+              <input id="promoPriceInput" type="text" maxlength="40" placeholder="Ej: 15€, Gratis, Taquilla... (opcional)" class="w-full rounded-xl bg-slate-800 border border-slate-700 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-indigo-500" />
+            </div>
+          </div>
+
+          <div id="promoSubmitStatus" class="hidden rounded-xl px-3.5 py-2.5 text-xs font-semibold"></div>
+
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+            <span class="text-[11px] text-slate-400">Se publicará con tu usuario como <strong class="text-indigo-300">Aportación</strong> y sin enlaces externos.</span>
+            <button id="promoSubmitBtn" type="submit" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs sm:text-sm font-extrabold shadow-lg shadow-indigo-600/25 transition">
+              ➕ Añadir al calendario
+            </button>
+          </div>
+        </form>
       </div>
     </section>
 
@@ -1958,7 +2053,7 @@
       const activeCls = 'px-0.5 sm:px-3.5 py-1.5 sm:py-2 rounded-lg text-[9px] sm:text-sm font-normal sm:font-bold transition-all flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-2 bg-indigo-600 text-white shadow-md shadow-indigo-600/30 whitespace-nowrap';
       const inactiveCls = 'px-0.5 sm:px-3.5 py-1.5 sm:py-2 rounded-lg text-[9px] sm:text-sm font-normal sm:font-bold transition-all flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-2 text-slate-300 hover:text-white whitespace-nowrap';
 
-      [2, 3, 4, 5].forEach(n => {
+      [2, 3, 4, 5, 8].forEach(n => {
         const container = document.getElementById(`part${n}Container`);
         const btn = document.getElementById(`tabBtnPart${n}`);
         const isActive = n === partNum;
@@ -1972,6 +2067,106 @@
         renderEventsList();
       } else if (partNum === 5) {
         renderCommunityEventsTab();
+      } else if (partNum === 8) {
+        initPromoAportacionForm();
+      }
+    }
+
+    function onPromoSubTypeChange() {
+      const subType = document.getElementById('promoSubTypeSelect')?.value || 'Conciertos';
+      const styleSelect = document.getElementById('promoStyleSelect');
+      const reqMark = document.getElementById('promoStyleRequiredMark');
+      const isConcert = subType === 'Conciertos';
+      if (styleSelect) styleSelect.required = isConcert;
+      if (reqMark) reqMark.classList.toggle('hidden', !isConcert);
+    }
+
+    function initPromoAportacionForm() {
+      const citySelect = document.getElementById('promoCitySelect');
+      const dateInput = document.getElementById('promoDateInput');
+      const activeCity = (document.getElementById('userCitySelect')?.value || appState?.userProfile?.selectedCity || 'Zaragoza').trim();
+      const cities = Object.keys(appState?.appConfig?.cities || {});
+      if (citySelect) {
+        const list = cities.length ? cities : [activeCity];
+        citySelect.innerHTML = list.map(c => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join('');
+        citySelect.value = list.includes(activeCity) ? activeCity : list[0];
+      }
+      if (dateInput) {
+        const today = getTodayYMD();
+        dateInput.min = today;
+        if (!dateInput.value || dateInput.value < today) dateInput.value = today;
+      }
+      onPromoSubTypeChange();
+    }
+
+    async function submitPromoAportacion(e) {
+      e.preventDefault();
+      const statusEl = document.getElementById('promoSubmitStatus');
+      const btn = document.getElementById('promoSubmitBtn');
+      const setStatus = (msg, isErr) => {
+        if (!statusEl) return;
+        statusEl.textContent = msg;
+        statusEl.className = isErr
+          ? 'rounded-xl px-3.5 py-2.5 text-xs font-semibold bg-rose-500/15 border border-rose-500/40 text-rose-200'
+          : 'rounded-xl px-3.5 py-2.5 text-xs font-semibold bg-emerald-500/15 border border-emerald-500/40 text-emerald-200';
+      };
+
+      const title = document.getElementById('promoTitleInput')?.value.trim() || '';
+      const subType = document.getElementById('promoSubTypeSelect')?.value || 'Conciertos';
+      const musicStyle = document.getElementById('promoStyleSelect')?.value.trim() || '';
+      const venue = document.getElementById('promoVenueInput')?.value.trim() || '';
+      const city = document.getElementById('promoCitySelect')?.value.trim() || '';
+      const date = document.getElementById('promoDateInput')?.value.trim() || '';
+      const time = document.getElementById('promoTimeInput')?.value.trim() || '';
+      const price = document.getElementById('promoPriceInput')?.value.trim() || '';
+
+      if (!title || !subType || !venue || !city || !date || !time) {
+        setStatus('Rellena todos los campos obligatorios (*).', true);
+        return;
+      }
+      if (subType === 'Conciertos' && !musicStyle) {
+        setStatus('Para Conciertos debes seleccionar un estilo musical.', true);
+        return;
+      }
+
+      const submittedBy = (appState?.userProfile?.alias || appState?.userProfile?.name || (appState?.userProfile?.email || '').split('@')[0] || 'Usuario').trim();
+      const submittedByEmail = (appState?.userProfile?.email || '').trim();
+
+      if (btn) { btn.disabled = true; btn.textContent = 'Guardando...'; }
+      try {
+        const res = await fetch('/api/aportaciones', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ title, subType, musicStyle, venue, city, date, time, price, submittedBy, submittedByEmail })
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          setStatus(data?.error || 'No se pudo añadir el evento.', true);
+          return;
+        }
+        setStatus(`✅ Evento "${title}" añadido al calendario de ${city} (Aportacion ${submittedBy}).`, false);
+        document.getElementById('promoTitleInput').value = '';
+        document.getElementById('promoVenueInput').value = '';
+        document.getElementById('promoPriceInput').value = '';
+        if (subType === 'Conciertos') document.getElementById('promoStyleSelect').value = '';
+
+        const currentCity = (document.getElementById('userCitySelect')?.value || appState?.userProfile?.selectedCity || 'Zaragoza').trim();
+        if (city === currentCity) {
+          const cityRes = await fetch(`/api/city-events?city=${encodeURIComponent(currentCity)}`);
+          if (cityRes.ok) {
+            const cityData = await cityRes.json();
+            appState.calendarEvents = cityData.events || [];
+            appState.concertVenues = cityData.concertVenues || [];
+            appState.theaterVenues = cityData.theaterVenues || [];
+            appState.exhibitionVenues = cityData.exhibitionVenues || [];
+            appState.concertStyles = cityData.concertStyles || [];
+            refreshCalendarAndStats();
+          }
+        }
+      } catch (err) {
+        setStatus('Error de conexión al guardar la aportación.', true);
+      } finally {
+        if (btn) { btn.disabled = false; btn.textContent = '➕ Añadir al calendario'; }
       }
     }
 

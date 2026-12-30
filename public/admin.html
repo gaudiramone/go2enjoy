@@ -84,6 +84,10 @@
           <span>📢 Promociones</span>
           <span id="adminPromotionsTabBadge" class="px-1.5 py-0.5 rounded-full bg-slate-800 text-emerald-300 text-[10px]">0</span>
         </button>
+        <button id="adminTabBtnAportaciones" type="button" onclick="switchAdminTab('aportaciones')" class="px-4 py-2 rounded-lg text-xs font-extrabold transition text-slate-300 hover:text-white flex items-center gap-1.5">
+          <span>📝 Gestión de Aportaciones</span>
+          <span id="adminAportacionesTabBadge" class="px-1.5 py-0.5 rounded-full bg-slate-800 text-cyan-300 text-[10px]">0</span>
+        </button>
       </div>
 
       <div id="adminTabGeneral" class="space-y-6">
@@ -273,6 +277,25 @@
           <div id="adminPromotionsList" class="space-y-3"></div>
         </div>
       </div>
+
+      <!-- TAB: Gestión de Aportaciones (data/aportaciones/<Ciudad>Aportaciones.json) -->
+      <div id="adminTabAportaciones" class="hidden space-y-5">
+        <div class="rounded-2xl bg-slate-900 border border-slate-800 p-5 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 pb-3">
+            <div>
+              <h3 class="text-sm font-extrabold text-white">📝 Gestión de Aportaciones (<code class="text-cyan-300 font-mono">data/aportaciones/*Aportaciones.json</code>)</h3>
+              <p class="text-[11px] text-slate-400 mt-0.5">Eventos aportados por usuarios desde la pestaña Promo. Pasan directamente al calendario; aquí puedes comprobarlos, editarlos o borrarlos.</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <select id="adminAportacionesCityFilter" onchange="renderAdminAportacionesList()" class="rounded-lg bg-slate-800 border border-slate-700 px-2.5 py-1.5 text-xs text-white">
+                <option value="">Todas las ciudades</option>
+              </select>
+              <button type="button" onclick="loadAdminAportaciones()" class="px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold transition">🔄 Actualizar</button>
+            </div>
+          </div>
+          <div id="adminAportacionesList" class="space-y-3"></div>
+        </div>
+      </div>
     </main>
   </div>
 
@@ -428,18 +451,22 @@
       const isShared = tab === 'shared';
       const isResales = tab === 'resales';
       const isPromotions = tab === 'promotions';
+      const isAportaciones = tab === 'aportaciones';
       const genEl = document.getElementById('adminTabGeneral');
       const shrEl = document.getElementById('adminTabShared');
       const resEl = document.getElementById('adminTabResales');
       const proEl = document.getElementById('adminTabPromotions');
+      const apoEl = document.getElementById('adminTabAportaciones');
       const btnGen = document.getElementById('adminTabBtnGeneral');
       const btnShr = document.getElementById('adminTabBtnShared');
       const btnRes = document.getElementById('adminTabBtnResales');
       const btnPro = document.getElementById('adminTabBtnPromotions');
+      const btnApo = document.getElementById('adminTabBtnAportaciones');
       if (genEl) genEl.classList.toggle('hidden', !isGeneral);
       if (shrEl) shrEl.classList.toggle('hidden', !isShared);
       if (resEl) resEl.classList.toggle('hidden', !isResales);
       if (proEl) proEl.classList.toggle('hidden', !isPromotions);
+      if (apoEl) apoEl.classList.toggle('hidden', !isAportaciones);
       if (btnGen) {
         btnGen.className = isGeneral
           ? 'px-4 py-2 rounded-lg text-xs font-extrabold transition bg-indigo-600 text-white shadow-sm'
@@ -460,8 +487,14 @@
           ? 'px-4 py-2 rounded-lg text-xs font-extrabold transition bg-indigo-600 text-white shadow-sm flex items-center gap-1.5'
           : 'px-4 py-2 rounded-lg text-xs font-extrabold transition text-slate-300 hover:text-white flex items-center gap-1.5';
       }
+      if (btnApo) {
+        btnApo.className = isAportaciones
+          ? 'px-4 py-2 rounded-lg text-xs font-extrabold transition bg-indigo-600 text-white shadow-sm flex items-center gap-1.5'
+          : 'px-4 py-2 rounded-lg text-xs font-extrabold transition text-slate-300 hover:text-white flex items-center gap-1.5';
+      }
       if (isResales) loadAdminResales();
       if (isPromotions) loadAdminPromotions();
+      if (isAportaciones) loadAdminAportaciones();
     }
 
     function renderAdminSharedData(sharedAttendance) {
@@ -709,6 +742,7 @@
       document.getElementById('adminLastUpdated').textContent = `Actualizado: ${new Date().toLocaleTimeString('es-ES')}`;
       renderAdminSharedData(d.sharedAttendance);
       loadAdminPromotions().catch(() => {});
+      loadAdminAportaciones().catch(() => {});
       const gh = d.server?.githubSync;
       const ghBadge = document.getElementById('adminGithubSyncBadge');
       if (ghBadge && gh) {
@@ -1221,6 +1255,118 @@
         setAdminScrapeButtonsDisabled(false);
         hideAdminOverlay();
       }
+    }
+
+    let adminAportacionesItems = [];
+
+    async function loadAdminAportaciones() {
+      const listEl = document.getElementById('adminAportacionesList');
+      const badgeEl = document.getElementById('adminAportacionesTabBadge');
+      const filterEl = document.getElementById('adminAportacionesCityFilter');
+      try {
+        const res = await fetch('/api/admin/aportaciones');
+        if (!res.ok) return;
+        const data = await res.json();
+        adminAportacionesItems = Array.isArray(data.items) ? data.items : [];
+        if (badgeEl) badgeEl.textContent = String(adminAportacionesItems.length);
+        if (filterEl) {
+          const prev = filterEl.value;
+          const cities = [...new Set(adminAportacionesItems.map(x => x.city).filter(Boolean))].sort();
+          filterEl.innerHTML = `<option value="">Todas las ciudades (${adminAportacionesItems.length})</option>` +
+            cities.map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join('');
+          if (cities.includes(prev)) filterEl.value = prev;
+        }
+        renderAdminAportacionesList();
+      } catch (e) {
+        if (listEl) listEl.innerHTML = `<div class="text-xs text-rose-400">Error cargando aportaciones: ${esc(e.message)}</div>`;
+      }
+    }
+
+    function renderAdminAportacionesList() {
+      const listEl = document.getElementById('adminAportacionesList');
+      const cityFilter = document.getElementById('adminAportacionesCityFilter')?.value || '';
+      if (!listEl) return;
+      const filtered = cityFilter ? adminAportacionesItems.filter(x => x.city === cityFilter) : adminAportacionesItems;
+      if (!filtered.length) {
+        listEl.innerHTML = '<div class="rounded-xl border border-slate-800 bg-slate-950/60 p-6 text-center text-xs text-slate-400">No hay aportaciones registradas.</div>';
+        return;
+      }
+      listEl.innerHTML = filtered.map(ev => {
+        const idEsc = esc(ev.id);
+        const label = ev.contributionLabel || `Aportacion ${ev.submittedBy || 'Usuario'}`;
+        return `
+          <div class="rounded-xl border border-slate-800 bg-slate-950/70 p-4 space-y-3" data-aport-id="${idEsc}">
+            <div class="flex flex-wrap items-start justify-between gap-2">
+              <div class="space-y-1 min-w-0">
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <span class="px-2 py-0.5 rounded-full bg-cyan-500/20 border border-cyan-500/40 text-cyan-200 text-[10px] font-extrabold uppercase">${esc(label)}</span>
+                  <span class="px-2 py-0.5 rounded-full bg-indigo-500/20 text-indigo-200 text-[10px] font-bold">${esc(ev.subType || '')}${ev.musicStyle ? ' · ' + esc(ev.musicStyle) : ''}</span>
+                  <span class="px-2 py-0.5 rounded-full bg-slate-800 text-slate-300 text-[10px] font-bold">${esc(ev.city || '')}</span>
+                </div>
+                <div class="text-sm font-extrabold text-white">${esc(ev.title || '')}</div>
+                <div class="text-xs text-slate-400">📅 ${esc(ev.date || '')} · 🕒 ${esc(ev.time || '')} · 📍 ${esc(ev.venue || '')} · 💶 ${esc(ev.price || 'Por confirmar')}</div>
+                <div class="text-[11px] text-slate-500">Usuario: ${esc(ev.submittedBy || '')} ${ev.submittedByEmail ? '(' + esc(ev.submittedByEmail) + ')' : ''} · Fichero: <code class="text-cyan-300">${esc(ev._file || '')}</code></div>
+              </div>
+              <div class="flex items-center gap-2 shrink-0">
+                <button type="button" onclick="toggleEditAdminAportacion('${idEsc}')" class="px-3 py-1.5 rounded-lg bg-amber-500/20 hover:bg-amber-500 text-amber-200 hover:text-slate-950 border border-amber-500/40 text-xs font-bold transition">✏️ Editar</button>
+                <button type="button" onclick="deleteAdminAportacion('${idEsc}', '${esc(ev.city || '')}')" class="px-3 py-1.5 rounded-lg bg-rose-500/20 hover:bg-rose-600 text-rose-200 hover:text-white border border-rose-500/40 text-xs font-bold transition">🗑️ Borrar</button>
+              </div>
+            </div>
+            <form id="editAportForm_${idEsc}" onsubmit="saveAdminAportacion(event, '${idEsc}', '${esc(ev.city || '')}')" class="hidden grid grid-cols-1 sm:grid-cols-4 gap-2 pt-3 border-t border-slate-800">
+              <input name="title" value="${esc(ev.title || '')}" required placeholder="Título" class="sm:col-span-2 rounded-lg bg-slate-800 border border-slate-700 px-2.5 py-1.5 text-xs text-white" />
+              <select name="subType" class="rounded-lg bg-slate-800 border border-slate-700 px-2.5 py-1.5 text-xs text-white">
+                ${['Conciertos','Teatro','Cine','Exposiciones'].map(t => `<option value="${t}" ${ev.subType === t ? 'selected' : ''}>${t}</option>`).join('')}
+              </select>
+              <input name="musicStyle" value="${esc(ev.musicStyle || '')}" placeholder="Estilo" class="rounded-lg bg-slate-800 border border-slate-700 px-2.5 py-1.5 text-xs text-white" />
+              <input name="venue" value="${esc(ev.venue || '')}" required placeholder="Sala / Lugar" class="rounded-lg bg-slate-800 border border-slate-700 px-2.5 py-1.5 text-xs text-white" />
+              <input name="city" value="${esc(ev.city || '')}" required placeholder="Ciudad" class="rounded-lg bg-slate-800 border border-slate-700 px-2.5 py-1.5 text-xs text-white" />
+              <input name="date" type="date" value="${esc(ev.date || '')}" required class="rounded-lg bg-slate-800 border border-slate-700 px-2.5 py-1.5 text-xs text-white" />
+              <input name="time" type="time" value="${esc(ev.time || '')}" required class="rounded-lg bg-slate-800 border border-slate-700 px-2.5 py-1.5 text-xs text-white" />
+              <input name="price" value="${esc(ev.price || '')}" placeholder="Precio" class="sm:col-span-2 rounded-lg bg-slate-800 border border-slate-700 px-2.5 py-1.5 text-xs text-white" />
+              <div class="sm:col-span-2 flex justify-end gap-2">
+                <button type="button" onclick="toggleEditAdminAportacion('${idEsc}')" class="px-3 py-1.5 rounded-lg bg-slate-800 text-slate-300 text-xs font-bold">Cancelar</button>
+                <button type="submit" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold">💾 Guardar cambios</button>
+              </div>
+            </form>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function toggleEditAdminAportacion(id) {
+      const f = document.getElementById(`editAportForm_${id}`);
+      if (f) f.classList.toggle('hidden');
+    }
+
+    async function saveAdminAportacion(e, id, originalCity) {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const body = Object.fromEntries(fd.entries());
+      body.originalCity = originalCity;
+      const res = await fetch(`/api/admin/aportaciones/${encodeURIComponent(id)}`, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(body)
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        alert(data?.error || 'Error guardando cambios');
+        return;
+      }
+      await loadAdminAportaciones();
+    }
+
+    async function deleteAdminAportacion(id, city) {
+      if (!confirm('¿Borrar esta aportación del calendario?')) return;
+      const res = await fetch(`/api/admin/aportaciones/${encodeURIComponent(id)}?city=${encodeURIComponent(city)}`, {
+        method: 'DELETE'
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        alert(data?.error || 'Error borrando aportación');
+        return;
+      }
+      await loadAdminAportaciones();
     }
 
     window.addEventListener('load', checkAdminSession);
