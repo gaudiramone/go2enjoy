@@ -828,8 +828,11 @@ async function scrapeZgzEnVivo(targetUrl, city, referenceDate) {
 
         const rawVenue = $el.find('p.venue').first().text().replace(/\s+/g, ' ').trim();
         const vMeta = resolveVenueTagAndColor(rawVenue, city);
-        const musicStyle = extractStyleFromDescription(title, rawVenue);
-        const metaText = $el.find('p.meta').text().toLowerCase();
+        const rawStyleBadge = $el.find('.est').first().text().replace(/\s+/g, ' ').trim();
+        const musicStyle = extractStyleFromDescription(title, `${rawVenue} ${rawStyleBadge}`);
+        const rawPriceBadge = $el.find('.gratis-t, .precio').first().text().replace(/\s+/g, ' ').trim();
+        const rawLibreText = $el.find('footer.links a.es-libre').first().text().replace(/\s+/g, ' ').trim();
+        const priceText = rawPriceBadge || rawLibreText || 'Ver web';
 
         events.push({
           id: `zgz-${Buffer.from(fullUrl).toString('base64').slice(0, 20)}-${dateStr}`,
@@ -848,7 +851,8 @@ async function scrapeZgzEnVivo(targetUrl, city, referenceDate) {
           hasOriginalSource: true,
           prioritySource: 1,
           sourceName: 'zgzenvivo.es',
-          price: metaText.includes('gratis') ? 'Gratis' : 'Ver web'
+          price: priceText,
+          isFree: isFreeEventPrice(priceText, rawLibreText)
         });
       });
     }
