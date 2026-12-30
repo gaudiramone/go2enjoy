@@ -2088,7 +2088,10 @@
       const cities = Object.keys(appState?.appConfig?.cities || {});
       if (citySelect) {
         const list = cities.length ? cities : [activeCity];
-        citySelect.innerHTML = list.map(c => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join('');
+        citySelect.innerHTML = '';
+        list.forEach(c => {
+          citySelect.appendChild(new Option(c, c));
+        });
         citySelect.value = list.includes(activeCity) ? activeCity : list[0];
       }
       if (dateInput) {
