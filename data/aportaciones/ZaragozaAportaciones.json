@@ -1,11 +1,11 @@
 {
   "city": "Zaragoza",
-  "updatedAt": "2026-12-30T11:55:10.402Z",
+  "updatedAt": "2026-12-30T12:09:16.933Z",
   "events": [
     {
-      "id": "aport-2998a41f393c",
-      "title": "rosin de palo Kiriku y la bruja",
-      "artistName": "rosin de palo Kiriku y la bruja",
+      "id": "aport-a418b95c719d",
+      "title": "rosin de palo, kiriku y la bruja",
+      "artistName": "rosin de palo, kiriku y la bruja",
       "subType": "Conciertos",
       "musicStyle": "Indie / Alternativo",
       "styleTag": "INDIE / ALT",
@@ -14,7 +14,7 @@
       "venueTag": "IBERCAJA",
       "venueColor": "#3b82f6",
       "date": "2027-01-23",
-      "time": "21:00",
+      "time": "18:00",
       "city": "Zaragoza",
       "price": "Por confirmar",
       "url": "",
@@ -24,7 +24,7 @@
       "sourceName": "Aportacion GaudiRamone",
       "submittedBy": "GaudiRamone",
       "submittedByEmail": "gaudiramone@gmail.com",
-      "submittedAt": "2026-12-30T11:55:10.402Z"
+      "submittedAt": "2026-12-30T12:09:16.933Z"
     }
   ]
 }
