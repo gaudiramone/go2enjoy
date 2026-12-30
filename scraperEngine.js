@@ -273,7 +273,7 @@ function extractTimeFromText(text) {
 }
 
 const STYLE_DETECTION_RULES = [
-  { label: 'Rock', tag: 'ROCK', color: '#ef4444', keywords: ['rock', 'rock & roll', 'rock and roll', 'hard rock', 'garage rock', 'rockabilly', 'surf rock', 'rock progresivo', 'prog rock', 'tributo a nirvana', 'grunge', 'hombres g', 'bunbury', 'psicodélico', 'psicodelico', 'rickenbacker', 'extremoduro', 'the police', 'creedence', 'canto del loco', 'tierra santa', 'linkin park', 'guitarra eléctrica', 'power pop', 'def con dos', 'lois', 'banda de rock'] },
+  { label: 'Rock', tag: 'ROCK', color: '#ef4444', keywords: ['rock', 'rock & roll', 'rock and roll', 'hard rock', 'garage rock', 'rockabilly', 'surf rock', 'rock progresivo', 'prog rock', 'tributo a nirvana', 'grunge', 'hombres g', 'bunbury', 'psicodélico', 'psicodelico', 'rickenbacker', 'extremoduro', 'the police', 'creedence', 'canto del loco', 'tierra santa', 'linkin park', 'guitarra eléctrica', 'power pop', 'def con dos', 'lois', 'banda de rock', 'versiones', 'tributo', 'tributo a', 'banda de versiones'] },
   { label: 'Jazz', tag: 'JAZZ', color: '#f59e0b', keywords: ['jazz', 'swing', 'bebop', 'saxo', 'saxofón', 'cuarteto de jazz', 'trío de jazz', 'd’rivera', 'chris potter', 'improvisación', 'big band', 'bossa nova'] },
   { label: 'Blues', tag: 'BLUES', color: '#3b82f6', keywords: ['blues', 'rhythm and blues', 'r&b', 'mojothunder', 'armónica'] },
   { label: 'Soul / Funk', tag: 'SOUL / FUNK', color: '#eab308', keywords: ['soul', 'funk', 'funky', 'motown', 'gospel', 'derobert', 'groove', 'afrobeat'] },
@@ -1742,15 +1742,17 @@ async function classifyConcertStylesWithAI(events, city = 'Zaragoza') {
       }
     });
 
-    // 3. Para los que sigan sin estilo, leer la descripción de la ficha del evento antes de dejar "Sin especificar"
-    const stillUnclassified = pending.filter(e => !e.musicStyle && e.url && /^https?:\/\//i.test(e.url)).slice(0, 45);
+    // 3. Para los que sigan sin estilo, leer la descripción o campo Estilo de la ficha del evento antes de dejar "Sin especificar"
+    const stillUnclassified = pending.filter(e => !e.musicStyle && e.url && /^https?:\/\//i.test(e.url)).slice(0, 120);
     if (stillUnclassified.length > 0) {
-      await runWithConcurrency(stillUnclassified, 10, async (ev) => {
+      await runWithConcurrency(stillUnclassified, 15, async (ev) => {
         try {
           const det = await fetchEventDetailOnClick(ev.url);
-          if (det?.description) {
+          const candidateText = [det?.styleText, det?.description].filter(Boolean).join(' ');
+          if (candidateText) {
             const cleanVenue = ev.venue && !ev.venue.startsWith('Otros Escenarios') ? ev.venue : '';
-            const textForStyle = cleanVenue ? det.description.split(cleanVenue).join(' ') : det.description;
+            let textForStyle = cleanVenue ? candidateText.split(cleanVenue).join(' ') : candidateText;
+            textForStyle = textForStyle.replace(/Consulta nuestra agenda para descubrir los próximos conciertos,?\s*fechas y propuestas de rock,?\s*blues,?\s*soul,?\s*jazz y otros estilos\.?/gi, ' ');
             const fromDesc = extractStyleFromDescription(ev.title, textForStyle);
             if (fromDesc) {
               ev.musicStyle = fromDesc;
@@ -1851,7 +1853,9 @@ async function fetchEventDetailOnClick(eventUrl) {
       } catch (_) {}
     });
 
-    const pText = $('article p, .entry-content p').map((_, p) => $(p).text().trim()).get().filter(t => t.length > 25).join(' ').replace(/\s+/g, ' ').trim();
+    const pText = $('article p, .entry-content p').map((_, p) => $(p).text().trim()).get()
+      .filter(t => t.length > 25 && !/propuestas de rock,\s*blues,\s*soul,\s*jazz y otros estilos/i.test(t))
+      .join(' ').replace(/\s+/g, ' ').trim();
     const metaDesc = ($('meta[name="description"]').attr('content') || $('meta[property="og:description"]').attr('content') || '').trim();
     const rawDesc = (pText || ldDescription || metaDesc || 'Sin descripción disponible.').trim();
     const description = rawDesc.length > 650 ? rawDesc.slice(0, 647) + '...' : rawDesc;
@@ -1866,7 +1870,11 @@ async function fetchEventDetailOnClick(eventUrl) {
       actionUrl = ticketUrl;
     }
 
-    const result = { description, actionLabel, actionUrl, venue: exactVenue, date: exactDate, time: exactTime, price: exactPrice };
+    const bodyCloneText = $('body').clone().find('script, style, nav, header, footer').remove().end().text().replace(/\s+/g, ' ');
+    const estiloMatch = bodyCloneText.match(/\bEstilo\s*:?\s*([A-Za-zÁÉÍÓÚáéíóúñÑ0-9\/\s,&-]{2,45}?)(?=\s*(?:Fecha|Hora|Sala|Lugar|Precio|Ciudad|Entradas|Más info|Compartir|$))/i);
+    const styleText = estiloMatch ? estiloMatch[1].trim() : '';
+
+    const result = { description, styleText, actionLabel, actionUrl, venue: exactVenue, date: exactDate, time: exactTime, price: exactPrice };
     clickedDetailCache.set(eventUrl, result);
     return result;
   } catch (_) {
