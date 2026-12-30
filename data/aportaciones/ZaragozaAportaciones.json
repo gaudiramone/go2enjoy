@@ -1,6 +1,6 @@
 {
   "city": "Zaragoza",
-  "updatedAt": "2026-12-30T14:53:54.335Z",
+  "updatedAt": "2026-12-30T14:54:25.028Z",
   "events": [
     {
       "id": "aport-a418b95c719d",
@@ -25,30 +25,6 @@
       "submittedBy": "GaudiRamone",
       "submittedByEmail": "gaudiramone@gmail.com",
       "submittedAt": "2026-12-30T12:09:16.933Z"
-    },
-    {
-      "id": "aport-81aac84e733b",
-      "title": "kiriku",
-      "artistName": "kiriku",
-      "subType": "Conciertos",
-      "musicStyle": "Pop",
-      "styleTag": "POP",
-      "styleColor": "#ec4899",
-      "venue": "Fundación / Espacio Ibercaja",
-      "venueTag": "IBERCAJA",
-      "venueColor": "#3b82f6",
-      "date": "2027-01-24",
-      "time": "18:00",
-      "city": "Zaragoza",
-      "price": "Por confirmar",
-      "url": "",
-      "section": "A",
-      "isContribution": true,
-      "contributionLabel": "Aportacion GaudiRamone",
-      "sourceName": "Aportacion GaudiRamone",
-      "submittedBy": "GaudiRamone",
-      "submittedByEmail": "gaudiramone@gmail.com",
-      "submittedAt": "2026-12-30T14:53:54.335Z"
     }
   ]
 }
