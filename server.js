@@ -243,6 +243,14 @@ async function initGitHubDataStore() {
         }
       }
     }
+    const aportRes = await githubApi(`/repos/${GITHUB_REPO}/contents/data/aportaciones?ref=${encodeURIComponent(GITHUB_DATA_BRANCH)}`);
+    if (aportRes.ok && Array.isArray(aportRes.json)) {
+      for (const item of aportRes.json) {
+        if (item?.type === 'file' && item.name?.endsWith('.json')) {
+          await pullFileFromGitHub(`aportaciones/${item.name}`);
+        }
+      }
+    }
     // Ejecutar migración automática de db.json si todavía contenía cityCache o appConfig
     loadAppConfig();
     loadDb();
