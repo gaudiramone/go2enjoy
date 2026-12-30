@@ -1603,7 +1603,7 @@
       "id": "aud-aHR0cHM6Ly9hdWRpdG9y-2027-01-10",
       "title": "VIENA EN AÑO NUEVO",
       "artistName": "VIENA EN AÑO NUEVO",
-      "musicStyle": "Clásica",
+      "musicStyle": "",
       "date": "2027-01-10",
       "time": "19:30",
       "venue": "Auditorio de Zaragoza",
@@ -1616,8 +1616,8 @@
       "prioritySource": 1,
       "sourceName": "auditoriozaragoza.com",
       "price": "Ver web",
-      "styleTag": "CLÁSICA",
-      "styleColor": "#6366f1"
+      "styleTag": "SIN ESPECIFICAR",
+      "styleColor": "#64748b"
     },
     {
       "id": "aud-aHR0cHM6Ly9hdWRpdG9y-2027-01-10",
@@ -3475,7 +3475,7 @@
       "id": "aud-aHR0cHM6Ly9hdWRpdG9y-2027-01-24",
       "title": "MALWINA MASTERNAK & GRADUS",
       "artistName": "MALWINA MASTERNAK & GRADUS",
-      "musicStyle": "Jazz",
+      "musicStyle": "",
       "date": "2027-01-24",
       "time": "19:30",
       "venue": "Auditorio de Zaragoza",
@@ -3488,8 +3488,8 @@
       "prioritySource": 1,
       "sourceName": "auditoriozaragoza.com",
       "price": "Ver web",
-      "styleTag": "JAZZ",
-      "styleColor": "#f59e0b"
+      "styleTag": "SIN ESPECIFICAR",
+      "styleColor": "#64748b"
     },
     {
       "id": "aud-aHR0cHM6Ly9hdWRpdG9y-2027-01-24",
@@ -3918,7 +3918,7 @@
       "id": "aud-aHR0cHM6Ly9hdWRpdG9y-2027-01-30",
       "title": "MOLAN LOS 90",
       "artistName": "MOLAN LOS 90",
-      "musicStyle": "Electrónica",
+      "musicStyle": "",
       "date": "2027-01-30",
       "time": "19:30",
       "venue": "Auditorio de Zaragoza",
@@ -3931,8 +3931,8 @@
       "prioritySource": 1,
       "sourceName": "auditoriozaragoza.com",
       "price": "Ver web",
-      "styleTag": "ELECTRÓNICA",
-      "styleColor": "#06b6d4"
+      "styleTag": "SIN ESPECIFICAR",
+      "styleColor": "#64748b"
     },
     {
       "id": "zgz-aHR0cHM6Ly96Z3plbnZp-2027-01-30",
@@ -4796,7 +4796,7 @@
       "id": "aud-aHR0cHM6Ly9hdWRpdG9y-2027-02-06",
       "title": "BELQU Festival",
       "artistName": "BELQU Festival",
-      "musicStyle": "Urbano / Rap",
+      "musicStyle": "",
       "date": "2027-02-06",
       "time": "19:30",
       "venue": "Auditorio de Zaragoza",
@@ -4809,8 +4809,8 @@
       "prioritySource": 1,
       "sourceName": "auditoriozaragoza.com",
       "price": "Ver web",
-      "styleTag": "URBANO / RAP",
-      "styleColor": "#8b5cf6"
+      "styleTag": "SIN ESPECIFICAR",
+      "styleColor": "#64748b"
     },
     {
       "id": "zgz-aHR0cHM6Ly96Z3plbnZp-2027-02-06",
@@ -5987,7 +5987,7 @@
       "id": "aud-aHR0cHM6Ly9hdWRpdG9y-2027-02-15",
       "title": "Total eclipse",
       "artistName": "Total eclipse",
-      "musicStyle": "Clásica",
+      "musicStyle": "",
       "date": "2027-02-15",
       "time": "19:30",
       "venue": "Auditorio de Zaragoza",
@@ -6000,8 +6000,8 @@
       "prioritySource": 1,
       "sourceName": "auditoriozaragoza.com",
       "price": "Ver web",
-      "styleTag": "CLÁSICA",
-      "styleColor": "#6366f1"
+      "styleTag": "SIN ESPECIFICAR",
+      "styleColor": "#64748b"
     },
     {
       "id": "rb-aHR0cHM6Ly93d3cucm9j-2027-02-16",
@@ -6027,7 +6027,7 @@
       "id": "aud-aHR0cHM6Ly9hdWRpdG9y-2027-02-18",
       "title": "ACORDES POR LA EII",
       "artistName": "ACORDES POR LA EII",
-      "musicStyle": "Clásica",
+      "musicStyle": "",
       "date": "2027-02-18",
       "time": "19:30",
       "venue": "Auditorio de Zaragoza",
@@ -6040,8 +6040,8 @@
       "prioritySource": 1,
       "sourceName": "auditoriozaragoza.com",
       "price": "Ver web",
-      "styleTag": "CLÁSICA",
-      "styleColor": "#6366f1"
+      "styleTag": "SIN ESPECIFICAR",
+      "styleColor": "#64748b"
     },
     {
       "id": "aud-aHR0cHM6Ly9hdWRpdG9y-2027-02-18",
@@ -10057,7 +10057,7 @@
       "id": "aud-aHR0cHM6Ly9hdWRpdG9y-2027-04-19",
       "title": "PHILHARMONISCHES STREICHQUINTETT BERLIN (PSB)",
       "artistName": "PHILHARMONISCHES STREICHQUINTETT BERLIN (PSB)",
-      "musicStyle": "Clásica",
+      "musicStyle": "",
       "date": "2027-04-19",
       "time": "19:30",
       "venue": "Auditorio de Zaragoza",
@@ -10070,8 +10070,8 @@
       "prioritySource": 1,
       "sourceName": "auditoriozaragoza.com",
       "price": "Ver web",
-      "styleTag": "CLÁSICA",
-      "styleColor": "#6366f1"
+      "styleTag": "SIN ESPECIFICAR",
+      "styleColor": "#64748b"
     },
     {
       "id": "rb-aHR0cHM6Ly93d3cucm9j-2027-04-21",
@@ -10339,27 +10339,6 @@
       "price": "Ver web",
       "styleTag": "SIN ESPECIFICAR",
       "styleColor": "#64748b"
-    },
-    {
-      "id": "zgz-aHR0cHM6Ly96Z3plbnZp-2027-04-24",
-      "title": "Ben Poole",
-      "artistName": "Ben Poole",
-      "musicStyle": "Rock",
-      "date": "2027-04-24",
-      "time": "21:00",
-      "venue": "Rock & Blues Café",
-      "venueTag": "ROCK & BLUES",
-      "venueColor": "#ef4444",
-      "url": "https://zgzenvivo.es/concierto/ben-poole-sala-rock-y-blues-2027-04-24/",
-      "actionLabel": "Ir a Más info",
-      "section": "A",
-      "subType": "Conciertos",
-      "hasOriginalSource": true,
-      "prioritySource": 1,
-      "sourceName": "zgzenvivo.es",
-      "price": "Ver web",
-      "styleTag": "ROCK",
-      "styleColor": "#ef4444"
     },
     {
       "id": "aev-aHR0cHM6Ly9hcmFnb25lbn-2027-04-24",
@@ -10670,7 +10649,7 @@
       "id": "aud-aHR0cHM6Ly9hdWRpdG9y-2027-05-02",
       "title": "LA BANDA SABINERA",
       "artistName": "LA BANDA SABINERA",
-      "musicStyle": "Rock",
+      "musicStyle": "",
       "date": "2027-05-02",
       "time": "19:30",
       "venue": "Auditorio de Zaragoza",
@@ -10683,8 +10662,8 @@
       "prioritySource": 1,
       "sourceName": "auditoriozaragoza.com",
       "price": "Ver web",
-      "styleTag": "ROCK",
-      "styleColor": "#ef4444"
+      "styleTag": "SIN ESPECIFICAR",
+      "styleColor": "#64748b"
     },
     {
       "id": "aud-aHR0cHM6Ly9hdWRpdG9y-2027-05-05",
@@ -10910,7 +10889,7 @@
       "id": "aud-aHR0cHM6Ly9hdWRpdG9y-2027-05-10",
       "title": "Invitación al viaje",
       "artistName": "Invitación al viaje",
-      "musicStyle": "Clásica",
+      "musicStyle": "",
       "date": "2027-05-10",
       "time": "19:30",
       "venue": "Auditorio de Zaragoza",
@@ -10923,8 +10902,8 @@
       "prioritySource": 1,
       "sourceName": "auditoriozaragoza.com",
       "price": "Ver web",
-      "styleTag": "CLÁSICA",
-      "styleColor": "#6366f1"
+      "styleTag": "SIN ESPECIFICAR",
+      "styleColor": "#64748b"
     },
     {
       "id": "zgz-aHR0cHM6Ly96Z3plbnZp-2027-05-14",
@@ -11498,7 +11477,7 @@
       "id": "aud-aHR0cHM6Ly9hdWRpdG9y-2027-05-29",
       "title": "Una noche con los tres tenores",
       "artistName": "Una noche con los tres tenores",
-      "musicStyle": "Clásica",
+      "musicStyle": "",
       "date": "2027-05-29",
       "time": "19:00",
       "venue": "Auditorio de Zaragoza",
@@ -11511,8 +11490,8 @@
       "prioritySource": 1,
       "sourceName": "auditoriozaragoza.com",
       "price": "Ver web",
-      "styleTag": "CLÁSICA",
-      "styleColor": "#6366f1"
+      "styleTag": "SIN ESPECIFICAR",
+      "styleColor": "#64748b"
     },
     {
       "id": "salalopez-TUVTQ0FMSU5BIHwgSE9N-2027-05-29",
@@ -11849,7 +11828,7 @@
       "id": "aud-aHR0cHM6Ly9hdWRpdG9y-2027-06-20",
       "title": "Mecano Forever",
       "artistName": "Mecano Forever",
-      "musicStyle": "Clásica",
+      "musicStyle": "",
       "date": "2027-06-20",
       "time": "19:30",
       "venue": "Auditorio de Zaragoza",
@@ -11862,8 +11841,8 @@
       "prioritySource": 1,
       "sourceName": "auditoriozaragoza.com",
       "price": "Ver web",
-      "styleTag": "CLÁSICA",
-      "styleColor": "#6366f1"
+      "styleTag": "SIN ESPECIFICAR",
+      "styleColor": "#64748b"
     },
     {
       "id": "aud-aHR0cHM6Ly9hdWRpdG9y-2027-06-22",
@@ -11998,7 +11977,7 @@
       "id": "aud-aHR0cHM6Ly9hdWRpdG9y-2027-10-31",
       "title": "JUAN DÁVILA",
       "artistName": "JUAN DÁVILA",
-      "musicStyle": "Jazz",
+      "musicStyle": "",
       "date": "2027-10-31",
       "time": "19:30",
       "venue": "Auditorio de Zaragoza",
@@ -12011,8 +11990,8 @@
       "prioritySource": 1,
       "sourceName": "auditoriozaragoza.com",
       "price": "Ver web",
-      "styleTag": "JAZZ",
-      "styleColor": "#f59e0b"
+      "styleTag": "SIN ESPECIFICAR",
+      "styleColor": "#64748b"
     },
     {
       "id": "aud-aHR0cHM6Ly9hdWRpdG9y-2027-11-06",
@@ -12097,7 +12076,7 @@
       "id": "aud-aHR0cHM6Ly9hdWRpdG9y-2027-12-03",
       "title": "LA FUGA 30 años",
       "artistName": "LA FUGA 30 años",
-      "musicStyle": "Rock",
+      "musicStyle": "",
       "date": "2027-12-03",
       "time": "19:30",
       "venue": "Auditorio de Zaragoza",
@@ -12110,8 +12089,8 @@
       "prioritySource": 1,
       "sourceName": "auditoriozaragoza.com",
       "price": "Ver web",
-      "styleTag": "ROCK",
-      "styleColor": "#ef4444"
+      "styleTag": "SIN ESPECIFICAR",
+      "styleColor": "#64748b"
     }
   ],
   "concertVenues": [
@@ -12125,7 +12104,7 @@
       "tag": "ROCK & BLUES",
       "name": "Rock & Blues Café",
       "color": "#ef4444",
-      "count": 79
+      "count": 78
     },
     {
       "tag": "SALA OASIS",
@@ -12469,19 +12448,19 @@
       "tag": "SIN ESPECIFICAR",
       "name": "Otros / Sin especificar",
       "color": "#64748b",
-      "count": 235
+      "count": 248
     },
     {
       "tag": "ROCK",
       "name": "Rock",
       "color": "#ef4444",
-      "count": 145
+      "count": 142
     },
     {
       "tag": "CLÁSICA",
       "name": "Clásica",
       "color": "#6366f1",
-      "count": 45
+      "count": 38
     },
     {
       "tag": "POP",
@@ -12493,19 +12472,19 @@
       "tag": "ELECTRÓNICA",
       "name": "Electrónica",
       "color": "#06b6d4",
-      "count": 14
-    },
-    {
-      "tag": "URBANO / RAP",
-      "name": "Urbano / Rap",
-      "color": "#8b5cf6",
-      "count": 11
+      "count": 13
     },
     {
       "tag": "FOLK / CANTAUTOR",
       "name": "Folk / Cantautor",
       "color": "#84cc16",
       "count": 11
+    },
+    {
+      "tag": "URBANO / RAP",
+      "name": "Urbano / Rap",
+      "color": "#8b5cf6",
+      "count": 10
     },
     {
       "tag": "LATINO / SKA",
@@ -12520,12 +12499,6 @@
       "count": 9
     },
     {
-      "tag": "JAZZ",
-      "name": "Jazz",
-      "color": "#f59e0b",
-      "count": 8
-    },
-    {
       "tag": "PUNK",
       "name": "Punk",
       "color": "#e11d48",
@@ -12535,6 +12508,12 @@
       "tag": "FLAMENCO",
       "name": "Flamenco",
       "color": "#f97316",
+      "count": 6
+    },
+    {
+      "tag": "JAZZ",
+      "name": "Jazz",
+      "color": "#f59e0b",
       "count": 6
     },
     {
@@ -12557,12 +12536,12 @@
     }
   ],
   "meta": {
-    "updatedAt": "2026-12-30T09:26:40.547Z",
+    "updatedAt": "2026-12-30T09:35:24.897Z",
     "city": "Zaragoza",
     "referenceDate": "2026-12-30",
     "oneYearHorizon": "2027-12-30",
-    "totalScanned": 1280,
-    "totalMatched": 595,
+    "totalScanned": 1279,
+    "totalMatched": 594,
     "logs": [
       "👤 Usuario Google activo (Agenda e IA): arturo.ordobas@gmail.com",
       "🚀 Iniciando búsqueda de Espectáculos (A) para Zaragoza",
@@ -12581,17 +12560,17 @@
       "✓ Escaneado emfproducciones.com (https://www.emfproducciones.com/): 0 eventos extraídos",
       "⚠ Aviso en oazis.app (https://oazis.app/es/planes/zaragoza): HTTP 403",
       "✓ Escaneado Filmoteca de Zaragoza (https://filmotecazaragoza.com/): 211 eventos extraídos",
-      "✓ Escaneado ZGZ en vivo (https://zgzenvivo.es/): 428 eventos extraídos",
+      "✓ Escaneado ZGZ en vivo (https://zgzenvivo.es/): 427 eventos extraídos",
       "🎪 Escaneado Festival (https://inverfest.com/conciertos/) para Zaragoza: 0 eventos en esta ciudad",
       "🎪 Escaneado Festival (https://inverfest.com/zgz/) para Zaragoza: 0 eventos en esta ciudad",
       "🎪 Escaneado Festival (https://negufest.com/) para Zaragoza: 2 eventos en esta ciudad",
-      "🤖 IA Estilos Musicales: 560 conciertos catalogados (171 por IA, 319 sin especificar).",
-      "🎸 Salas con conciertos detectadas: [AUDITORIO ZGZ: 105], [ROCK & BLUES: 79], [SALA OASIS: 46], [LATA BOMBILLAS: 43], [SALA LÓPEZ: 40], [TEATRO ESQUINAS: 34], [LOCO ZARAGOZA: 33], [CENTRO CÍVICO: 18], [SALA CREEDENCE: 16], [SALA UTOPÍA: 16], [TEATRO PRINCIPAL: 12], [SALA Z: 10], [LA LEY SECA: 9], [GRAN HOTEL DE ZARA: 9], [OTROS ESCENARIOS: 6], [BELUSHI: 6], [SALA ROZE: 6], [EL CORAZÓN VERDE: 5], [PRÍNCIPE FELIPE: 5], [IBERCAJA: 4], [CAIXAFORUM: 4], [PLAZA DEL PILAR: 3], [AVV ARREBATO: 3], [REFUGIO CRÁPULA: 2], [LA CAMPANA: 2], [HÏDE CLUB: 2], [ACUARIO DE ZARAGOZ: 2], [PARQUE GRANDE, JOS: 1], [ZONA JOVEN MONZALB: 1], [PUERTO VENECIA: 1], [EL SÓTANO MÁGICO: 1], [HARINERA ZGZ: 1], [PARQUE DELICIAS: 1], [PARQUE DE LOS INCR: 1], [LA PANTERA ROSSA: 1], [CLUE HUNTER ZARAGO: 1], [MOLINER7 TERRAZA (: 1], [ESPACIO SHEKINÁH (: 1]",
+      "🤖 IA Estilos Musicales: 545 conciertos catalogados (157 por IA, 333 sin especificar).",
+      "🎸 Salas con conciertos detectadas: [AUDITORIO ZGZ: 105], [ROCK & BLUES: 78], [SALA OASIS: 46], [LATA BOMBILLAS: 43], [SALA LÓPEZ: 40], [TEATRO ESQUINAS: 34], [LOCO ZARAGOZA: 33], [CENTRO CÍVICO: 18], [SALA CREEDENCE: 16], [SALA UTOPÍA: 16], [TEATRO PRINCIPAL: 12], [SALA Z: 10], [LA LEY SECA: 9], [GRAN HOTEL DE ZARA: 9], [OTROS ESCENARIOS: 6], [BELUSHI: 6], [SALA ROZE: 6], [EL CORAZÓN VERDE: 5], [PRÍNCIPE FELIPE: 5], [IBERCAJA: 4], [CAIXAFORUM: 4], [PLAZA DEL PILAR: 3], [AVV ARREBATO: 3], [REFUGIO CRÁPULA: 2], [LA CAMPANA: 2], [HÏDE CLUB: 2], [ACUARIO DE ZARAGOZ: 2], [PARQUE GRANDE, JOS: 1], [ZONA JOVEN MONZALB: 1], [PUERTO VENECIA: 1], [EL SÓTANO MÁGICO: 1], [HARINERA ZGZ: 1], [PARQUE DELICIAS: 1], [PARQUE DE LOS INCR: 1], [LA PANTERA ROSSA: 1], [CLUE HUNTER ZARAGO: 1], [MOLINER7 TERRAZA (: 1], [ESPACIO SHEKINÁH (: 1]",
       "🎪 Festivales en Zaragoza: [NEGUFEST: 2]",
       "🎭 Teatros / Salas detectadas: [BELUSHI: 20], [TEATRO ESQUINAS: 5], [SALA OASIS: 5], [TEATRO PRINCIPAL: 4], [T. LA ESTACIÓN: 3], [LOCO ZARAGOZA: 3], [PALACIO CONGRESOS: 2], [REFUGIO CRÁPULA: 2], [T. DEL MERCADO: 2], [AUDITORIO ZGZ: 2], [TEATRO ARBOLÉ: 1], [SALA CREEDENCE: 1], [FERIA DE ZARAGOZA: 1], [ROCK & BLUES: 1], [LATA BOMBILLAS: 1]",
       "🖼️ Salas de Exposiciones detectadas: [MUSEO DEL FUEGO Y: 2], [PARQUE DELICIAS: 1], [LOCO ZARAGOZA: 1]",
-      "🎵 Estilos musicales detectados en la descripción: [SIN ESPECIFICAR: 235], [ROCK: 145], [CLÁSICA: 45], [POP: 17], [ELECTRÓNICA: 14], [URBANO / RAP: 11], [FOLK / CANTAUTOR: 11], [LATINO / SKA: 10], [INDIE / ALT: 9], [JAZZ: 8], [PUNK: 7], [FLAMENCO: 6], [BLUES: 6], [SOUL / FUNK: 5], [METAL / HEAVY: 2]",
-      "🎯 Total eventos únicos añadidos al calendario (sin duplicados): 595"
+      "🎵 Estilos musicales detectados en la descripción: [SIN ESPECIFICAR: 248], [ROCK: 142], [CLÁSICA: 38], [POP: 17], [ELECTRÓNICA: 13], [FOLK / CANTAUTOR: 11], [URBANO / RAP: 10], [LATINO / SKA: 10], [INDIE / ALT: 9], [PUNK: 7], [FLAMENCO: 6], [JAZZ: 6], [BLUES: 6], [SOUL / FUNK: 5], [METAL / HEAVY: 2]",
+      "🎯 Total eventos únicos añadidos al calendario (sin duplicados): 594"
     ]
   }
 }
