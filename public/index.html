@@ -443,15 +443,28 @@
     <!-- ===================================================================== -->
     <section id="part8Container" class="hidden space-y-6">
       <div class="rounded-2xl bg-slate-900/90 border border-slate-800 p-4 sm:p-6 shadow-xl space-y-4">
-        <div class="border-b border-slate-800 pb-3">
-          <h2 class="text-base sm:text-lg font-extrabold text-white flex items-center gap-2">
-            <span>➕</span>
-            <span>Añadir evento (Promo)</span>
-          </h2>
-          <p class="text-xs text-slate-400 mt-1">¿Falta un concierto, obra de teatro, película o exposición en el calendario? Añádelo aquí y aparecerá directamente en la agenda de la ciudad.</p>
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3">
+          <div class="flex items-center gap-1.5 bg-slate-800/80 p-1 rounded-xl border border-slate-700/70">
+            <button id="promoSubTabAddBtn" type="button" onclick="switchPromoSubTab('add')" class="px-3 py-1.5 rounded-lg text-xs font-extrabold transition bg-indigo-600 text-white shadow-sm">
+              ➕ Añadir evento
+            </button>
+            <button id="promoSubTabListBtn" type="button" onclick="switchPromoSubTab('list')" class="px-3 py-1.5 rounded-lg text-xs font-extrabold transition text-slate-300 hover:text-white flex items-center gap-1.5">
+              <span>📋 Próximas aportaciones</span>
+              <span id="promoUpcomingCountBadge" class="px-1.5 py-0.5 rounded-full bg-slate-700 text-cyan-300 text-[10px]">0</span>
+            </button>
+          </div>
         </div>
 
-        <form id="promoAportacionForm" onsubmit="submitPromoAportacion(event)" class="space-y-4">
+        <div id="promoAddPanel" class="space-y-4">
+          <div>
+            <h2 class="text-base sm:text-lg font-extrabold text-white flex items-center gap-2">
+              <span>➕</span>
+              <span>Añadir evento (Promo)</span>
+            </h2>
+            <p class="text-xs text-slate-400 mt-1">¿Falta un concierto, obra de teatro, película o exposición en el calendario? Añádelo aquí y aparecerá directamente en la agenda de la ciudad.</p>
+          </div>
+
+          <form id="promoAportacionForm" onsubmit="submitPromoAportacion(event)" class="space-y-4">
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
             <div class="sm:col-span-2">
               <label for="promoTitleInput" class="block text-xs font-bold text-slate-300 mb-1">Nombre del evento / grupo *</label>
@@ -526,6 +539,20 @@
             </button>
           </div>
         </form>
+        </div>
+
+        <div id="promoListPanel" class="hidden space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <p class="text-xs text-slate-400">Eventos añadidos por usuarios con fecha pendiente (ordenados por día). Los pasados se eliminan automáticamente.</p>
+            <div class="flex items-center gap-2">
+              <select id="promoListCityFilter" onchange="renderPromoAportacionesList()" class="rounded-lg bg-slate-800 border border-slate-700 px-2.5 py-1.5 text-xs text-white focus:outline-none focus:border-indigo-500">
+                <option value="">Todas las ciudades</option>
+              </select>
+              <button type="button" onclick="loadPromoAportacionesList()" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-bold text-slate-200 transition">🔄</button>
+            </div>
+          </div>
+          <div id="promoAportacionesList" class="space-y-2 max-h-[65vh] overflow-y-auto pr-1"></div>
+        </div>
       </div>
     </section>
 
@@ -2101,6 +2128,86 @@
         if (!dateInput.value || dateInput.value < today) dateInput.value = today;
       }
       onPromoSubTypeChange();
+      loadPromoAportacionesList();
+    }
+
+    let promoUpcomingEvents = [];
+
+    function switchPromoSubTab(subTab) {
+      const isAdd = subTab !== 'list';
+      const addPanel = document.getElementById('promoAddPanel');
+      const listPanel = document.getElementById('promoListPanel');
+      const addBtn = document.getElementById('promoSubTabAddBtn');
+      const listBtn = document.getElementById('promoSubTabListBtn');
+      if (addPanel) addPanel.classList.toggle('hidden', !isAdd);
+      if (listPanel) listPanel.classList.toggle('hidden', isAdd);
+      if (addBtn) {
+        addBtn.className = isAdd
+          ? 'px-3 py-1.5 rounded-lg text-xs font-extrabold transition bg-indigo-600 text-white shadow-sm'
+          : 'px-3 py-1.5 rounded-lg text-xs font-extrabold transition text-slate-300 hover:text-white';
+      }
+      if (listBtn) {
+        listBtn.className = !isAdd
+          ? 'px-3 py-1.5 rounded-lg text-xs font-extrabold transition bg-indigo-600 text-white shadow-sm flex items-center gap-1.5'
+          : 'px-3 py-1.5 rounded-lg text-xs font-extrabold transition text-slate-300 hover:text-white flex items-center gap-1.5';
+      }
+      if (!isAdd) loadPromoAportacionesList();
+    }
+
+    async function loadPromoAportacionesList() {
+      const listEl = document.getElementById('promoAportacionesList');
+      const badgeEl = document.getElementById('promoUpcomingCountBadge');
+      const filterEl = document.getElementById('promoListCityFilter');
+      try {
+        const res = await fetch('/api/aportaciones');
+        if (!res.ok) return;
+        const data = await res.json();
+        promoUpcomingEvents = Array.isArray(data.items) ? data.items : [];
+        if (badgeEl) badgeEl.textContent = String(promoUpcomingEvents.length);
+        if (filterEl) {
+          const prev = filterEl.value;
+          const cities = [...new Set(promoUpcomingEvents.map(ev => ev.city).filter(Boolean))].sort();
+          filterEl.innerHTML = '';
+          filterEl.appendChild(new Option(`Todas las ciudades (${promoUpcomingEvents.length})`, ''));
+          cities.forEach(c => filterEl.appendChild(new Option(c, c)));
+          if (cities.includes(prev)) filterEl.value = prev;
+        }
+        renderPromoAportacionesList();
+      } catch {
+        if (listEl) listEl.innerHTML = '<div class="text-xs text-rose-400 py-4 text-center">No se pudo cargar la lista de aportaciones.</div>';
+      }
+    }
+
+    function renderPromoAportacionesList() {
+      const listEl = document.getElementById('promoAportacionesList');
+      if (!listEl) return;
+      const cityFilter = document.getElementById('promoListCityFilter')?.value || '';
+      const filtered = cityFilter ? promoUpcomingEvents.filter(ev => ev.city === cityFilter) : promoUpcomingEvents;
+      if (!filtered.length) {
+        listEl.innerHTML = '<div class="rounded-xl border border-slate-800 bg-slate-950/60 p-6 text-center text-xs text-slate-400">No hay aportaciones pendientes todavía.</div>';
+        return;
+      }
+      listEl.innerHTML = filtered.map(ev => {
+        const globalIdx = promoUpcomingEvents.indexOf(ev);
+        const author = ev.submittedBy || ev.contributionLabel || 'Usuario';
+        const styleText = ev.musicStyle ? ` · ${escapeChatHtml(ev.musicStyle)}` : '';
+        return `
+          <div class="rounded-xl border border-slate-800 bg-slate-950/70 p-3 flex flex-wrap items-center justify-between gap-2.5 hover:border-slate-700 transition">
+            <div class="min-w-0 space-y-1">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="px-2 py-0.5 rounded-full bg-indigo-500/20 text-indigo-200 text-[10px] font-bold">${escapeChatHtml(ev.subType || '')}${styleText}</span>
+                <span class="px-2 py-0.5 rounded-full bg-slate-800 text-pink-300 text-[10px] font-bold">🏙️ ${escapeChatHtml(ev.city || '')}</span>
+                <span class="px-2 py-0.5 rounded-full bg-cyan-500/15 border border-cyan-500/30 text-cyan-200 text-[10px] font-bold">🙋 ${escapeChatHtml(author)}</span>
+              </div>
+              <div class="text-sm font-extrabold text-white truncate">${escapeChatHtml(ev.title || '')}</div>
+              <div class="text-xs text-slate-400 truncate">📅 ${escapeChatHtml(ev.date || '')} · 🕒 ${escapeChatHtml(ev.time || '')} · 📍 ${escapeChatHtml(ev.venue || '')} · 💶 ${escapeChatHtml(ev.price || 'Por confirmar')}</div>
+            </div>
+            <button type="button" onclick="openEventModal(promoUpcomingEvents[${globalIdx}], promoUpcomingEvents)" class="px-3 py-1.5 rounded-lg bg-amber-600/20 hover:bg-amber-600 text-amber-200 hover:text-white border border-amber-500/40 text-xs font-bold transition shrink-0">
+              👁️ Ver ficha
+            </button>
+          </div>
+        `;
+      }).join('');
     }
 
     async function submitPromoAportacion(e) {
@@ -2149,6 +2256,7 @@
           return;
         }
         setStatus(`✅ Evento "${title}" añadido al calendario de ${city} (Aportacion ${submittedBy}).`, false);
+        loadPromoAportacionesList();
         document.getElementById('promoTitleInput').value = '';
         document.getElementById('promoVenueInput').value = '';
         document.getElementById('promoPriceInput').value = '';
