@@ -606,9 +606,16 @@ function loadCityAportaciones(cityName) {
     const full = path.join(DATA_DIR, getCityAportacionesRelPath(cleanCity));
     if (!fs.existsSync(full)) return { city: cleanCity, events: [] };
     const parsed = JSON.parse(fs.readFileSync(full, 'utf8'));
+    const rawEvents = Array.isArray(parsed?.events) ? parsed.events : [];
+    const todayYMD = formatDateYMD(new Date());
+    const activeEvents = rawEvents.filter(ev => !ev?.date || ev.date >= todayYMD);
+    const resolvedCity = parsed?.city || cleanCity;
+    if (activeEvents.length !== rawEvents.length) {
+      saveCityAportaciones(resolvedCity, { city: resolvedCity, events: activeEvents });
+    }
     return {
-      city: parsed?.city || cleanCity,
-      events: Array.isArray(parsed?.events) ? parsed.events : []
+      city: resolvedCity,
+      events: activeEvents
     };
   } catch {
     return { city: cleanCity, events: [] };
@@ -633,6 +640,7 @@ function saveCityAportaciones(cityName, data) {
 
 function loadAllAportaciones() {
   const all = [];
+  const todayYMD = formatDateYMD(new Date());
   try {
     if (!fs.existsSync(APORTACIONES_DIR)) return all;
     for (const file of fs.readdirSync(APORTACIONES_DIR)) {
@@ -640,8 +648,12 @@ function loadAllAportaciones() {
       try {
         const parsed = JSON.parse(fs.readFileSync(path.join(APORTACIONES_DIR, file), 'utf8'));
         const city = parsed?.city || file.replace(/Aportaciones\.json$/i, '');
-        const list = Array.isArray(parsed?.events) ? parsed.events : [];
-        for (const ev of list) {
+        const rawList = Array.isArray(parsed?.events) ? parsed.events : [];
+        const activeList = rawList.filter(ev => !ev?.date || ev.date >= todayYMD);
+        if (activeList.length !== rawList.length) {
+          saveCityAportaciones(city, { city, events: activeList });
+        }
+        for (const ev of activeList) {
           all.push({ ...ev, city: ev.city || city, _file: file });
         }
       } catch {}
@@ -2122,6 +2134,24 @@ app.get('/api/city-events', (req, res) => {
       logs: [`ℹ️ ${cityName} aún no tiene eventos generados por el administrador.`]
     }
   });
+});
+
+// GET listar aportaciones futuras ordenadas por día y hora (público)
+app.get('/api/aportaciones', (req, res) => {
+  const cityFilter = String(req.query.city || '').trim();
+  const todayYMD = formatDateYMD(new Date());
+  const rawItems = cityFilter
+    ? (loadCityAportaciones(cityFilter).events || [])
+    : loadAllAportaciones();
+  const upcoming = rawItems
+    .filter(ev => ev?.date && ev.date >= todayYMD)
+    .sort((a, b) => {
+      const ka = `${a.date || '9999-99-99'} ${(a.time || '23:59').padStart(5, '0')}`;
+      const kb = `${b.date || '9999-99-99'} ${(b.time || '23:59').padStart(5, '0')}`;
+      if (ka !== kb) return ka.localeCompare(kb);
+      return String(a.title || '').localeCompare(String(b.title || ''), 'es');
+    });
+  res.json({ ok: true, items: upcoming, total: upcoming.length });
 });
 
 // POST crear aportación de usuario (pasa directamente al calendario, sin URLs)
