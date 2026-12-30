@@ -26,11 +26,25 @@ function createHuescaScrapers(shared) {
         venueColor: '#0ea5e9'
       };
     }
+    if (norm.includes('auditorio') && !norm.includes('zaragoza')) {
+      return {
+        venueName: 'Auditorio de Huesca',
+        venueTag: 'AUDITORIO HUESCA',
+        venueColor: '#0ea5e9'
+      };
+    }
     if (norm.includes('manuel benito moliner') || norm.includes('matadero')) {
       return {
         venueName: 'Centro Cultural Manuel Benito Moliner',
         venueTag: 'C.C. BENITO MOLINER',
         venueColor: '#8b5cf6'
+      };
+    }
+    if (norm.includes('centro civico') || norm.includes('santiago escartin')) {
+      return {
+        venueName: 'Centro Cívico Santiago Escartín Otín',
+        venueTag: 'CENTRO CÍVICO',
+        venueColor: '#e11d48'
       };
     }
     if (norm.includes('teatro olimpia')) {
@@ -45,6 +59,13 @@ function createHuescaScrapers(shared) {
         venueName: 'Sala El Veintiuno',
         venueTag: 'EL VEINTIUNO',
         venueColor: '#10b981'
+      };
+    }
+    if (norm.includes('ibercaja')) {
+      return {
+        venueName: 'Fundación Ibercaja Huesca',
+        venueTag: 'IBERCAJA HUESCA',
+        venueColor: '#3b82f6'
       };
     }
     return resolveVenueTagAndColor(rawVenue || city, city);
@@ -365,6 +386,81 @@ function createHuescaScrapers(shared) {
     }
   }
 
+  async function scrapeAragonEnVivoHuesca(baseUrl, city, referenceDate) {
+    const eventsUrl = new URL('/eventos/', baseUrl).toString();
+    const origin = new URL(eventsUrl).origin;
+    const events = [];
+    const seenKeys = new Set();
+    const decodeEntities = (str) => (!str ? '' : cheerio.load(`<span>${String(str)}</span>`).text().replace(/\s+/g, ' ').trim());
+
+    try {
+      const firstRes = await fetch(`${origin}/wp-json/tribe/events/v1/events?per_page=50&page=1`, {
+        headers: { 'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/131.0.0.0 Safari/537.36', 'Accept': 'application/json' }
+      });
+      if (firstRes.ok) {
+        const firstJson = await firstRes.json();
+        if (Array.isArray(firstJson?.events)) {
+          const totalPages = Math.min(15, Math.max(1, Number(firstJson.total_pages) || 1));
+          const allPagesData = [firstJson];
+          if (totalPages > 1) {
+            const pageNums = [];
+            for (let p = 2; p <= totalPages; p++) pageNums.push(p);
+            const extra = await runWithConcurrency(pageNums, 3, async (p) => {
+              try {
+                const r = await fetch(`${origin}/wp-json/tribe/events/v1/events?per_page=50&page=${p}`, {
+                  headers: { 'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/131.0.0.0 Safari/537.36', 'Accept': 'application/json' }
+                });
+                return r.ok ? await r.json() : null;
+              } catch { return null; }
+            });
+            for (const pj of extra) if (pj && Array.isArray(pj.events)) allPagesData.push(pj);
+          }
+
+          for (const pageData of allPagesData) {
+            for (const item of pageData.events) {
+              if (!item?.title || !item?.url) continue;
+              const venueCity = normalizeText(decodeEntities(item.venue?.city || ''));
+              if (!venueCity.includes('huesca')) continue;
+              const cleanTitle = decodeEntities(item.title);
+              const rawDesc = decodeEntities(String(item.description || '').replace(/<[^>]+>/g, ' '));
+              const rawVenueName = decodeEntities(item.venue?.venue || '');
+              const catNames = Array.isArray(item.categories) ? item.categories.map(c => c?.name || '').join(' ') : '';
+              const m = String(item.start_date || '').match(/^(\d{4}-\d{2}-\d{2})[T ](\d{2}:\d{2})/);
+              const dateStr = m ? m[1] : formatDateYMD(referenceDate);
+              const timeStr = m ? m[2] : '20:00';
+              const dedupKey = `${normalizeText(cleanTitle)}|${dateStr}`;
+              if (seenKeys.has(dedupKey)) continue;
+              seenKeys.add(dedupKey);
+              const showType = classifyShowTypeFromText(cleanTitle, `${catNames} ${rawDesc} ${rawVenueName}`, 'Conciertos');
+              const vMeta = resolveHuescaVenue(rawVenueName, city);
+              const musicStyle = extractStyleFromDescription(cleanTitle, `${catNames} ${rawDesc}`);
+              events.push({
+                id: `aev-${Buffer.from(item.url).toString('base64').slice(0, 22)}-${dateStr}`,
+                title: cleanTitle,
+                artistName: cleanArtistOrGroupName(cleanTitle),
+                musicStyle,
+                date: dateStr,
+                time: timeStr,
+                venue: vMeta.venueName,
+                venueTag: vMeta.venueTag,
+                venueColor: vMeta.venueColor,
+                url: item.url,
+                section: 'A',
+                subType: showType || 'Conciertos',
+                hasOriginalSource: true,
+                sourceName: 'aragonenvivo.com',
+                price: item.cost ? decodeEntities(item.cost) : 'Ver web'
+              });
+            }
+          }
+        }
+      }
+      return { ok: true, targetUrl: eventsUrl, count: events.length, events };
+    } catch (err) {
+      return { ok: false, targetUrl: eventsUrl, error: err.message, count: 0, events: [] };
+    }
+  }
+
   async function tryScrape(cleanBase, rawUrl, selectedShowTypes, city, referenceDate) {
     if (cleanBase.includes('radarhuesca.es')) {
       const res = await scrapeRadarHuesca(rawUrl, city, referenceDate);
@@ -381,6 +477,10 @@ function createHuescaScrapers(shared) {
     if (cleanBase.includes('huesca.es')) {
       const res = await scrapeHuescaEs(rawUrl, city, referenceDate);
       return { label: 'huesca.es', res };
+    }
+    if (cleanBase.includes('aragonenvivo.com')) {
+      const res = await scrapeAragonEnVivoHuesca(rawUrl, city, referenceDate);
+      return { label: 'Aragón en Vivo', res };
     }
     return null;
   }

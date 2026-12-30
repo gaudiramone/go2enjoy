@@ -380,8 +380,11 @@ function createZaragozaScrapers(shared) {
   }
 
   async function scrapeAragonEnVivo(baseUrl, city, referenceDate) {
-    const eventsUrl = new URL('/eventos/', baseUrl).toString();
-    const origin = new URL(eventsUrl).origin;
+    const parsedInput = new URL(baseUrl);
+    const isVenuePage = /\/sala\/[^/]+/i.test(parsedInput.pathname);
+    const isBelushiPage = /\/sala\/belushi/i.test(parsedInput.pathname);
+    const eventsUrl = isVenuePage ? baseUrl : new URL('/eventos/', baseUrl).toString();
+    const origin = parsedInput.origin;
     const events = [];
     const seenKeys = new Set();
 
@@ -391,10 +394,20 @@ function createZaragozaScrapers(shared) {
     };
 
     try {
+      let venueQueryParam = '';
+      if (isVenuePage) {
+        const venueHtml = await fetchHtmlWithTimeout(eventsUrl, 9000).catch(() => '');
+        const vidMatch = venueHtml.match(/postid-(\d+)|tribe_venues-(\d+)|"venue_id"\s*:\s*"?(\d+)/i);
+        const venueId = vidMatch ? (vidMatch[1] || vidMatch[2] || vidMatch[3]) : '';
+        if (venueId) {
+          venueQueryParam = `&venue=${venueId}`;
+        }
+      }
+
       // 1) Intentar vía API REST de The Events Calendar (todas las páginas, 50 eventos/página)
       let apiWorked = false;
       try {
-        const firstRes = await fetch(`${origin}/wp-json/tribe/events/v1/events?per_page=50&page=1`, {
+        const firstRes = await fetch(`${origin}/wp-json/tribe/events/v1/events?per_page=50&page=1${venueQueryParam}`, {
           headers: {
             'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36',
             'Accept': 'application/json'
@@ -411,7 +424,7 @@ function createZaragozaScrapers(shared) {
               for (let p = 2; p <= totalPages; p++) pageNums.push(p);
               const extraPages = await runWithConcurrency(pageNums, 3, async (pageNum) => {
                 try {
-                  const r = await fetch(`${origin}/wp-json/tribe/events/v1/events?per_page=50&page=${pageNum}`, {
+                  const r = await fetch(`${origin}/wp-json/tribe/events/v1/events?per_page=50&page=${pageNum}${venueQueryParam}`, {
                     headers: {
                       'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36',
                       'Accept': 'application/json'
@@ -454,9 +467,14 @@ function createZaragozaScrapers(shared) {
                 if (seenKeys.has(dedupKey)) continue;
                 seenKeys.add(dedupKey);
 
-                const showType = classifyShowTypeFromText(cleanTitle, `${catNames} ${rawDesc} ${rawVenueName} ${venueDesc}`, 'Conciertos');
-                const vMeta = resolveVenueTagAndColor(rawVenueName, city);
-                const musicStyle = extractStyleFromDescription(cleanTitle, `${catNames} ${rawDesc} ${venueDesc}`);
+                const isBelushiEvent = isBelushiPage || /belushi/i.test(rawVenueName);
+                const showType = isBelushiEvent
+                  ? 'Teatro'
+                  : classifyShowTypeFromText(cleanTitle, `${catNames} ${rawDesc} ${rawVenueName} ${venueDesc}`, 'Conciertos');
+                const vMeta = resolveVenueTagAndColor(rawVenueName || (isBelushiPage ? 'Belushi' : ''), city);
+                const musicStyle = isBelushiEvent
+                  ? 'Monólogos'
+                  : extractStyleFromDescription(cleanTitle, `${catNames} ${rawDesc} ${venueDesc}`);
 
                 events.push({
                   id: `aev-${Buffer.from(item.url).toString('base64').slice(0, 22)}-${dateStr}`,
@@ -471,6 +489,7 @@ function createZaragozaScrapers(shared) {
                   url: item.url,
                   section: 'A',
                   subType: showType || 'Conciertos',
+                  prioritySource: isVenuePage ? 1 : 0,
                   hasOriginalSource: true,
                   sourceName: 'aragonenvivo.com',
                   price: item.cost ? decodeEntities(item.cost) : 'Ver web'
@@ -515,9 +534,14 @@ function createZaragozaScrapers(shared) {
                 }
               }
 
-              const showType = classifyShowTypeFromText(cleanTitle, `${rawDesc} ${rawVenueName} ${venueDesc}`, 'Conciertos');
-              const vMeta = resolveVenueTagAndColor(rawVenueName, city);
-              const musicStyle = extractStyleFromDescription(cleanTitle, `${rawDesc} ${venueDesc}`);
+              const isBelushiEvent = isBelushiPage || /belushi/i.test(rawVenueName);
+              const showType = isBelushiEvent
+                ? 'Teatro'
+                : classifyShowTypeFromText(cleanTitle, `${rawDesc} ${rawVenueName} ${venueDesc}`, 'Conciertos');
+              const vMeta = resolveVenueTagAndColor(rawVenueName || (isBelushiPage ? 'Belushi' : ''), city);
+              const musicStyle = isBelushiEvent
+                ? 'Monólogos'
+                : extractStyleFromDescription(cleanTitle, `${rawDesc} ${venueDesc}`);
 
               events.push({
                 id: `aev-${Buffer.from(item.url).toString('base64').slice(0, 22)}-${dateStr}`,
@@ -532,6 +556,7 @@ function createZaragozaScrapers(shared) {
                 url: item.url,
                 section: 'A',
                 subType: showType || 'Conciertos',
+                prioritySource: isVenuePage ? 1 : 0,
                 hasOriginalSource: true,
                 sourceName: 'aragonenvivo.com',
                 price: item.offers?.price ? String(item.offers.price) : 'Ver web'
