@@ -30,54 +30,6 @@
     },
     "profileCalendar": [
       {
-        "id": "vz-aHR0cHM6Ly92aXZlemFyYW-2026-12-30",
-        "city": "Zaragoza",
-        "subType": "Conciertos",
-        "title": "Nice Fellas",
-        "artistName": "Nice Fellas",
-        "date": "2026-12-30",
-        "rangeStart": "",
-        "rangeEnd": "",
-        "time": "19:30",
-        "venue": "Rock & Blues Café",
-        "venueTag": "ROCK & BLUES",
-        "musicStyle": "",
-        "styleTag": "SIN ESPECIFICAR",
-        "styleColor": "#64748b",
-        "price": "Gratis",
-        "url": "https://vivezaragoza.es/hoy/evento/nice-fellas",
-        "isTicketUrl": false,
-        "actionLabel": "Ir a Más info",
-        "color": "#f59e0b",
-        "shareConfig": {
-          "isPublic": true,
-          "alias": true,
-          "email": false,
-          "politicalPhrase": false,
-          "politicalScale": false,
-          "religion": false,
-          "religionPractice": false,
-          "appearance": false,
-          "sexuality": false,
-          "seekingPerson": false,
-          "seekingRelation": false,
-          "photos": [
-            true,
-            false,
-            false
-          ],
-          "socialLinks": {
-            "instagram": true,
-            "tiktok": false,
-            "x": true,
-            "facebook": false,
-            "youtube": false,
-            "linkedin": false,
-            "web": false
-          }
-        }
-      },
-      {
         "id": "cc-aHR0cHM6Ly9jb25jaWVy-2027-01-09",
         "city": "Zaragoza",
         "subType": "Conciertos",
@@ -457,54 +409,6 @@
             "youtube": false,
             "linkedin": false,
             "web": false
-          }
-        }
-      },
-      {
-        "id": "cierzo-aHR0cHM6Ly9wbGFuZX-2026-12-30",
-        "city": "Zaragoza",
-        "subType": "Conciertos",
-        "title": "Escape Room ClueHunter",
-        "artistName": "",
-        "date": "2026-12-30",
-        "rangeStart": "",
-        "rangeEnd": "",
-        "time": "16:30",
-        "venue": "Clue Hunter Zaragoza (Escape Room)",
-        "venueTag": "CLUE HUNTER ZARAGO",
-        "musicStyle": "",
-        "styleTag": "SIN ESPECIFICAR",
-        "styleColor": "#64748b",
-        "price": "Ver web",
-        "url": "https://planetacierzo.es/agenda/escape-room-cluehunter",
-        "isTicketUrl": false,
-        "actionLabel": "Ir a Más info",
-        "color": "#475569",
-        "shareConfig": {
-          "isPublic": true,
-          "alias": true,
-          "email": false,
-          "politicalPhrase": false,
-          "politicalScale": false,
-          "religion": false,
-          "religionPractice": false,
-          "appearance": false,
-          "sexuality": false,
-          "seekingPerson": false,
-          "seekingRelation": false,
-          "photos": [
-            true,
-            true,
-            true
-          ],
-          "socialLinks": {
-            "instagram": true,
-            "tiktok": true,
-            "x": true,
-            "facebook": true,
-            "youtube": true,
-            "linkedin": true,
-            "web": true
           }
         }
       }
