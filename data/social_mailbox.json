@@ -37,17 +37,19 @@
         "friendId": "u_c23ec1417c4e0e8e"
       },
       "createdAt": "2027-01-01T21:02:55.263Z"
+    },
+    {
+      "id": "fres_2dce1bf1d6561077",
+      "forId": "u_b2a2e8c1a1bd272c",
+      "fromId": "u_c23ec1417c4e0e8e",
+      "action": "remove",
+      "friendData": {
+        "friendId": "u_c23ec1417c4e0e8e"
+      },
+      "createdAt": "2027-01-01T21:02:57.957Z"
     }
   ],
   "messages": [
-    {
-      "id": "msg_430ae70e0aed8711",
-      "fromId": "u_c23ec1417c4e0e8e",
-      "toId": "u_b2a2e8c1a1bd272c",
-      "fromAlias": "GaudiRamone",
-      "text": "Esta tarde lo terminamos de probar!",
-      "createdAt": "2026-12-14T13:00:18.892Z"
-    },
     {
       "id": "msg_18898e1825f90515",
       "fromId": "u_c23ec1417c4e0e8e",
