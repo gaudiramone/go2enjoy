@@ -2738,13 +2738,14 @@
 
     let mainCalendarEvents = [];
     let selectedMainCalendarDayYMD = '';
+    let mainCalendarWeekOffset = 0;
 
-    function getCurrentWeekDaysYMD() {
+    function getCurrentWeekDaysYMD(weekOffset = 0) {
       const now = new Date();
       const today = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 12, 0, 0);
       const dayOfWeek = (today.getDay() + 6) % 7; // 0 = Lunes .. 6 = Domingo
       const monday = new Date(today);
-      monday.setDate(today.getDate() - dayOfWeek);
+      monday.setDate(today.getDate() - dayOfWeek + (weekOffset * 7));
       const labels = ['LUN', 'MAR', 'MIÉ', 'JUE', 'VIE', 'SÁB', 'DOM'];
       const days = [];
       for (let i = 0; i < 7; i++) {
@@ -2763,6 +2764,25 @@
       return days;
     }
 
+    function shiftMainCalendarWeek(delta) {
+      mainCalendarWeekOffset += delta;
+      const weekDays = getCurrentWeekDaysYMD(mainCalendarWeekOffset);
+      const todayYMD = getTodayYMD();
+      if (mainCalendarWeekOffset === 0 && weekDays.some(d => d.ymd === todayYMD)) {
+        selectedMainCalendarDayYMD = todayYMD;
+      } else {
+        const firstNonPast = weekDays.find(d => d.ymd >= todayYMD) || weekDays[0];
+        selectedMainCalendarDayYMD = firstNonPast.ymd;
+      }
+      renderMainWeekCalendar();
+    }
+
+    function goToMainCalendarToday() {
+      mainCalendarWeekOffset = 0;
+      selectedMainCalendarDayYMD = getTodayYMD();
+      renderMainWeekCalendar();
+    }
+
     function selectMainCalendarDay(ymd) {
       selectedMainCalendarDayYMD = ymd;
       renderMainWeekCalendar();
@@ -2772,22 +2792,29 @@
       const el = document.getElementById('calendarEl');
       if (!el) return;
       const todayYMD = getTodayYMD();
-      const weekDays = getCurrentWeekDaysYMD();
+      const weekDays = getCurrentWeekDaysYMD(mainCalendarWeekOffset);
       const validSet = new Set(weekDays.map(d => d.ymd));
       if (!selectedMainCalendarDayYMD || !validSet.has(selectedMainCalendarDayYMD)) {
-        selectedMainCalendarDayYMD = validSet.has(todayYMD) ? todayYMD : weekDays[0].ymd;
+        selectedMainCalendarDayYMD = validSet.has(todayYMD) ? todayYMD : (weekDays.find(d => d.ymd >= todayYMD)?.ymd || weekDays[0].ymd);
       }
 
-      // Contar eventos por día de la semana (incluyendo exposiciones activas en rango)
+      // Agrupar eventos y contadores por categoría para cada día de la semana
       const eventsByDay = {};
-      weekDays.forEach(d => { eventsByDay[d.ymd] = []; });
+      const catCountsByDay = {};
+      weekDays.forEach(d => {
+        eventsByDay[d.ymd] = [];
+        catCountsByDay[d.ymd] = {};
+      });
       for (const ev of mainCalendarEvents) {
         const startYMD = String(ev.date || '').trim();
         const endYMD = String(ev.rangeEnd || ev.date || '').trim();
         if (!startYMD) continue;
+        const rawSt = ev.subType || 'Conciertos';
+        const st = MONTH_SUMMARY_CATEGORIES.some(c => c.key === rawSt) ? rawSt : 'Conciertos';
         for (const wd of weekDays) {
           if (wd.ymd >= startYMD && wd.ymd <= endYMD) {
             eventsByDay[wd.ymd].push(ev);
+            catCountsByDay[wd.ymd][st] = (catCountsByDay[wd.ymd][st] || 0) + 1;
           }
         }
       }
@@ -2803,20 +2830,27 @@
         const isSelected = wd.ymd === selectedMainCalendarDayYMD;
         const isToday = wd.ymd === todayYMD;
         const isPast = wd.ymd < todayYMD;
-        const count = eventsByDay[wd.ymd]?.length || 0;
+        const dayCounts = catCountsByDay[wd.ymd] || {};
         const btnCls = isSelected
-          ? 'bg-indigo-600 border-indigo-400 text-white shadow-lg shadow-indigo-600/30'
+          ? 'bg-indigo-600/25 border-indigo-400 text-white shadow-lg shadow-indigo-600/25 ring-1 ring-indigo-400/60'
           : (isPast
             ? 'bg-slate-950/60 border-slate-800/70 text-slate-500 hover:border-slate-700'
             : 'bg-slate-950/90 border-slate-800 text-slate-200 hover:border-indigo-500/50 hover:bg-slate-800/70');
-        const badgeCls = isSelected
-          ? 'bg-white/20 text-white'
-          : (count > 0 ? 'bg-indigo-500/20 text-indigo-300' : 'bg-slate-800/80 text-slate-500');
+        const pillsHtml = MONTH_SUMMARY_CATEGORIES
+          .filter(cat => (dayCounts[cat.key] || 0) > 0)
+          .map(cat => `
+            <span class="inline-flex items-center gap-0.5 px-1 py-0.5 rounded border text-[9px] sm:text-[10px] font-extrabold leading-none ${cat.cls}">
+              ${getCategoryIconHtml(cat.key, 'w-2.5 h-2.5 sm:w-3 sm:h-3')}
+              <span>${dayCounts[cat.key]}</span>
+            </span>
+          `).join('');
         return `
-          <button type="button" onclick="selectMainCalendarDay('${wd.ymd}')" class="rounded-xl border p-1.5 sm:p-2.5 flex flex-col items-center justify-center gap-0.5 sm:gap-1 transition cursor-pointer min-w-0 ${btnCls}">
-            <span class="text-[9px] sm:text-[10px] font-bold uppercase tracking-wide ${isToday && !isSelected ? 'text-indigo-400' : ''}">${wd.weekdayShort}</span>
-            <span class="text-sm sm:text-lg font-extrabold leading-none">${wd.dayNum}</span>
-            <span class="px-1.5 py-0.2 rounded-full text-[9px] sm:text-[10px] font-extrabold ${badgeCls}">${count}</span>
+          <button type="button" onclick="selectMainCalendarDay('${wd.ymd}')" class="rounded-xl border p-1 sm:p-2 flex flex-col items-center justify-start gap-1 transition cursor-pointer min-w-0 min-h-[70px] sm:min-h-[82px] ${btnCls}">
+            <span class="text-[9px] sm:text-[10px] font-bold uppercase tracking-wide ${isToday ? 'text-indigo-300' : ''}">${wd.weekdayShort}</span>
+            <span class="text-sm sm:text-base font-extrabold leading-none ${isToday ? 'text-indigo-200 underline decoration-indigo-400 underline-offset-2' : ''}">${wd.dayNum}</span>
+            <div class="flex flex-wrap items-center justify-center gap-0.5 w-full pt-0.5">
+              ${pillsHtml || '<span class="text-[9px] text-slate-600">-</span>'}
+            </div>
           </button>
         `;
       }).join('');
@@ -2866,9 +2900,13 @@
 
       el.innerHTML = `
         <div class="space-y-3">
-          <div class="flex items-center justify-between gap-2">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-1.5">
+              <button type="button" onclick="shiftMainCalendarWeek(-1)" title="Semana anterior" aria-label="Semana anterior" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-extrabold text-slate-200 transition">◀</button>
+              <button type="button" onclick="shiftMainCalendarWeek(1)" title="Semana siguiente" aria-label="Semana siguiente" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-extrabold text-slate-200 transition">▶</button>
+              <button type="button" onclick="goToMainCalendarToday()" class="px-2.5 py-1 rounded-lg bg-indigo-600/25 hover:bg-indigo-600 text-indigo-200 hover:text-white border border-indigo-500/40 text-xs font-bold transition">Hoy</button>
+            </div>
             <span class="text-xs sm:text-sm font-extrabold text-white capitalize">${escapeChatHtml(weekRangeLabel)}</span>
-            ${selectedMainCalendarDayYMD !== todayYMD ? `<button type="button" onclick="selectMainCalendarDay('${todayYMD}')" class="px-2.5 py-1 rounded-lg bg-indigo-600/25 hover:bg-indigo-600 text-indigo-200 hover:text-white border border-indigo-500/40 text-[11px] font-bold transition">Ir a Hoy</button>` : '<span class="text-[11px] font-semibold text-indigo-300">Semana actual</span>'}
           </div>
           <div class="grid grid-cols-7 gap-1 sm:gap-2">
             ${stripHtml}
