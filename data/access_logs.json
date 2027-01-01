@@ -1,5 +1,15 @@
 [
   {
+    "timestamp": "2027-01-01T20:26:23.282Z",
+    "madridTime": "2027-01-01 21:26:23",
+    "type": "admin_login",
+    "email": "gaudiramone@gmail.com",
+    "city": "",
+    "ip": "46.222.239.162",
+    "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E1",
+    "detail": "Acceso al panel de administración"
+  },
+  {
     "timestamp": "2027-01-01T19:18:36.565Z",
     "madridTime": "2027-01-01 20:18:36",
     "type": "profile_save",
@@ -2988,15 +2998,5 @@
     "ip": "93.156.203.229",
     "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.",
     "detail": "Perfil actualizado (1 apuntes)"
-  },
-  {
-    "timestamp": "2026-12-15T15:43:09.179Z",
-    "madridTime": "2026-12-15 16:43:09",
-    "type": "admin_promo_end",
-    "email": "gaudiramone@gmail.com",
-    "city": "Zaragoza",
-    "ip": "93.156.203.229",
-    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.",
-    "detail": "Promoción terminada: Pi2 (2027-01-01)"
   }
 ]
