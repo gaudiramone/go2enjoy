@@ -1168,6 +1168,262 @@ function createZaragozaScrapers(shared) {
     }
   }
 
+  async function scrapeZaragozaCultura(targetUrl, city, referenceDate) {
+    const events = [];
+    const seenKeys = new Set();
+    const todayYMD = formatDateYMD(referenceDate || new Date());
+
+    try {
+      const apiUrl = `https://www.zaragoza.es/sede/servicio/cultura/evento/list?rf=json&rows=120&q=${encodeURIComponent(`endDate=ge=${todayYMD}T00:00:00Z`)}`;
+      const res = await fetch(apiUrl, {
+        headers: {
+          'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36',
+          'Accept': 'application/json'
+        }
+      });
+      if (!res.ok) {
+        return { ok: false, targetUrl, error: `HTTP ${res.status}`, count: 0, events: [] };
+      }
+      const data = await res.json();
+      const rows = Array.isArray(data?.result) ? data.result : [];
+
+      for (const item of rows) {
+        const title = String(item?.title || '').replace(/\s+/g, ' ').trim();
+        if (!title || !item?.id) continue;
+
+        const sub = Array.isArray(item.subEvent) && item.subEvent[0] ? item.subEvent[0] : {};
+        const rawStart = String(sub.startDate || item.startDate || '').trim();
+        const rawEnd = String(sub.endDate || item.endDate || rawStart).trim();
+        const startMatch = rawStart.match(/^(\d{4}-\d{2}-\d{2})(?:T(\d{2}:\d{2}))?/);
+        const endMatch = rawEnd.match(/^(\d{4}-\d{2}-\d{2})/);
+        if (!startMatch) continue;
+
+        let dateStr = startMatch[1];
+        const endDateStr = endMatch ? endMatch[1] : dateStr;
+        if (endDateStr < todayYMD) continue;
+        if (dateStr < todayYMD && endDateStr >= todayYMD) {
+          dateStr = todayYMD;
+        }
+        const timeStr = (startMatch[2] && startMatch[2] !== '00:00') ? startMatch[2] : '19:00';
+        const rawVenue = String(sub.location?.title || item.location?.title || '').replace(/\s+/g, ' ').trim();
+        const typeText = String(item.type || '').trim();
+
+        let showType = classifyShowTypeFromText(title, `${typeText} ${rawVenue}`, '');
+        if (!showType) {
+          if (/m[uú]sica|concierto/i.test(typeText)) showType = 'Conciertos';
+          else if (/teatro|danza|esc[eé]nic|humor|circo/i.test(typeText)) showType = 'Teatro';
+          else if (/cine|proyecci[oó]n|audiovisual/i.test(typeText)) showType = 'Cine';
+          else if (/exposici[oó]n|arte|museo/i.test(typeText)) showType = 'Exposiciones';
+        }
+        if (!showType) continue;
+
+        const dedupKey = `${normalizeText(title)}|${dateStr}`;
+        if (seenKeys.has(dedupKey)) continue;
+        seenKeys.add(dedupKey);
+
+        const vMeta = resolveVenueTagAndColor(rawVenue, city);
+        const musicStyle = showType === 'Conciertos'
+          ? extractStyleFromDescription(title, `${typeText} ${rawVenue}`)
+          : '';
+        const priceText = item.price ? String(item.price).replace(/\s+/g, ' ').trim() : 'Ver web';
+        const itemUrl = `https://www.zaragoza.es/sede/servicio/cultura/evento/${item.id}`;
+
+        events.push({
+          id: `zgzcult-${item.id}-${dateStr}`,
+          title,
+          artistName: cleanArtistOrGroupName(title),
+          musicStyle,
+          date: dateStr,
+          ...(endDateStr > dateStr ? { rangeEnd: endDateStr } : {}),
+          time: timeStr,
+          venue: vMeta.venueName,
+          venueTag: vMeta.venueTag,
+          venueColor: vMeta.venueColor,
+          url: itemUrl,
+          actionLabel: 'Ir a Más info',
+          section: 'A',
+          subType: showType,
+          hasOriginalSource: true,
+          prioritySource: 0,
+          sourceName: 'zaragoza.es',
+          price: priceText,
+          isFree: /\b(gratis|gratuit[oa]|entrada libre|acceso libre)\b/i.test(priceText)
+        });
+      }
+
+      return { ok: true, targetUrl, count: events.length, events };
+    } catch (err) {
+      return { ok: false, targetUrl, error: err.message, count: 0, events: [] };
+    }
+  }
+
+  async function scrapeQueHayHoy(targetUrl, city, referenceDate) {
+    const events = [];
+    const seenKeys = new Set();
+    const todayYMD = formatDateYMD(referenceDate || new Date());
+    const monthsMap = {
+      ene: '01', feb: '02', mar: '03', abr: '04', may: '05', jun: '06',
+      jul: '07', ago: '08', sep: '09', oct: '10', nov: '11', dic: '12'
+    };
+
+    try {
+      const html = await fetchHtmlWithTimeout(targetUrl, 12000);
+      const $ = cheerio.load(html);
+
+      $('a[href^="/events/"]').each((_, aEl) => {
+        const $a = $(aEl);
+        const href = String($a.attr('href') || '').trim();
+        if (!href) return;
+        const fullUrl = new URL(href, targetUrl).toString();
+        const title = $a.find('.event-card__title').first().text().replace(/\s+/g, ' ').trim();
+        if (!title || title.length < 2) return;
+
+        const $meta = $a.find('.event-card__meta');
+        const dateText = $meta.eq(0).text().replace(/\s+/g, ' ').trim();
+        const timeAttr = String($meta.eq(0).find('time').attr('datetime') || '').trim();
+        const rawVenue = $meta.eq(1).text().replace(/\s+/g, ' ').replace(/,\s*Zaragoza$/i, '').trim();
+        const tagsText = $a.find('.event-card__tags .q-chip__content').map((__, c) => $(c).text().trim()).get().join(' ');
+
+        // Parsear fecha o rango "04 nov 2026 - 07 mar 2027" / "01 ene 2027, 19:00"
+        const dateMatches = [...dateText.matchAll(/\b(\d{1,2})\s+(ene|feb|mar|abr|may|jun|jul|ago|sep|oct|nov|dic)\s+(\d{4})\b/gi)];
+        let dateStr = '';
+        let rangeEnd = '';
+        if (dateMatches.length >= 1) {
+          const m1 = dateMatches[0];
+          dateStr = `${m1[3]}-${monthsMap[m1[2].toLowerCase()]}-${String(m1[1]).padStart(2, '0')}`;
+          if (dateMatches.length >= 2) {
+            const m2 = dateMatches[1];
+            rangeEnd = `${m2[3]}-${monthsMap[m2[2].toLowerCase()]}-${String(m2[1]).padStart(2, '0')}`;
+          }
+        } else if (timeAttr) {
+          const isoM = timeAttr.match(/^(\d{4}-\d{2}-\d{2})/);
+          if (isoM) dateStr = isoM[1];
+        }
+        if (!dateStr) return;
+        const effectiveEnd = rangeEnd || dateStr;
+        if (effectiveEnd < todayYMD) return;
+        if (dateStr < todayYMD && effectiveEnd >= todayYMD) dateStr = todayYMD;
+
+        const timeM = dateText.match(/\b(\d{1,2}:\d{2})\b/);
+        const timeStr = timeM ? timeM[1].padStart(5, '0') : '19:00';
+
+        const dedupKey = `${fullUrl}|${dateStr}`;
+        if (seenKeys.has(dedupKey)) return;
+        seenKeys.add(dedupKey);
+
+        let showType = classifyShowTypeFromText(title, `${tagsText} ${rawVenue}`, '');
+        if (!showType) {
+          if (/\barte\b|exposici[oó]n|museo/i.test(tagsText)) showType = 'Exposiciones';
+          else if (/teatro|danza|clown|humor|mon[oó]logo/i.test(tagsText)) showType = 'Teatro';
+          else if (/cine/i.test(tagsText)) showType = 'Cine';
+          else showType = 'Conciertos';
+        }
+
+        const vMeta = resolveVenueTagAndColor(rawVenue, city);
+        const musicStyle = showType === 'Conciertos'
+          ? extractStyleFromDescription(title, `${tagsText} ${rawVenue}`)
+          : '';
+
+        events.push({
+          id: `qhh-${Buffer.from(fullUrl).toString('base64').slice(0, 20)}-${dateStr}`,
+          title,
+          artistName: cleanArtistOrGroupName(title),
+          musicStyle,
+          date: dateStr,
+          ...(rangeEnd && rangeEnd > dateStr ? { rangeEnd } : {}),
+          time: timeStr,
+          venue: vMeta.venueName,
+          venueTag: vMeta.venueTag,
+          venueColor: vMeta.venueColor,
+          url: fullUrl,
+          actionLabel: 'Ir a Más info',
+          section: 'A',
+          subType: showType,
+          hasOriginalSource: true,
+          prioritySource: 0,
+          sourceName: 'quehayhoy.es',
+          price: 'Ver web',
+          isFree: false
+        });
+      });
+
+      return { ok: true, targetUrl, count: events.length, events };
+    } catch (err) {
+      return { ok: false, targetUrl, error: err.message, count: 0, events: [] };
+    }
+  }
+
+  async function scrapeEmfProducciones(targetUrl, city, referenceDate) {
+    const events = [];
+    const seenKeys = new Set();
+    const todayYMD = formatDateYMD(referenceDate || new Date());
+    const ref = referenceDate || new Date();
+
+    try {
+      const startEpoch = Math.floor(new Date(ref.getFullYear(), ref.getMonth(), 1).getTime() / 1000);
+      const endEpoch = Math.floor(new Date(ref.getFullYear(), ref.getMonth() + 4, 1).getTime() / 1000);
+      const body = new URLSearchParams({
+        action: 'eventon_init_load',
+        'global[cal_id]': 'evcal_calendar_321',
+        'cals[evcal_calendar_321][sc][focus_start_date_range]': String(startEpoch),
+        'cals[evcal_calendar_321][sc][focus_end_date_range]': String(endEpoch)
+      });
+      const res = await fetch('https://www.emfproducciones.com/wp-admin/admin-ajax.php', {
+        method: 'POST',
+        headers: {
+          'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36',
+          'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8'
+        },
+        body: body.toString()
+      });
+      if (res.ok) {
+        const json = await res.json().catch(() => null);
+        const calHtml = String(json?.cals?.evcal_calendar_321?.html || json?.html || '');
+        if (calHtml) {
+          const $ = cheerio.load(calHtml);
+          $('script[type="application/ld+json"]').each((_, sEl) => {
+            try {
+              const item = JSON.parse($(sEl).html());
+              if (!item || item['@type'] !== 'Event' || !item.name) return;
+              const m = String(item.startDate || '').match(/^(\d{4}-\d{2}-\d{2})(?:T(\d{2}:\d{2}))?/);
+              if (!m || m[1] < todayYMD) return;
+              const title = String(item.name).trim();
+              const rawVenue = String(item.location?.name || '').trim();
+              const dedupKey = `${normalizeText(title)}|${m[1]}`;
+              if (seenKeys.has(dedupKey)) return;
+              seenKeys.add(dedupKey);
+              const vMeta = resolveVenueTagAndColor(rawVenue, city);
+              const showType = classifyShowTypeFromText(title, `${rawVenue} ${item.description || ''}`, 'Teatro');
+              events.push({
+                id: `emf-${Buffer.from(item.url || title).toString('base64').slice(0, 20)}-${m[1]}`,
+                title,
+                artistName: cleanArtistOrGroupName(title),
+                musicStyle: showType === 'Conciertos' ? extractStyleFromDescription(title, item.description || '') : '',
+                date: m[1],
+                time: m[2] || '20:30',
+                venue: vMeta.venueName,
+                venueTag: vMeta.venueTag,
+                venueColor: vMeta.venueColor,
+                url: item.url || targetUrl,
+                actionLabel: 'Ir a Más info',
+                section: 'A',
+                subType: showType || 'Teatro',
+                hasOriginalSource: true,
+                prioritySource: 0,
+                sourceName: 'emfproducciones.com',
+                price: 'Ver web',
+                isFree: false
+              });
+            } catch {}
+          });
+        }
+      }
+      return { ok: true, targetUrl, count: events.length, events };
+    } catch (err) {
+      return { ok: false, targetUrl, error: err.message, count: 0, events: [] };
+    }
+  }
+
   async function tryScrape(cleanBase, rawUrl, selectedShowTypes, city, referenceDate) {
     if (cleanBase.includes('vivezaragoza.es')) {
       const res = await scrapeViveZaragoza(rawUrl, selectedShowTypes, city, referenceDate);
@@ -1196,6 +1452,18 @@ function createZaragozaScrapers(shared) {
     if (cleanBase.includes('teatroprincipalzaragoza.com')) {
       const res = await scrapeZaragozaTeatroTribe(rawUrl, 'Teatro Principal', city, referenceDate);
       return { label: 'Teatro [TEATRO PRINCIPAL]', res };
+    }
+    if (cleanBase.includes('zaragoza.es')) {
+      const res = await scrapeZaragozaCultura(rawUrl, city, referenceDate);
+      return { label: 'Zaragoza Cultura', res };
+    }
+    if (cleanBase.includes('quehayhoy.es')) {
+      const res = await scrapeQueHayHoy(rawUrl, city, referenceDate);
+      return { label: 'Qué Hay Hoy', res };
+    }
+    if (cleanBase.includes('emfproducciones.com')) {
+      const res = await scrapeEmfProducciones(rawUrl, city, referenceDate);
+      return { label: 'EMF Producciones', res };
     }
     if (cleanBase.includes('auditoriozaragoza.com')) {
       const res = await scrapeAuditorioZaragoza(rawUrl, city, referenceDate);
@@ -1233,6 +1501,9 @@ function createZaragozaScrapers(shared) {
     scrapeZaragenda,
     scrapeCreedenceSound,
     scrapeZaragozaTeatroTribe,
+    scrapeZaragozaCultura,
+    scrapeQueHayHoy,
+    scrapeEmfProducciones,
     tryScrape
   };
 }
