@@ -1424,6 +1424,112 @@ function createZaragozaScrapers(shared) {
     }
   }
 
+  async function scrapeTeatroEsquinas(targetUrl, city, referenceDate) {
+    const events = [];
+    const seenKeys = new Set();
+    const todayYMD = formatDateYMD(referenceDate || new Date());
+    const vMeta = resolveVenueTagAndColor('Teatro de las Esquinas', city);
+    const baseClean = targetUrl.split('?')[0];
+
+    try {
+      const seenPageUrls = new Set();
+      for (let p = 1; p <= 6; p++) {
+        const pageUrl = p === 1 ? targetUrl : `${baseClean}?p=${p}`;
+        const html = await fetchHtmlWithTimeout(pageUrl, 12000).catch(() => '');
+        if (!html) break;
+        const $ = cheerio.load(html);
+
+        // Agrupar por URL única de ficha (/es/programacion/c/...)
+        const cardByUrl = new Map();
+        $('a[href*="/es/programacion/c/"]').each((_, aEl) => {
+          const href = String($(aEl).attr('href') || '').trim();
+          if (!href) return;
+          const fullUrl = new URL(href, pageUrl).toString();
+          const txt = $(aEl).text().replace(/\s+/g, ' ').trim();
+          const row = $(aEl).closest('.row');
+          const rowText = (row.length ? row : $(aEl).parent().parent().parent()).text().replace(/\s+/g, ' ').trim();
+          const prev = cardByUrl.get(fullUrl) || { title: '', rowText: '', buyUrl: '' };
+          if (txt && txt.length > prev.title.length && !/^comprar$/i.test(txt)) {
+            prev.title = txt;
+          }
+          if (rowText.length > prev.rowText.length) {
+            prev.rowText = rowText;
+            const buyHref = (row.length ? row : $(aEl).parent().parent().parent()).find('a[href*="koobin.com"]').first().attr('href');
+            if (buyHref) prev.buyUrl = buyHref;
+          }
+          cardByUrl.set(fullUrl, prev);
+        });
+
+        let addedOnPage = 0;
+        for (const [fullUrl, info] of cardByUrl.entries()) {
+          if (seenPageUrls.has(fullUrl)) continue;
+          seenPageUrls.add(fullUrl);
+          const title = info.title;
+          const rowText = info.rowText;
+          if (!title || title.length < 2) continue;
+
+          // Fecha formato DD.MM.YY o DD.MM.YYYY (p.ej. 02.01.27)
+          const dateMatches = [...rowText.matchAll(/\b(\d{2})\.(\d{2})\.(\d{2,4})\b/g)];
+          if (!dateMatches.length) continue;
+          const toYMD = (m) => {
+            const yy = m[3].length === 2 ? `20${m[3]}` : m[3];
+            return `${yy}-${m[2]}-${m[1]}`;
+          };
+          let dateStr = toYMD(dateMatches[0]);
+          const rangeEnd = dateMatches.length >= 2 ? toYMD(dateMatches[1]) : dateStr;
+          if (rangeEnd < todayYMD) continue;
+          if (dateStr < todayYMD && rangeEnd >= todayYMD) dateStr = todayYMD;
+
+          const dedupKey = `${normalizeText(title)}|${dateStr}`;
+          if (seenKeys.has(dedupKey)) continue;
+          seenKeys.add(dedupKey);
+
+          const timeM = rowText.match(/\b(\d{1,2}:\d{2})\s*h?\b/i);
+          const timeStr = timeM ? timeM[1].padStart(5, '0') : '20:00';
+
+          const isMusic = /\bM[ÚU]SICA\b/i.test(rowText) && !/\bFAMILIAR\s+MUSICAL\b/i.test(rowText);
+          const showType = isMusic ? 'Conciertos' : 'Teatro';
+          const musicStyle = isMusic
+            ? extractStyleFromDescription(title, rowText)
+            : (/\bHUMOR\b/i.test(rowText) ? 'Monólogos' : '');
+
+          const priceText = /\b(gratis|entrada libre|acceso libre)\b/i.test(rowText) ? 'Gratis' : 'Ver web';
+          const actionUrl = info.buyUrl || fullUrl;
+
+          events.push({
+            id: `esquinas-${Buffer.from(fullUrl).toString('base64').slice(0, 20)}-${dateStr}`,
+            title,
+            artistName: cleanArtistOrGroupName(title),
+            musicStyle,
+            date: dateStr,
+            ...(rangeEnd > dateStr ? { rangeEnd } : {}),
+            time: timeStr,
+            venue: vMeta.venueName,
+            venueTag: vMeta.venueTag,
+            venueColor: vMeta.venueColor,
+            url: actionUrl,
+            actionLabel: info.buyUrl ? 'Comprar entradas' : 'Ir a Más info',
+            isTicketUrl: Boolean(info.buyUrl),
+            section: 'A',
+            subType: showType,
+            hasOriginalSource: true,
+            prioritySource: 1,
+            sourceName: 'teatrodelasesquinas.com',
+            price: priceText,
+            isFree: priceText === 'Gratis'
+          });
+          addedOnPage++;
+        }
+
+        if (addedOnPage === 0) break;
+      }
+
+      return { ok: true, targetUrl, count: events.length, events };
+    } catch (err) {
+      return { ok: false, targetUrl, error: err.message, count: 0, events: [] };
+    }
+  }
+
   async function tryScrape(cleanBase, rawUrl, selectedShowTypes, city, referenceDate) {
     if (cleanBase.includes('vivezaragoza.es')) {
       const res = await scrapeViveZaragoza(rawUrl, selectedShowTypes, city, referenceDate);
@@ -1465,6 +1571,10 @@ function createZaragozaScrapers(shared) {
       const res = await scrapeEmfProducciones(rawUrl, city, referenceDate);
       return { label: 'EMF Producciones', res };
     }
+    if (cleanBase.includes('teatrodelasesquinas.com')) {
+      const res = await scrapeTeatroEsquinas(rawUrl, city, referenceDate);
+      return { label: 'Teatro [TEATRO ESQUINAS]', res };
+    }
     if (cleanBase.includes('auditoriozaragoza.com')) {
       const res = await scrapeAuditorioZaragoza(rawUrl, city, referenceDate);
       return { label: 'Sala [AUDITORIO ZGZ]', res };
@@ -1504,6 +1614,7 @@ function createZaragozaScrapers(shared) {
     scrapeZaragozaCultura,
     scrapeQueHayHoy,
     scrapeEmfProducciones,
+    scrapeTeatroEsquinas,
     tryScrape
   };
 }
