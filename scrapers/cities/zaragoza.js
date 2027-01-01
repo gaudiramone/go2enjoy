@@ -1021,6 +1021,153 @@ function createZaragozaScrapers(shared) {
     }
   }
 
+  async function scrapeZaragozaTeatroTribe(targetUrl, defaultVenueName, city, referenceDate) {
+    const origin = new URL(targetUrl).origin;
+    const hostname = new URL(targetUrl).hostname.replace(/^www\./i, '');
+    const events = [];
+    const seenKeys = new Set();
+    const todayYMD = formatDateYMD(referenceDate || new Date());
+
+    const decodeEntities = (str) => {
+      if (!str) return '';
+      return cheerio.load(`<span>${String(str)}</span>`).text().replace(/\s+/g, ' ').trim();
+    };
+
+    try {
+      let apiWorked = false;
+      try {
+        const firstRes = await fetch(`${origin}/wp-json/tribe/events/v1/events?per_page=50&page=1`, {
+          headers: {
+            'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36',
+            'Accept': 'application/json'
+          }
+        });
+        if (firstRes.ok) {
+          const firstJson = await firstRes.json();
+          if (Array.isArray(firstJson?.events)) {
+            apiWorked = true;
+            const totalPages = Math.min(10, Math.max(1, Number(firstJson.total_pages) || 1));
+            const allPagesData = [firstJson];
+            if (totalPages > 1) {
+              const pageNums = [];
+              for (let p = 2; p <= totalPages; p++) pageNums.push(p);
+              const extraPages = await runWithConcurrency(pageNums, 3, async (pageNum) => {
+                try {
+                  const r = await fetch(`${origin}/wp-json/tribe/events/v1/events?per_page=50&page=${pageNum}`, {
+                    headers: {
+                      'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36',
+                      'Accept': 'application/json'
+                    }
+                  });
+                  return r.ok ? await r.json() : null;
+                } catch {
+                  return null;
+                }
+              });
+              for (const pj of extraPages) {
+                if (pj && Array.isArray(pj.events)) allPagesData.push(pj);
+              }
+            }
+
+            for (const pageData of allPagesData) {
+              for (const item of pageData.events) {
+                if (!item?.title || !item?.url) continue;
+                const cleanTitle = decodeEntities(item.title);
+                if (!cleanTitle) continue;
+                let dateStr = '';
+                let timeStr = '20:00';
+                const startMatch = String(item.start_date || '').match(/^(\d{4}-\d{2}-\d{2})[T ](\d{2}:\d{2})/);
+                if (startMatch) {
+                  dateStr = startMatch[1];
+                  timeStr = startMatch[2];
+                }
+                if (!dateStr || dateStr < todayYMD) continue;
+
+                const dedupKey = `${normalizeText(cleanTitle)}|${dateStr}|${timeStr}`;
+                if (seenKeys.has(dedupKey)) continue;
+                seenKeys.add(dedupKey);
+
+                const rawVenue = decodeEntities(item.venue?.venue || '') || defaultVenueName;
+                const vMeta = resolveVenueTagAndColor(rawVenue, city);
+                const resolvedVenue = vMeta.venueTag === 'OTROS ESCENARIOS'
+                  ? resolveVenueTagAndColor(defaultVenueName, city)
+                  : vMeta;
+                const priceText = item.cost ? decodeEntities(item.cost) : 'Ver web';
+
+                events.push({
+                  id: `teatro-${Buffer.from(item.url).toString('base64').slice(0, 20)}-${dateStr}`,
+                  title: cleanTitle,
+                  artistName: cleanArtistOrGroupName(cleanTitle),
+                  musicStyle: '',
+                  date: dateStr,
+                  time: timeStr,
+                  venue: resolvedVenue.venueName,
+                  venueTag: resolvedVenue.venueTag,
+                  venueColor: resolvedVenue.venueColor,
+                  url: item.url,
+                  actionLabel: 'Ir a Más info',
+                  section: 'A',
+                  subType: 'Teatro',
+                  prioritySource: 1,
+                  hasOriginalSource: true,
+                  sourceName: hostname,
+                  price: priceText,
+                  isFree: /\b(gratis|gratuit[oa]|entrada libre|acceso libre)\b/i.test(priceText)
+                });
+              }
+            }
+          }
+        }
+      } catch (_) {}
+
+      if (!apiWorked) {
+        const html = await fetchHtmlWithTimeout(targetUrl, 12000);
+        const $ = cheerio.load(html);
+        const vMeta = resolveVenueTagAndColor(defaultVenueName, city);
+        $('script[type="application/ld+json"]').each((_, sEl) => {
+          try {
+            const parsed = JSON.parse($(sEl).html());
+            const list = Array.isArray(parsed) ? parsed : (parsed['@graph'] || [parsed]);
+            for (const item of list) {
+              if (item['@type'] !== 'Event' || !item.name || !item.url) continue;
+              const cleanTitle = decodeEntities(item.name);
+              const m = String(item.startDate || '').match(/^(\d{4}-\d{2}-\d{2})T(\d{2}:\d{2})/);
+              if (!m || m[1] < todayYMD) continue;
+              const dedupKey = `${normalizeText(cleanTitle)}|${m[1]}|${m[2]}`;
+              if (seenKeys.has(dedupKey)) continue;
+              seenKeys.add(dedupKey);
+              const priceText = item.offers?.price ? String(item.offers.price) : 'Ver web';
+              events.push({
+                id: `teatro-${Buffer.from(item.url).toString('base64').slice(0, 20)}-${m[1]}`,
+                title: cleanTitle,
+                artistName: cleanArtistOrGroupName(cleanTitle),
+                musicStyle: '',
+                date: m[1],
+                time: m[2],
+                venue: vMeta.venueName,
+                venueTag: vMeta.venueTag,
+                venueColor: vMeta.venueColor,
+                url: item.url,
+                actionLabel: 'Ir a Más info',
+                section: 'A',
+                subType: 'Teatro',
+                prioritySource: 1,
+                hasOriginalSource: true,
+                sourceName: hostname,
+                price: priceText,
+                isFree: /\b(gratis|gratuit[oa]|entrada libre|acceso libre)\b/i.test(priceText)
+              });
+            }
+          } catch (_) {}
+        });
+      }
+
+      return { ok: true, targetUrl, count: events.length, events };
+    } catch (err) {
+      return { ok: false, targetUrl, error: err.message, count: 0, events: [] };
+    }
+  }
+
   async function tryScrape(cleanBase, rawUrl, selectedShowTypes, city, referenceDate) {
     if (cleanBase.includes('vivezaragoza.es')) {
       const res = await scrapeViveZaragoza(rawUrl, selectedShowTypes, city, referenceDate);
@@ -1041,6 +1188,14 @@ function createZaragozaScrapers(shared) {
     if (cleanBase.includes('creedencesound.com')) {
       const res = await scrapeCreedenceSound(rawUrl, city, referenceDate);
       return { label: 'Sala [SALA CREEDENCE]', res };
+    }
+    if (cleanBase.includes('teatrodelmercadozaragoza.com')) {
+      const res = await scrapeZaragozaTeatroTribe(rawUrl, 'Teatro del Mercado', city, referenceDate);
+      return { label: 'Teatro [T. DEL MERCADO]', res };
+    }
+    if (cleanBase.includes('teatroprincipalzaragoza.com')) {
+      const res = await scrapeZaragozaTeatroTribe(rawUrl, 'Teatro Principal', city, referenceDate);
+      return { label: 'Teatro [TEATRO PRINCIPAL]', res };
     }
     if (cleanBase.includes('auditoriozaragoza.com')) {
       const res = await scrapeAuditorioZaragoza(rawUrl, city, referenceDate);
@@ -1077,6 +1232,7 @@ function createZaragozaScrapers(shared) {
     scrapePlanetaCierzo,
     scrapeZaragenda,
     scrapeCreedenceSound,
+    scrapeZaragozaTeatroTribe,
     tryScrape
   };
 }
