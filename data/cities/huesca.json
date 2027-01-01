@@ -1,369 +1,36 @@
 {
   "city": "Huesca",
-  "date": "2026-12-30",
-  "urlsKey": "{\"city\":[\"https://planetacierzo.es/agenda?provincia=2\",\"https://planetacierzo.es/agenda-cultural/cine-Huesca\",\"https://aragonenvivo.com/eventos/\",\"https://radarhuesca.es/agenda/\",\"https://www.eldiariodehuesca.com/agenda.html\",\"https://www.huesca.es/la-ciudad/agenda\",\"https://www.elveintiuno.com/agenda/\",\"https://salaeden.com/conciertos-eventos/\",\"https://conciertos.club/huesca\"],\"festivals\":[\"https://inverfest.com/conciertos/\",\"https://inverfest.com/zgz/\",\"https://negufest.com/\"]}",
+  "date": "2027-01-01",
+  "urlsKey": "{\"city\":[\"https://planetacierzo.es/agenda?provincia=2\",\"https://planetacierzo.es/agenda-cultural/cine-Huesca\",\"https://radarhuesca.es/agenda/\",\"https://www.eldiariodehuesca.com/agenda.html\",\"https://www.huesca.es/la-ciudad/agenda\",\"https://www.elveintiuno.com/agenda/\",\"https://salaeden.com/conciertos-eventos/\",\"https://conciertos.club/huesca\"],\"festivals\":[\"https://inverfest.com/conciertos/\",\"https://inverfest.com/zgz/\",\"https://negufest.com/\",\"https://festivalretina.com/\"]}",
   "events": [
     {
-      "id": "pc-aHR0cHM6Ly9wbGFuZXRh-2026-12-30",
-      "title": "Las locas aventuras de Riply y Pernales y campanadas infantiles",
-      "artistName": "Las locas aventuras de Riply y Pernales y campanadas infantiles",
+      "id": "hes-aHR0cHM6Ly93d3cuaHVl-2027-01-01",
+      "title": "Eventos deportivos en Huesca",
+      "artistName": "Eventos deportivos en Huesca",
       "musicStyle": "",
-      "date": "2026-12-30",
-      "time": "17:30",
-      "venue": "Salón Social, Ontiñena",
-      "venueTag": "SALÓN SOCIAL, ONTI",
-      "venueColor": "#475569",
-      "url": "https://planetacierzo.es/agenda/las-locas-aventuras-de-riply-y-pernales-y-campanadas-infantiles",
-      "section": "A",
-      "subType": "Conciertos",
-      "hasOriginalSource": true,
-      "prioritySource": 2,
-      "sourceName": "planetacierzo.es",
-      "price": "Ver web",
-      "styleTag": "SIN ESPECIFICAR",
-      "styleColor": "#64748b"
-    },
-    {
-      "id": "pc-aHR0cHM6Ly9wbGFuZXRh-2026-12-30",
-      "title": "Fiesta Infantil Fin de Año. Titiriteros de Binéfar: \"Jauja\"",
-      "artistName": "Fiesta Infantil Fin de Año. Titiriteros de Binéfar: \"Jauja\"",
-      "musicStyle": "Electrónica",
-      "date": "2026-12-30",
-      "time": "18:00",
-      "venue": "Palacio de Congresos de Huesca",
-      "venueTag": "PALACIO CONGRESOS",
-      "venueColor": "#ef4444",
-      "url": "https://planetacierzo.es/agenda/fiesta-infantil-fin-de-ano-titiriteros-de-binefar-jauja",
-      "section": "A",
-      "subType": "Conciertos",
-      "hasOriginalSource": true,
-      "prioritySource": 2,
-      "sourceName": "planetacierzo.es",
-      "price": "Ver web",
-      "styleTag": "ELECTRÓNICA",
-      "styleColor": "#06b6d4"
-    },
-    {
-      "id": "pc-aHR0cHM6Ly9wbGFuZXRh-2026-12-30",
-      "title": "Cine: Wildwood. el Bosque Salvaje",
-      "artistName": "Cine: Wildwood. el Bosque Salvaje",
-      "musicStyle": "",
-      "date": "2026-12-30",
-      "time": "18:30",
-      "venue": "Teatro Olimpia",
-      "venueTag": "TEATRO OLIMPIA",
-      "venueColor": "#ef4444",
-      "url": "https://planetacierzo.es/agenda/cine-wildwodd-el-bosque-salvaje",
-      "section": "A",
-      "subType": "Teatro",
-      "hasOriginalSource": true,
-      "prioritySource": 2,
-      "sourceName": "planetacierzo.es",
-      "price": "Ver web"
-    },
-    {
-      "id": "pc-aHR0cHM6Ly9wbGFuZXRh-2026-12-30",
-      "title": "La memoria de la piedra",
-      "artistName": "La memoria de la piedra",
-      "musicStyle": "",
-      "date": "2026-12-30",
-      "time": "19:15",
-      "venue": "Ciudadela de Jaca, Jaca",
-      "venueTag": "CIUDADELA DE JACA,",
-      "venueColor": "#475569",
-      "url": "https://planetacierzo.es/agenda/la-memoria-de-la-piedra-4",
-      "section": "A",
-      "subType": "Conciertos",
-      "hasOriginalSource": true,
-      "prioritySource": 2,
-      "sourceName": "planetacierzo.es",
-      "price": "Ver web",
-      "styleTag": "SIN ESPECIFICAR",
-      "styleColor": "#64748b"
-    },
-    {
-      "id": "rh-aHR0cHM6Ly9yYWRhcmh1-2026-12-30",
-      "title": "Concierto ‘Feliz 2027, una Nochevieja de locos’ · Banda de Música de Huesca",
-      "artistName": "‘Feliz 2027, una Nochevieja de locos’ · Banda de Música de Huesca",
-      "musicStyle": "Clásica",
-      "date": "2026-12-30",
-      "time": "19:30",
-      "venue": "Palacio de Congresos de Huesca",
-      "venueTag": "PALACIO CONGRESOS",
-      "venueColor": "#ef4444",
-      "url": "https://radarhuesca.es/eventos/concierto-feliz-2027-una-nochevieja-de-locos-%c2%b7-banda-de-musica-de-huesca/",
-      "section": "A",
-      "subType": "Conciertos",
-      "hasOriginalSource": true,
-      "prioritySource": 2,
-      "sourceName": "radarhuesca.es",
-      "price": "Ver web",
-      "styleTag": "CLÁSICA",
-      "styleColor": "#6366f1"
-    },
-    {
-      "id": "rh-aHR0cHM6Ly9yYWRhcmh1-2026-12-30",
-      "title": "Fiesta infantil de fin de año: ‘Jauja’ · Titiriteros de Binéfar",
-      "artistName": "Fiesta infantil de fin de año: ‘Jauja’ · Titiriteros de Binéfar",
-      "musicStyle": "Electrónica",
-      "date": "2026-12-30",
-      "time": "19:30",
-      "venue": "Palacio de Congresos de Huesca",
-      "venueTag": "PALACIO CONGRESOS",
-      "venueColor": "#ef4444",
-      "url": "https://radarhuesca.es/eventos/fiesta-infantil-de-fin-de-ano-jauja-%c2%b7-titiriteros-de-binefar/",
-      "section": "A",
-      "subType": "Conciertos",
-      "hasOriginalSource": true,
-      "prioritySource": 2,
-      "sourceName": "radarhuesca.es",
-      "price": "Ver web",
-      "styleTag": "ELECTRÓNICA",
-      "styleColor": "#06b6d4"
-    },
-    {
-      "id": "edh-aHR0cHM6Ly93d3cuZWxk-2026-12-30",
-      "title": "Visitas teatralizadas para descubrir la Navidad y las tradiciones de Huesca",
-      "artistName": "Visitas teatralizadas para descubrir la Navidad y las tradiciones de Huesca",
-      "musicStyle": "",
-      "date": "2026-12-30",
-      "time": "19:30",
-      "venue": "Otros Escenarios (Huesca)",
-      "venueTag": "OTROS ESCENARIOS",
-      "venueColor": "#64748b",
-      "url": "https://www.eldiariodehuesca.com/visitas-teatralizadas-descubrir-navidad-tradiciones-huesca_5859_103.html",
-      "section": "A",
-      "subType": "Teatro",
-      "hasOriginalSource": true,
-      "sourceName": "eldiariodehuesca.com",
-      "price": "Ver web"
-    },
-    {
-      "id": "edh-aHR0cHM6Ly93d3cuZWxk-2026-12-30",
-      "title": "Los Titiriteros de Binéfar despiden el año en Huesca con su espectáculo \"Jauja\"",
-      "artistName": "Los Titiriteros de Binéfar despiden el año en Huesca con su espectáculo \"Jauja\"",
-      "musicStyle": "Electrónica",
-      "date": "2026-12-30",
-      "time": "19:30",
-      "venue": "Otros Escenarios (Huesca)",
-      "venueTag": "OTROS ESCENARIOS",
-      "venueColor": "#64748b",
-      "url": "https://www.eldiariodehuesca.com/titiriteros-binefar-despiden-ano-en-huesca-con-su-espectaculo-jauja_5854_103.html",
-      "section": "A",
-      "subType": "Conciertos",
-      "hasOriginalSource": true,
-      "sourceName": "eldiariodehuesca.com",
-      "price": "Ver web",
-      "styleTag": "ELECTRÓNICA",
-      "styleColor": "#06b6d4"
-    },
-    {
-      "id": "edh-aHR0cHM6Ly93d3cuZWxk-2026-12-30",
-      "title": "La Banda de Música de Huesca despide el año con \"Feliz 2027, una Nochevieja de locos\"",
-      "artistName": "La Banda de Música de Huesca despide el año con \"Feliz 2027, una Nochevieja de locos\"",
-      "musicStyle": "Clásica",
-      "date": "2026-12-30",
-      "time": "19:30",
-      "venue": "Otros Escenarios (Huesca)",
-      "venueTag": "OTROS ESCENARIOS",
-      "venueColor": "#64748b",
-      "url": "https://www.eldiariodehuesca.com/conciertos-musica/banda-musica-huesca-despide-ano-con-feliz-2027-nochevieja-locos_5853_103.html",
-      "section": "A",
-      "subType": "Conciertos",
-      "hasOriginalSource": true,
-      "sourceName": "eldiariodehuesca.com",
-      "price": "Ver web",
-      "styleTag": "CLÁSICA",
-      "styleColor": "#6366f1"
-    },
-    {
-      "id": "pc-aHR0cHM6Ly9wbGFuZXRh-2026-12-30",
-      "title": "Concierto Solidario «Miércoles de Cecina»",
-      "artistName": "Solidario «Miércoles de Cecina»",
-      "musicStyle": "",
-      "date": "2026-12-30",
-      "time": "20:00",
-      "venue": "Palacio de Congresos de Huesca",
-      "venueTag": "PALACIO CONGRESOS",
-      "venueColor": "#ef4444",
-      "url": "https://planetacierzo.es/agenda/concierto-solidario-miercoles-de-cecina",
-      "section": "A",
-      "subType": "Conciertos",
-      "hasOriginalSource": true,
-      "prioritySource": 2,
-      "sourceName": "planetacierzo.es",
-      "price": "Ver web",
-      "styleTag": "SIN ESPECIFICAR",
-      "styleColor": "#64748b"
-    },
-    {
-      "id": "gen-aHR0cHM6Ly9hcmFnb25l-2026-12-30",
-      "title": "ETERNAMENTE PABLO",
-      "artistName": "ETERNAMENTE PABLO",
-      "musicStyle": "",
-      "date": "2026-12-30",
-      "time": "20:00",
-      "venue": "Teatro de las Esquinas",
-      "venueTag": "TEATRO DE LAS ESQU",
-      "venueColor": "#0ea5e9",
-      "url": "https://aragonenvivo.com/evento/eternamente-pablo/",
-      "section": "A",
-      "subType": "Teatro",
-      "hasOriginalSource": true,
-      "prioritySource": 2,
-      "sourceName": "aragonenvivo.com",
-      "price": "27 € €"
-    },
-    {
-      "id": "pc-aHR0cHM6Ly9wbGFuZXRh-2026-12-30",
-      "title": "Banda de Música de Huesca: \"Feliz 2027, una Nochevieja de Locos\"",
-      "artistName": "Banda de Música de Huesca: \"Feliz 2027, una Nochevieja de Locos\"",
-      "musicStyle": "Clásica",
-      "date": "2026-12-30",
-      "time": "20:30",
-      "venue": "Palacio de Congresos de Huesca",
-      "venueTag": "PALACIO CONGRESOS",
-      "venueColor": "#ef4444",
-      "url": "https://planetacierzo.es/agenda/banda-de-musica-de-huesca-feliz-2027-una-nochevieja-de-locos",
-      "section": "A",
-      "subType": "Conciertos",
-      "hasOriginalSource": true,
-      "prioritySource": 2,
-      "sourceName": "planetacierzo.es",
-      "price": "Ver web",
-      "styleTag": "CLÁSICA",
-      "styleColor": "#6366f1"
-    },
-    {
-      "id": "gen-aHR0cHM6Ly9hcmFnb25l-2026-12-30",
-      "title": "NICE FELLAS",
-      "artistName": "NICE FELLAS",
-      "musicStyle": "Rock",
-      "date": "2026-12-30",
-      "time": "21:00",
-      "venue": "Rock & Blues Café",
-      "venueTag": "ROCK & BLUES",
-      "venueColor": "#64748b",
-      "url": "https://aragonenvivo.com/evento/nice-fellas/",
-      "section": "A",
-      "subType": "Conciertos",
-      "hasOriginalSource": true,
-      "prioritySource": 2,
-      "sourceName": "aragonenvivo.com",
-      "price": "Entrada libre €",
-      "styleTag": "ROCK",
-      "styleColor": "#ef4444"
-    },
-    {
-      "id": "gen-aHR0cHM6Ly9hcmFnb25l-2026-12-30",
-      "title": "EL CAPITÁN ELEFANTE",
-      "artistName": "EL CAPITÁN ELEFANTE",
-      "musicStyle": "Rock",
-      "date": "2026-12-30",
-      "time": "21:00",
-      "venue": "Sala Creedence",
-      "venueTag": "SALA CREEDENCE",
-      "venueColor": "#64748b",
-      "url": "https://aragonenvivo.com/evento/el-capitan-elefante-2/",
-      "section": "A",
-      "subType": "Conciertos",
-      "hasOriginalSource": true,
-      "prioritySource": 2,
-      "sourceName": "aragonenvivo.com",
-      "price": "12€/14€ €",
-      "styleTag": "ROCK",
-      "styleColor": "#ef4444"
-    },
-    {
-      "id": "pc-aHR0cHM6Ly9wbGFuZXRh-2026-12-31",
-      "title": "Concierto Vermutero «The Cucumbers»",
-      "artistName": "Vermutero «The Cucumbers»",
-      "musicStyle": "Rock",
-      "date": "2026-12-31",
-      "time": "12:00",
-      "venue": "Palacio de Congresos de Huesca",
-      "venueTag": "PALACIO CONGRESOS",
-      "venueColor": "#ef4444",
-      "url": "https://planetacierzo.es/agenda/concierto-vermutero-the-cucumbers",
-      "section": "A",
-      "subType": "Conciertos",
-      "hasOriginalSource": true,
-      "prioritySource": 2,
-      "sourceName": "planetacierzo.es",
-      "price": "Ver web",
-      "styleTag": "ROCK",
-      "styleColor": "#ef4444"
-    },
-    {
-      "id": "rh-aHR0cHM6Ly9yYWRhcmh1-2026-12-31",
-      "title": "Vermú musical de Nochevieja",
-      "artistName": "Vermú musical de Nochevieja",
-      "musicStyle": "Rock",
-      "date": "2026-12-31",
-      "time": "19:30",
-      "venue": "Plaza de Alfonso el Batallador y Cuatro Esquinas",
-      "venueTag": "PLAZA DE ALFONSO E",
-      "venueColor": "#475569",
-      "url": "https://radarhuesca.es/eventos/vermu-musical-de-nochevieja/",
-      "section": "A",
-      "subType": "Conciertos",
-      "hasOriginalSource": true,
-      "prioritySource": 2,
-      "sourceName": "radarhuesca.es",
-      "price": "Ver web",
-      "styleTag": "ROCK",
-      "styleColor": "#ef4444"
-    },
-    {
-      "id": "gen-aHR0cHM6Ly9hcmFnb25l-2027-01-01",
-      "title": "ANITA SHAKER &#8211; BRAM STOMPER &#8211; GARAGERIKA &#8211; PSYCHOPOMODORO",
-      "artistName": "ANITA SHAKER – BRAM STOMPER – GARAGERIKA – PSYCHOPOMODORO",
-      "musicStyle": "Electrónica",
       "date": "2027-01-01",
-      "time": "01:00",
-      "venue": "Sala Creedence",
-      "venueTag": "SALA CREEDENCE",
+      "time": "09:00",
+      "venue": "Otros Escenarios (Huesca)",
+      "venueTag": "OTROS ESCENARIOS",
       "venueColor": "#64748b",
-      "url": "https://aragonenvivo.com/evento/anita-shaker-bram-stomper-garagerika-psychopomodoro/",
+      "url": "https://www.huesca.es/w/eventos-deportivos-en-huesca?redirect=%2Fla-ciudad%2Fagenda",
       "section": "A",
-      "subType": "Conciertos",
+      "subType": "Teatro",
       "hasOriginalSource": true,
-      "prioritySource": 2,
-      "sourceName": "aragonenvivo.com",
-      "price": "E.L. €",
-      "styleTag": "ELECTRÓNICA",
-      "styleColor": "#06b6d4"
-    },
-    {
-      "id": "gen-aHR0cHM6Ly9hcmFnb25l-2027-01-01",
-      "title": "Kroma ultima fiesta del año &#8211; Nochevieja 2026",
-      "artistName": "Kroma ultima fiesta del año – Nochevieja 2026",
-      "musicStyle": "Electrónica",
-      "date": "2027-01-01",
-      "time": "02:00",
-      "venue": "Sala López",
-      "venueTag": "SALA LÓPEZ",
-      "venueColor": "#475569",
-      "url": "https://aragonenvivo.com/evento/kroma-ultima-fiesta-del-ano-nochevieja-2026/",
-      "section": "A",
-      "subType": "Conciertos",
-      "hasOriginalSource": true,
-      "prioritySource": 2,
-      "sourceName": "aragonenvivo.com",
-      "price": "ANTICIPADA: 20,00€ + GASTOS €",
-      "styleTag": "ELECTRÓNICA",
-      "styleColor": "#06b6d4"
+      "sourceName": "huesca.es",
+      "price": "Ver web",
+      "isFree": false
     },
     {
       "id": "pc-aHR0cHM6Ly9wbGFuZXRh-2027-01-02",
       "title": "Tributo a Cantajuegos",
       "artistName": "Tributo a Cantajuegos",
-      "musicStyle": "Pop",
+      "musicStyle": "Rock",
       "date": "2027-01-02",
       "time": "12:00",
       "venue": "Centro Cultural Manuel Benito Moliner",
       "venueTag": "C.C. BENITO MOLINER",
-      "venueColor": "#e2e8f0",
+      "venueColor": "#f8fafc",
       "url": "https://planetacierzo.es/agenda/tributo-a-cantajuegos",
       "section": "A",
       "subType": "Conciertos",
@@ -371,28 +38,9 @@
       "prioritySource": 2,
       "sourceName": "planetacierzo.es",
       "price": "Ver web",
-      "styleTag": "POP",
-      "styleColor": "#ec4899"
-    },
-    {
-      "id": "gen-aHR0cHM6Ly9hcmFnb25l-2027-01-02",
-      "title": "PIRINEOS GIPSY JAZZ BAND &#8211; PIRINEOS GIPSY JAZZ",
-      "artistName": "PIRINEOS GIPSY JAZZ BAND – PIRINEOS GIPSY JAZZ",
-      "musicStyle": "Jazz",
-      "date": "2027-01-02",
-      "time": "19:00",
-      "venue": "El Refugio del Crápula",
-      "venueTag": "REFUGIO CRÁPULA",
-      "venueColor": "#475569",
-      "url": "https://aragonenvivo.com/evento/pirineos-gipsy-jazz-band-pirineos-gipsy-jazz/",
-      "section": "A",
-      "subType": "Conciertos",
-      "hasOriginalSource": true,
-      "prioritySource": 2,
-      "sourceName": "aragonenvivo.com",
-      "price": "Ver web",
-      "styleTag": "JAZZ",
-      "styleColor": "#f59e0b"
+      "styleTag": "ROCK",
+      "styleColor": "#ef4444",
+      "isFree": false
     },
     {
       "id": "pc-aHR0cHM6Ly9wbGFuZXRh-2027-01-02",
@@ -403,7 +51,7 @@
       "time": "19:30",
       "venue": "Iglesia de San Miguel, Graus",
       "venueTag": "IGLESIA DE SAN MIG",
-      "venueColor": "#475569",
+      "venueColor": "#64748b",
       "url": "https://planetacierzo.es/agenda/concierto-de-ano-nuevo-de-la-coral-villa-de-graus",
       "section": "A",
       "subType": "Conciertos",
@@ -412,18 +60,19 @@
       "sourceName": "planetacierzo.es",
       "price": "Ver web",
       "styleTag": "CLÁSICA",
-      "styleColor": "#6366f1"
+      "styleColor": "#6366f1",
+      "isFree": false
     },
     {
       "id": "rh-aHR0cHM6Ly9yYWRhcmh1-2027-01-02",
       "title": "Espectáculo musical ‘Tributo a Cantajuegos’ · Grupo Súper Éxitos",
       "artistName": "Espectáculo musical ‘Tributo a Cantajuegos’ · Grupo Súper Éxitos",
-      "musicStyle": "Pop",
+      "musicStyle": "Rock",
       "date": "2027-01-02",
       "time": "19:30",
       "venue": "Centro Cultural Manuel Benito Moliner",
       "venueTag": "C.C. BENITO MOLINER",
-      "venueColor": "#e2e8f0",
+      "venueColor": "#f8fafc",
       "url": "https://radarhuesca.es/eventos/espectaculo-musical-tributo-a-cantajuegos-%c2%b7-grupo-super-exitos/",
       "section": "A",
       "subType": "Conciertos",
@@ -431,8 +80,9 @@
       "prioritySource": 2,
       "sourceName": "radarhuesca.es",
       "price": "Ver web",
-      "styleTag": "POP",
-      "styleColor": "#ec4899"
+      "styleTag": "ROCK",
+      "styleColor": "#ef4444",
+      "isFree": false
     },
     {
       "id": "pc-aHR0cHM6Ly9wbGFuZXRh-2027-01-02",
@@ -450,105 +100,8 @@
       "hasOriginalSource": true,
       "prioritySource": 2,
       "sourceName": "planetacierzo.es",
-      "price": "Ver web"
-    },
-    {
-      "id": "gen-aHR0cHM6Ly9hcmFnb25l-2027-01-02",
-      "title": "THE ERIC CLAPTON EXPERIENCE",
-      "artistName": "THE ERIC CLAPTON EXPERIENCE",
-      "musicStyle": "",
-      "date": "2027-01-02",
-      "time": "20:00",
-      "venue": "Teatro de las Esquinas",
-      "venueTag": "TEATRO DE LAS ESQU",
-      "venueColor": "#0ea5e9",
-      "url": "https://aragonenvivo.com/evento/the-eric-clapton-experience/",
-      "section": "A",
-      "subType": "Teatro",
-      "hasOriginalSource": true,
-      "prioritySource": 2,
-      "sourceName": "aragonenvivo.com",
-      "price": "29,5 € €"
-    },
-    {
-      "id": "gen-aHR0cHM6Ly9hcmFnb25l-2027-01-02",
-      "title": "La Doloritas, The Hermetics &#038; Start Apart a favor de la Fundación San Blas.",
-      "artistName": "La Doloritas, The Hermetics & Start Apart a favor de la Fundación San Blas.",
-      "musicStyle": "Electrónica",
-      "date": "2027-01-02",
-      "time": "20:30",
-      "venue": "La Lata de Bombillas",
-      "venueTag": "LATA BOMBILLAS",
-      "venueColor": "#475569",
-      "url": "https://aragonenvivo.com/evento/la-doloritas-the-hermetics-start-apart-a-favor-de-la-fundacion-san-blas/",
-      "section": "A",
-      "subType": "Conciertos",
-      "hasOriginalSource": true,
-      "prioritySource": 2,
-      "sourceName": "aragonenvivo.com",
-      "price": "14 € €",
-      "styleTag": "ELECTRÓNICA",
-      "styleColor": "#06b6d4"
-    },
-    {
-      "id": "gen-aHR0cHM6Ly9hcmFnb25l-2027-01-02",
-      "title": "THE ROADHOUSE",
-      "artistName": "THE ROADHOUSE",
-      "musicStyle": "Rock",
-      "date": "2027-01-02",
-      "time": "21:00",
-      "venue": "Rock & Blues Café",
-      "venueTag": "ROCK & BLUES",
-      "venueColor": "#64748b",
-      "url": "https://aragonenvivo.com/evento/the-roadhouse-2/",
-      "section": "A",
-      "subType": "Conciertos",
-      "hasOriginalSource": true,
-      "prioritySource": 2,
-      "sourceName": "aragonenvivo.com",
-      "price": "Entrada libre €",
-      "styleTag": "ROCK",
-      "styleColor": "#ef4444"
-    },
-    {
-      "id": "gen-aHR0cHM6Ly9hcmFnb25l-2027-01-02",
-      "title": "MAMBO PARTY- CONCIERTO APLAZADO",
-      "artistName": "MAMBO PARTY- CONCIERTO APLAZADO",
-      "musicStyle": "Electrónica",
-      "date": "2027-01-02",
-      "time": "21:00",
-      "venue": "La Casa del Loco",
-      "venueTag": "LA CASA DEL LOCO",
-      "venueColor": "#475569",
-      "url": "https://aragonenvivo.com/evento/manbo-party/",
-      "section": "A",
-      "subType": "Conciertos",
-      "hasOriginalSource": true,
-      "prioritySource": 2,
-      "sourceName": "aragonenvivo.com",
-      "price": "12€ – 15€ €",
-      "styleTag": "ELECTRÓNICA",
-      "styleColor": "#06b6d4"
-    },
-    {
-      "id": "pc-aHR0cHM6Ly9wbGFuZXRh-2027-01-03",
-      "title": "Johann Strauss. Gran Concierto de Año Nuevo",
-      "artistName": "Johann Strauss. Gran Concierto de Año Nuevo",
-      "musicStyle": "Clásica",
-      "date": "2027-01-03",
-      "time": "18:00",
-      "venue": "Palacio de Congresos de Huesca",
-      "venueTag": "PALACIO CONGRESOS",
-      "venueColor": "#ef4444",
-      "url": "https://planetacierzo.es/agenda/johann-strauss-gran-concierto-de-ano-nuevo",
-      "section": "A",
-      "subType": "Conciertos",
-      "hasOriginalSource": true,
-      "prioritySource": 2,
-      "sourceName": "planetacierzo.es",
       "price": "Ver web",
-      "styleTag": "CLÁSICA",
-      "styleColor": "#6366f1"
+      "isFree": false
     },
     {
       "id": "pc-aHR0cHM6Ly9wbGFuZXRh-2027-01-03",
@@ -566,7 +119,8 @@
       "hasOriginalSource": true,
       "prioritySource": 2,
       "sourceName": "planetacierzo.es",
-      "price": "Ver web"
+      "price": "Ver web",
+      "isFree": false
     },
     {
       "id": "pc-aHR0cHM6Ly9wbGFuZXRh-2027-01-03",
@@ -577,7 +131,7 @@
       "time": "18:30",
       "venue": "Palacio de Congresos de Huesca",
       "venueTag": "PALACIO CONGRESOS",
-      "venueColor": "#ef4444",
+      "venueColor": "#3b82f6",
       "url": "https://planetacierzo.es/agenda/magia-el-laberinto-del-tiempo",
       "section": "A",
       "subType": "Conciertos",
@@ -586,7 +140,8 @@
       "sourceName": "planetacierzo.es",
       "price": "Ver web",
       "styleTag": "SIN ESPECIFICAR",
-      "styleColor": "#64748b"
+      "styleColor": "#64748b",
+      "isFree": false
     },
     {
       "id": "pc-aHR0cHM6Ly9wbGFuZXRh-2027-01-03",
@@ -595,9 +150,9 @@
       "musicStyle": "Clásica",
       "date": "2027-01-03",
       "time": "19:00",
-      "venue": "Auditorio La Colina, Sabiñánigo",
-      "venueTag": "AUDITORIO LA COLIN",
-      "venueColor": "#475569",
+      "venue": "Auditorio de Huesca",
+      "venueTag": "AUDITORIO HUESCA",
+      "venueColor": "#64748b",
       "url": "https://planetacierzo.es/agenda/concierto-de-navidad-de-la-banda-de-musica-chicoten",
       "section": "A",
       "subType": "Conciertos",
@@ -606,25 +161,8 @@
       "sourceName": "planetacierzo.es",
       "price": "Ver web",
       "styleTag": "CLÁSICA",
-      "styleColor": "#6366f1"
-    },
-    {
-      "id": "gen-aHR0cHM6Ly9hcmFnb25l-2027-01-03",
-      "title": "SOMARDAS COMEDY &#8211; ESPECIAL FIN DE AÑO",
-      "artistName": "SOMARDAS COMEDY – ESPECIAL FIN DE AÑO",
-      "musicStyle": "",
-      "date": "2027-01-03",
-      "time": "19:00",
-      "venue": "El Refugio del Crápula",
-      "venueTag": "REFUGIO CRÁPULA",
-      "venueColor": "#a855f7",
-      "url": "https://aragonenvivo.com/evento/somardas-comedy-especial-fin-de-ano-2/",
-      "section": "A",
-      "subType": "Teatro",
-      "hasOriginalSource": true,
-      "prioritySource": 2,
-      "sourceName": "aragonenvivo.com",
-      "price": "10 € €"
+      "styleColor": "#6366f1",
+      "isFree": false
     },
     {
       "id": "pc-aHR0cHM6Ly9wbGFuZXRh-2027-01-03",
@@ -635,7 +173,7 @@
       "time": "19:30",
       "venue": "Catedral de Santa María del Romeral, Monzón",
       "venueTag": "CATEDRAL DE SANTA",
-      "venueColor": "#475569",
+      "venueColor": "#64748b",
       "url": "https://planetacierzo.es/agenda/concierto-de-ano-nuevo-christmas-lights-musica-inglesa-y-norteamericana-de-navidad",
       "section": "A",
       "subType": "Conciertos",
@@ -644,25 +182,29 @@
       "sourceName": "planetacierzo.es",
       "price": "Ver web",
       "styleTag": "CLÁSICA",
-      "styleColor": "#6366f1"
+      "styleColor": "#6366f1",
+      "isFree": false
     },
     {
-      "id": "gen-aHR0cHM6Ly9hcmFnb25l-2027-01-03",
-      "title": "ARIADNA REDONDO",
-      "artistName": "ARIADNA REDONDO",
-      "musicStyle": "",
+      "id": "rh-aHR0cHM6Ly9yYWRhcmh1-2027-01-03",
+      "title": "Concierto ‘Johann Strauss. Gran Concierto de Año Nuevo’",
+      "artistName": "‘Johann Strauss. Gran Concierto de Año Nuevo’",
+      "musicStyle": "Clásica",
       "date": "2027-01-03",
-      "time": "20:00",
-      "venue": "Rock & Blues Café",
-      "venueTag": "ROCK & BLUES",
-      "venueColor": "#f59e0b",
-      "url": "https://aragonenvivo.com/evento/ariadna-redondo/",
+      "time": "19:30",
+      "venue": "Palacio de Congresos de Huesca",
+      "venueTag": "PALACIO CONGRESOS",
+      "venueColor": "#3b82f6",
+      "url": "https://radarhuesca.es/eventos/concierto-johann-strauss-gran-concierto-de-ano-nuevo/",
       "section": "A",
-      "subType": "Teatro",
+      "subType": "Conciertos",
       "hasOriginalSource": true,
       "prioritySource": 2,
-      "sourceName": "aragonenvivo.com",
-      "price": "Entrada libre €"
+      "sourceName": "radarhuesca.es",
+      "price": "Ver web",
+      "styleTag": "CLÁSICA",
+      "styleColor": "#6366f1",
+      "isFree": false
     },
     {
       "id": "pc-aHR0cHM6Ly9wbGFuZXRh-2027-01-04",
@@ -680,7 +222,8 @@
       "hasOriginalSource": true,
       "prioritySource": 2,
       "sourceName": "planetacierzo.es",
-      "price": "Ver web"
+      "price": "Ver web",
+      "isFree": false
     },
     {
       "id": "hes-aHR0cHM6Ly93d3cuaHVl-2027-01-04",
@@ -697,7 +240,8 @@
       "subType": "Teatro",
       "hasOriginalSource": true,
       "sourceName": "huesca.es",
-      "price": "Ver web"
+      "price": "Ver web",
+      "isFree": false
     },
     {
       "id": "pc-aHR0cHM6Ly9wbGFuZXRh-2027-01-04",
@@ -708,7 +252,7 @@
       "time": "19:00",
       "venue": "Biblioteca Municipal Antonio Beltrán, Sariñena",
       "venueTag": "BIBLIOTECA MUNICIP",
-      "venueColor": "#475569",
+      "venueColor": "#64748b",
       "url": "https://planetacierzo.es/agenda/presentacion-de-minglanas-y-un-par-de-higos-de-pablo-fantova-ullod",
       "section": "A",
       "subType": "Conciertos",
@@ -717,7 +261,8 @@
       "sourceName": "planetacierzo.es",
       "price": "Ver web",
       "styleTag": "SIN ESPECIFICAR",
-      "styleColor": "#64748b"
+      "styleColor": "#64748b",
+      "isFree": false
     },
     {
       "id": "rh-aHR0cHM6Ly9yYWRhcmh1-2027-01-07",
@@ -735,7 +280,8 @@
       "hasOriginalSource": true,
       "prioritySource": 2,
       "sourceName": "radarhuesca.es",
-      "price": "Ver web"
+      "price": "Ver web",
+      "isFree": false
     },
     {
       "id": "rh-aHR0cHM6Ly9yYWRhcmh1-2027-01-08",
@@ -753,7 +299,8 @@
       "hasOriginalSource": true,
       "prioritySource": 2,
       "sourceName": "radarhuesca.es",
-      "price": "Ver web"
+      "price": "Ver web",
+      "isFree": false
     },
     {
       "id": "pc-aHR0cHM6Ly9wbGFuZXRh-2027-01-08",
@@ -764,7 +311,7 @@
       "time": "20:30",
       "venue": "Palacio de Congresos de Huesca",
       "venueTag": "PALACIO CONGRESOS",
-      "venueColor": "#ef4444",
+      "venueColor": "#3b82f6",
       "url": "https://planetacierzo.es/agenda/el-cascanueces-tchaikovsky-ivanov",
       "section": "A",
       "subType": "Conciertos",
@@ -773,7 +320,8 @@
       "sourceName": "planetacierzo.es",
       "price": "Ver web",
       "styleTag": "CLÁSICA",
-      "styleColor": "#6366f1"
+      "styleColor": "#6366f1",
+      "isFree": false
     },
     {
       "id": "pc-aHR0cHM6Ly9wbGFuZXRh-2027-01-08",
@@ -784,7 +332,7 @@
       "time": "23:00",
       "venue": "Sala El Veintiuno",
       "venueTag": "EL VEINTIUNO",
-      "venueColor": "#3b82f6",
+      "venueColor": "#ef4444",
       "url": "https://planetacierzo.es/agenda/drugos",
       "section": "A",
       "subType": "Conciertos",
@@ -793,7 +341,8 @@
       "sourceName": "planetacierzo.es",
       "price": "Ver web",
       "styleTag": "ROCK",
-      "styleColor": "#ef4444"
+      "styleColor": "#ef4444",
+      "isFree": false
     },
     {
       "id": "pc-aHR0cHM6Ly9wbGFuZXRh-2027-01-09",
@@ -802,9 +351,9 @@
       "musicStyle": "Clásica",
       "date": "2027-01-09",
       "time": "19:00",
-      "venue": "Centro Cívico Santiago Escartín Otín, Huesca",
-      "venueTag": "SANTIAGO ESCARTÍN",
-      "venueColor": "#475569",
+      "venue": "Centro Cívico Santiago Escartín Otín",
+      "venueTag": "CENTRO CÍVICO",
+      "venueColor": "#64748b",
       "url": "https://planetacierzo.es/agenda/orquesta-de-pulso-y-pua-atenea",
       "section": "A",
       "subType": "Conciertos",
@@ -813,18 +362,19 @@
       "sourceName": "planetacierzo.es",
       "price": "Ver web",
       "styleTag": "CLÁSICA",
-      "styleColor": "#6366f1"
+      "styleColor": "#6366f1",
+      "isFree": false
     },
     {
       "id": "rh-aHR0cHM6Ly9yYWRhcmh1-2027-01-09",
       "title": "Concierto Pulso y Púa Atenea: ‘Mil emociones’",
       "artistName": "Pulso y Púa Atenea: ‘Mil emociones’",
-      "musicStyle": "Clásica",
+      "musicStyle": "",
       "date": "2027-01-09",
       "time": "19:30",
       "venue": "Centro Cultural Manuel Benito Moliner",
       "venueTag": "C.C. BENITO MOLINER",
-      "venueColor": "#e2e8f0",
+      "venueColor": "#f8fafc",
       "url": "https://radarhuesca.es/eventos/concierto-pulso-y-pua-atenea-mil-emociones/",
       "section": "A",
       "subType": "Conciertos",
@@ -832,8 +382,9 @@
       "prioritySource": 2,
       "sourceName": "radarhuesca.es",
       "price": "Ver web",
-      "styleTag": "CLÁSICA",
-      "styleColor": "#6366f1"
+      "styleTag": "SIN ESPECIFICAR",
+      "styleColor": "#64748b",
+      "isFree": false
     },
     {
       "id": "rh-aHR0cHM6Ly9yYWRhcmh1-2027-01-12",
@@ -851,7 +402,8 @@
       "hasOriginalSource": true,
       "prioritySource": 2,
       "sourceName": "radarhuesca.es",
-      "price": "Ver web"
+      "price": "Ver web",
+      "isFree": false
     },
     {
       "id": "rh-aHR0cHM6Ly9yYWRhcmh1-2027-01-12",
@@ -869,7 +421,8 @@
       "hasOriginalSource": true,
       "prioritySource": 2,
       "sourceName": "radarhuesca.es",
-      "price": "Ver web"
+      "price": "Ver web",
+      "isFree": false
     },
     {
       "id": "rh-aHR0cHM6Ly9yYWRhcmh1-2027-01-12",
@@ -879,15 +432,16 @@
       "date": "2027-01-12",
       "time": "19:30",
       "venue": "Centro Cívico Santiago Escartín Otín",
-      "venueTag": "SANTIAGO ESCARTÍN",
-      "venueColor": "#f59e0b",
+      "venueTag": "CENTRO CÍVICO",
+      "venueColor": "#e11d48",
       "url": "https://radarhuesca.es/eventos/taller-de-tapices-tejiendo-comunidad-16/",
       "section": "A",
       "subType": "Teatro",
       "hasOriginalSource": true,
       "prioritySource": 2,
       "sourceName": "radarhuesca.es",
-      "price": "Ver web"
+      "price": "Ver web",
+      "isFree": false
     },
     {
       "id": "rh-aHR0cHM6Ly9yYWRhcmh1-2027-01-14",
@@ -905,7 +459,8 @@
       "hasOriginalSource": true,
       "prioritySource": 2,
       "sourceName": "radarhuesca.es",
-      "price": "Ver web"
+      "price": "Ver web",
+      "isFree": false
     },
     {
       "id": "pc-aHR0cHM6Ly9wbGFuZXRh-2027-01-14",
@@ -923,7 +478,8 @@
       "hasOriginalSource": true,
       "prioritySource": 2,
       "sourceName": "planetacierzo.es",
-      "price": "Ver web"
+      "price": "Ver web",
+      "isFree": false
     },
     {
       "id": "pc-aHR0cHM6Ly9wbGFuZXRh-2027-01-14",
@@ -941,7 +497,8 @@
       "hasOriginalSource": true,
       "prioritySource": 2,
       "sourceName": "planetacierzo.es",
-      "price": "Ver web"
+      "price": "Ver web",
+      "isFree": false
     },
     {
       "id": "pc-aHR0cHM6Ly9wbGFuZXRh-2027-01-15",
@@ -952,7 +509,7 @@
       "time": "20:00",
       "venue": "Palacio de Congresos de Huesca",
       "venueTag": "PALACIO CONGRESOS",
-      "venueColor": "#ef4444",
+      "venueColor": "#3b82f6",
       "url": "https://planetacierzo.es/agenda/joven-orquesta-nacional-de-espana-jonde-1",
       "section": "A",
       "subType": "Conciertos",
@@ -961,18 +518,19 @@
       "sourceName": "planetacierzo.es",
       "price": "Ver web",
       "styleTag": "CLÁSICA",
-      "styleColor": "#6366f1"
+      "styleColor": "#6366f1",
+      "isFree": false
     },
     {
       "id": "pc-aHR0cHM6Ly9wbGFuZXRh-2027-01-15",
       "title": "Triángulo de Amor Bizarro",
       "artistName": "Triángulo de Amor Bizarro",
-      "musicStyle": "Rock",
+      "musicStyle": "Indie / Alternativo",
       "date": "2027-01-15",
       "time": "23:00",
       "venue": "Sala El Veintiuno",
       "venueTag": "EL VEINTIUNO",
-      "venueColor": "#3b82f6",
+      "venueColor": "#ef4444",
       "url": "https://planetacierzo.es/agenda/triangulo-de-amor-bizarro",
       "section": "A",
       "subType": "Conciertos",
@@ -980,8 +538,9 @@
       "prioritySource": 2,
       "sourceName": "planetacierzo.es",
       "price": "Ver web",
-      "styleTag": "ROCK",
-      "styleColor": "#ef4444"
+      "styleTag": "INDIE / ALT",
+      "styleColor": "#10b981",
+      "isFree": false
     },
     {
       "id": "rh-aHR0cHM6Ly9yYWRhcmh1-2027-01-16",
@@ -999,28 +558,67 @@
       "hasOriginalSource": true,
       "prioritySource": 2,
       "sourceName": "radarhuesca.es",
-      "price": "Ver web"
+      "price": "Ver web",
+      "isFree": false
     },
     {
-      "id": "cc-aHR0cHM6Ly9jb25jaWVy-2027-01-16",
+      "id": "pc-aHR0cHM6Ly9wbGFuZXRh-2027-01-16",
+      "title": "Joglars. el Retablo de las Maravillas",
+      "artistName": "Joglars. el Retablo de las Maravillas",
+      "musicStyle": "",
+      "date": "2027-01-16",
+      "time": "20:30",
+      "venue": "Teatro Olimpia",
+      "venueTag": "TEATRO OLIMPIA",
+      "venueColor": "#ef4444",
+      "url": "https://planetacierzo.es/agenda/joglars-el-retablo-de-las-maravillas",
+      "section": "A",
+      "subType": "Teatro",
+      "hasOriginalSource": true,
+      "prioritySource": 2,
+      "sourceName": "planetacierzo.es",
+      "price": "Ver web",
+      "isFree": false
+    },
+    {
+      "id": "pc-aHR0cHM6Ly9wbGFuZXRh-2027-01-16",
+      "title": "Teatro «Sobras Completas. Vol 1. la Odisea»",
+      "artistName": "Teatro «Sobras Completas. Vol 1. la Odisea»",
+      "musicStyle": "",
+      "date": "2027-01-16",
+      "time": "20:30",
+      "venue": "Palacio de Congresos de Huesca",
+      "venueTag": "PALACIO CONGRESOS",
+      "venueColor": "#0ea5e9",
+      "url": "https://planetacierzo.es/agenda/teatro-sobras-completas-vol-1-la-odisea",
+      "section": "A",
+      "subType": "Teatro",
+      "hasOriginalSource": true,
+      "prioritySource": 2,
+      "sourceName": "planetacierzo.es",
+      "price": "Ver web",
+      "isFree": false
+    },
+    {
+      "id": "pc-aHR0cHM6Ly9wbGFuZXRh-2027-01-16",
       "title": "Uña y Carne",
       "artistName": "Uña y Carne",
-      "musicStyle": "Latino / Mestizaje",
+      "musicStyle": "",
       "date": "2027-01-16",
-      "time": "22:00",
-      "venue": "El Veintiuno",
+      "time": "23:00",
+      "venue": "Sala El Veintiuno",
       "venueTag": "EL VEINTIUNO",
-      "venueColor": "#3b82f6",
-      "url": "https://conciertos.club/huesca/conciertos/130614-una-y-carne",
-      "actionLabel": "Ir a Más info",
+      "venueColor": "#ef4444",
+      "url": "https://planetacierzo.es/agenda/una-y-carne",
       "section": "A",
       "subType": "Conciertos",
       "hasOriginalSource": true,
-      "prioritySource": 1,
-      "sourceName": "conciertos.club",
+      "prioritySource": 2,
+      "sourceName": "planetacierzo.es",
       "price": "Ver web",
-      "styleTag": "LATINO / SKA",
-      "styleColor": "#14b8a6"
+      "styleTag": "SIN ESPECIFICAR",
+      "styleColor": "#64748b",
+      "isFree": false
     },
     {
       "id": "rh-aHR0cHM6Ly9yYWRhcmh1-2027-01-17",
@@ -1038,7 +636,8 @@
       "hasOriginalSource": true,
       "prioritySource": 2,
       "sourceName": "radarhuesca.es",
-      "price": "Ver web"
+      "price": "Ver web",
+      "isFree": false
     },
     {
       "id": "rh-aHR0cHM6Ly9yYWRhcmh1-2027-01-18",
@@ -1056,7 +655,8 @@
       "hasOriginalSource": true,
       "prioritySource": 2,
       "sourceName": "radarhuesca.es",
-      "price": "Ver web"
+      "price": "Ver web",
+      "isFree": false
     },
     {
       "id": "pc-aHR0cHM6Ly9wbGFuZXRh-2027-01-19",
@@ -1074,46 +674,90 @@
       "hasOriginalSource": true,
       "prioritySource": 2,
       "sourceName": "planetacierzo.es",
-      "price": "Ver web"
-    },
-    {
-      "id": "cc-aHR0cHM6Ly9jb25jaWVy-2027-01-23",
-      "title": "Soleá Morente",
-      "artistName": "Soleá Morente",
-      "musicStyle": "Rock",
-      "date": "2027-01-23",
-      "time": "23:00",
-      "venue": "El Veintiuno",
-      "venueTag": "EL VEINTIUNO",
-      "venueColor": "#3b82f6",
-      "url": "https://conciertos.club/huesca/conciertos/130617-solea-morente",
-      "actionLabel": "Ir a Más info",
-      "section": "A",
-      "subType": "Conciertos",
-      "hasOriginalSource": true,
-      "prioritySource": 1,
-      "sourceName": "conciertos.club",
       "price": "Ver web",
-      "styleTag": "ROCK",
-      "styleColor": "#ef4444"
+      "isFree": false
     },
     {
-      "id": "rh-aHR0cHM6Ly9yYWRhcmh1-2027-01-24",
-      "title": "David Guapo: ‘que no nos frunjan la fiesta1’",
-      "artistName": "David Guapo: ‘que no nos frunjan la fiesta1’",
+      "id": "pc-aHR0cHM6Ly9wbGFuZXRh-2027-01-20",
+      "title": "EL Viaje (Cadis Huesca)",
+      "artistName": "EL Viaje (Cadis Huesca)",
       "musicStyle": "",
-      "date": "2027-01-24",
-      "time": "19:30",
-      "venue": "Palacio de Congresos de Huesca",
-      "venueTag": "PALACIO CONGRESOS",
-      "venueColor": "#0ea5e9",
-      "url": "https://radarhuesca.es/eventos/david-guapo-que-no-nos-frunjan-la-fiesta1/",
+      "date": "2027-01-20",
+      "time": "20:00",
+      "venue": "Centro Cívico Santiago Escartín Otín",
+      "venueTag": "CENTRO CÍVICO",
+      "venueColor": "#e11d48",
+      "url": "https://planetacierzo.es/agenda/el-viaje-cadis-huesca",
       "section": "A",
       "subType": "Teatro",
       "hasOriginalSource": true,
       "prioritySource": 2,
-      "sourceName": "radarhuesca.es",
-      "price": "Ver web"
+      "sourceName": "planetacierzo.es",
+      "price": "Ver web",
+      "isFree": false
+    },
+    {
+      "id": "pc-aHR0cHM6Ly9wbGFuZXRh-2027-01-23",
+      "title": "Soleá Morente",
+      "artistName": "Soleá Morente",
+      "musicStyle": "Pop",
+      "date": "2027-01-23",
+      "time": "23:00",
+      "venue": "Sala El Veintiuno",
+      "venueTag": "EL VEINTIUNO",
+      "venueColor": "#ef4444",
+      "url": "https://planetacierzo.es/agenda/solea-morente",
+      "section": "A",
+      "subType": "Conciertos",
+      "hasOriginalSource": true,
+      "prioritySource": 2,
+      "sourceName": "planetacierzo.es",
+      "price": "Ver web",
+      "styleTag": "POP",
+      "styleColor": "#ec4899",
+      "isFree": false
+    },
+    {
+      "id": "pc-aHR0cHM6Ly9wbGFuZXRh-2027-01-24",
+      "title": "David Guapo: \"Que No Nos Frunjan la Fiesta1\"",
+      "artistName": "David Guapo: \"Que No Nos Frunjan la Fiesta1\"",
+      "musicStyle": "Pop",
+      "date": "2027-01-24",
+      "time": "18:00",
+      "venue": "Palacio de Congresos de Huesca",
+      "venueTag": "PALACIO CONGRESOS",
+      "venueColor": "#3b82f6",
+      "url": "https://planetacierzo.es/agenda/david-guapo-que-no-nos-frunjan-la-fiesta1",
+      "section": "A",
+      "subType": "Conciertos",
+      "hasOriginalSource": true,
+      "prioritySource": 2,
+      "sourceName": "planetacierzo.es",
+      "price": "Ver web",
+      "styleTag": "POP",
+      "styleColor": "#ec4899",
+      "isFree": false
+    },
+    {
+      "id": "pc-aHR0cHM6Ly9wbGFuZXRh-2027-01-25",
+      "title": "Johann Strauss. Gran Concierto de Año Nuevo",
+      "artistName": "Johann Strauss. Gran Concierto de Año Nuevo",
+      "musicStyle": "Clásica",
+      "date": "2027-01-25",
+      "time": "20:30",
+      "venue": "Palacio de Congresos de Huesca",
+      "venueTag": "PALACIO CONGRESOS",
+      "venueColor": "#3b82f6",
+      "url": "https://planetacierzo.es/agenda/johann-strauss-gran-concierto-de-ano-nuevo",
+      "section": "A",
+      "subType": "Conciertos",
+      "hasOriginalSource": true,
+      "prioritySource": 2,
+      "sourceName": "planetacierzo.es",
+      "price": "Ver web",
+      "styleTag": "CLÁSICA",
+      "styleColor": "#6366f1",
+      "isFree": false
     },
     {
       "id": "pc-aHR0cHM6Ly9wbGFuZXRh-2027-01-26",
@@ -1131,7 +775,8 @@
       "hasOriginalSource": true,
       "prioritySource": 2,
       "sourceName": "planetacierzo.es",
-      "price": "Ver web"
+      "price": "Ver web",
+      "isFree": false
     },
     {
       "id": "rh-aHR0cHM6Ly9yYWRhcmh1-2027-01-28",
@@ -1149,7 +794,8 @@
       "hasOriginalSource": true,
       "prioritySource": 2,
       "sourceName": "radarhuesca.es",
-      "price": "Ver web"
+      "price": "Ver web",
+      "isFree": false
     },
     {
       "id": "pc-aHR0cHM6Ly9wbGFuZXRh-2027-01-28",
@@ -1167,7 +813,8 @@
       "hasOriginalSource": true,
       "prioritySource": 2,
       "sourceName": "planetacierzo.es",
-      "price": "Ver web"
+      "price": "Ver web",
+      "isFree": false
     },
     {
       "id": "pc-aHR0cHM6Ly9wbGFuZXRh-2027-01-29",
@@ -1185,7 +832,8 @@
       "hasOriginalSource": true,
       "prioritySource": 2,
       "sourceName": "planetacierzo.es",
-      "price": "Ver web"
+      "price": "Ver web",
+      "isFree": false
     },
     {
       "id": "rh-aHR0cHM6Ly9yYWRhcmh1-2027-01-29",
@@ -1203,7 +851,8 @@
       "hasOriginalSource": true,
       "prioritySource": 2,
       "sourceName": "radarhuesca.es",
-      "price": "Ver web"
+      "price": "Ver web",
+      "isFree": false
     },
     {
       "id": "pc-aHR0cHM6Ly9wbGFuZXRh-2027-01-30",
@@ -1221,7 +870,8 @@
       "hasOriginalSource": true,
       "prioritySource": 2,
       "sourceName": "planetacierzo.es",
-      "price": "Ver web"
+      "price": "Ver web",
+      "isFree": false
     },
     {
       "id": "rh-aHR0cHM6Ly9yYWRhcmh1-2027-01-30",
@@ -1239,7 +889,8 @@
       "hasOriginalSource": true,
       "prioritySource": 2,
       "sourceName": "radarhuesca.es",
-      "price": "Ver web"
+      "price": "Ver web",
+      "isFree": false
     },
     {
       "id": "rh-aHR0cHM6Ly9yYWRhcmh1-2027-01-30",
@@ -1257,7 +908,8 @@
       "hasOriginalSource": true,
       "prioritySource": 2,
       "sourceName": "radarhuesca.es",
-      "price": "Ver web"
+      "price": "Ver web",
+      "isFree": false
     },
     {
       "id": "rh-aHR0cHM6Ly9yYWRhcmh1-2027-01-30",
@@ -1275,7 +927,8 @@
       "hasOriginalSource": true,
       "prioritySource": 2,
       "sourceName": "radarhuesca.es",
-      "price": "Ver web"
+      "price": "Ver web",
+      "isFree": false
     },
     {
       "id": "pc-aHR0cHM6Ly9wbGFuZXRh-2027-01-31",
@@ -1293,25 +946,8 @@
       "hasOriginalSource": true,
       "prioritySource": 2,
       "sourceName": "planetacierzo.es",
-      "price": "Ver web"
-    },
-    {
-      "id": "rh-aHR0cHM6Ly9yYWRhcmh1-2027-01-31",
-      "title": "Magia y humor ‘Torpeza obliga’ · Civi-Civiac · Festival ALUCINE",
-      "artistName": "Magia y humor ‘Torpeza obliga’ · Civi-Civiac · Festival ALUCINE",
-      "musicStyle": "",
-      "date": "2027-01-31",
-      "time": "19:30",
-      "venue": "Teatro Olimpia",
-      "venueTag": "TEATRO OLIMPIA",
-      "venueColor": "#ef4444",
-      "url": "https://radarhuesca.es/eventos/magia-y-humor-torpeza-obliga-%c2%b7-civi-civiac-%c2%b7-festival-alucine/",
-      "section": "A",
-      "subType": "Teatro",
-      "hasOriginalSource": true,
-      "prioritySource": 2,
-      "sourceName": "radarhuesca.es",
-      "price": "Ver web"
+      "price": "Ver web",
+      "isFree": false
     },
     {
       "id": "rh-aHR0cHM6Ly9yYWRhcmh1-2027-01-31",
@@ -1329,7 +965,27 @@
       "hasOriginalSource": true,
       "prioritySource": 2,
       "sourceName": "radarhuesca.es",
-      "price": "Ver web"
+      "price": "Ver web",
+      "isFree": false
+    },
+    {
+      "id": "rh-aHR0cHM6Ly9yYWRhcmh1-2027-01-31",
+      "title": "Magia y humor ‘Torpeza obliga’ · Civi-Civiac · Festival ALUCINE",
+      "artistName": "Magia y humor ‘Torpeza obliga’ · Civi-Civiac · Festival ALUCINE",
+      "musicStyle": "",
+      "date": "2027-01-31",
+      "time": "19:30",
+      "venue": "Teatro Olimpia",
+      "venueTag": "TEATRO OLIMPIA",
+      "venueColor": "#ef4444",
+      "url": "https://radarhuesca.es/eventos/magia-y-humor-torpeza-obliga-%c2%b7-civi-civiac-%c2%b7-festival-alucine/",
+      "section": "A",
+      "subType": "Teatro",
+      "hasOriginalSource": true,
+      "prioritySource": 2,
+      "sourceName": "radarhuesca.es",
+      "price": "Ver web",
+      "isFree": false
     },
     {
       "id": "pc-aHR0cHM6Ly9wbGFuZXRh-2027-02-02",
@@ -1347,7 +1003,8 @@
       "hasOriginalSource": true,
       "prioritySource": 2,
       "sourceName": "planetacierzo.es",
-      "price": "Ver web"
+      "price": "Ver web",
+      "isFree": false
     },
     {
       "id": "pc-aHR0cHM6Ly9wbGFuZXRh-2027-02-04",
@@ -1365,7 +1022,8 @@
       "hasOriginalSource": true,
       "prioritySource": 2,
       "sourceName": "planetacierzo.es",
-      "price": "Ver web"
+      "price": "Ver web",
+      "isFree": false
     },
     {
       "id": "rh-aHR0cHM6Ly9yYWRhcmh1-2027-02-04",
@@ -1383,7 +1041,8 @@
       "hasOriginalSource": true,
       "prioritySource": 2,
       "sourceName": "radarhuesca.es",
-      "price": "Ver web"
+      "price": "Ver web",
+      "isFree": false
     },
     {
       "id": "rh-aHR0cHM6Ly9yYWRhcmh1-2027-02-05",
@@ -1401,7 +1060,8 @@
       "hasOriginalSource": true,
       "prioritySource": 2,
       "sourceName": "radarhuesca.es",
-      "price": "Ver web"
+      "price": "Ver web",
+      "isFree": false
     },
     {
       "id": "rh-aHR0cHM6Ly9yYWRhcmh1-2027-02-05",
@@ -1419,7 +1079,8 @@
       "hasOriginalSource": true,
       "prioritySource": 2,
       "sourceName": "radarhuesca.es",
-      "price": "Ver web"
+      "price": "Ver web",
+      "isFree": false
     },
     {
       "id": "cc-aHR0cHM6Ly9jb25jaWVy-2027-02-05",
@@ -1430,7 +1091,7 @@
       "time": "23:00",
       "venue": "El Veintiuno",
       "venueTag": "EL VEINTIUNO",
-      "venueColor": "#3b82f6",
+      "venueColor": "#ef4444",
       "url": "https://conciertos.club/huesca/conciertos/130629-melon-diesel/1801864800",
       "actionLabel": "Ir a Más info",
       "section": "A",
@@ -1440,7 +1101,8 @@
       "sourceName": "conciertos.club",
       "price": "Ver web",
       "styleTag": "ROCK",
-      "styleColor": "#ef4444"
+      "styleColor": "#ef4444",
+      "isFree": false
     },
     {
       "id": "cc-aHR0cHM6Ly9jb25jaWVy-2027-02-06",
@@ -1451,7 +1113,7 @@
       "time": "23:00",
       "venue": "El Veintiuno",
       "venueTag": "EL VEINTIUNO",
-      "venueColor": "#3b82f6",
+      "venueColor": "#ef4444",
       "url": "https://conciertos.club/huesca/conciertos/130629-melon-diesel/1801951200",
       "actionLabel": "Ir a Más info",
       "section": "A",
@@ -1461,7 +1123,8 @@
       "sourceName": "conciertos.club",
       "price": "Ver web",
       "styleTag": "ROCK",
-      "styleColor": "#ef4444"
+      "styleColor": "#ef4444",
+      "isFree": false
     },
     {
       "id": "pc-aHR0cHM6Ly9wbGFuZXRh-2027-02-09",
@@ -1479,7 +1142,8 @@
       "hasOriginalSource": true,
       "prioritySource": 2,
       "sourceName": "planetacierzo.es",
-      "price": "Ver web"
+      "price": "Ver web",
+      "isFree": false
     },
     {
       "id": "pc-aHR0cHM6Ly9wbGFuZXRh-2027-02-11",
@@ -1497,7 +1161,8 @@
       "hasOriginalSource": true,
       "prioritySource": 2,
       "sourceName": "planetacierzo.es",
-      "price": "Ver web"
+      "price": "Ver web",
+      "isFree": false
     },
     {
       "id": "rh-aHR0cHM6Ly9yYWRhcmh1-2027-02-11",
@@ -1508,7 +1173,7 @@
       "time": "19:30",
       "venue": "Centro Cultural Manuel Benito Moliner",
       "venueTag": "C.C. BENITO MOLINER",
-      "venueColor": "#e2e8f0",
+      "venueColor": "#f8fafc",
       "url": "https://radarhuesca.es/eventos/concierto-de-mariaconfussion-%c2%b7-deja-que-cante/",
       "section": "A",
       "subType": "Conciertos",
@@ -1517,7 +1182,8 @@
       "sourceName": "radarhuesca.es",
       "price": "Ver web",
       "styleTag": "FLAMENCO",
-      "styleColor": "#f97316"
+      "styleColor": "#f97316",
+      "isFree": false
     },
     {
       "id": "rh-aHR0cHM6Ly9yYWRhcmh1-2027-02-12",
@@ -1535,7 +1201,8 @@
       "hasOriginalSource": true,
       "prioritySource": 2,
       "sourceName": "radarhuesca.es",
-      "price": "Ver web"
+      "price": "Ver web",
+      "isFree": false
     },
     {
       "id": "cc-aHR0cHM6Ly9jb25jaWVy-2027-02-12",
@@ -1546,7 +1213,7 @@
       "time": "23:00",
       "venue": "El Veintiuno",
       "venueTag": "EL VEINTIUNO",
-      "venueColor": "#3b82f6",
+      "venueColor": "#ef4444",
       "url": "https://conciertos.club/huesca/conciertos/130628-guille-galvan",
       "actionLabel": "Ir a Más info",
       "section": "A",
@@ -1556,7 +1223,8 @@
       "sourceName": "conciertos.club",
       "price": "Ver web",
       "styleTag": "ROCK",
-      "styleColor": "#ef4444"
+      "styleColor": "#ef4444",
+      "isFree": false
     },
     {
       "id": "rh-aHR0cHM6Ly9yYWRhcmh1-2027-02-13",
@@ -1574,7 +1242,8 @@
       "hasOriginalSource": true,
       "prioritySource": 2,
       "sourceName": "radarhuesca.es",
-      "price": "Ver web"
+      "price": "Ver web",
+      "isFree": false
     },
     {
       "id": "cc-aHR0cHM6Ly9jb25jaWVy-2027-02-13",
@@ -1585,7 +1254,7 @@
       "time": "23:00",
       "venue": "El Veintiuno",
       "venueTag": "EL VEINTIUNO",
-      "venueColor": "#3b82f6",
+      "venueColor": "#ef4444",
       "url": "https://conciertos.club/huesca/conciertos/130627-carlos-sadness",
       "actionLabel": "Ir a Más info",
       "section": "A",
@@ -1595,18 +1264,19 @@
       "sourceName": "conciertos.club",
       "price": "Ver web",
       "styleTag": "ROCK",
-      "styleColor": "#ef4444"
+      "styleColor": "#ef4444",
+      "isFree": false
     },
     {
       "id": "rh-aHR0cHM6Ly9yYWRhcmh1-2027-02-14",
       "title": "Concierto ‘Intruso’ · Ara Malikian",
       "artistName": "‘Intruso’ · Ara Malikian",
-      "musicStyle": "Jazz",
+      "musicStyle": "",
       "date": "2027-02-14",
       "time": "19:30",
       "venue": "Palacio de Congresos de Huesca",
       "venueTag": "PALACIO CONGRESOS",
-      "venueColor": "#ef4444",
+      "venueColor": "#3b82f6",
       "url": "https://radarhuesca.es/eventos/concierto-intruso-%c2%b7-ara-malikian/",
       "section": "A",
       "subType": "Conciertos",
@@ -1614,8 +1284,9 @@
       "prioritySource": 2,
       "sourceName": "radarhuesca.es",
       "price": "Ver web",
-      "styleTag": "JAZZ",
-      "styleColor": "#f59e0b"
+      "styleTag": "SIN ESPECIFICAR",
+      "styleColor": "#64748b",
+      "isFree": false
     },
     {
       "id": "cc-aHR0cHM6Ly9jb25jaWVy-2027-02-14",
@@ -1626,7 +1297,7 @@
       "time": "20:00",
       "venue": "El Veintiuno",
       "venueTag": "EL VEINTIUNO",
-      "venueColor": "#3b82f6",
+      "venueColor": "#ef4444",
       "url": "https://conciertos.club/huesca/conciertos/134250-carlos-sadness",
       "actionLabel": "Ir a Más info",
       "section": "A",
@@ -1636,7 +1307,8 @@
       "sourceName": "conciertos.club",
       "price": "Ver web",
       "styleTag": "ROCK",
-      "styleColor": "#ef4444"
+      "styleColor": "#ef4444",
+      "isFree": false
     },
     {
       "id": "pc-aHR0cHM6Ly9wbGFuZXRh-2027-02-16",
@@ -1654,7 +1326,8 @@
       "hasOriginalSource": true,
       "prioritySource": 2,
       "sourceName": "planetacierzo.es",
-      "price": "Ver web"
+      "price": "Ver web",
+      "isFree": false
     },
     {
       "id": "pc-aHR0cHM6Ly9wbGFuZXRh-2027-02-18",
@@ -1672,7 +1345,8 @@
       "hasOriginalSource": true,
       "prioritySource": 2,
       "sourceName": "planetacierzo.es",
-      "price": "Ver web"
+      "price": "Ver web",
+      "isFree": false
     },
     {
       "id": "rh-aHR0cHM6Ly9yYWRhcmh1-2027-02-18",
@@ -1690,7 +1364,8 @@
       "hasOriginalSource": true,
       "prioritySource": 2,
       "sourceName": "radarhuesca.es",
-      "price": "Ver web"
+      "price": "Ver web",
+      "isFree": false
     },
     {
       "id": "cc-aHR0cHM6Ly9jb25jaWVy-2027-02-18",
@@ -1701,7 +1376,7 @@
       "time": "23:00",
       "venue": "El Veintiuno",
       "venueTag": "EL VEINTIUNO",
-      "venueColor": "#3b82f6",
+      "venueColor": "#ef4444",
       "url": "https://conciertos.club/huesca/conciertos/130626-rata",
       "actionLabel": "Ir a Más info",
       "section": "A",
@@ -1711,7 +1386,8 @@
       "sourceName": "conciertos.club",
       "price": "Ver web",
       "styleTag": "ROCK",
-      "styleColor": "#ef4444"
+      "styleColor": "#ef4444",
+      "isFree": false
     },
     {
       "id": "cc-aHR0cHM6Ly9jb25jaWVy-2027-02-19",
@@ -1722,7 +1398,7 @@
       "time": "23:00",
       "venue": "El Veintiuno",
       "venueTag": "EL VEINTIUNO",
-      "venueColor": "#3b82f6",
+      "venueColor": "#ef4444",
       "url": "https://conciertos.club/huesca/conciertos/134249-rata",
       "actionLabel": "Ir a Más info",
       "section": "A",
@@ -1732,18 +1408,19 @@
       "sourceName": "conciertos.club",
       "price": "Ver web",
       "styleTag": "ROCK",
-      "styleColor": "#ef4444"
+      "styleColor": "#ef4444",
+      "isFree": false
     },
     {
       "id": "rh-aHR0cHM6Ly9yYWRhcmh1-2027-02-20",
       "title": "Sabina – el mejor homenaje",
       "artistName": "Sabina – el mejor homenaje",
-      "musicStyle": "Rock",
+      "musicStyle": "Pop",
       "date": "2027-02-20",
       "time": "19:30",
       "venue": "Palacio de Congresos de Huesca",
       "venueTag": "PALACIO CONGRESOS",
-      "venueColor": "#ef4444",
+      "venueColor": "#3b82f6",
       "url": "https://radarhuesca.es/eventos/sabina-el-mejor-homenaje/",
       "section": "A",
       "subType": "Conciertos",
@@ -1751,8 +1428,9 @@
       "prioritySource": 2,
       "sourceName": "radarhuesca.es",
       "price": "Ver web",
-      "styleTag": "ROCK",
-      "styleColor": "#ef4444"
+      "styleTag": "POP",
+      "styleColor": "#ec4899",
+      "isFree": false
     },
     {
       "id": "rh-aHR0cHM6Ly9yYWRhcmh1-2027-02-20",
@@ -1770,7 +1448,8 @@
       "hasOriginalSource": true,
       "prioritySource": 2,
       "sourceName": "radarhuesca.es",
-      "price": "Ver web"
+      "price": "Ver web",
+      "isFree": false
     },
     {
       "id": "cc-aHR0cHM6Ly9jb25jaWVy-2027-02-20",
@@ -1781,7 +1460,7 @@
       "time": "23:00",
       "venue": "El Veintiuno",
       "venueTag": "EL VEINTIUNO",
-      "venueColor": "#3b82f6",
+      "venueColor": "#ef4444",
       "url": "https://conciertos.club/huesca/conciertos/124013-delacueva",
       "actionLabel": "Ir a Más info",
       "section": "A",
@@ -1791,18 +1470,19 @@
       "sourceName": "conciertos.club",
       "price": "Ver web",
       "styleTag": "ROCK",
-      "styleColor": "#ef4444"
+      "styleColor": "#ef4444",
+      "isFree": false
     },
     {
       "id": "rh-aHR0cHM6Ly9yYWRhcmh1-2027-02-25",
       "title": "Concierto de Alejandro Esperanza Trío · ‘Horizontes’",
       "artistName": "Alejandro Esperanza Trío · ‘Horizontes’",
-      "musicStyle": "Jazz",
+      "musicStyle": "",
       "date": "2027-02-25",
       "time": "19:30",
       "venue": "Centro Cultural Manuel Benito Moliner",
       "venueTag": "C.C. BENITO MOLINER",
-      "venueColor": "#e2e8f0",
+      "venueColor": "#f8fafc",
       "url": "https://radarhuesca.es/eventos/concierto-de-alejandro-esperanza-trio-%c2%b7-horizontes/",
       "section": "A",
       "subType": "Conciertos",
@@ -1810,8 +1490,31 @@
       "prioritySource": 2,
       "sourceName": "radarhuesca.es",
       "price": "Ver web",
-      "styleTag": "JAZZ",
-      "styleColor": "#f59e0b"
+      "styleTag": "SIN ESPECIFICAR",
+      "styleColor": "#64748b",
+      "isFree": false
+    },
+    {
+      "id": "cc-aHR0cHM6Ly9jb25jaWVy-2027-02-26",
+      "title": "CAPUCHA",
+      "artistName": "CAPUCHA",
+      "musicStyle": "Urbano / Rap",
+      "date": "2027-02-26",
+      "time": "23:00",
+      "venue": "El Veintiuno",
+      "venueTag": "EL VEINTIUNO",
+      "venueColor": "#ef4444",
+      "url": "https://conciertos.club/huesca/conciertos/134248-capucha",
+      "actionLabel": "Ir a Más info",
+      "section": "A",
+      "subType": "Conciertos",
+      "hasOriginalSource": true,
+      "prioritySource": 1,
+      "sourceName": "conciertos.club",
+      "price": "Ver web",
+      "styleTag": "URBANO / RAP",
+      "styleColor": "#8b5cf6",
+      "isFree": false
     },
     {
       "id": "rh-aHR0cHM6Ly9yYWRhcmh1-2027-02-28",
@@ -1822,7 +1525,7 @@
       "time": "19:30",
       "venue": "Palacio de Congresos de Huesca",
       "venueTag": "PALACIO CONGRESOS",
-      "venueColor": "#ef4444",
+      "venueColor": "#3b82f6",
       "url": "https://radarhuesca.es/eventos/concierto-castillos-en-el-aire-puro-relajo/",
       "section": "A",
       "subType": "Conciertos",
@@ -1831,7 +1534,8 @@
       "sourceName": "radarhuesca.es",
       "price": "Ver web",
       "styleTag": "SIN ESPECIFICAR",
-      "styleColor": "#64748b"
+      "styleColor": "#64748b",
+      "isFree": false
     },
     {
       "id": "pc-aHR0cHM6Ly9wbGFuZXRh-2027-03-02",
@@ -1849,7 +1553,8 @@
       "hasOriginalSource": true,
       "prioritySource": 2,
       "sourceName": "planetacierzo.es",
-      "price": "Ver web"
+      "price": "Ver web",
+      "isFree": false
     },
     {
       "id": "rh-aHR0cHM6Ly9yYWRhcmh1-2027-03-04",
@@ -1867,7 +1572,8 @@
       "hasOriginalSource": true,
       "prioritySource": 2,
       "sourceName": "radarhuesca.es",
-      "price": "Ver web"
+      "price": "Ver web",
+      "isFree": false
     },
     {
       "id": "rh-aHR0cHM6Ly9yYWRhcmh1-2027-03-05",
@@ -1885,7 +1591,8 @@
       "hasOriginalSource": true,
       "prioritySource": 2,
       "sourceName": "radarhuesca.es",
-      "price": "Ver web"
+      "price": "Ver web",
+      "isFree": false
     },
     {
       "id": "pc-aHR0cHM6Ly9wbGFuZXRh-2027-03-09",
@@ -1903,18 +1610,19 @@
       "hasOriginalSource": true,
       "prioritySource": 2,
       "sourceName": "planetacierzo.es",
-      "price": "Ver web"
+      "price": "Ver web",
+      "isFree": false
     },
     {
       "id": "rh-aHR0cHM6Ly9yYWRhcmh1-2027-03-11",
       "title": "Concierto de Inés de Lis · ‘Time Honey’",
       "artistName": "Inés de Lis · ‘Time Honey’",
-      "musicStyle": "Pop",
+      "musicStyle": "",
       "date": "2027-03-11",
       "time": "19:30",
       "venue": "Centro Cultural Manuel Benito Moliner",
       "venueTag": "C.C. BENITO MOLINER",
-      "venueColor": "#e2e8f0",
+      "venueColor": "#f8fafc",
       "url": "https://radarhuesca.es/eventos/concierto-de-ines-de-lis-%c2%b7-time-honey/",
       "section": "A",
       "subType": "Conciertos",
@@ -1922,14 +1630,15 @@
       "prioritySource": 2,
       "sourceName": "radarhuesca.es",
       "price": "Ver web",
-      "styleTag": "POP",
-      "styleColor": "#ec4899"
+      "styleTag": "SIN ESPECIFICAR",
+      "styleColor": "#64748b",
+      "isFree": false
     },
     {
       "id": "rh-aHR0cHM6Ly9yYWRhcmh1-2027-03-13",
       "title": "AURUM: Bandas sonoras a la luz de las velas",
       "artistName": "AURUM: Bandas sonoras a la luz de las velas",
-      "musicStyle": "Clásica",
+      "musicStyle": "Indie / Alternativo",
       "date": "2027-03-13",
       "time": "19:30",
       "venue": "Teatro Olimpia",
@@ -1942,8 +1651,9 @@
       "prioritySource": 2,
       "sourceName": "radarhuesca.es",
       "price": "Ver web",
-      "styleTag": "CLÁSICA",
-      "styleColor": "#6366f1"
+      "styleTag": "INDIE / ALT",
+      "styleColor": "#10b981",
+      "isFree": false
     },
     {
       "id": "pc-aHR0cHM6Ly9wbGFuZXRh-2027-03-16",
@@ -1961,7 +1671,8 @@
       "hasOriginalSource": true,
       "prioritySource": 2,
       "sourceName": "planetacierzo.es",
-      "price": "Ver web"
+      "price": "Ver web",
+      "isFree": false
     },
     {
       "id": "rh-aHR0cHM6Ly9yYWRhcmh1-2027-03-18",
@@ -1979,7 +1690,8 @@
       "hasOriginalSource": true,
       "prioritySource": 2,
       "sourceName": "radarhuesca.es",
-      "price": "Ver web"
+      "price": "Ver web",
+      "isFree": false
     },
     {
       "id": "pc-aHR0cHM6Ly9wbGFuZXRh-2027-03-30",
@@ -1997,18 +1709,19 @@
       "hasOriginalSource": true,
       "prioritySource": 2,
       "sourceName": "planetacierzo.es",
-      "price": "Ver web"
+      "price": "Ver web",
+      "isFree": false
     },
     {
       "id": "rh-aHR0cHM6Ly9yYWRhcmh1-2027-04-01",
       "title": "Concierto de Crudo Pimento",
       "artistName": "Crudo Pimento",
-      "musicStyle": "Rock",
+      "musicStyle": "Indie / Alternativo",
       "date": "2027-04-01",
       "time": "19:30",
       "venue": "Centro Cultural Manuel Benito Moliner",
       "venueTag": "C.C. BENITO MOLINER",
-      "venueColor": "#e2e8f0",
+      "venueColor": "#f8fafc",
       "url": "https://radarhuesca.es/eventos/concierto-de-crudo-pimento/",
       "section": "A",
       "subType": "Conciertos",
@@ -2016,8 +1729,9 @@
       "prioritySource": 2,
       "sourceName": "radarhuesca.es",
       "price": "Ver web",
-      "styleTag": "ROCK",
-      "styleColor": "#ef4444"
+      "styleTag": "INDIE / ALT",
+      "styleColor": "#10b981",
+      "isFree": false
     },
     {
       "id": "pc-aHR0cHM6Ly9wbGFuZXRh-2027-04-06",
@@ -2035,7 +1749,8 @@
       "hasOriginalSource": true,
       "prioritySource": 2,
       "sourceName": "planetacierzo.es",
-      "price": "Ver web"
+      "price": "Ver web",
+      "isFree": false
     },
     {
       "id": "rh-aHR0cHM6Ly9yYWRhcmh1-2027-04-09",
@@ -2053,7 +1768,8 @@
       "hasOriginalSource": true,
       "prioritySource": 2,
       "sourceName": "radarhuesca.es",
-      "price": "Ver web"
+      "price": "Ver web",
+      "isFree": false
     },
     {
       "id": "rh-aHR0cHM6Ly9yYWRhcmh1-2027-04-21",
@@ -2064,7 +1780,7 @@
       "time": "19:30",
       "venue": "Centro Cultural Manuel Benito Moliner",
       "venueTag": "C.C. BENITO MOLINER",
-      "venueColor": "#e2e8f0",
+      "venueColor": "#f8fafc",
       "url": "https://radarhuesca.es/eventos/concierto-de-domador-%c2%b7-capricho-n-o-81-la-culpa-es-nuestra/",
       "section": "A",
       "subType": "Conciertos",
@@ -2073,7 +1789,8 @@
       "sourceName": "radarhuesca.es",
       "price": "Ver web",
       "styleTag": "SIN ESPECIFICAR",
-      "styleColor": "#64748b"
+      "styleColor": "#64748b",
+      "isFree": false
     },
     {
       "id": "rh-aHR0cHM6Ly9yYWRhcmh1-2027-05-14",
@@ -2093,7 +1810,29 @@
       "sourceName": "radarhuesca.es",
       "price": "Ver web",
       "styleTag": "SIN ESPECIFICAR",
-      "styleColor": "#64748b"
+      "styleColor": "#64748b",
+      "isFree": false
+    },
+    {
+      "id": "rh-aHR0cHM6Ly9yYWRhcmh1-2027-05-29",
+      "title": "Albert Pla: ‘No quiero hablar de mí, pero yo’",
+      "artistName": "Albert Pla: ‘No quiero hablar de mí, pero yo’",
+      "musicStyle": "Pop",
+      "date": "2027-05-29",
+      "time": "19:30",
+      "venue": "Teatro Olimpia",
+      "venueTag": "TEATRO OLIMPIA",
+      "venueColor": "#64748b",
+      "url": "https://radarhuesca.es/eventos/albert-pla-no-quiero-hablar-de-mi-pero-yo/",
+      "section": "A",
+      "subType": "Conciertos",
+      "hasOriginalSource": true,
+      "prioritySource": 2,
+      "sourceName": "radarhuesca.es",
+      "price": "Ver web",
+      "styleTag": "POP",
+      "styleColor": "#ec4899",
+      "isFree": false
     },
     {
       "id": "edh-aHR0cHM6Ly93d3cuZWxk-2027-11-19",
@@ -2110,7 +1849,8 @@
       "subType": "Exposiciones",
       "hasOriginalSource": true,
       "sourceName": "eldiariodehuesca.com",
-      "price": "Ver web"
+      "price": "Ver web",
+      "isFree": false
     },
     {
       "id": "edh-aHR0cHM6Ly93d3cuZWxk-2027-11-27",
@@ -2127,7 +1867,8 @@
       "subType": "Exposiciones",
       "hasOriginalSource": true,
       "sourceName": "eldiariodehuesca.com",
-      "price": "Ver web"
+      "price": "Ver web",
+      "isFree": false
     },
     {
       "id": "edh-aHR0cHM6Ly93d3cuZWxk-2027-12-03",
@@ -2144,7 +1885,8 @@
       "subType": "Exposiciones",
       "hasOriginalSource": true,
       "sourceName": "eldiariodehuesca.com",
-      "price": "Ver web"
+      "price": "Ver web",
+      "isFree": false
     },
     {
       "id": "edh-aHR0cHM6Ly93d3cuZWxk-2027-12-11",
@@ -2161,7 +1903,8 @@
       "subType": "Exposiciones",
       "hasOriginalSource": true,
       "sourceName": "eldiariodehuesca.com",
-      "price": "Ver web"
+      "price": "Ver web",
+      "isFree": false
     },
     {
       "id": "edh-aHR0cHM6Ly93d3cuZWxk-2027-12-16",
@@ -2178,122 +1921,63 @@
       "subType": "Exposiciones",
       "hasOriginalSource": true,
       "sourceName": "eldiariodehuesca.com",
-      "price": "Ver web"
+      "price": "Ver web",
+      "isFree": false
     }
   ],
   "concertVenues": [
     {
-      "tag": "PALACIO CONGRESOS",
-      "name": "Palacio de Congresos de Huesca",
+      "tag": "EL VEINTIUNO",
+      "name": "Sala El Veintiuno",
       "color": "#ef4444",
       "count": 13
     },
     {
-      "tag": "EL VEINTIUNO",
-      "name": "Sala El Veintiuno",
+      "tag": "PALACIO CONGRESOS",
+      "name": "Palacio de Congresos de Huesca",
       "color": "#3b82f6",
-      "count": 12
+      "count": 9
     },
     {
       "tag": "C.C. BENITO MOLINER",
       "name": "Centro Cultural Manuel Benito Moliner",
-      "color": "#e2e8f0",
+      "color": "#f8fafc",
       "count": 8
-    },
-    {
-      "tag": "OTROS ESCENARIOS",
-      "name": "Otros Escenarios (Huesca)",
-      "color": "#64748b",
-      "count": 2
-    },
-    {
-      "tag": "ROCK & BLUES",
-      "name": "Rock & Blues Café",
-      "color": "#64748b",
-      "count": 2
-    },
-    {
-      "tag": "SALA CREEDENCE",
-      "name": "Sala Creedence",
-      "color": "#64748b",
-      "count": 2
     },
     {
       "tag": "TEATRO OLIMPIA",
       "name": "Teatro Olimpia",
       "color": "#64748b",
-      "count": 2
-    },
-    {
-      "tag": "SALÓN SOCIAL, ONTI",
-      "name": "Salón Social, Ontiñena",
-      "color": "#475569",
-      "count": 1
-    },
-    {
-      "tag": "CIUDADELA DE JACA,",
-      "name": "Ciudadela de Jaca, Jaca",
-      "color": "#475569",
-      "count": 1
-    },
-    {
-      "tag": "PLAZA DE ALFONSO E",
-      "name": "Plaza de Alfonso el Batallador y Cuatro Esquinas",
-      "color": "#475569",
-      "count": 1
-    },
-    {
-      "tag": "SALA LÓPEZ",
-      "name": "Sala López",
-      "color": "#475569",
-      "count": 1
-    },
-    {
-      "tag": "REFUGIO CRÁPULA",
-      "name": "El Refugio del Crápula",
-      "color": "#475569",
-      "count": 1
+      "count": 3
     },
     {
       "tag": "IGLESIA DE SAN MIG",
       "name": "Iglesia de San Miguel, Graus",
-      "color": "#475569",
+      "color": "#64748b",
       "count": 1
     },
     {
-      "tag": "LATA BOMBILLAS",
-      "name": "La Lata de Bombillas",
-      "color": "#475569",
-      "count": 1
-    },
-    {
-      "tag": "LA CASA DEL LOCO",
-      "name": "La Casa del Loco",
-      "color": "#475569",
-      "count": 1
-    },
-    {
-      "tag": "AUDITORIO LA COLIN",
-      "name": "Auditorio La Colina, Sabiñánigo",
-      "color": "#475569",
+      "tag": "AUDITORIO HUESCA",
+      "name": "Auditorio de Huesca",
+      "color": "#64748b",
       "count": 1
     },
     {
       "tag": "CATEDRAL DE SANTA",
       "name": "Catedral de Santa María del Romeral, Monzón",
-      "color": "#475569",
+      "color": "#64748b",
       "count": 1
     },
     {
       "tag": "BIBLIOTECA MUNICIP",
       "name": "Biblioteca Municipal Antonio Beltrán, Sariñena",
-      "color": "#475569",
+      "color": "#64748b",
       "count": 1
     },
     {
-      "tag": "SANTIAGO ESCARTÍN",
-      "name": "Centro Cívico Santiago Escartín Otín, Huesca",
-      "color": "#475569",
+      "tag": "CENTRO CÍVICO",
+      "name": "Centro Cívico Santiago Escartín Otín",
+      "color": "#64748b",
       "count": 1
     }
   ],
@@ -2330,28 +2014,10 @@
       "count": 3
     },
     {
-      "tag": "TEATRO DE LAS ESQU",
-      "name": "Teatro de las Esquinas",
-      "color": "#0ea5e9",
-      "count": 2
-    },
-    {
-      "tag": "REFUGIO CRÁPULA",
-      "name": "El Refugio del Crápula",
-      "color": "#a855f7",
-      "count": 1
-    },
-    {
-      "tag": "ROCK & BLUES",
-      "name": "Rock & Blues Café",
-      "color": "#f59e0b",
-      "count": 1
-    },
-    {
-      "tag": "SANTIAGO ESCARTÍN",
+      "tag": "CENTRO CÍVICO",
       "name": "Centro Cívico Santiago Escartín Otín",
-      "color": "#f59e0b",
-      "count": 1
+      "color": "#e11d48",
+      "count": 2
     },
     {
       "tag": "CDAN HUESCA",
@@ -2385,82 +2051,76 @@
       "tag": "ROCK",
       "name": "Rock",
       "color": "#ef4444",
-      "count": 18
-    },
-    {
-      "tag": "CLÁSICA",
-      "name": "Clásica",
-      "color": "#6366f1",
-      "count": 12
+      "count": 11
     },
     {
       "tag": "SIN ESPECIFICAR",
       "name": "Otros / Sin especificar",
       "color": "#64748b",
-      "count": 8
+      "count": 10
     },
     {
-      "tag": "ELECTRÓNICA",
-      "name": "Electrónica",
-      "color": "#06b6d4",
-      "count": 7
+      "tag": "CLÁSICA",
+      "name": "Clásica",
+      "color": "#6366f1",
+      "count": 8
     },
     {
       "tag": "POP",
       "name": "Pop",
       "color": "#ec4899",
-      "count": 3
+      "count": 4
     },
     {
-      "tag": "JAZZ",
-      "name": "Jazz",
-      "color": "#f59e0b",
+      "tag": "INDIE / ALT",
+      "name": "Indie / Alternativo",
+      "color": "#10b981",
       "count": 3
-    },
-    {
-      "tag": "LATINO / SKA",
-      "name": "Latino / Mestizaje",
-      "color": "#14b8a6",
-      "count": 1
     },
     {
       "tag": "FLAMENCO",
       "name": "Flamenco",
       "color": "#f97316",
       "count": 1
+    },
+    {
+      "tag": "URBANO / RAP",
+      "name": "Urbano / Rap",
+      "color": "#8b5cf6",
+      "count": 1
     }
   ],
   "meta": {
-    "updatedAt": "2026-12-30T09:10:19.335Z",
+    "updatedAt": "2027-01-01T18:25:45.633Z",
     "city": "Huesca",
-    "referenceDate": "2026-12-30",
-    "oneYearHorizon": "2027-12-30",
-    "totalScanned": 150,
-    "totalMatched": 115,
+    "referenceDate": "2027-01-01",
+    "oneYearHorizon": "2028-01-01",
+    "totalScanned": 129,
+    "totalMatched": 97,
     "logs": [
       "👤 Usuario Google activo (Agenda e IA): arturo.ordobas@gmail.com",
       "🚀 Iniciando búsqueda de Espectáculos (A) para Huesca",
-      "🔗 URLs configuradas para Huesca: https://planetacierzo.es/agenda?provincia=2, https://planetacierzo.es/agenda-cultural/cine-Huesca, https://aragonenvivo.com/eventos/, https://radarhuesca.es/agenda/, https://www.eldiariodehuesca.com/agenda.html, https://www.huesca.es/la-ciudad/agenda, https://www.elveintiuno.com/agenda/, https://salaeden.com/conciertos-eventos/, https://conciertos.club/huesca",
-      "🎪 URLs generales de Festivales: https://inverfest.com/conciertos/, https://inverfest.com/zgz/, https://negufest.com/",
+      "🔗 URLs configuradas para Huesca: https://planetacierzo.es/agenda?provincia=2, https://planetacierzo.es/agenda-cultural/cine-Huesca, https://radarhuesca.es/agenda/, https://www.eldiariodehuesca.com/agenda.html, https://www.huesca.es/la-ciudad/agenda, https://www.elveintiuno.com/agenda/, https://salaeden.com/conciertos-eventos/, https://conciertos.club/huesca",
+      "🎪 URLs generales de Festivales: https://inverfest.com/conciertos/, https://inverfest.com/zgz/, https://negufest.com/, https://festivalretina.com/",
       "🎭 Tipos seleccionados: Conciertos, Teatro, Cine, Exposiciones",
       "✓ Escaneado Planeta Cierzo (https://planetacierzo.es/agenda?provincia=2): 24 eventos extraídos",
-      "✓ Escaneado Planeta Cierzo (https://planetacierzo.es/agenda-cultural/cine-Huesca): 41 eventos extraídos",
-      "✓ Escaneado aragonenvivo.com (https://aragonenvivo.com/eventos/): 12 eventos extraídos",
-      "✓ Escaneado Radar Huesca (https://radarhuesca.es/agenda/): 48 eventos extraídos",
-      "✓ Escaneado El Diario de Huesca (https://www.eldiariodehuesca.com/agenda.html): 9 eventos extraídos",
-      "✓ Escaneado huesca.es (https://www.huesca.es/la-ciudad/agenda): 4 eventos extraídos",
+      "✓ Escaneado Planeta Cierzo (https://planetacierzo.es/agenda-cultural/cine-Huesca): 40 eventos extraídos",
+      "✓ Escaneado Radar Huesca (https://radarhuesca.es/agenda/): 44 eventos extraídos",
+      "✓ Escaneado El Diario de Huesca (https://www.eldiariodehuesca.com/agenda.html): 5 eventos extraídos",
+      "✓ Escaneado huesca.es (https://www.huesca.es/la-ciudad/agenda): 3 eventos extraídos",
       "✓ Escaneado elveintiuno.com (https://www.elveintiuno.com/agenda/): 0 eventos extraídos",
-      "✓ Escaneado salaeden.com (https://salaeden.com/conciertos-eventos/): 0 eventos extraídos",
-      "✓ Escaneado Conciertos.club (https://conciertos.club/huesca): 12 eventos extraídos",
+      "⚠ Aviso en salaeden.com (https://salaeden.com/conciertos-eventos/): This operation was aborted",
+      "✓ Escaneado Conciertos.club (https://conciertos.club/huesca): 13 eventos extraídos",
       "🎪 Escaneado Festival (https://inverfest.com/conciertos/) para Huesca: 0 eventos en esta ciudad",
       "🎪 Escaneado Festival (https://inverfest.com/zgz/) para Huesca: 0 eventos en esta ciudad",
       "🎪 Escaneado Festival (https://negufest.com/) para Huesca: 0 eventos en esta ciudad",
-      "🤖 IA Estilos Musicales: 61 conciertos catalogados (22 por IA, 13 sin especificar).",
-      "🎸 Salas con conciertos detectadas: [PALACIO CONGRESOS: 13], [EL VEINTIUNO: 12], [C.C. BENITO MOLINER: 8], [OTROS ESCENARIOS: 2], [ROCK & BLUES: 2], [SALA CREEDENCE: 2], [TEATRO OLIMPIA: 2], [SALÓN SOCIAL, ONTI: 1], [CIUDADELA DE JACA,: 1], [PLAZA DE ALFONSO E: 1], [SALA LÓPEZ: 1], [REFUGIO CRÁPULA: 1], [IGLESIA DE SAN MIG: 1], [LATA BOMBILLAS: 1], [LA CASA DEL LOCO: 1], [AUDITORIO LA COLIN: 1], [CATEDRAL DE SANTA: 1], [BIBLIOTECA MUNICIP: 1], [SANTIAGO ESCARTÍN: 1]",
-      "🎭 Teatros / Salas detectadas: [TEATRO OLIMPIA: 27], [PALACIO CONGRESOS: 4], [C.C. BENITO MOLINER: 4], [OTROS ESCENARIOS: 3], [BIBLIOTECA MUNICIP: 3], [TEATRO DE LAS ESQU: 2], [REFUGIO CRÁPULA: 1], [ROCK & BLUES: 1], [SANTIAGO ESCARTÍN: 1], [CDAN HUESCA: 1]",
+      "🎪 Escaneado Festival (https://festivalretina.com/) para Huesca: 0 eventos en esta ciudad",
+      "🤖 IA Estilos Musicales: 44 conciertos catalogados (17 por IA, 13 sin especificar).",
+      "🎸 Salas con conciertos detectadas: [EL VEINTIUNO: 13], [PALACIO CONGRESOS: 9], [C.C. BENITO MOLINER: 8], [TEATRO OLIMPIA: 3], [IGLESIA DE SAN MIG: 1], [AUDITORIO HUESCA: 1], [CATEDRAL DE SANTA: 1], [BIBLIOTECA MUNICIP: 1], [CENTRO CÍVICO: 1]",
+      "🎭 Teatros / Salas detectadas: [TEATRO OLIMPIA: 27], [PALACIO CONGRESOS: 4], [C.C. BENITO MOLINER: 4], [OTROS ESCENARIOS: 3], [BIBLIOTECA MUNICIP: 3], [CENTRO CÍVICO: 2], [CDAN HUESCA: 1]",
       "🖼️ Salas de Exposiciones detectadas: [OTROS ESCENARIOS: 7], [DIPUTACIÓN PROVINC: 1], [C.C. BENITO MOLINER: 1]",
-      "🎵 Estilos musicales detectados en la descripción: [ROCK: 18], [CLÁSICA: 12], [SIN ESPECIFICAR: 8], [ELECTRÓNICA: 7], [POP: 3], [JAZZ: 3], [LATINO / SKA: 1], [FLAMENCO: 1]",
-      "🎯 Total eventos únicos añadidos al calendario (sin duplicados): 115"
+      "🎵 Estilos musicales detectados en la descripción: [ROCK: 11], [SIN ESPECIFICAR: 10], [CLÁSICA: 8], [POP: 4], [INDIE / ALT: 3], [FLAMENCO: 1], [URBANO / RAP: 1]",
+      "🎯 Total eventos únicos añadidos al calendario (sin duplicados): 97"
     ]
   }
 }
