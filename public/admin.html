@@ -1329,7 +1329,11 @@
               <input name="date" type="date" value="${esc(ev.date || '')}" required class="rounded-lg bg-slate-800 border border-slate-700 px-2.5 py-1.5 text-xs text-white" />
               <input name="time" type="time" value="${esc(ev.time || '')}" required class="rounded-lg bg-slate-800 border border-slate-700 px-2.5 py-1.5 text-xs text-white" />
               <input name="price" value="${esc(ev.price || '')}" placeholder="Precio" class="sm:col-span-2 rounded-lg bg-slate-800 border border-slate-700 px-2.5 py-1.5 text-xs text-white" />
-              <div class="sm:col-span-2 flex justify-end gap-2">
+              <div class="sm:col-span-2 flex flex-wrap items-center gap-2">
+                <input name="imageFile" type="file" accept="image/jpeg,image/png,image/webp" class="block text-[11px] text-slate-300 file:mr-2 file:py-1 file:px-2.5 file:rounded-lg file:border-0 file:text-[11px] file:font-bold file:bg-indigo-600/30 file:text-indigo-200 hover:file:bg-indigo-600 hover:file:text-white cursor-pointer" />
+                ${ev.imageUrl ? `<label class="inline-flex items-center gap-1 text-[11px] text-rose-300 cursor-pointer"><input type="checkbox" name="removeImage" class="accent-rose-500" /><span>Quitar imagen actual</span></label>` : ''}
+              </div>
+              <div class="sm:col-span-4 flex justify-end gap-2">
                 <button type="button" onclick="toggleEditAdminAportacion('${idEsc}')" class="px-3 py-1.5 rounded-lg bg-slate-800 text-slate-300 text-xs font-bold">Cancelar</button>
                 <button type="submit" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold">💾 Guardar cambios</button>
               </div>
@@ -1344,11 +1348,47 @@
       if (f) f.classList.toggle('hidden');
     }
 
+    function compressAdminAportacionImage(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onerror = () => reject(new Error('No se pudo leer la imagen.'));
+        reader.onload = () => {
+          const img = new Image();
+          img.onerror = () => reject(new Error('Imagen no válida.'));
+          img.onload = () => {
+            const maxSide = 900;
+            let w = img.width;
+            let h = img.height;
+            if (w > maxSide || h > maxSide) {
+              if (w >= h) { h = Math.round((h * maxSide) / w); w = maxSide; }
+              else { w = Math.round((w * maxSide) / h); h = maxSide; }
+            }
+            const canvas = document.createElement('canvas');
+            canvas.width = w;
+            canvas.height = h;
+            canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+            resolve(canvas.toDataURL('image/jpeg', 0.78));
+          };
+          img.src = reader.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
     async function saveAdminAportacion(e, id, originalCity) {
       e.preventDefault();
-      const fd = new FormData(e.target);
+      const form = e.target;
+      const fd = new FormData(form);
+      const imageFile = form.querySelector('input[name="imageFile"]')?.files?.[0] || null;
+      const removeImage = Boolean(form.querySelector('input[name="removeImage"]')?.checked);
+      fd.delete('imageFile');
+      fd.delete('removeImage');
       const body = Object.fromEntries(fd.entries());
       body.originalCity = originalCity;
+      body.removeImage = removeImage;
+      if (imageFile) {
+        body.imageDataUrl = await compressAdminAportacionImage(imageFile);
+      }
       const res = await fetch(`/api/admin/aportaciones/${encodeURIComponent(id)}`, {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
