@@ -411,6 +411,54 @@
             "web": false
           }
         }
+      },
+      {
+        "id": "cierzo-aHR0cHM6Ly9wbGFuZX-2027-01-01",
+        "city": "Zaragoza",
+        "subType": "Conciertos",
+        "title": "New Year Eve Party",
+        "artistName": "",
+        "date": "2027-01-01",
+        "rangeStart": "",
+        "rangeEnd": "",
+        "time": "00:30",
+        "venue": "Sala Creedence",
+        "venueTag": "SALA CREEDENCE",
+        "musicStyle": "Electrónica",
+        "styleTag": "ELECTRÓNICA",
+        "styleColor": "#06b6d4",
+        "price": "Ver web",
+        "url": "https://planetacierzo.es/agenda/new-year-eve-party",
+        "isTicketUrl": false,
+        "actionLabel": "Ir a Más info",
+        "color": "#f97316",
+        "shareConfig": {
+          "isPublic": true,
+          "alias": true,
+          "email": false,
+          "politicalPhrase": false,
+          "politicalScale": false,
+          "religion": false,
+          "religionPractice": false,
+          "appearance": false,
+          "sexuality": false,
+          "seekingPerson": false,
+          "seekingRelation": false,
+          "photos": [
+            true,
+            true,
+            true
+          ],
+          "socialLinks": {
+            "instagram": true,
+            "tiktok": true,
+            "x": true,
+            "facebook": true,
+            "youtube": true,
+            "linkedin": true,
+            "web": true
+          }
+        }
       }
     ],
     "selectedCountry": "España",
