@@ -2355,7 +2355,7 @@ app.get('/api/admin/aportaciones', requireAdmin, (req, res) => {
 // ADMIN: editar una aportación existente
 app.put('/api/admin/aportaciones/:id', requireAdmin, (req, res) => {
   const id = String(req.params.id || '').trim();
-  const { originalCity, title, subType, musicStyle, venue, date, time, city, price } = req.body || {};
+  const { originalCity, title, subType, musicStyle, venue, date, time, city, price, imageDataUrl, removeImage } = req.body || {};
 
   const searchCities = [];
   if (originalCity) searchCities.push(String(originalCity).trim());
@@ -2389,6 +2389,22 @@ app.put('/api/admin/aportaciones/:id', requireAdmin, (req, res) => {
   }
 
   const existing = store.events[foundIdx];
+  let nextImageUrl = existing.imageUrl || '';
+  if (removeImage === true) {
+    deleteAportacionImageByPath(existing.imageUrl);
+    nextImageUrl = '';
+  } else if (imageDataUrl) {
+    try {
+      const savedUrl = saveAportacionImageDataUrl(imageDataUrl, existing.id);
+      if (existing.imageUrl && existing.imageUrl !== savedUrl) {
+        deleteAportacionImageByPath(existing.imageUrl);
+      }
+      nextImageUrl = savedUrl;
+    } catch (imgErr) {
+      return res.status(400).json({ error: imgErr.message });
+    }
+  }
+
   const updated = buildAportacionEventObject({
     title: title ?? existing.title,
     subType: subType ?? existing.subType,
@@ -2398,6 +2414,7 @@ app.put('/api/admin/aportaciones/:id', requireAdmin, (req, res) => {
     time: time ?? existing.time,
     city: city ?? foundCity,
     price: price ?? existing.price,
+    imageUrl: nextImageUrl,
     submittedBy: existing.submittedBy,
     submittedByEmail: existing.submittedByEmail
   }, existing);
