@@ -251,6 +251,13 @@
         "https://salaeden.com/conciertos-eventos/",
         "https://conciertos.club/huesca"
       ]
+    },
+    "Teruel": {
+      "name": "Teruel",
+      "country": "España",
+      "urls": [
+        "https://planetacierzo.es/agenda-cultural/teruel"
+      ]
     }
   },
   "socialHmacSecret": "f54fc7f12c371f4fe1d8138e3ec1a1c23bc263b2fe806af6eaba97a704944685"
