@@ -1,7 +1,7 @@
 {
   "userProfile": {
     "email": "arturo.ordobas@gmail.com",
-    "selectedCity": "Huesca",
+    "selectedCity": "Teruel",
     "preferences": {
       "A": {
         "showTypes": [
@@ -100,36 +100,29 @@
   "concertVenues": [],
   "calendarEvents": [],
   "lastUpdateMeta": {
-    "updatedAt": "2027-01-01T18:25:45.633Z",
-    "city": "Huesca",
+    "updatedAt": "2027-01-01T18:33:48.354Z",
+    "city": "Teruel",
     "referenceDate": "2027-01-01",
     "oneYearHorizon": "2028-01-01",
-    "totalScanned": 129,
-    "totalMatched": 97,
+    "totalScanned": 11,
+    "totalMatched": 11,
     "logs": [
       "👤 Usuario Google activo (Agenda e IA): arturo.ordobas@gmail.com",
-      "🚀 Iniciando búsqueda de Espectáculos (A) para Huesca",
-      "🔗 URLs configuradas para Huesca: https://planetacierzo.es/agenda?provincia=2, https://planetacierzo.es/agenda-cultural/cine-Huesca, https://radarhuesca.es/agenda/, https://www.eldiariodehuesca.com/agenda.html, https://www.huesca.es/la-ciudad/agenda, https://www.elveintiuno.com/agenda/, https://salaeden.com/conciertos-eventos/, https://conciertos.club/huesca",
+      "🚀 Iniciando búsqueda de Espectáculos (A) para Teruel",
+      "🔗 URLs configuradas para Teruel: https://planetacierzo.es/agenda-cultural/teruel",
       "🎪 URLs generales de Festivales: https://inverfest.com/conciertos/, https://inverfest.com/zgz/, https://negufest.com/, https://festivalretina.com/",
       "🎭 Tipos seleccionados: Conciertos, Teatro, Cine, Exposiciones",
-      "✓ Escaneado Planeta Cierzo (https://planetacierzo.es/agenda?provincia=2): 24 eventos extraídos",
-      "✓ Escaneado Planeta Cierzo (https://planetacierzo.es/agenda-cultural/cine-Huesca): 40 eventos extraídos",
-      "✓ Escaneado Radar Huesca (https://radarhuesca.es/agenda/): 44 eventos extraídos",
-      "✓ Escaneado El Diario de Huesca (https://www.eldiariodehuesca.com/agenda.html): 5 eventos extraídos",
-      "✓ Escaneado huesca.es (https://www.huesca.es/la-ciudad/agenda): 3 eventos extraídos",
-      "✓ Escaneado elveintiuno.com (https://www.elveintiuno.com/agenda/): 0 eventos extraídos",
-      "⚠ Aviso en salaeden.com (https://salaeden.com/conciertos-eventos/): This operation was aborted",
-      "✓ Escaneado Conciertos.club (https://conciertos.club/huesca): 13 eventos extraídos",
-      "🎪 Escaneado Festival (https://inverfest.com/conciertos/) para Huesca: 0 eventos en esta ciudad",
-      "🎪 Escaneado Festival (https://inverfest.com/zgz/) para Huesca: 0 eventos en esta ciudad",
-      "🎪 Escaneado Festival (https://negufest.com/) para Huesca: 0 eventos en esta ciudad",
-      "🎪 Escaneado Festival (https://festivalretina.com/) para Huesca: 0 eventos en esta ciudad",
-      "🤖 IA Estilos Musicales: 44 conciertos catalogados (17 por IA, 13 sin especificar).",
-      "🎸 Salas con conciertos detectadas: [EL VEINTIUNO: 13], [PALACIO CONGRESOS: 9], [C.C. BENITO MOLINER: 8], [TEATRO OLIMPIA: 3], [IGLESIA DE SAN MIG: 1], [AUDITORIO HUESCA: 1], [CATEDRAL DE SANTA: 1], [BIBLIOTECA MUNICIP: 1], [CENTRO CÍVICO: 1]",
-      "🎭 Teatros / Salas detectadas: [TEATRO OLIMPIA: 27], [PALACIO CONGRESOS: 4], [C.C. BENITO MOLINER: 4], [OTROS ESCENARIOS: 3], [BIBLIOTECA MUNICIP: 3], [CENTRO CÍVICO: 2], [CDAN HUESCA: 1]",
-      "🖼️ Salas de Exposiciones detectadas: [OTROS ESCENARIOS: 7], [DIPUTACIÓN PROVINC: 1], [C.C. BENITO MOLINER: 1]",
-      "🎵 Estilos musicales detectados en la descripción: [ROCK: 11], [SIN ESPECIFICAR: 10], [CLÁSICA: 8], [POP: 4], [INDIE / ALT: 3], [FLAMENCO: 1], [URBANO / RAP: 1]",
-      "🎯 Total eventos únicos añadidos al calendario (sin duplicados): 97"
+      "✓ Escaneado Planeta Cierzo (https://planetacierzo.es/agenda-cultural/teruel): 11 eventos extraídos",
+      "🎪 Escaneado Festival (https://inverfest.com/conciertos/) para Teruel: 0 eventos en esta ciudad",
+      "🎪 Escaneado Festival (https://inverfest.com/zgz/) para Teruel: 0 eventos en esta ciudad",
+      "🎪 Escaneado Festival (https://negufest.com/) para Teruel: 0 eventos en esta ciudad",
+      "🎪 Escaneado Festival (https://festivalretina.com/) para Teruel: 0 eventos en esta ciudad",
+      "🤖 IA Estilos Musicales: 0 conciertos catalogados (0 por IA, 1 sin especificar).",
+      "🎸 Salas con conciertos detectadas: [PLAZA ESPAÑA: 1]",
+      "🎭 Teatros / Salas detectadas: [TEATRO MARÍN: 5], [TEATRO MUNICIPAL D: 4]",
+      "🖼️ Salas de Exposiciones detectadas: [SALA E²ARTD - MOLI: 1]",
+      "🎵 Estilos musicales detectados en la descripción: [SIN ESPECIFICAR: 1]",
+      "🎯 Total eventos únicos añadidos al calendario (sin duplicados): 11"
     ]
   },
   "concertStyles": [],
