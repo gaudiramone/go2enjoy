@@ -216,27 +216,6 @@
     },
     {
       "id": "qhh-aHR0cHM6Ly93d3cucXVl-2027-01-01",
-      "title": "La danza de los espíritus",
-      "artistName": "La danza de los espíritus",
-      "musicStyle": "",
-      "date": "2027-01-01",
-      "rangeEnd": "2027-03-28",
-      "time": "19:00",
-      "venue": "Centro de Historias",
-      "venueTag": "CENTRO HISTORIAS",
-      "venueColor": "#ec4899",
-      "url": "https://www.quehayhoy.es/events/la-danza-de-los-espiritus-2026-11",
-      "actionLabel": "Ir a Más info",
-      "section": "A",
-      "subType": "Exposiciones",
-      "hasOriginalSource": true,
-      "prioritySource": 0,
-      "sourceName": "quehayhoy.es",
-      "price": "Ver web",
-      "isFree": false
-    },
-    {
-      "id": "qhh-aHR0cHM6Ly93d3cucXVl-2027-01-01",
       "title": "Homenaje a El Coloso. Lucha de Gigantes",
       "artistName": "Homenaje a El Coloso. Lucha de Gigantes",
       "musicStyle": "",
@@ -279,16 +258,58 @@
     },
     {
       "id": "qhh-aHR0cHM6Ly93d3cucXVl-2027-01-01",
-      "title": "Exposición: La danza de los espíritus",
-      "artistName": "Exposición: La danza de los espíritus",
+      "title": "The Zaragozian. Visiones ilustradas de la ciudad de Zaragoza",
+      "artistName": "The Zaragozian. Visiones ilustradas de la ciudad de Zaragoza",
       "musicStyle": "",
       "date": "2027-01-01",
-      "rangeEnd": "2027-03-28",
+      "rangeEnd": "2027-02-28",
       "time": "19:00",
       "venue": "Centro de Historias",
       "venueTag": "CENTRO HISTORIAS",
       "venueColor": "#ec4899",
-      "url": "https://www.quehayhoy.es/events/exposicion-la-danza-de-los-espiritus-2026-12",
+      "url": "https://www.quehayhoy.es/events/the-zaragozian-visiones-ilustradas-de-la-ciudad-de-zaragoza-2026-12",
+      "actionLabel": "Ir a Más info",
+      "section": "A",
+      "subType": "Exposiciones",
+      "hasOriginalSource": true,
+      "prioritySource": 0,
+      "sourceName": "quehayhoy.es",
+      "price": "Ver web",
+      "isFree": false
+    },
+    {
+      "id": "qhh-aHR0cHM6Ly93d3cucXVl-2027-01-01",
+      "title": "12 años de ilustración Care Nouveau",
+      "artistName": "12 años de ilustración Care Nouveau",
+      "musicStyle": "",
+      "date": "2027-01-01",
+      "rangeEnd": "2027-03-07",
+      "time": "19:00",
+      "venue": "Centro de Historias",
+      "venueTag": "CENTRO HISTORIAS",
+      "venueColor": "#ec4899",
+      "url": "https://www.quehayhoy.es/events/12-anos-de-ilustracion-care-nouveau-2026-11",
+      "actionLabel": "Ir a Más info",
+      "section": "A",
+      "subType": "Exposiciones",
+      "hasOriginalSource": true,
+      "prioritySource": 0,
+      "sourceName": "quehayhoy.es",
+      "price": "Ver web",
+      "isFree": false
+    },
+    {
+      "id": "qhh-aHR0cHM6Ly93d3cucXVl-2027-01-01",
+      "title": "Vestir la idea. Exploraciones entre el arte y el diseño",
+      "artistName": "Vestir la idea. Exploraciones entre el arte y el diseño",
+      "musicStyle": "",
+      "date": "2027-01-01",
+      "rangeEnd": "2027-01-28",
+      "time": "19:00",
+      "venue": "Casa de la Mujer",
+      "venueTag": "CASA DE LA MUJER",
+      "venueColor": "#8b5cf6",
+      "url": "https://www.quehayhoy.es/events/vestir-la-idea-exploraciones-entre-el-arte-y-el-diseno-2026-11",
       "actionLabel": "Ir a Más info",
       "section": "A",
       "subType": "Exposiciones",
@@ -323,16 +344,16 @@
     },
     {
       "id": "qhh-aHR0cHM6Ly93d3cucXVl-2027-01-01",
-      "title": "The Zaragozian. Visiones ilustradas de la ciudad de Zaragoza",
-      "artistName": "The Zaragozian. Visiones ilustradas de la ciudad de Zaragoza",
+      "title": "Exposición: La danza de los espíritus",
+      "artistName": "Exposición: La danza de los espíritus",
       "musicStyle": "",
       "date": "2027-01-01",
-      "rangeEnd": "2027-02-28",
+      "rangeEnd": "2027-03-28",
       "time": "19:00",
       "venue": "Centro de Historias",
       "venueTag": "CENTRO HISTORIAS",
       "venueColor": "#ec4899",
-      "url": "https://www.quehayhoy.es/events/the-zaragozian-visiones-ilustradas-de-la-ciudad-de-zaragoza-2026-12",
+      "url": "https://www.quehayhoy.es/events/exposicion-la-danza-de-los-espiritus-2026-12",
       "actionLabel": "Ir a Más info",
       "section": "A",
       "subType": "Exposiciones",
@@ -344,37 +365,16 @@
     },
     {
       "id": "qhh-aHR0cHM6Ly93d3cucXVl-2027-01-01",
-      "title": "Vestir la idea. Exploraciones entre el arte y el diseño",
-      "artistName": "Vestir la idea. Exploraciones entre el arte y el diseño",
+      "title": "La danza de los espíritus",
+      "artistName": "La danza de los espíritus",
       "musicStyle": "",
       "date": "2027-01-01",
-      "rangeEnd": "2027-01-28",
-      "time": "19:00",
-      "venue": "Casa de la Mujer",
-      "venueTag": "CASA DE LA MUJER",
-      "venueColor": "#8b5cf6",
-      "url": "https://www.quehayhoy.es/events/vestir-la-idea-exploraciones-entre-el-arte-y-el-diseno-2026-11",
-      "actionLabel": "Ir a Más info",
-      "section": "A",
-      "subType": "Exposiciones",
-      "hasOriginalSource": true,
-      "prioritySource": 0,
-      "sourceName": "quehayhoy.es",
-      "price": "Ver web",
-      "isFree": false
-    },
-    {
-      "id": "qhh-aHR0cHM6Ly93d3cucXVl-2027-01-01",
-      "title": "12 años de ilustración Care Nouveau",
-      "artistName": "12 años de ilustración Care Nouveau",
-      "musicStyle": "",
-      "date": "2027-01-01",
-      "rangeEnd": "2027-03-07",
+      "rangeEnd": "2027-03-28",
       "time": "19:00",
       "venue": "Centro de Historias",
       "venueTag": "CENTRO HISTORIAS",
       "venueColor": "#ec4899",
-      "url": "https://www.quehayhoy.es/events/12-anos-de-ilustracion-care-nouveau-2026-11",
+      "url": "https://www.quehayhoy.es/events/la-danza-de-los-espiritus-2026-11",
       "actionLabel": "Ir a Más info",
       "section": "A",
       "subType": "Exposiciones",
@@ -972,15 +972,15 @@
     },
     {
       "id": "qhh-aHR0cHM6Ly93d3cucXVl-2027-01-02",
-      "title": "Decoración de vasos para velas",
-      "artistName": "Decoración de vasos para velas",
+      "title": "Cuadros con crayola",
+      "artistName": "Cuadros con crayola",
       "musicStyle": "",
       "date": "2027-01-02",
       "time": "18:00",
-      "venue": "Zona Joven Universidad",
-      "venueTag": "ZONA JOVEN UNIVERS",
+      "venue": "Zona Joven San Juan de Mozarrifar",
+      "venueTag": "ZONA JOVEN SAN JUA",
       "venueColor": "#475569",
-      "url": "https://www.quehayhoy.es/events/decoracion-de-vasos-para-velas-2027-01",
+      "url": "https://www.quehayhoy.es/events/cuadros-con-crayola-2027-01",
       "actionLabel": "Ir a Más info",
       "section": "A",
       "subType": "Conciertos",
@@ -1585,6 +1585,28 @@
       "venueTag": "ZONA JOVEN PEÑAFLO",
       "venueColor": "#475569",
       "url": "https://www.quehayhoy.es/events/pijamada-y-chocolatada-2027-01",
+      "actionLabel": "Ir a Más info",
+      "section": "A",
+      "subType": "Conciertos",
+      "hasOriginalSource": true,
+      "prioritySource": 0,
+      "sourceName": "quehayhoy.es",
+      "price": "Ver web",
+      "isFree": false,
+      "styleTag": "SIN ESPECIFICAR",
+      "styleColor": "#64748b"
+    },
+    {
+      "id": "qhh-aHR0cHM6Ly93d3cucXVl-2027-01-03",
+      "title": "Diseña tu calendario con acuarelas",
+      "artistName": "Diseña tu calendario con acuarelas",
+      "musicStyle": "",
+      "date": "2027-01-03",
+      "time": "18:00",
+      "venue": "Zona Joven Universidad",
+      "venueTag": "ZONA JOVEN UNIVERS",
+      "venueColor": "#475569",
+      "url": "https://www.quehayhoy.es/events/disena-tu-calendario-con-acuarelas-2027-01",
       "actionLabel": "Ir a Más info",
       "section": "A",
       "subType": "Conciertos",
@@ -2372,6 +2394,26 @@
       "hasOriginalSource": true,
       "sourceName": "teatroprincipalzaragoza.com",
       "price": "30€",
+      "isFree": false
+    },
+    {
+      "id": "qhh-aHR0cHM6Ly93d3cucXVl-2027-01-06",
+      "title": "Duck Pond",
+      "artistName": "Duck Pond",
+      "musicStyle": "",
+      "date": "2027-01-06",
+      "time": "19:00",
+      "venue": "Teatro Principal",
+      "venueTag": "TEATRO PRINCIPAL",
+      "venueColor": "#f43f5e",
+      "url": "https://www.quehayhoy.es/events/duck-pond-2027-01",
+      "actionLabel": "Ir a Más info",
+      "section": "A",
+      "subType": "Teatro",
+      "hasOriginalSource": true,
+      "prioritySource": 0,
+      "sourceName": "quehayhoy.es",
+      "price": "Ver web",
       "isFree": false
     },
     {
@@ -3627,6 +3669,28 @@
       "isFree": false
     },
     {
+      "id": "qhh-aHR0cHM6Ly93d3cucXVl-2027-01-15",
+      "title": "Pancho Varona. Inverfest",
+      "artistName": "Pancho Varona. Inverfest",
+      "musicStyle": "",
+      "date": "2027-01-15",
+      "time": "20:00",
+      "venue": "Auditorio de Zaragoza",
+      "venueTag": "AUDITORIO ZGZ",
+      "venueColor": "#3b82f6",
+      "url": "https://www.quehayhoy.es/events/pancho-varona-inverfest-2027-01",
+      "actionLabel": "Ir a Más info",
+      "section": "A",
+      "subType": "Conciertos",
+      "hasOriginalSource": true,
+      "prioritySource": 0,
+      "sourceName": "quehayhoy.es",
+      "price": "Ver web",
+      "isFree": false,
+      "styleTag": "SIN ESPECIFICAR",
+      "styleColor": "#64748b"
+    },
+    {
       "id": "zgz-aHR0cHM6Ly96Z3plbnZp-2027-01-15",
       "title": "Axolotes Mexicanos",
       "artistName": "Axolotes Mexicanos",
@@ -4438,26 +4502,6 @@
       "isFree": false
     },
     {
-      "id": "qhh-aHR0cHM6Ly93d3cucXVl-2027-01-17",
-      "title": "Al museo en familia: Pájaro de mal agüero",
-      "artistName": "Al museo en familia: Pájaro de mal agüero",
-      "musicStyle": "",
-      "date": "2027-01-17",
-      "time": "11:30",
-      "venue": "Museo del Teatro de Caesaraugusta",
-      "venueTag": "MUSEO DEL TEATRO D",
-      "venueColor": "#14b8a6",
-      "url": "https://www.quehayhoy.es/events/al-museo-en-familia-pajaro-de-mal-aguero-2027-01",
-      "actionLabel": "Ir a Más info",
-      "section": "A",
-      "subType": "Teatro",
-      "hasOriginalSource": true,
-      "prioritySource": 0,
-      "sourceName": "quehayhoy.es",
-      "price": "Ver web",
-      "isFree": false
-    },
-    {
       "id": "zgz-aHR0cHM6Ly96Z3plbnZp-2027-01-17",
       "title": "Vermut Molinero con Rehenes",
       "artistName": "Vermut Molinero con Rehenes",
@@ -4749,28 +4793,6 @@
       "isFree": true,
       "styleTag": "CLÁSICA",
       "styleColor": "#6366f1"
-    },
-    {
-      "id": "qhh-aHR0cHM6Ly93d3cucXVl-2027-01-19",
-      "title": "Curso de gestión asociativa en la Casa de la Mujer",
-      "artistName": "Curso de gestión asociativa en la Casa de la Mujer",
-      "musicStyle": "",
-      "date": "2027-01-19",
-      "time": "17:30",
-      "venue": "Casa de la Mujer",
-      "venueTag": "CASA DE LA MUJER",
-      "venueColor": "#475569",
-      "url": "https://www.quehayhoy.es/events/curso-de-gestion-asociativa-en-la-casa-de-la-mujer-2027-01",
-      "actionLabel": "Ir a Más info",
-      "section": "A",
-      "subType": "Conciertos",
-      "hasOriginalSource": true,
-      "prioritySource": 0,
-      "sourceName": "quehayhoy.es",
-      "price": "Ver web",
-      "isFree": false,
-      "styleTag": "SIN ESPECIFICAR",
-      "styleColor": "#64748b"
     },
     {
       "id": "aud-aHR0cHM6Ly9hdWRpdG9y-2027-01-19",
@@ -5083,26 +5105,6 @@
       "hasOriginalSource": true,
       "sourceName": "teatroprincipalzaragoza.com",
       "price": "25€",
-      "isFree": false
-    },
-    {
-      "id": "qhh-aHR0cHM6Ly93d3cucXVl-2027-01-22",
-      "title": "Pablo Ibarburu y Sergio Bezos",
-      "artistName": "Pablo Ibarburu y Sergio Bezos",
-      "musicStyle": "",
-      "date": "2027-01-22",
-      "time": "20:00",
-      "venue": "Teatro Principal",
-      "venueTag": "TEATRO PRINCIPAL",
-      "venueColor": "#f43f5e",
-      "url": "https://www.quehayhoy.es/events/pablo-ibarburu-y-sergio-bezos-2027-01",
-      "actionLabel": "Ir a Más info",
-      "section": "A",
-      "subType": "Teatro",
-      "hasOriginalSource": true,
-      "prioritySource": 0,
-      "sourceName": "quehayhoy.es",
-      "price": "Ver web",
       "isFree": false
     },
     {
@@ -6791,7 +6793,7 @@
       "id": "cc-aHR0cHM6Ly9jb25jaWVy-2027-01-30",
       "title": "Shad Demn + Karuma",
       "artistName": "Shad Demn + Karuma",
-      "musicStyle": "",
+      "musicStyle": "Rock",
       "date": "2027-01-30",
       "time": "20:00",
       "venue": "La Ley Seca",
@@ -6805,8 +6807,8 @@
       "prioritySource": 1,
       "sourceName": "conciertos.club",
       "price": "Ver web",
-      "styleTag": "SIN ESPECIFICAR",
-      "styleColor": "#64748b",
+      "styleTag": "ROCK",
+      "styleColor": "#ef4444",
       "isFree": false
     },
     {
@@ -7405,7 +7407,7 @@
       "id": "zgz-aHR0cHM6Ly96Z3plbnZp-2027-02-05",
       "title": "Our Man In The Field",
       "artistName": "Our Man In The Field",
-      "musicStyle": "",
+      "musicStyle": "Rock",
       "date": "2027-02-05",
       "time": "19:00",
       "venue": "El Corazón Verde",
@@ -7420,8 +7422,8 @@
       "sourceName": "zgzenvivo.es",
       "price": "Desde 15 €",
       "isFree": false,
-      "styleTag": "SIN ESPECIFICAR",
-      "styleColor": "#64748b"
+      "styleTag": "ROCK",
+      "styleColor": "#ef4444"
     },
     {
       "id": "aud-aHR0cHM6Ly9hdWRpdG9y-2027-02-05",
@@ -7853,7 +7855,7 @@
       "id": "aud-aHR0cHM6Ly9hdWRpdG9y-2027-02-06",
       "title": "BELQU Festival",
       "artistName": "BELQU Festival",
-      "musicStyle": "",
+      "musicStyle": "Urbano / Rap",
       "date": "2027-02-06",
       "time": "19:30",
       "venue": "Auditorio de Zaragoza",
@@ -7866,8 +7868,8 @@
       "prioritySource": 1,
       "sourceName": "auditoriozaragoza.com",
       "price": "Ver web",
-      "styleTag": "SIN ESPECIFICAR",
-      "styleColor": "#64748b",
+      "styleTag": "URBANO / RAP",
+      "styleColor": "#8b5cf6",
       "isFree": false
     },
     {
@@ -7980,7 +7982,7 @@
       "id": "loco-w4lYVEFTSVMyMDI3LTAy-2027-02-06",
       "title": "ÉXTASIS",
       "artistName": "ÉXTASIS",
-      "musicStyle": "",
+      "musicStyle": "Rock",
       "date": "2027-02-06",
       "time": "21:00",
       "venue": "La Casa del Loco (Loco Zaragoza)",
@@ -7994,8 +7996,8 @@
       "prioritySource": 3,
       "sourceName": "localentradas.entradas.plus",
       "price": "Ver entradas",
-      "styleTag": "SIN ESPECIFICAR",
-      "styleColor": "#64748b",
+      "styleTag": "ROCK",
+      "styleColor": "#ef4444",
       "isFree": false
     },
     {
@@ -8132,7 +8134,7 @@
       "id": "cc-aHR0cHM6Ly9jb25jaWVy-2027-02-06",
       "title": "Niños",
       "artistName": "Niños",
-      "musicStyle": "",
+      "musicStyle": "Electrónica",
       "date": "2027-02-06",
       "time": "21:00",
       "venue": "La Lata de Bombillas",
@@ -8146,8 +8148,8 @@
       "prioritySource": 1,
       "sourceName": "conciertos.club",
       "price": "Ver web",
-      "styleTag": "SIN ESPECIFICAR",
-      "styleColor": "#64748b",
+      "styleTag": "ELECTRÓNICA",
+      "styleColor": "#06b6d4",
       "isFree": false
     },
     {
@@ -8793,7 +8795,7 @@
       "id": "cc-aHR0cHM6Ly9jb25jaWVy-2027-02-12",
       "title": "Laaza",
       "artistName": "Laaza",
-      "musicStyle": "",
+      "musicStyle": "Pop",
       "date": "2027-02-12",
       "time": "21:00",
       "venue": "Teatro de las Esquinas",
@@ -8807,8 +8809,8 @@
       "prioritySource": 1,
       "sourceName": "conciertos.club",
       "price": "Ver web",
-      "styleTag": "SIN ESPECIFICAR",
-      "styleColor": "#64748b",
+      "styleTag": "POP",
+      "styleColor": "#ec4899",
       "isFree": false
     },
     {
@@ -9372,6 +9374,28 @@
       "styleColor": "#ef4444"
     },
     {
+      "id": "qhh-aHR0cHM6Ly93d3cucXVl-2027-02-15",
+      "title": "Curso Junta Directiva",
+      "artistName": "Curso Junta Directiva",
+      "musicStyle": "",
+      "date": "2027-02-15",
+      "time": "17:30",
+      "venue": "Casa de la Mujer",
+      "venueTag": "CASA DE LA MUJER",
+      "venueColor": "#475569",
+      "url": "https://www.quehayhoy.es/events/curso-junta-directiva-2027-02",
+      "actionLabel": "Ir a Más info",
+      "section": "A",
+      "subType": "Conciertos",
+      "hasOriginalSource": true,
+      "prioritySource": 0,
+      "sourceName": "quehayhoy.es",
+      "price": "Ver web",
+      "isFree": false,
+      "styleTag": "SIN ESPECIFICAR",
+      "styleColor": "#64748b"
+    },
+    {
       "id": "aud-aHR0cHM6Ly9hdWRpdG9y-2027-02-15",
       "title": "Total eclipse",
       "artistName": "Total eclipse",
@@ -9928,28 +9952,6 @@
       "styleColor": "#10b981"
     },
     {
-      "id": "qhh-aHR0cHM6Ly93d3cucXVl-2027-02-19",
-      "title": "CARLOS SADNESS. Inverfest",
-      "artistName": "CARLOS SADNESS. Inverfest",
-      "musicStyle": "Pop",
-      "date": "2027-02-19",
-      "time": "22:00",
-      "venue": "Sala Oasis",
-      "venueTag": "SALA OASIS",
-      "venueColor": "#8b5cf6",
-      "url": "https://www.quehayhoy.es/events/carlos-sadness-inverfest-2027-02",
-      "actionLabel": "Ir a Más info",
-      "section": "A",
-      "subType": "Conciertos",
-      "hasOriginalSource": true,
-      "prioritySource": 0,
-      "sourceName": "quehayhoy.es",
-      "price": "Ver web",
-      "isFree": false,
-      "styleTag": "POP",
-      "styleColor": "#ec4899"
-    },
-    {
       "id": "cc-aHR0cHM6Ly9jb25jaWVy-2027-02-20",
       "title": "Disney JourneysCandlelight",
       "artistName": "Disney JourneysCandlelight",
@@ -10010,6 +10012,26 @@
       "hasOriginalSource": true,
       "sourceName": "aragonenvivo.com",
       "price": "14 €",
+      "isFree": false
+    },
+    {
+      "id": "qhh-aHR0cHM6Ly93d3cucXVl-2027-02-20",
+      "title": "Danza moderna y contemporánea, con Toni Jodar",
+      "artistName": "Danza moderna y contemporánea, con Toni Jodar",
+      "musicStyle": "",
+      "date": "2027-02-20",
+      "time": "19:00",
+      "venue": "El Túnel (Centro de Artes)",
+      "venueTag": "EL TÚNEL",
+      "venueColor": "#7c3aed",
+      "url": "https://www.quehayhoy.es/events/danza-moderna-y-contemporanea-con-toni-jodar-2027-02",
+      "actionLabel": "Ir a Más info",
+      "section": "A",
+      "subType": "Teatro",
+      "hasOriginalSource": true,
+      "prioritySource": 0,
+      "sourceName": "quehayhoy.es",
+      "price": "Ver web",
       "isFree": false
     },
     {
@@ -10762,7 +10784,7 @@
       "id": "aud-aHR0cHM6Ly9hdWRpdG9y-2027-02-24",
       "title": "ENCHIRIADIS",
       "artistName": "ENCHIRIADIS",
-      "musicStyle": "",
+      "musicStyle": "Clásica",
       "date": "2027-02-24",
       "time": "19:30",
       "venue": "Auditorio de Zaragoza",
@@ -10775,8 +10797,8 @@
       "prioritySource": 1,
       "sourceName": "auditoriozaragoza.com",
       "price": "Ver web",
-      "styleTag": "SIN ESPECIFICAR",
-      "styleColor": "#64748b",
+      "styleTag": "CLÁSICA",
+      "styleColor": "#6366f1",
       "isFree": false
     },
     {
@@ -11015,7 +11037,7 @@
       "id": "loco-QklIT1RaQTIwMjctMDIt-2027-02-26",
       "title": "BIHOTZA",
       "artistName": "BIHOTZA",
-      "musicStyle": "",
+      "musicStyle": "Rock",
       "date": "2027-02-26",
       "time": "21:00",
       "venue": "La Casa del Loco (Loco Zaragoza)",
@@ -11029,8 +11051,8 @@
       "prioritySource": 3,
       "sourceName": "woutick.com",
       "price": "Ver entradas",
-      "styleTag": "SIN ESPECIFICAR",
-      "styleColor": "#64748b",
+      "styleTag": "ROCK",
+      "styleColor": "#ef4444",
       "isFree": false
     },
     {
@@ -12623,7 +12645,7 @@
       "id": "zgz-aHR0cHM6Ly96Z3plbnZp-2027-03-12",
       "title": "Carasueño (con banda)",
       "artistName": "Carasueño (con banda)",
-      "musicStyle": "",
+      "musicStyle": "Indie / Alternativo",
       "date": "2027-03-12",
       "time": "21:00",
       "venue": "La Lata de Bombillas",
@@ -12638,8 +12660,8 @@
       "sourceName": "zgzenvivo.es",
       "price": "Desde 14 €",
       "isFree": false,
-      "styleTag": "SIN ESPECIFICAR",
-      "styleColor": "#64748b"
+      "styleTag": "INDIE / ALT",
+      "styleColor": "#10b981"
     },
     {
       "id": "aev-aHR0cHM6Ly9hcmFnb25lbn-2027-03-12",
@@ -14338,7 +14360,7 @@
       "id": "zgz-aHR0cHM6Ly96Z3plbnZp-2027-04-16",
       "title": "Rulo y la Contrabanda Zona Cero Tour",
       "artistName": "Rulo y la Contrabanda Zona Cero Tour",
-      "musicStyle": "",
+      "musicStyle": "Rock",
       "date": "2027-04-16",
       "time": "21:30",
       "venue": "Sala Oasis",
@@ -14353,8 +14375,8 @@
       "sourceName": "zgzenvivo.es",
       "price": "Ver web",
       "isFree": false,
-      "styleTag": "SIN ESPECIFICAR",
-      "styleColor": "#64748b"
+      "styleTag": "ROCK",
+      "styleColor": "#ef4444"
     },
     {
       "id": "teatro-aHR0cHM6Ly90ZWF0cm9w-2027-04-17",
@@ -15043,7 +15065,7 @@
       "id": "zgz-aHR0cHM6Ly96Z3plbnZp-2027-04-29",
       "title": "Sangre de Muérdago",
       "artistName": "Sangre de Muérdago",
-      "musicStyle": "",
+      "musicStyle": "Folk / Cantautor",
       "date": "2027-04-29",
       "time": "19:30",
       "venue": "El Corazón Verde",
@@ -15058,30 +15080,8 @@
       "sourceName": "zgzenvivo.es",
       "price": "Ver web",
       "isFree": false,
-      "styleTag": "SIN ESPECIFICAR",
-      "styleColor": "#64748b"
-    },
-    {
-      "id": "qhh-aHR0cHM6Ly93d3cucXVl-2027-04-29",
-      "title": "Juan Pardo y Larisa Tedtoeva",
-      "artistName": "Juan Pardo y Larisa Tedtoeva",
-      "musicStyle": "Clásica",
-      "date": "2027-04-29",
-      "time": "19:30",
-      "venue": "Auditorio de Zaragoza",
-      "venueTag": "AUDITORIO ZGZ",
-      "venueColor": "#3b82f6",
-      "url": "https://www.quehayhoy.es/events/juan-pardo-y-larisa-tedtoeva-2027-04",
-      "actionLabel": "Ir a Más info",
-      "section": "A",
-      "subType": "Conciertos",
-      "hasOriginalSource": true,
-      "prioritySource": 0,
-      "sourceName": "quehayhoy.es",
-      "price": "Ver web",
-      "isFree": false,
-      "styleTag": "CLÁSICA",
-      "styleColor": "#6366f1"
+      "styleTag": "FOLK / CANTAUTOR",
+      "styleColor": "#84cc16"
     },
     {
       "id": "zgz-aHR0cHM6Ly96Z3plbnZp-2027-04-29",
@@ -15600,7 +15600,7 @@
       "id": "aud-aHR0cHM6Ly9hdWRpdG9y-2027-05-10",
       "title": "Invitación al viaje",
       "artistName": "Invitación al viaje",
-      "musicStyle": "",
+      "musicStyle": "Clásica",
       "date": "2027-05-10",
       "time": "19:30",
       "venue": "Auditorio de Zaragoza",
@@ -15613,8 +15613,8 @@
       "prioritySource": 1,
       "sourceName": "auditoriozaragoza.com",
       "price": "Ver web",
-      "styleTag": "SIN ESPECIFICAR",
-      "styleColor": "#64748b",
+      "styleTag": "CLÁSICA",
+      "styleColor": "#6366f1",
       "isFree": false
     },
     {
@@ -16287,7 +16287,7 @@
       "id": "aud-aHR0cHM6Ly9hdWRpdG9y-2027-05-29",
       "title": "Una noche con los tres tenores",
       "artistName": "Una noche con los tres tenores",
-      "musicStyle": "",
+      "musicStyle": "Clásica",
       "date": "2027-05-29",
       "time": "19:00",
       "venue": "Auditorio de Zaragoza",
@@ -16300,8 +16300,8 @@
       "prioritySource": 1,
       "sourceName": "auditoriozaragoza.com",
       "price": "Ver web",
-      "styleTag": "SIN ESPECIFICAR",
-      "styleColor": "#64748b",
+      "styleTag": "CLÁSICA",
+      "styleColor": "#6366f1",
       "isFree": false
     },
     {
@@ -17150,7 +17150,7 @@
       "tag": "SALA OASIS",
       "name": "Sala Oasis",
       "color": "#8b5cf6",
-      "count": 48
+      "count": 47
     },
     {
       "tag": "LATA BOMBILLAS",
@@ -17339,8 +17339,8 @@
       "count": 1
     },
     {
-      "tag": "ZONA JOVEN UNIVERS",
-      "name": "Zona Joven Universidad",
+      "tag": "ZONA JOVEN SAN JUA",
+      "name": "Zona Joven San Juan de Mozarrifar",
       "color": "#475569",
       "count": 1
     },
@@ -17353,6 +17353,12 @@
     {
       "tag": "ZONA JOVEN PEÑAFLO",
       "name": "Zona Joven Peñaflor",
+      "color": "#475569",
+      "count": 1
+    },
+    {
+      "tag": "ZONA JOVEN UNIVERS",
+      "name": "Zona Joven Universidad",
       "color": "#475569",
       "count": 1
     },
@@ -17393,14 +17399,14 @@
       "count": 1
     },
     {
-      "tag": "CASA DE LA MUJER",
-      "name": "Casa de la Mujer",
+      "tag": "EL TÚNEL",
+      "name": "El Túnel (Centro de Artes)",
       "color": "#475569",
       "count": 1
     },
     {
-      "tag": "EL TÚNEL",
-      "name": "El Túnel (Centro de Artes)",
+      "tag": "CASA DE LA MUJER",
+      "name": "Casa de la Mujer",
       "color": "#475569",
       "count": 1
     },
@@ -17454,7 +17460,7 @@
       "tag": "MUSEO DEL TEATRO D",
       "name": "Museo del Teatro de Caesaraugusta",
       "color": "#14b8a6",
-      "count": 6
+      "count": 5
     },
     {
       "tag": "LOCO ZARAGOZA",
@@ -17553,6 +17559,12 @@
       "count": 1
     },
     {
+      "tag": "EL TÚNEL",
+      "name": "El Túnel (Centro de Artes)",
+      "color": "#7c3aed",
+      "count": 1
+    },
+    {
       "tag": "ROCK & BLUES",
       "name": "Rock & Blues Café",
       "color": "#f59e0b",
@@ -17620,19 +17632,19 @@
       "tag": "ROCK",
       "name": "Rock",
       "color": "#ef4444",
-      "count": 223
-    },
-    {
-      "tag": "SIN ESPECIFICAR",
-      "name": "Otros / Sin especificar",
-      "color": "#64748b",
-      "count": 68
+      "count": 228
     },
     {
       "tag": "CLÁSICA",
       "name": "Clásica",
       "color": "#6366f1",
-      "count": 61
+      "count": 63
+    },
+    {
+      "tag": "SIN ESPECIFICAR",
+      "name": "Otros / Sin especificar",
+      "color": "#64748b",
+      "count": 57
     },
     {
       "tag": "POP",
@@ -17644,13 +17656,19 @@
       "tag": "INDIE / ALT",
       "name": "Indie / Alternativo",
       "color": "#10b981",
-      "count": 36
+      "count": 37
     },
     {
       "tag": "ELECTRÓNICA",
       "name": "Electrónica",
       "color": "#06b6d4",
-      "count": 18
+      "count": 19
+    },
+    {
+      "tag": "URBANO / RAP",
+      "name": "Urbano / Rap",
+      "color": "#8b5cf6",
+      "count": 19
     },
     {
       "tag": "JAZZ",
@@ -17659,16 +17677,10 @@
       "count": 18
     },
     {
-      "tag": "URBANO / RAP",
-      "name": "Urbano / Rap",
-      "color": "#8b5cf6",
-      "count": 18
-    },
-    {
       "tag": "FOLK / CANTAUTOR",
       "name": "Folk / Cantautor",
       "color": "#84cc16",
-      "count": 16
+      "count": 17
     },
     {
       "tag": "LATINO / SKA",
@@ -17708,11 +17720,11 @@
     }
   ],
   "meta": {
-    "updatedAt": "2027-01-01T20:27:36.645Z",
+    "updatedAt": "2027-01-01T21:51:08.697Z",
     "city": "Zaragoza",
     "referenceDate": "2027-01-01",
     "oneYearHorizon": "2028-01-01",
-    "totalScanned": 1662,
+    "totalScanned": 1663,
     "totalMatched": 805,
     "logs": [
       "👤 Usuario Google activo (Agenda e IA): arturo.ordobas@gmail.com",
@@ -17740,17 +17752,17 @@
       "✓ Escaneado Filmoteca de Zaragoza (https://filmotecazaragoza.com/): 211 eventos extraídos",
       "✓ Escaneado ZGZ en vivo (https://zgzenvivo.es/): 438 eventos extraídos",
       "✓ Escaneado Zaragoza Cultura (https://www.zaragoza.es/sede/servicio/cultura/): 52 eventos extraídos",
-      "✓ Escaneado Qué Hay Hoy (https://www.quehayhoy.es/?location=Zaragoza): 51 eventos extraídos",
+      "✓ Escaneado Qué Hay Hoy (https://www.quehayhoy.es/?location=Zaragoza): 52 eventos extraídos",
       "🎪 Escaneado Festival (https://inverfest.com/conciertos/) para Zaragoza: 0 eventos en esta ciudad",
       "🎪 Escaneado Festival (https://inverfest.com/zgz/) para Zaragoza: 0 eventos en esta ciudad",
       "🎪 Escaneado Festival (https://negufest.com/) para Zaragoza: 2 eventos en esta ciudad",
       "🎪 Escaneado Festival (https://festivalretina.com/) para Zaragoza: 0 eventos en esta ciudad",
-      "🤖 IA Estilos Musicales: 921 conciertos catalogados (187 por IA, 105 sin especificar).",
-      "🎸 Salas con conciertos detectadas: [AUDITORIO ZGZ: 105], [ROCK & BLUES: 78], [SALA OASIS: 48], [LATA BOMBILLAS: 45], [SALA LÓPEZ: 40], [TEATRO ESQUINAS: 38], [LOCO ZARAGOZA: 34], [SALA CREEDENCE: 22], [CENTRO CÍVICO: 20], [SALA UTOPÍA: 16], [SALA Z: 13], [TEATRO PRINCIPAL: 10], [LA LEY SECA: 9], [GRAN HOTEL DE ZARA: 9], [OTROS ESCENARIOS: 6], [IBERCAJA: 6], [SALA ROZE: 6], [MOLINER7 TERRAZA (: 5], [EL CORAZÓN VERDE: 5], [PRÍNCIPE FELIPE: 5], [PLAZA DEL PILAR: 4], [AVV ARREBATO: 4], [REFUGIO CRÁPULA: 3], [LA CAMPANA: 3], [CAIXAFORUM: 3], [HÏDE CLUB: 2], [ETOPIA: 2], [ACUARIO DE ZARAGOZ: 2], [ZONA JOVEN LA CART: 1], [PARQUE GRANDE, JOS: 1], [CALLE DELICIAS: 1], [PLAZA EL CANTOR DE: 1], [LOS PORCHES DEL AU: 1], [ZONA JOVEN LAS FUE: 1], [ZONA JOVEN UNIVERS: 1], [ZONA JOVEN CASETAS: 1], [ZONA JOVEN PEÑAFLO: 1], [LA CALLE INDISCRET: 1], [LA AZUCARERA: 1], [IAACC P. SERRANO: 1], [MUEL: 1], [PABELLÓN LA SALLE: 1], [ESPACIO SHEKINÁH (: 1], [CASA DE LA MUJER: 1], [EL TÚNEL: 1], [BELUSHI: 1]",
+      "🤖 IA Estilos Musicales: 935 conciertos catalogados (200 por IA, 91 sin especificar).",
+      "🎸 Salas con conciertos detectadas: [AUDITORIO ZGZ: 105], [ROCK & BLUES: 78], [SALA OASIS: 47], [LATA BOMBILLAS: 45], [SALA LÓPEZ: 40], [TEATRO ESQUINAS: 38], [LOCO ZARAGOZA: 34], [SALA CREEDENCE: 22], [CENTRO CÍVICO: 20], [SALA UTOPÍA: 16], [SALA Z: 13], [TEATRO PRINCIPAL: 10], [LA LEY SECA: 9], [GRAN HOTEL DE ZARA: 9], [OTROS ESCENARIOS: 6], [IBERCAJA: 6], [SALA ROZE: 6], [MOLINER7 TERRAZA (: 5], [EL CORAZÓN VERDE: 5], [PRÍNCIPE FELIPE: 5], [PLAZA DEL PILAR: 4], [AVV ARREBATO: 4], [REFUGIO CRÁPULA: 3], [LA CAMPANA: 3], [CAIXAFORUM: 3], [HÏDE CLUB: 2], [ETOPIA: 2], [ACUARIO DE ZARAGOZ: 2], [ZONA JOVEN LA CART: 1], [PARQUE GRANDE, JOS: 1], [CALLE DELICIAS: 1], [PLAZA EL CANTOR DE: 1], [LOS PORCHES DEL AU: 1], [ZONA JOVEN LAS FUE: 1], [ZONA JOVEN SAN JUA: 1], [ZONA JOVEN CASETAS: 1], [ZONA JOVEN PEÑAFLO: 1], [ZONA JOVEN UNIVERS: 1], [LA CALLE INDISCRET: 1], [LA AZUCARERA: 1], [IAACC P. SERRANO: 1], [MUEL: 1], [PABELLÓN LA SALLE: 1], [ESPACIO SHEKINÁH (: 1], [EL TÚNEL: 1], [CASA DE LA MUJER: 1], [BELUSHI: 1]",
       "🎪 Festivales en Zaragoza: [NEGUFEST: 2]",
-      "🎭 Teatros / Salas detectadas: [TEATRO PRINCIPAL: 58], [T. DEL MERCADO: 36], [TEATRO ESQUINAS: 33], [BELUSHI: 28], [SALA OASIS: 7], [MUSEO DEL TEATRO D: 6], [LOCO ZARAGOZA: 3], [AUDITORIO ZGZ: 3], [CENTRO CÍVICO: 2], [TEATRO ARBOLÉ: 2], [REFUGIO CRÁPULA: 2], [LATA BOMBILLAS: 2], [TEATRO JOVELLANOS,: 2], [T. LA ESTACIÓN: 2], [CALLE ALFONSO: 1], [PALACIO DE LA ÓPER: 1], [LABORAL CIUDAD DE: 1], [CARPA DEL BARRIO S: 1], [OTROS ESCENARIOS: 1], [SALA CREEDENCE: 1], [FERIA DE ZARAGOZA: 1], [PALACIO CONGRESOS: 1], [ROCK & BLUES: 1]",
+      "🎭 Teatros / Salas detectadas: [TEATRO PRINCIPAL: 58], [T. DEL MERCADO: 36], [TEATRO ESQUINAS: 33], [BELUSHI: 28], [SALA OASIS: 7], [MUSEO DEL TEATRO D: 5], [LOCO ZARAGOZA: 3], [AUDITORIO ZGZ: 3], [CENTRO CÍVICO: 2], [TEATRO ARBOLÉ: 2], [REFUGIO CRÁPULA: 2], [LATA BOMBILLAS: 2], [TEATRO JOVELLANOS,: 2], [T. LA ESTACIÓN: 2], [CALLE ALFONSO: 1], [PALACIO DE LA ÓPER: 1], [LABORAL CIUDAD DE: 1], [CARPA DEL BARRIO S: 1], [OTROS ESCENARIOS: 1], [SALA CREEDENCE: 1], [FERIA DE ZARAGOZA: 1], [PALACIO CONGRESOS: 1], [EL TÚNEL: 1], [ROCK & BLUES: 1]",
       "🖼️ Salas de Exposiciones detectadas: [CENTRO HISTORIAS: 4], [IAACC P. SERRANO: 3], [MUSEO DEL FUEGO Y: 2], [CASA MORLANES: 1], [EMOZ ESCUELA MUSEO: 1], [CASA DE LA MUJER: 1], [BIBLIOTECA PÚBLICA: 1], [MUSEO DE LAS TERMA: 1], [LOCO ZARAGOZA: 1]",
-      "🎵 Estilos musicales detectados en la descripción: [ROCK: 223], [SIN ESPECIFICAR: 68], [CLÁSICA: 61], [POP: 41], [INDIE / ALT: 36], [ELECTRÓNICA: 18], [JAZZ: 18], [URBANO / RAP: 18], [FOLK / CANTAUTOR: 16], [LATINO / SKA: 15], [METAL / HEAVY: 13], [PUNK: 11], [FLAMENCO: 9], [BLUES: 9], [SOUL / FUNK: 5]",
+      "🎵 Estilos musicales detectados en la descripción: [ROCK: 228], [CLÁSICA: 63], [SIN ESPECIFICAR: 57], [POP: 41], [INDIE / ALT: 37], [ELECTRÓNICA: 19], [URBANO / RAP: 19], [JAZZ: 18], [FOLK / CANTAUTOR: 17], [LATINO / SKA: 15], [METAL / HEAVY: 13], [PUNK: 11], [FLAMENCO: 9], [BLUES: 9], [SOUL / FUNK: 5]",
       "🎯 Total eventos únicos añadidos al calendario (sin duplicados): 805"
     ]
   }
