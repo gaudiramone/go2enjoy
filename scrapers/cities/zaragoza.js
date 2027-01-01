@@ -936,6 +936,91 @@ function createZaragozaScrapers(shared) {
   }
 
 
+  async function scrapeCreedenceSound(targetUrl, city, referenceDate) {
+    const events = [];
+    const seenKeys = new Set();
+    const monthsMap = {
+      enero: '01', febrero: '02', marzo: '03', abril: '04', mayo: '05', junio: '06',
+      julio: '07', agosto: '08', septiembre: '09', setiembre: '09', octubre: '10', noviembre: '11', diciembre: '12'
+    };
+
+    try {
+      const html = await fetchHtmlWithTimeout(targetUrl, 12000);
+      const $ = cheerio.load(html);
+      const todayYMD = formatDateYMD(referenceDate || new Date());
+      const vMeta = resolveVenueTagAndColor('Sala Creedence', city);
+
+      let collecting = false;
+      $('h2').each((_, el) => {
+        const title = $(el).text().replace(/\s+/g, ' ').trim();
+        if (!title) return;
+        if (/pr[oó]ximos conciertos/i.test(title)) {
+          collecting = true;
+          return;
+        }
+        if (collecting && /^(club|conciertos anteriores)\s*:?$/i.test(title)) {
+          collecting = false;
+          return false;
+        }
+        if (!collecting) return;
+
+        const container = $(el).parent().parent();
+        const cardText = container.text().replace(/\s+/g, ' ').trim();
+        const rawHref = $(el).find('a').attr('href') ||
+          $(el).parent().find('a[href*="/agenda_creedence/"]').first().attr('href') ||
+          container.find('a[href*="/agenda_creedence/"]').first().attr('href') || '';
+        const fullUrl = rawHref ? new URL(rawHref, targetUrl).toString() : targetUrl;
+
+        let dateStr = '';
+        const dm = cardText.match(/\b(enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|setiembre|octubre|noviembre|diciembre)\s+(\d{1,2}),?\s+(\d{4})\b/i);
+        if (dm) {
+          const mm = monthsMap[dm[1].toLowerCase()];
+          const dd = String(dm[2]).padStart(2, '0');
+          dateStr = `${dm[3]}-${mm}-${dd}`;
+        } else {
+          const parsed = parseSpanishDateText(cardText, fullUrl, referenceDate);
+          if (parsed && !isNaN(parsed.getTime())) {
+            dateStr = formatDateYMD(parsed);
+          }
+        }
+        if (!dateStr || dateStr < todayYMD) return;
+
+        const dedupKey = `${fullUrl}|${dateStr}`;
+        if (seenKeys.has(dedupKey)) return;
+        seenKeys.add(dedupKey);
+
+        const timeStr = extractTimeFromText(cardText) || '21:00';
+        const musicStyle = extractStyleFromDescription(title, cardText);
+        const priceText = /\b(gratis|entrada libre|acceso libre)\b/i.test(cardText) ? 'Gratis' : 'Ver web';
+
+        events.push({
+          id: `creedence-${Buffer.from(fullUrl).toString('base64').slice(0, 20)}-${dateStr}`,
+          title,
+          artistName: cleanArtistOrGroupName(title),
+          musicStyle,
+          date: dateStr,
+          time: timeStr,
+          venue: vMeta.venueName,
+          venueTag: vMeta.venueTag,
+          venueColor: vMeta.venueColor,
+          url: fullUrl,
+          actionLabel: 'Ir a Más info',
+          section: 'A',
+          subType: 'Conciertos',
+          hasOriginalSource: true,
+          prioritySource: 1,
+          sourceName: 'creedencesound.com',
+          price: priceText,
+          isFree: priceText === 'Gratis'
+        });
+      });
+
+      return { ok: true, targetUrl, count: events.length, events };
+    } catch (err) {
+      return { ok: false, targetUrl, error: err.message, count: 0, events: [] };
+    }
+  }
+
   async function tryScrape(cleanBase, rawUrl, selectedShowTypes, city, referenceDate) {
     if (cleanBase.includes('vivezaragoza.es')) {
       const res = await scrapeViveZaragoza(rawUrl, selectedShowTypes, city, referenceDate);
@@ -952,6 +1037,10 @@ function createZaragozaScrapers(shared) {
     if (cleanBase.includes('rockandbluescafe.com')) {
       const res = await scrapeRockAndBlues(rawUrl, city, referenceDate);
       return { label: 'Sala [ROCK & BLUES]', res };
+    }
+    if (cleanBase.includes('creedencesound.com')) {
+      const res = await scrapeCreedenceSound(rawUrl, city, referenceDate);
+      return { label: 'Sala [SALA CREEDENCE]', res };
     }
     if (cleanBase.includes('auditoriozaragoza.com')) {
       const res = await scrapeAuditorioZaragoza(rawUrl, city, referenceDate);
@@ -987,6 +1076,7 @@ function createZaragozaScrapers(shared) {
     scrapeFilmotecaZaragoza,
     scrapePlanetaCierzo,
     scrapeZaragenda,
+    scrapeCreedenceSound,
     tryScrape
   };
 }
