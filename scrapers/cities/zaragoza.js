@@ -1427,11 +1427,113 @@ function createZaragozaScrapers(shared) {
   async function scrapeTeatroEsquinas(targetUrl, city, referenceDate) {
     const events = [];
     const seenKeys = new Set();
-    const todayYMD = formatDateYMD(referenceDate || new Date());
+    const ref = referenceDate || new Date();
+    const todayYMD = formatDateYMD(ref);
     const vMeta = resolveVenueTagAndColor('Teatro de las Esquinas', city);
-    const baseClean = targetUrl.split('?')[0];
+    const origin = new URL(targetUrl).origin;
 
     try {
+      // Si es /es/calendario.html (o calendario), consultar calendar_shortcode.php mes a mes hasta agotar los meses con datos
+      if (/calendario/i.test(targetUrl)) {
+        let curYear = ref.getFullYear();
+        let curMonth = ref.getMonth() + 1;
+        let emptyMonthsInARow = 0;
+
+        for (let step = 0; step < 12; step++) {
+          const mm = String(curMonth).padStart(2, '0');
+          const calUrl = `${origin}/calendar_shortcode.php?itemID=0&y=${curYear}&m=${mm}`;
+          const html = await fetchHtmlWithTimeout(calUrl, 12000).catch(() => '');
+          if (!html) break;
+
+          const $ = cheerio.load(html);
+          let foundInMonth = 0;
+
+          $('.calendar_dies .day:not(.caducat)').each((_, dayEl) => {
+            const $day = $(dayEl);
+            $day.find('.box_product').each((__, boxEl) => {
+              const $box = $(boxEl);
+              const boxText = $box.text().replace(/\s+/g, ' ').trim();
+              if (!boxText) return;
+
+              const detailUrl = $box.find('[data-open-espectacle]').attr('data-open-espectacle')
+                || $box.find('a[href*="/es/programacion/c/"]').first().attr('href')
+                || '';
+              const buyUrl = $box.find('a[href*="koobin.com"]').first().attr('href') || '';
+              const fullUrl = detailUrl ? new URL(detailUrl, origin).toString() : targetUrl;
+
+              // Título desde el enlace de programación o atributo title de imagen
+              const titleLink = $box.find('a[href*="/es/programacion/c/"]').filter((___, a) => {
+                const t = $(a).text().replace(/\s+/g, ' ').trim();
+                return t && !/^comprar$/i.test(t) && !/^programaci[oó]n$/i.test(t);
+              }).first();
+              const title = (titleLink.text() || $box.find('a.imatge').attr('title') || '').replace(/\s+/g, ' ').trim();
+              if (!title || title.length < 2) return;
+
+              // Fecha DD.MM.YY (p.ej. 02.01.27)
+              const dm = boxText.match(/\b(\d{2})\.(\d{2})\.(\d{2,4})\b/);
+              if (!dm) return;
+              const yy = dm[3].length === 2 ? `20${dm[3]}` : dm[3];
+              const dateStr = `${yy}-${dm[2]}-${dm[1]}`;
+              if (dateStr < todayYMD) return;
+
+              const timeM = boxText.match(/\b(\d{1,2}:\d{2})\s*h?\b/i);
+              const timeStr = timeM ? timeM[1].padStart(5, '0') : '20:00';
+
+              const dedupKey = `${normalizeText(title)}|${dateStr}|${timeStr}`;
+              if (seenKeys.has(dedupKey)) return;
+              seenKeys.add(dedupKey);
+
+              const isMusic = /\bM[ÚU]SICA\b/i.test(boxText) && !/\bFAMILIAR\s+MUSICAL\b/i.test(boxText);
+              const showType = isMusic ? 'Conciertos' : 'Teatro';
+              const musicStyle = isMusic
+                ? extractStyleFromDescription(title, boxText)
+                : (/\bHUMOR\b/i.test(boxText) ? 'Monólogos' : '');
+              const priceText = /\b(gratis|entrada libre|acceso libre)\b/i.test(boxText) ? 'Gratis' : 'Ver web';
+              const actionUrl = buyUrl || fullUrl;
+
+              events.push({
+                id: `esquinas-${Buffer.from(fullUrl).toString('base64').slice(0, 18)}-${dateStr}-${timeStr.replace(':', '')}`,
+                title,
+                artistName: cleanArtistOrGroupName(title),
+                musicStyle,
+                date: dateStr,
+                time: timeStr,
+                venue: vMeta.venueName,
+                venueTag: vMeta.venueTag,
+                venueColor: vMeta.venueColor,
+                url: actionUrl,
+                actionLabel: buyUrl ? 'Comprar entradas' : 'Ir a Más info',
+                isTicketUrl: Boolean(buyUrl),
+                section: 'A',
+                subType: showType,
+                hasOriginalSource: true,
+                prioritySource: 1,
+                sourceName: 'teatrodelasesquinas.com',
+                price: priceText,
+                isFree: priceText === 'Gratis'
+              });
+              foundInMonth++;
+            });
+          });
+
+          if (foundInMonth === 0) {
+            emptyMonthsInARow++;
+            if (emptyMonthsInARow >= 2) break;
+          } else {
+            emptyMonthsInARow = 0;
+          }
+
+          curMonth++;
+          if (curMonth > 12) {
+            curMonth = 1;
+            curYear++;
+          }
+        }
+
+        return { ok: true, targetUrl, count: events.length, events };
+      }
+
+      const baseClean = targetUrl.split('?')[0];
       const seenPageUrls = new Set();
       for (let p = 1; p <= 6; p++) {
         const pageUrl = p === 1 ? targetUrl : `${baseClean}?p=${p}`;
