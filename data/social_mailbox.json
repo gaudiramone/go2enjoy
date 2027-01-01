@@ -27,7 +27,18 @@
       "createdAt": "2026-12-14T12:59:08.585Z"
     }
   ],
-  "friendResolutions": [],
+  "friendResolutions": [
+    {
+      "id": "fres_6de5e8eb84968403",
+      "forId": "u_44e544eab83c4f91",
+      "fromId": "u_c23ec1417c4e0e8e",
+      "action": "remove",
+      "friendData": {
+        "friendId": "u_c23ec1417c4e0e8e"
+      },
+      "createdAt": "2027-01-01T21:02:55.263Z"
+    }
+  ],
   "messages": [
     {
       "id": "msg_430ae70e0aed8711",
