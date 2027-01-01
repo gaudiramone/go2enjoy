@@ -1,5 +1,25 @@
 [
   {
+    "timestamp": "2027-01-01T18:53:01.967Z",
+    "madridTime": "2027-01-01 19:53:01",
+    "type": "profile_save",
+    "email": "gaudiramone@gmail.com",
+    "city": "Zaragoza",
+    "ip": "93.156.203.229",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.",
+    "detail": "Perfil actualizado (10 apuntes)"
+  },
+  {
+    "timestamp": "2027-01-01T18:52:55.319Z",
+    "madridTime": "2027-01-01 19:52:55",
+    "type": "profile_save",
+    "email": "gaudiramone@gmail.com",
+    "city": "Zaragoza",
+    "ip": "93.156.203.229",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.",
+    "detail": "Perfil actualizado (9 apuntes)"
+  },
+  {
     "timestamp": "2027-01-01T18:25:14.584Z",
     "madridTime": "2027-01-01 19:25:14",
     "type": "admin_login",
@@ -2978,25 +2998,5 @@
     "ip": "93.156.203.229",
     "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.",
     "detail": "Acceso al panel de administración"
-  },
-  {
-    "timestamp": "2026-12-15T14:51:55.217Z",
-    "madridTime": "2026-12-15 15:51:55",
-    "type": "artist_promo_create",
-    "email": "arturo.ordobas@gmail.com",
-    "city": "Zaragoza",
-    "ip": "93.156.203.229",
-    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.",
-    "detail": "Promoción artista: Pi2 (2027-01-01)"
-  },
-  {
-    "timestamp": "2026-12-15T14:51:35.941Z",
-    "madridTime": "2026-12-15 15:51:35",
-    "type": "profile_save",
-    "email": "arturo.ordobas@gmail.com",
-    "city": "Zaragoza",
-    "ip": "93.156.203.229",
-    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.",
-    "detail": "Perfil actualizado (1 apuntes)"
   }
 ]
