@@ -1401,7 +1401,7 @@
           <p id="modalNotesRow" class="hidden truncate"><strong>📝 Observaciones:</strong> <span id="modalNotes"></span></p>
         </div>
         <div id="modalAportacionImageWrap" class="hidden">
-          <img id="modalAportacionImage" src="" alt="Cartel del evento" onclick="window.open(this.src, '_blank')" title="Pulsa para ampliar" class="w-full max-h-44 object-contain rounded-xl border border-slate-700/70 bg-slate-950 cursor-pointer" />
+          <img id="modalAportacionImage" src="" alt="Cartel del evento" onclick="openImageLightbox(this.src)" title="Pulsa para ampliar" class="w-full max-h-44 object-contain rounded-xl border border-slate-700/70 bg-slate-950 cursor-pointer" />
         </div>
         <div class="grid grid-cols-[120px_1fr_120px] items-center gap-2 pt-1">
           <button id="modalPrevBtn" type="button" onclick="navigateModalEvent(-1)" class="w-full px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 disabled:opacity-40 disabled:cursor-not-allowed text-xs font-bold text-slate-200 border border-slate-700 transition whitespace-nowrap flex items-center justify-center gap-1.5"><svg class="w-6 h-6 shrink-0 text-indigo-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg><span>Anterior</span></button>
@@ -1442,6 +1442,12 @@
         <div id="modalProfileEditWrap" class="hidden"></div>
       </div>
     </div>
+  </div>
+
+  <!-- Modal Lightbox para ampliar imagen con botón de cerrar -->
+  <div id="imageLightboxModal" class="fixed inset-0 z-[95] hidden items-center justify-center bg-black/95 backdrop-blur-sm p-4" onclick="if(event.target===this) closeImageLightbox()">
+    <button type="button" onclick="closeImageLightbox()" aria-label="Cerrar imagen" class="fixed top-4 right-4 z-[96] w-11 h-11 rounded-full bg-slate-800/90 hover:bg-rose-600 text-white border border-slate-600 text-xl font-extrabold flex items-center justify-center shadow-xl transition">✕</button>
+    <img id="imageLightboxImg" src="" alt="Imagen ampliada" class="max-w-full max-h-[88vh] object-contain rounded-xl shadow-2xl" />
   </div>
 
   <!-- Modal: Escuchar Playlist del Grupo (solo Conciertos) -->
@@ -3437,6 +3443,26 @@
       const modal = document.getElementById('eventModal');
       modal.classList.remove('hidden');
       modal.classList.add('flex');
+    }
+
+    function openImageLightbox(src) {
+      if (!src) return;
+      const modal = document.getElementById('imageLightboxModal');
+      const img = document.getElementById('imageLightboxImg');
+      if (!modal || !img) return;
+      img.src = src;
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeImageLightbox() {
+      const modal = document.getElementById('imageLightboxModal');
+      const img = document.getElementById('imageLightboxImg');
+      if (modal) {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+      if (img) img.src = '';
     }
 
     function navigateModalEvent(delta) {
