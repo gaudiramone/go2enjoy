@@ -2876,6 +2876,14 @@
         ? `<div class="rounded-xl border border-slate-800 bg-slate-950/60 p-6 text-center text-xs text-slate-400">No hay eventos para este día con los filtros actuales.</div>`
         : selectedDayEvents.map((ev, idx) => {
             const color = ev.color || getEventColor(ev);
+            const catIconColorMap = {
+              Conciertos: 'text-indigo-400',
+              Teatro: 'text-rose-400',
+              Cine: 'text-amber-400',
+              Exposiciones: 'text-emerald-400'
+            };
+            const catIconColor = catIconColorMap[ev.subType] || 'text-indigo-400';
+            const catIconHtml = `<span class="shrink-0 ${catIconColor}" title="${escapeChatHtml(ev.subType || 'Evento')}">${getCategoryIconHtml(ev.subType || 'Conciertos', 'w-4 h-4')}</span>`;
             const styleBadge = ev.musicStyle
               ? `<span class="px-1.5 py-0.5 rounded bg-slate-800 text-slate-300 text-[10px] font-semibold shrink-0">${escapeChatHtml(ev.musicStyle)}</span>`
               : '';
@@ -2888,7 +2896,7 @@
             return `
               <button type="button" onclick="openEventModal(window._mainWeekDayEvents[${idx}], window._mainWeekDayEvents)" class="w-full text-left rounded-xl border border-slate-800 bg-slate-950/75 hover:bg-slate-800/80 hover:border-indigo-500/50 px-3 py-2.5 transition flex items-center justify-between gap-2.5">
                 <div class="flex items-center gap-2.5 min-w-0 flex-1">
-                  <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background-color:${color};"></span>
+                  ${catIconHtml}
                   <span class="text-xs font-mono font-bold text-indigo-300 shrink-0 w-11">${escapeChatHtml(ev.time || '20:00')}</span>
                   <div class="min-w-0 flex-1">
                     <div class="text-xs sm:text-sm font-extrabold text-white truncate">${escapeChatHtml(ev.artistName || ev.title || '')}</div>
