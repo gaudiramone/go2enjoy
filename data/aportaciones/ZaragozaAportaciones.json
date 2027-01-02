@@ -1,6 +1,6 @@
 {
   "city": "Zaragoza",
-  "updatedAt": "2026-12-31T11:51:42.784Z",
+  "updatedAt": "2027-01-02T10:34:50.805Z",
   "events": [
     {
       "id": "aport-a418b95c719d",
@@ -17,6 +17,8 @@
       "time": "18:00",
       "city": "Zaragoza",
       "price": "Por confirmar",
+      "isFree": false,
+      "imageUrl": "/aportaciones-images/aport-a418b95c719d.jpg",
       "url": "",
       "section": "A",
       "isContribution": true,
