@@ -1,5 +1,35 @@
 [
   {
+    "timestamp": "2027-01-02T10:37:59.134Z",
+    "madridTime": "2027-01-02 11:37:59",
+    "type": "profile_save",
+    "email": "gaudiramone@gmail.com",
+    "city": "Zaragoza",
+    "ip": "93.156.203.229",
+    "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E1",
+    "detail": "Perfil actualizado (9 apuntes)"
+  },
+  {
+    "timestamp": "2027-01-02T10:37:55.661Z",
+    "madridTime": "2027-01-02 11:37:55",
+    "type": "profile_save",
+    "email": "gaudiramone@gmail.com",
+    "city": "Zaragoza",
+    "ip": "93.156.203.229",
+    "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E1",
+    "detail": "Perfil actualizado (9 apuntes)"
+  },
+  {
+    "timestamp": "2027-01-02T10:37:48.890Z",
+    "madridTime": "2027-01-02 11:37:48",
+    "type": "profile_save",
+    "email": "gaudiramone@gmail.com",
+    "city": "Zaragoza",
+    "ip": "93.156.203.229",
+    "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E1",
+    "detail": "Perfil actualizado (9 apuntes)"
+  },
+  {
     "timestamp": "2027-01-02T09:45:38.399Z",
     "madridTime": "2027-01-02 10:45:38",
     "type": "admin_login",
@@ -2968,35 +2998,5 @@
     "ip": "93.156.203.229",
     "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E1",
     "detail": "Perfil actualizado (10 apuntes)"
-  },
-  {
-    "timestamp": "2026-12-15T16:49:13.513Z",
-    "madridTime": "2026-12-15 17:49:13",
-    "type": "profile_save",
-    "email": "gaudiramone@gmail.com",
-    "city": "A Coruña",
-    "ip": "93.156.203.229",
-    "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E1",
-    "detail": "Perfil actualizado (10 apuntes)"
-  },
-  {
-    "timestamp": "2026-12-15T16:47:05.782Z",
-    "madridTime": "2026-12-15 17:47:05",
-    "type": "admin_promo_activate",
-    "email": "gaudiramone@gmail.com",
-    "city": "Zaragoza",
-    "ip": "93.156.203.229",
-    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.",
-    "detail": "Promoción activada: Pi2 (2027-01-01)"
-  },
-  {
-    "timestamp": "2026-12-15T16:46:55.051Z",
-    "madridTime": "2026-12-15 17:46:55",
-    "type": "admin_login",
-    "email": "gaudiramone@gmail.com",
-    "city": "",
-    "ip": "93.156.203.229",
-    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.",
-    "detail": "Acceso al panel de administración"
   }
 ]
