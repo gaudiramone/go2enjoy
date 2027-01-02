@@ -126,6 +126,54 @@
         }
       },
       {
+        "id": "aport-a418b95c719d",
+        "city": "Zaragoza",
+        "subType": "Conciertos",
+        "title": "rosin de palo, kiriku y la bruja",
+        "artistName": "rosin de palo, kiriku y la bruja",
+        "date": "2027-01-23",
+        "rangeStart": "",
+        "rangeEnd": "",
+        "time": "18:00",
+        "venue": "Fundación / Espacio Ibercaja",
+        "venueTag": "IBERCAJA",
+        "musicStyle": "Indie / Alternativo",
+        "styleTag": "INDIE / ALT",
+        "styleColor": "#10b981",
+        "price": "Por confirmar",
+        "url": "",
+        "isTicketUrl": false,
+        "actionLabel": "",
+        "color": "#3b82f6",
+        "shareConfig": {
+          "isPublic": true,
+          "alias": true,
+          "email": false,
+          "politicalPhrase": false,
+          "politicalScale": false,
+          "religion": false,
+          "religionPractice": false,
+          "appearance": false,
+          "sexuality": false,
+          "seekingPerson": false,
+          "seekingRelation": false,
+          "photos": [
+            true,
+            true,
+            true
+          ],
+          "socialLinks": {
+            "instagram": true,
+            "tiktok": true,
+            "x": true,
+            "facebook": true,
+            "youtube": true,
+            "linkedin": true,
+            "web": true
+          }
+        }
+      },
+      {
         "id": "vz-aHR0cHM6Ly92aXZlemFyYW-2027-02-26",
         "city": "Zaragoza",
         "subType": "Conciertos",
@@ -409,54 +457,6 @@
             "youtube": false,
             "linkedin": false,
             "web": false
-          }
-        }
-      },
-      {
-        "id": "aport-a418b95c719d",
-        "city": "Zaragoza",
-        "subType": "Conciertos",
-        "title": "rosin de palo, kiriku y la bruja",
-        "artistName": "rosin de palo, kiriku y la bruja",
-        "date": "2027-01-23",
-        "rangeStart": "",
-        "rangeEnd": "",
-        "time": "18:00",
-        "venue": "Fundación / Espacio Ibercaja",
-        "venueTag": "IBERCAJA",
-        "musicStyle": "Indie / Alternativo",
-        "styleTag": "INDIE / ALT",
-        "styleColor": "#10b981",
-        "price": "Por confirmar",
-        "url": "",
-        "isTicketUrl": false,
-        "actionLabel": "",
-        "color": "#3b82f6",
-        "shareConfig": {
-          "isPublic": true,
-          "alias": true,
-          "email": false,
-          "politicalPhrase": false,
-          "politicalScale": false,
-          "religion": false,
-          "religionPractice": false,
-          "appearance": false,
-          "sexuality": false,
-          "seekingPerson": false,
-          "seekingRelation": false,
-          "photos": [
-            true,
-            true,
-            true
-          ],
-          "socialLinks": {
-            "instagram": true,
-            "tiktok": true,
-            "x": true,
-            "facebook": true,
-            "youtube": true,
-            "linkedin": true,
-            "web": true
           }
         }
       }
